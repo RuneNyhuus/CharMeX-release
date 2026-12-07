@@ -26728,102 +26728,59 @@ function Pb() {
   ];
 }
 function Hk(r = "history") {
-  const t = [
+  const t = (n, a) => ({ name: "", type: "expandable", title: n, schema: a }), e = (...n) => ({ name: "", type: "grid", schema: n }), i = [
     { name: "title", selector: vr },
-    {
-      name: "",
-      type: "grid",
-      schema: [
-        { name: "chart", selector: kt([["area", "Area"], ["line", "Line"], ["bar", "Bar"], ["hbar", "Horizontal bar"], ["mixed", "Mixed line + bar"]]) },
-        { name: "source", selector: kt(Ab) }
-      ]
-    },
-    {
-      name: "",
-      type: "grid",
-      schema: [
+    e(
+      { name: "chart", selector: kt([["area", "Area"], ["line", "Line"], ["bar", "Bar"], ["hbar", "Horizontal bar"], ["mixed", "Mixed line + bar"]]) },
+      { name: "source", selector: kt(Ab) }
+    ),
+    t("Size and layout", [
+      e(
         { name: "height", selector: xi(100, 600, 10, "slider", "px") },
         { name: "bar_gap", selector: xi(0, 80, 5, "slider", "%") }
-      ]
-    },
-    { name: "span", type: "expandable", title: "Time span", schema: Pb() }
-  ];
-  return r === "statistics" && t.push({
-    name: "",
-    type: "grid",
-    schema: [
-      { name: "stat_type", selector: kt(Db) },
-      { name: "stat_period", selector: kt(Lb) }
-    ]
-  }), t.push(
-    Ib(),
-    {
-      name: "",
-      type: "grid",
-      schema: [
+      ),
+      e(
         { name: "legend", selector: kt([["bottom", "Bottom"], ["top", "Top"], ["none", "Hidden"]]) },
         { name: "tooltip", selector: Rt }
-      ]
-    },
-    {
-      name: "",
-      type: "grid",
-      schema: [
-        { name: "now_line", selector: Rt },
-        { name: "now_label", selector: vr }
-      ]
-    },
-    {
-      name: "",
-      type: "grid",
-      schema: [
-        { name: "now_badge", selector: Rt },
-        { name: "day_lines", selector: Rt }
-      ]
-    },
+      ),
+      { name: "compact", selector: Rt }
+    ]),
+    { name: "span", type: "expandable", title: "Time span", schema: Pb() }
+  ];
+  return r === "statistics" && i.push(t("Statistics", [e(
+    { name: "stat_type", selector: kt(Db) },
+    { name: "stat_period", selector: kt(Lb) }
+  )])), i.push(
+    Ib(),
+    t("Now and midnight", [
+      e({ name: "now_line", selector: Rt }, { name: "now_label", selector: vr }),
+      e({ name: "now_badge", selector: Rt }, { name: "day_lines", selector: Rt })
+    ]),
     {
       name: "markers",
       type: "expandable",
       title: "Min / max",
-      schema: [
-        {
-          name: "",
-          type: "grid",
-          schema: [
-            { name: "max", title: "Max bubble (pin)", selector: Rt },
-            { name: "min", title: "Min bubble (pin)", selector: Rt },
-            { name: "values", title: "Min/max values (text)", selector: Rt },
-            { name: "avg", title: "Average line", selector: Rt }
-          ]
-        }
-      ]
+      schema: [e(
+        { name: "max", title: "Max bubble (pin)", selector: Rt },
+        { name: "min", title: "Min bubble (pin)", selector: Rt },
+        { name: "values", title: "Min/max values (text)", selector: Rt },
+        { name: "avg", title: "Average line", selector: Rt }
+      )]
     },
     {
       name: "cheapest",
       type: "expandable",
       title: "Cheapest window",
       schema: [
-        {
-          name: "",
-          type: "grid",
-          schema: [
-            { name: "hours", selector: jt(1) },
-            { name: "series", selector: jt(1) },
-            { name: "find", selector: kt([["lowest", "Lowest average"], ["highest", "Highest average"]]) }
-          ]
-        },
-        {
-          name: "",
-          type: "grid",
-          schema: [
-            { name: "marker", selector: Rt },
-            { name: "footer", selector: Rt }
-          ]
-        }
+        e(
+          { name: "hours", selector: jt(1) },
+          { name: "series", selector: jt(1) },
+          { name: "find", selector: kt([["lowest", "Lowest average"], ["highest", "Highest average"]]) }
+        ),
+        e({ name: "marker", selector: Rt }, { name: "footer", selector: Rt })
       ]
-    },
-    { name: "compact", selector: Rt }
-  ), t;
+    }
+  ), i;
 }
 function $k(r, t = "history") {
   const e = [
@@ -27119,9 +27076,12 @@ const al = class al extends dn {
     switch (this._tab) {
       case "chart":
         return nt`${this._form(t, Hk(t.source), (e) => this._emit({ ...t, ...e }))}
-          <h4>Range tabs</h4>
-          <p class="hint">Buttons above the chart that switch the time span. The first tab is used until one is picked.</p>
-          ${this._tabsEditor(t)}`;
+          <ha-expansion-panel outlined .header=${t.tabs.length ? `Range tabs (${t.tabs.length})` : "Range tabs"}>
+            <div class="fold">
+              <p class="hint">Buttons above the chart that switch the time span. The first tab is used until one is picked.</p>
+              ${this._tabsEditor(t)}
+            </div>
+          </ha-expansion-panel>`;
       case "series":
         return this._renderSeries(t);
       case "axes":
@@ -27252,6 +27212,8 @@ al.properties = {
   _ready: { state: !0 }
 }, al.styles = gy`
     :host { display: block; }
+    ha-expansion-panel { display: block; margin-top: 24px; }
+    .fold { padding: 0 16px 16px; }
     .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--divider-color, #444); margin-bottom: 12px; }
     .tabs button {
       flex: 1; background: none; border: none; border-bottom: 2px solid transparent; padding: 10px 4px;
@@ -27291,7 +27253,7 @@ al.properties = {
     input[type='color'] { width: 48px; padding: 2px; }
   `;
 let Jf = al;
-const eE = "0.6.0", rE = {
+const eE = "0.7.0", rE = {
   version: eE
 }, iE = rE.version;
 customElements.get("charmex-card") || customElements.define("charmex-card", Qf);
