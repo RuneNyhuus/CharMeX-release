@@ -11,6 +11,11 @@ A chart card for Home Assistant (`custom:charmex-card`) built on ECharts. You se
 - **Layout:** two y-axes, tabs for different time spans, and a compact sparkline mode.
 - **Touch:** swipe scrolls the page; tap or hold shows the tooltip.
 
+## Documentation
+
+- [Configuration reference](docs/CONFIGURATION.md): every option, with defaults.
+- [Moving from apexcharts-card](docs/MIGRATING-FROM-APEXCHARTS.md): option-by-option mapping and worked examples.
+
 > Beta: shared for testing. Please report problems to the person who invited you.
 
 ## Install (Marketplace / HACS)
@@ -33,6 +38,7 @@ New versions appear as updates in the Marketplace.
 
 ```yaml
 type: custom:charmex-card
+config_version: 2
 title: Temperature
 series:
   - entity: sensor.living_room_temperature
