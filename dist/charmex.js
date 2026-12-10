@@ -3,18 +3,18 @@
  * Copyright 2019 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const _s = globalThis, gc = _s.ShadowRoot && (_s.ShadyCSS === void 0 || _s.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, mc = Symbol(), Ev = /* @__PURE__ */ new WeakMap();
-let By = class {
+const Ss = globalThis, _c = Ss.ShadowRoot && (Ss.ShadyCSS === void 0 || Ss.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, bc = Symbol(), Vv = /* @__PURE__ */ new WeakMap();
+let Wy = class {
   constructor(t, e, i) {
-    if (this._$cssResult$ = !0, i !== mc) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
+    if (this._$cssResult$ = !0, i !== bc) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
     this.cssText = t, this.t = e;
   }
   get styleSheet() {
     let t = this.o;
     const e = this.t;
-    if (gc && t === void 0) {
+    if (_c && t === void 0) {
       const i = e !== void 0 && e.length === 1;
-      i && (t = Ev.get(e)), t === void 0 && ((this.o = t = new CSSStyleSheet()).replaceSync(this.cssText), i && Ev.set(e, t));
+      i && (t = Vv.get(e)), t === void 0 && ((this.o = t = new CSSStyleSheet()).replaceSync(this.cssText), i && Vv.set(e, t));
     }
     return t;
   }
@@ -22,33 +22,33 @@ let By = class {
     return this.cssText;
   }
 };
-const jb = (r) => new By(typeof r == "string" ? r : r + "", void 0, mc), zy = (r, ...t) => {
+const hS = (r) => new Wy(typeof r == "string" ? r : r + "", void 0, bc), Uy = (r, ...t) => {
   const e = r.length === 1 ? r[0] : t.reduce((i, n, a) => i + ((o) => {
     if (o._$cssResult$ === !0) return o.cssText;
     if (typeof o == "number") return o;
     throw Error("Value passed to 'css' function must be a 'css' function result: " + o + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
   })(n) + r[a + 1], r[0]);
-  return new By(e, r, mc);
-}, Jb = (r, t) => {
-  if (gc) r.adoptedStyleSheets = t.map((e) => e instanceof CSSStyleSheet ? e : e.styleSheet);
+  return new Wy(e, r, bc);
+}, fS = (r, t) => {
+  if (_c) r.adoptedStyleSheets = t.map((e) => e instanceof CSSStyleSheet ? e : e.styleSheet);
   else for (const e of t) {
-    const i = document.createElement("style"), n = _s.litNonce;
+    const i = document.createElement("style"), n = Ss.litNonce;
     n !== void 0 && i.setAttribute("nonce", n), i.textContent = e.cssText, r.appendChild(i);
   }
-}, Ov = gc ? (r) => r : (r) => r instanceof CSSStyleSheet ? ((t) => {
+}, $v = _c ? (r) => r : (r) => r instanceof CSSStyleSheet ? ((t) => {
   let e = "";
   for (const i of t.cssRules) e += i.cssText;
-  return jb(e);
+  return hS(e);
 })(r) : r;
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const { is: tS, defineProperty: eS, getOwnPropertyDescriptor: rS, getOwnPropertyNames: iS, getOwnPropertySymbols: nS, getPrototypeOf: aS } = Object, Fr = globalThis, Nv = Fr.trustedTypes, oS = Nv ? Nv.emptyScript : "", Ql = Fr.reactiveElementPolyfillSupport, Ia = (r, t) => r, Zh = { toAttribute(r, t) {
+const { is: cS, defineProperty: vS, getOwnPropertyDescriptor: dS, getOwnPropertyNames: pS, getOwnPropertySymbols: gS, getPrototypeOf: mS } = Object, Vr = globalThis, Hv = Vr.trustedTypes, yS = Hv ? Hv.emptyScript : "", eu = Vr.reactiveElementPolyfillSupport, Pa = (r, t) => r, jh = { toAttribute(r, t) {
   switch (t) {
     case Boolean:
-      r = r ? oS : null;
+      r = r ? yS : null;
       break;
     case Object:
     case Array:
@@ -73,23 +73,23 @@ const { is: tS, defineProperty: eS, getOwnPropertyDescriptor: rS, getOwnProperty
       }
   }
   return e;
-} }, Fy = (r, t) => !tS(r, t), Bv = { attribute: !0, type: String, converter: Zh, reflect: !1, useDefault: !1, hasChanged: Fy };
-Symbol.metadata ?? (Symbol.metadata = Symbol("metadata")), Fr.litPropertyMetadata ?? (Fr.litPropertyMetadata = /* @__PURE__ */ new WeakMap());
-let ln = class extends HTMLElement {
+} }, Yy = (r, t) => !cS(r, t), Gv = { attribute: !0, type: String, converter: jh, reflect: !1, useDefault: !1, hasChanged: Yy };
+Symbol.metadata ?? (Symbol.metadata = Symbol("metadata")), Vr.litPropertyMetadata ?? (Vr.litPropertyMetadata = /* @__PURE__ */ new WeakMap());
+let un = class extends HTMLElement {
   static addInitializer(t) {
     this._$Ei(), (this.l ?? (this.l = [])).push(t);
   }
   static get observedAttributes() {
     return this.finalize(), this._$Eh && [...this._$Eh.keys()];
   }
-  static createProperty(t, e = Bv) {
+  static createProperty(t, e = Gv) {
     if (e.state && (e.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(t) && ((e = Object.create(e)).wrapped = !0), this.elementProperties.set(t, e), !e.noAccessor) {
       const i = Symbol(), n = this.getPropertyDescriptor(t, i, e);
-      n !== void 0 && eS(this.prototype, t, n);
+      n !== void 0 && vS(this.prototype, t, n);
     }
   }
   static getPropertyDescriptor(t, e, i) {
-    const { get: n, set: a } = rS(this.prototype, t) ?? { get() {
+    const { get: n, set: a } = dS(this.prototype, t) ?? { get() {
       return this[e];
     }, set(o) {
       this[e] = o;
@@ -100,17 +100,17 @@ let ln = class extends HTMLElement {
     }, configurable: !0, enumerable: !0 };
   }
   static getPropertyOptions(t) {
-    return this.elementProperties.get(t) ?? Bv;
+    return this.elementProperties.get(t) ?? Gv;
   }
   static _$Ei() {
-    if (this.hasOwnProperty(Ia("elementProperties"))) return;
-    const t = aS(this);
+    if (this.hasOwnProperty(Pa("elementProperties"))) return;
+    const t = mS(this);
     t.finalize(), t.l !== void 0 && (this.l = [...t.l]), this.elementProperties = new Map(t.elementProperties);
   }
   static finalize() {
-    if (this.hasOwnProperty(Ia("finalized"))) return;
-    if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(Ia("properties"))) {
-      const e = this.properties, i = [...iS(e), ...nS(e)];
+    if (this.hasOwnProperty(Pa("finalized"))) return;
+    if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(Pa("properties"))) {
+      const e = this.properties, i = [...pS(e), ...gS(e)];
       for (const n of i) this.createProperty(n, e[n]);
     }
     const t = this[Symbol.metadata];
@@ -129,8 +129,8 @@ let ln = class extends HTMLElement {
     const e = [];
     if (Array.isArray(t)) {
       const i = new Set(t.flat(1 / 0).reverse());
-      for (const n of i) e.unshift(Ov(n));
-    } else t !== void 0 && e.push(Ov(t));
+      for (const n of i) e.unshift($v(n));
+    } else t !== void 0 && e.push($v(t));
     return e;
   }
   static _$Eu(t, e) {
@@ -159,7 +159,7 @@ let ln = class extends HTMLElement {
   }
   createRenderRoot() {
     const t = this.shadowRoot ?? this.attachShadow(this.constructor.shadowRootOptions);
-    return Jb(t, this.constructor.elementStyles), t;
+    return fS(t, this.constructor.elementStyles), t;
   }
   connectedCallback() {
     var t;
@@ -184,7 +184,7 @@ let ln = class extends HTMLElement {
     var a;
     const i = this.constructor.elementProperties.get(t), n = this.constructor._$Eu(t, i);
     if (n !== void 0 && i.reflect === !0) {
-      const o = (((a = i.converter) == null ? void 0 : a.toAttribute) !== void 0 ? i.converter : Zh).toAttribute(e, i.type);
+      const o = (((a = i.converter) == null ? void 0 : a.toAttribute) !== void 0 ? i.converter : jh).toAttribute(e, i.type);
       this._$Em = t, o == null ? this.removeAttribute(n) : this.setAttribute(n, o), this._$Em = null;
     }
   }
@@ -192,7 +192,7 @@ let ln = class extends HTMLElement {
     var a, o;
     const i = this.constructor, n = i._$Eh.get(t);
     if (n !== void 0 && this._$Em !== n) {
-      const s = i.getPropertyOptions(n), l = typeof s.converter == "function" ? { fromAttribute: s.converter } : ((a = s.converter) == null ? void 0 : a.fromAttribute) !== void 0 ? s.converter : Zh;
+      const s = i.getPropertyOptions(n), l = typeof s.converter == "function" ? { fromAttribute: s.converter } : ((a = s.converter) == null ? void 0 : a.fromAttribute) !== void 0 ? s.converter : jh;
       this._$Em = n;
       const u = l.fromAttribute(e, s.type);
       this[n] = u ?? ((o = this._$Ej) == null ? void 0 : o.get(n)) ?? u, this._$Em = null;
@@ -202,7 +202,7 @@ let ln = class extends HTMLElement {
     var o;
     if (t !== void 0) {
       const s = this.constructor;
-      if (n === !1 && (a = this[t]), i ?? (i = s.getPropertyOptions(t)), !((i.hasChanged ?? Fy)(a, e) || i.useDefault && i.reflect && a === ((o = this._$Ej) == null ? void 0 : o.get(t)) && !this.hasAttribute(s._$Eu(t, i)))) return;
+      if (n === !1 && (a = this[t]), i ?? (i = s.getPropertyOptions(t)), !((i.hasChanged ?? Yy)(a, e) || i.useDefault && i.reflect && a === ((o = this._$Ej) == null ? void 0 : o.get(t)) && !this.hasAttribute(s._$Eu(t, i)))) return;
       this.C(t, e, i);
     }
     this.isUpdatePending === !1 && (this._$ES = this._$EP());
@@ -278,76 +278,76 @@ let ln = class extends HTMLElement {
   firstUpdated(t) {
   }
 };
-ln.elementStyles = [], ln.shadowRootOptions = { mode: "open" }, ln[Ia("elementProperties")] = /* @__PURE__ */ new Map(), ln[Ia("finalized")] = /* @__PURE__ */ new Map(), Ql == null || Ql({ ReactiveElement: ln }), (Fr.reactiveElementVersions ?? (Fr.reactiveElementVersions = [])).push("2.1.2");
+un.elementStyles = [], un.shadowRootOptions = { mode: "open" }, un[Pa("elementProperties")] = /* @__PURE__ */ new Map(), un[Pa("finalized")] = /* @__PURE__ */ new Map(), eu == null || eu({ ReactiveElement: un }), (Vr.reactiveElementVersions ?? (Vr.reactiveElementVersions = [])).push("2.1.2");
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const Pa = globalThis, zv = (r) => r, Ns = Pa.trustedTypes, Fv = Ns ? Ns.createPolicy("lit-html", { createHTML: (r) => r }) : void 0, Vy = "$lit$", Er = `lit$${Math.random().toFixed(9).slice(2)}$`, $y = "?" + Er, sS = `<${$y}>`, Pi = document, Ua = () => Pi.createComment(""), Ya = (r) => r === null || typeof r != "object" && typeof r != "function", yc = Array.isArray, lS = (r) => yc(r) || typeof (r == null ? void 0 : r[Symbol.iterator]) == "function", jl = `[ 	
-\f\r]`, Zn = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, Vv = /-->/g, $v = />/g, Ur = RegExp(`>|${jl}(?:([^\\s"'>=/]+)(${jl}*=${jl}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`, "g"), Hv = /'/g, Gv = /"/g, Hy = /^(?:script|style|textarea|title)$/i, uS = (r) => (t, ...e) => ({ _$litType$: r, strings: t, values: e }), J = uS(1), Ri = Symbol.for("lit-noChange"), rt = Symbol.for("lit-nothing"), Wv = /* @__PURE__ */ new WeakMap(), _i = Pi.createTreeWalker(Pi, 129);
-function Gy(r, t) {
-  if (!yc(r) || !r.hasOwnProperty("raw")) throw Error("invalid template strings array");
-  return Fv !== void 0 ? Fv.createHTML(t) : t;
+const Ra = globalThis, Wv = (r) => r, Fs = Ra.trustedTypes, Uv = Fs ? Fs.createPolicy("lit-html", { createHTML: (r) => r }) : void 0, Xy = "$lit$", Or = `lit$${Math.random().toFixed(9).slice(2)}$`, Zy = "?" + Or, _S = `<${Zy}>`, Ri = document, Ya = () => Ri.createComment(""), Xa = (r) => r === null || typeof r != "object" && typeof r != "function", Sc = Array.isArray, bS = (r) => Sc(r) || typeof (r == null ? void 0 : r[Symbol.iterator]) == "function", ru = `[ 	
+\f\r]`, qn = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, Yv = /-->/g, Xv = />/g, Yr = RegExp(`>|${ru}(?:([^\\s"'>=/]+)(${ru}*=${ru}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`, "g"), Zv = /'/g, qv = /"/g, qy = /^(?:script|style|textarea|title)$/i, SS = (r) => (t, ...e) => ({ _$litType$: r, strings: t, values: e }), J = SS(1), ki = Symbol.for("lit-noChange"), it = Symbol.for("lit-nothing"), Kv = /* @__PURE__ */ new WeakMap(), bi = Ri.createTreeWalker(Ri, 129);
+function Ky(r, t) {
+  if (!Sc(r) || !r.hasOwnProperty("raw")) throw Error("invalid template strings array");
+  return Uv !== void 0 ? Uv.createHTML(t) : t;
 }
-const hS = (r, t) => {
+const xS = (r, t) => {
   const e = r.length - 1, i = [];
-  let n, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = Zn;
+  let n, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = qn;
   for (let s = 0; s < e; s++) {
     const l = r[s];
     let u, h, f = -1, v = 0;
-    for (; v < l.length && (o.lastIndex = v, h = o.exec(l), h !== null); ) v = o.lastIndex, o === Zn ? h[1] === "!--" ? o = Vv : h[1] !== void 0 ? o = $v : h[2] !== void 0 ? (Hy.test(h[2]) && (n = RegExp("</" + h[2], "g")), o = Ur) : h[3] !== void 0 && (o = Ur) : o === Ur ? h[0] === ">" ? (o = n ?? Zn, f = -1) : h[1] === void 0 ? f = -2 : (f = o.lastIndex - h[2].length, u = h[1], o = h[3] === void 0 ? Ur : h[3] === '"' ? Gv : Hv) : o === Gv || o === Hv ? o = Ur : o === Vv || o === $v ? o = Zn : (o = Ur, n = void 0);
-    const c = o === Ur && r[s + 1].startsWith("/>") ? " " : "";
-    a += o === Zn ? l + sS : f >= 0 ? (i.push(u), l.slice(0, f) + Vy + l.slice(f) + Er + c) : l + Er + (f === -2 ? s : c);
+    for (; v < l.length && (o.lastIndex = v, h = o.exec(l), h !== null); ) v = o.lastIndex, o === qn ? h[1] === "!--" ? o = Yv : h[1] !== void 0 ? o = Xv : h[2] !== void 0 ? (qy.test(h[2]) && (n = RegExp("</" + h[2], "g")), o = Yr) : h[3] !== void 0 && (o = Yr) : o === Yr ? h[0] === ">" ? (o = n ?? qn, f = -1) : h[1] === void 0 ? f = -2 : (f = o.lastIndex - h[2].length, u = h[1], o = h[3] === void 0 ? Yr : h[3] === '"' ? qv : Zv) : o === qv || o === Zv ? o = Yr : o === Yv || o === Xv ? o = qn : (o = Yr, n = void 0);
+    const c = o === Yr && r[s + 1].startsWith("/>") ? " " : "";
+    a += o === qn ? l + _S : f >= 0 ? (i.push(u), l.slice(0, f) + Xy + l.slice(f) + Or + c) : l + Or + (f === -2 ? s : c);
   }
-  return [Gy(r, a + (r[e] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), i];
+  return [Ky(r, a + (r[e] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), i];
 };
-class Xa {
+class Za {
   constructor({ strings: t, _$litType$: e }, i) {
     let n;
     this.parts = [];
     let a = 0, o = 0;
-    const s = t.length - 1, l = this.parts, [u, h] = hS(t, e);
-    if (this.el = Xa.createElement(u, i), _i.currentNode = this.el.content, e === 2 || e === 3) {
+    const s = t.length - 1, l = this.parts, [u, h] = xS(t, e);
+    if (this.el = Za.createElement(u, i), bi.currentNode = this.el.content, e === 2 || e === 3) {
       const f = this.el.content.firstChild;
       f.replaceWith(...f.childNodes);
     }
-    for (; (n = _i.nextNode()) !== null && l.length < s; ) {
+    for (; (n = bi.nextNode()) !== null && l.length < s; ) {
       if (n.nodeType === 1) {
-        if (n.hasAttributes()) for (const f of n.getAttributeNames()) if (f.endsWith(Vy)) {
-          const v = h[o++], c = n.getAttribute(f).split(Er), d = /([.?@])?(.*)/.exec(v);
-          l.push({ type: 1, index: a, name: d[2], strings: c, ctor: d[1] === "." ? cS : d[1] === "?" ? vS : d[1] === "@" ? dS : ml }), n.removeAttribute(f);
-        } else f.startsWith(Er) && (l.push({ type: 6, index: a }), n.removeAttribute(f));
-        if (Hy.test(n.tagName)) {
-          const f = n.textContent.split(Er), v = f.length - 1;
+        if (n.hasAttributes()) for (const f of n.getAttributeNames()) if (f.endsWith(Xy)) {
+          const v = h[o++], c = n.getAttribute(f).split(Or), d = /([.?@])?(.*)/.exec(v);
+          l.push({ type: 1, index: a, name: d[2], strings: c, ctor: d[1] === "." ? MS : d[1] === "?" ? TS : d[1] === "@" ? CS : bl }), n.removeAttribute(f);
+        } else f.startsWith(Or) && (l.push({ type: 6, index: a }), n.removeAttribute(f));
+        if (qy.test(n.tagName)) {
+          const f = n.textContent.split(Or), v = f.length - 1;
           if (v > 0) {
-            n.textContent = Ns ? Ns.emptyScript : "";
-            for (let c = 0; c < v; c++) n.append(f[c], Ua()), _i.nextNode(), l.push({ type: 2, index: ++a });
-            n.append(f[v], Ua());
+            n.textContent = Fs ? Fs.emptyScript : "";
+            for (let c = 0; c < v; c++) n.append(f[c], Ya()), bi.nextNode(), l.push({ type: 2, index: ++a });
+            n.append(f[v], Ya());
           }
         }
-      } else if (n.nodeType === 8) if (n.data === $y) l.push({ type: 2, index: a });
+      } else if (n.nodeType === 8) if (n.data === Zy) l.push({ type: 2, index: a });
       else {
         let f = -1;
-        for (; (f = n.data.indexOf(Er, f + 1)) !== -1; ) l.push({ type: 7, index: a }), f += Er.length - 1;
+        for (; (f = n.data.indexOf(Or, f + 1)) !== -1; ) l.push({ type: 7, index: a }), f += Or.length - 1;
       }
       a++;
     }
   }
   static createElement(t, e) {
-    const i = Pi.createElement("template");
+    const i = Ri.createElement("template");
     return i.innerHTML = t, i;
   }
 }
-function Ln(r, t, e = r, i) {
+function In(r, t, e = r, i) {
   var o, s;
-  if (t === Ri) return t;
+  if (t === ki) return t;
   let n = i !== void 0 ? (o = e._$Co) == null ? void 0 : o[i] : e._$Cl;
-  const a = Ya(t) ? void 0 : t._$litDirective$;
-  return (n == null ? void 0 : n.constructor) !== a && ((s = n == null ? void 0 : n._$AO) == null || s.call(n, !1), a === void 0 ? n = void 0 : (n = new a(r), n._$AT(r, e, i)), i !== void 0 ? (e._$Co ?? (e._$Co = []))[i] = n : e._$Cl = n), n !== void 0 && (t = Ln(r, n._$AS(r, t.values), n, i)), t;
+  const a = Xa(t) ? void 0 : t._$litDirective$;
+  return (n == null ? void 0 : n.constructor) !== a && ((s = n == null ? void 0 : n._$AO) == null || s.call(n, !1), a === void 0 ? n = void 0 : (n = new a(r), n._$AT(r, e, i)), i !== void 0 ? (e._$Co ?? (e._$Co = []))[i] = n : e._$Cl = n), n !== void 0 && (t = In(r, n._$AS(r, t.values), n, i)), t;
 }
-class fS {
+class wS {
   constructor(t, e) {
     this._$AV = [], this._$AN = void 0, this._$AD = t, this._$AM = e;
   }
@@ -358,30 +358,30 @@ class fS {
     return this._$AM._$AU;
   }
   u(t) {
-    const { el: { content: e }, parts: i } = this._$AD, n = ((t == null ? void 0 : t.creationScope) ?? Pi).importNode(e, !0);
-    _i.currentNode = n;
-    let a = _i.nextNode(), o = 0, s = 0, l = i[0];
+    const { el: { content: e }, parts: i } = this._$AD, n = ((t == null ? void 0 : t.creationScope) ?? Ri).importNode(e, !0);
+    bi.currentNode = n;
+    let a = bi.nextNode(), o = 0, s = 0, l = i[0];
     for (; l !== void 0; ) {
       if (o === l.index) {
         let u;
-        l.type === 2 ? u = new kn(a, a.nextSibling, this, t) : l.type === 1 ? u = new l.ctor(a, l.name, l.strings, this, t) : l.type === 6 && (u = new pS(a, this, t)), this._$AV.push(u), l = i[++s];
+        l.type === 2 ? u = new En(a, a.nextSibling, this, t) : l.type === 1 ? u = new l.ctor(a, l.name, l.strings, this, t) : l.type === 6 && (u = new AS(a, this, t)), this._$AV.push(u), l = i[++s];
       }
-      o !== (l == null ? void 0 : l.index) && (a = _i.nextNode(), o++);
+      o !== (l == null ? void 0 : l.index) && (a = bi.nextNode(), o++);
     }
-    return _i.currentNode = Pi, n;
+    return bi.currentNode = Ri, n;
   }
   p(t) {
     let e = 0;
     for (const i of this._$AV) i !== void 0 && (i.strings !== void 0 ? (i._$AI(t, i, e), e += i.strings.length - 2) : i._$AI(t[e])), e++;
   }
 }
-class kn {
+class En {
   get _$AU() {
     var t;
     return ((t = this._$AM) == null ? void 0 : t._$AU) ?? this._$Cv;
   }
   constructor(t, e, i, n) {
-    this.type = 2, this._$AH = rt, this._$AN = void 0, this._$AA = t, this._$AB = e, this._$AM = i, this.options = n, this._$Cv = (n == null ? void 0 : n.isConnected) ?? !0;
+    this.type = 2, this._$AH = it, this._$AN = void 0, this._$AA = t, this._$AB = e, this._$AM = i, this.options = n, this._$Cv = (n == null ? void 0 : n.isConnected) ?? !0;
   }
   get parentNode() {
     let t = this._$AA.parentNode;
@@ -395,7 +395,7 @@ class kn {
     return this._$AB;
   }
   _$AI(t, e = this) {
-    t = Ln(this, t, e), Ya(t) ? t === rt || t == null || t === "" ? (this._$AH !== rt && this._$AR(), this._$AH = rt) : t !== this._$AH && t !== Ri && this._(t) : t._$litType$ !== void 0 ? this.$(t) : t.nodeType !== void 0 ? this.T(t) : lS(t) ? this.k(t) : this._(t);
+    t = In(this, t, e), Xa(t) ? t === it || t == null || t === "" ? (this._$AH !== it && this._$AR(), this._$AH = it) : t !== this._$AH && t !== ki && this._(t) : t._$litType$ !== void 0 ? this.$(t) : t.nodeType !== void 0 ? this.T(t) : bS(t) ? this.k(t) : this._(t);
   }
   O(t) {
     return this._$AA.parentNode.insertBefore(t, this._$AB);
@@ -404,33 +404,33 @@ class kn {
     this._$AH !== t && (this._$AR(), this._$AH = this.O(t));
   }
   _(t) {
-    this._$AH !== rt && Ya(this._$AH) ? this._$AA.nextSibling.data = t : this.T(Pi.createTextNode(t)), this._$AH = t;
+    this._$AH !== it && Xa(this._$AH) ? this._$AA.nextSibling.data = t : this.T(Ri.createTextNode(t)), this._$AH = t;
   }
   $(t) {
     var a;
-    const { values: e, _$litType$: i } = t, n = typeof i == "number" ? this._$AC(t) : (i.el === void 0 && (i.el = Xa.createElement(Gy(i.h, i.h[0]), this.options)), i);
+    const { values: e, _$litType$: i } = t, n = typeof i == "number" ? this._$AC(t) : (i.el === void 0 && (i.el = Za.createElement(Ky(i.h, i.h[0]), this.options)), i);
     if (((a = this._$AH) == null ? void 0 : a._$AD) === n) this._$AH.p(e);
     else {
-      const o = new fS(n, this), s = o.u(this.options);
+      const o = new wS(n, this), s = o.u(this.options);
       o.p(e), this.T(s), this._$AH = o;
     }
   }
   _$AC(t) {
-    let e = Wv.get(t.strings);
-    return e === void 0 && Wv.set(t.strings, e = new Xa(t)), e;
+    let e = Kv.get(t.strings);
+    return e === void 0 && Kv.set(t.strings, e = new Za(t)), e;
   }
   k(t) {
-    yc(this._$AH) || (this._$AH = [], this._$AR());
+    Sc(this._$AH) || (this._$AH = [], this._$AR());
     const e = this._$AH;
     let i, n = 0;
-    for (const a of t) n === e.length ? e.push(i = new kn(this.O(Ua()), this.O(Ua()), this, this.options)) : i = e[n], i._$AI(a), n++;
+    for (const a of t) n === e.length ? e.push(i = new En(this.O(Ya()), this.O(Ya()), this, this.options)) : i = e[n], i._$AI(a), n++;
     n < e.length && (this._$AR(i && i._$AB.nextSibling, n), e.length = n);
   }
   _$AR(t = this._$AA.nextSibling, e) {
     var i;
     for ((i = this._$AP) == null ? void 0 : i.call(this, !1, !0, e); t !== this._$AB; ) {
-      const n = zv(t).nextSibling;
-      zv(t).remove(), t = n;
+      const n = Wv(t).nextSibling;
+      Wv(t).remove(), t = n;
     }
   }
   setConnected(t) {
@@ -438,7 +438,7 @@ class kn {
     this._$AM === void 0 && (this._$Cv = t, (e = this._$AP) == null || e.call(this, t));
   }
 }
-class ml {
+class bl {
   get tagName() {
     return this.element.tagName;
   }
@@ -446,46 +446,46 @@ class ml {
     return this._$AM._$AU;
   }
   constructor(t, e, i, n, a) {
-    this.type = 1, this._$AH = rt, this._$AN = void 0, this.element = t, this.name = e, this._$AM = n, this.options = a, i.length > 2 || i[0] !== "" || i[1] !== "" ? (this._$AH = Array(i.length - 1).fill(new String()), this.strings = i) : this._$AH = rt;
+    this.type = 1, this._$AH = it, this._$AN = void 0, this.element = t, this.name = e, this._$AM = n, this.options = a, i.length > 2 || i[0] !== "" || i[1] !== "" ? (this._$AH = Array(i.length - 1).fill(new String()), this.strings = i) : this._$AH = it;
   }
   _$AI(t, e = this, i, n) {
     const a = this.strings;
     let o = !1;
-    if (a === void 0) t = Ln(this, t, e, 0), o = !Ya(t) || t !== this._$AH && t !== Ri, o && (this._$AH = t);
+    if (a === void 0) t = In(this, t, e, 0), o = !Xa(t) || t !== this._$AH && t !== ki, o && (this._$AH = t);
     else {
       const s = t;
       let l, u;
-      for (t = a[0], l = 0; l < a.length - 1; l++) u = Ln(this, s[i + l], e, l), u === Ri && (u = this._$AH[l]), o || (o = !Ya(u) || u !== this._$AH[l]), u === rt ? t = rt : t !== rt && (t += (u ?? "") + a[l + 1]), this._$AH[l] = u;
+      for (t = a[0], l = 0; l < a.length - 1; l++) u = In(this, s[i + l], e, l), u === ki && (u = this._$AH[l]), o || (o = !Xa(u) || u !== this._$AH[l]), u === it ? t = it : t !== it && (t += (u ?? "") + a[l + 1]), this._$AH[l] = u;
     }
     o && !n && this.j(t);
   }
   j(t) {
-    t === rt ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, t ?? "");
+    t === it ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, t ?? "");
   }
 }
-class cS extends ml {
+class MS extends bl {
   constructor() {
     super(...arguments), this.type = 3;
   }
   j(t) {
-    this.element[this.name] = t === rt ? void 0 : t;
+    this.element[this.name] = t === it ? void 0 : t;
   }
 }
-class vS extends ml {
+class TS extends bl {
   constructor() {
     super(...arguments), this.type = 4;
   }
   j(t) {
-    this.element.toggleAttribute(this.name, !!t && t !== rt);
+    this.element.toggleAttribute(this.name, !!t && t !== it);
   }
 }
-class dS extends ml {
+class CS extends bl {
   constructor(t, e, i, n, a) {
     super(t, e, i, n, a), this.type = 5;
   }
   _$AI(t, e = this) {
-    if ((t = Ln(this, t, e, 0) ?? rt) === Ri) return;
-    const i = this._$AH, n = t === rt && i !== rt || t.capture !== i.capture || t.once !== i.once || t.passive !== i.passive, a = t !== rt && (i === rt || n);
+    if ((t = In(this, t, e, 0) ?? it) === ki) return;
+    const i = this._$AH, n = t === it && i !== it || t.capture !== i.capture || t.once !== i.once || t.passive !== i.passive, a = t !== it && (i === it || n);
     n && this.element.removeEventListener(this.name, this, i), a && this.element.addEventListener(this.name, this, t), this._$AH = t;
   }
   handleEvent(t) {
@@ -493,7 +493,7 @@ class dS extends ml {
     typeof this._$AH == "function" ? this._$AH.call(((e = this.options) == null ? void 0 : e.host) ?? this.element, t) : this._$AH.handleEvent(t);
   }
 }
-class pS {
+class AS {
   constructor(t, e, i) {
     this.element = t, this.type = 6, this._$AN = void 0, this._$AM = e, this.options = i;
   }
@@ -501,17 +501,17 @@ class pS {
     return this._$AM._$AU;
   }
   _$AI(t) {
-    Ln(this, t);
+    In(this, t);
   }
 }
-const gS = { I: kn }, Jl = Pa.litHtmlPolyfillSupport;
-Jl == null || Jl(Xa, kn), (Pa.litHtmlVersions ?? (Pa.litHtmlVersions = [])).push("3.3.3");
-const mS = (r, t, e) => {
+const DS = { I: En }, iu = Ra.litHtmlPolyfillSupport;
+iu == null || iu(Za, En), (Ra.litHtmlVersions ?? (Ra.litHtmlVersions = [])).push("3.3.3");
+const LS = (r, t, e) => {
   const i = (e == null ? void 0 : e.renderBefore) ?? t;
   let n = i._$litPart$;
   if (n === void 0) {
     const a = (e == null ? void 0 : e.renderBefore) ?? null;
-    i._$litPart$ = n = new kn(t.insertBefore(Ua(), a), a, void 0, e ?? {});
+    i._$litPart$ = n = new En(t.insertBefore(Ya(), a), a, void 0, e ?? {});
   }
   return n._$AI(r), n;
 };
@@ -520,8 +520,8 @@ const mS = (r, t, e) => {
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const Ci = globalThis;
-let yn = class extends ln {
+const Ai = globalThis;
+let _n = class extends un {
   constructor() {
     super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
   }
@@ -532,7 +532,7 @@ let yn = class extends ln {
   }
   update(t) {
     const e = this.render();
-    this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(t), this._$Do = mS(e, this.renderRoot, this.renderOptions);
+    this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(t), this._$Do = LS(e, this.renderRoot, this.renderOptions);
   }
   connectedCallback() {
     var t;
@@ -543,15 +543,15 @@ let yn = class extends ln {
     super.disconnectedCallback(), (t = this._$Do) == null || t.setConnected(!1);
   }
   render() {
-    return Ri;
+    return ki;
   }
 };
-var Ny;
-yn._$litElement$ = !0, yn.finalized = !0, (Ny = Ci.litElementHydrateSupport) == null || Ny.call(Ci, { LitElement: yn });
-const tu = Ci.litElementPolyfillSupport;
-tu == null || tu({ LitElement: yn });
-(Ci.litElementVersions ?? (Ci.litElementVersions = [])).push("4.2.2");
-const ye = {
+var Gy;
+_n._$litElement$ = !0, _n.finalized = !0, (Gy = Ai.litElementHydrateSupport) == null || Gy.call(Ai, { LitElement: _n });
+const nu = Ai.litElementPolyfillSupport;
+nu == null || nu({ LitElement: _n });
+(Ai.litElementVersions ?? (Ai.litElementVersions = [])).push("4.2.2");
+const be = {
   chart: "area",
   height: 220,
   bar_gap: 30,
@@ -582,20 +582,20 @@ const ye = {
     average_line: !1
   },
   axis: { decimals: 1 }
-}, yS = ["line", "area", "bar"];
-function _S(r, t) {
-  return r === "bar" || r === "hbar" ? "bar" : r === "line" ? "line" : r === "mixed" ? t.type === "bar" ? "bar" : (t.fill ?? ye.series.fill) > 0 ? "area" : "line" : "area";
+}, IS = ["line", "area", "bar"];
+function PS(r, t) {
+  return r === "bar" || r === "hbar" ? "bar" : r === "line" ? "line" : r === "mixed" ? t.type === "bar" ? "bar" : (t.fill ?? be.series.fill) > 0 ? "area" : "line" : "area";
 }
-function bS(r, t) {
+function RS(r, t) {
   if (t) return "hbar";
   const e = new Set(r.map((i) => i.type));
   return e.size === 1 ? [...e][0] : e.size === 0 ? "area" : "mixed";
 }
-function qh(r, t = "area") {
-  const e = ye.series;
+function Jh(r, t = "area") {
+  const e = be.series;
   return {
     ...r,
-    type: yS.includes(r.type) ? r.type : t,
+    type: IS.includes(r.type) ? r.type : t,
     entity: String(r.entity ?? ""),
     glow: r.glow ?? e.glow,
     width: r.width ?? e.width,
@@ -618,17 +618,17 @@ function qh(r, t = "area") {
     average_line: r.average_line ?? e.average_line
   };
 }
-function Uv(r, t) {
+function Qv(r, t) {
   return {
     ...r ?? {},
-    decimals: (r == null ? void 0 : r.decimals) ?? ye.axis.decimals,
+    decimals: (r == null ? void 0 : r.decimals) ?? be.axis.decimals,
     show: (r == null ? void 0 : r.show) ?? t
   };
 }
-function SS(r) {
+function kS(r) {
   return Array.isArray(r) ? r.filter((t) => t && typeof t == "object").map((t) => ({ label: String(t.label ?? ""), span: t.span && typeof t.span == "object" ? t.span : { hours: 24 } })) : [];
 }
-function xS(r) {
+function ES(r) {
   if (!r || typeof r != "object") return;
   const t = Number(r.hours ?? 3);
   if (t > 0)
@@ -640,41 +640,41 @@ function xS(r) {
       footer: r.footer ?? !0
     };
 }
-function Kh(r) {
+function tf(r) {
   var l, u;
   if (r === null || typeof r != "object" || Array.isArray(r))
     throw new Error("CharMeX config must be an object");
-  const t = r, e = Number(t.config_version) >= 2, i = Array.isArray(t.series) ? t.series.map((h) => h ?? {}) : [], n = t.chart ?? ye.chart, a = i.map((h) => qh(e ? h : { ...h, type: _S(n, h) })), o = e ? !!t.horizontal : n === "hbar", s = a.some((h) => h.y_axis === "right");
+  const t = r, e = Number(t.config_version) >= 2, i = Array.isArray(t.series) ? t.series.map((h) => h ?? {}) : [], n = t.chart ?? be.chart, a = i.map((h) => Jh(e ? h : { ...h, type: PS(n, h) })), o = e ? !!t.horizontal : n === "hbar", s = a.some((h) => h.y_axis === "right");
   return {
     ...t,
     type: "custom:charmex-card",
     config_version: 2,
     horizontal: o,
-    chart: bS(a, o),
-    height: t.height ?? ye.height,
-    bar_gap: typeof t.bar_gap == "number" ? Math.min(80, Math.max(0, t.bar_gap)) : ye.bar_gap,
-    span: t.span ?? { ...ye.span },
-    source: t.source ?? ye.source,
-    stat_type: t.stat_type ?? ye.stat_type,
-    stat_period: t.stat_period ?? ye.stat_period,
+    chart: RS(a, o),
+    height: t.height ?? be.height,
+    bar_gap: typeof t.bar_gap == "number" ? Math.min(80, Math.max(0, t.bar_gap)) : be.bar_gap,
+    span: t.span ?? { ...be.span },
+    source: t.source ?? be.source,
+    stat_type: t.stat_type ?? be.stat_type,
+    stat_period: t.stat_period ?? be.stat_period,
     series: a,
     y_axes: {
-      left: Uv((l = t.y_axes) == null ? void 0 : l.left, !0),
-      right: Uv((u = t.y_axes) == null ? void 0 : u.right, s)
+      left: Qv((l = t.y_axes) == null ? void 0 : l.left, !0),
+      right: Qv((u = t.y_axes) == null ? void 0 : u.right, s)
     },
     annotations: Array.isArray(t.annotations) ? t.annotations : [],
     markers: { min: !1, max: !1, values: !1, avg: !1, ...t.markers ?? {} },
-    legend: t.legend ?? ye.legend,
-    tooltip: t.tooltip ?? ye.tooltip,
+    legend: t.legend ?? be.legend,
+    tooltip: t.tooltip ?? be.tooltip,
     now_line: t.now_line ?? !1,
     now_badge: t.now_badge ?? !1,
     day_lines: t.day_lines ?? !1,
-    tabs: SS(t.tabs),
-    cheapest: xS(t.cheapest),
+    tabs: kS(t.tabs),
+    cheapest: ES(t.cheapest),
     compact: t.compact ?? !1
   };
 }
-function wS(r) {
+function OS(r) {
   const t = r.find((e) => e.startsWith("sensor."));
   return {
     type: "custom:charmex-card",
@@ -683,8 +683,8 @@ function wS(r) {
     series: t ? [{ entity: t, type: "area" }] : []
   };
 }
-const _c = 36e5, bc = (r, t) => new Date(r.getFullYear(), r.getMonth(), r.getDate() + t, r.getHours(), r.getMinutes(), r.getSeconds(), r.getMilliseconds()), Sc = (r, t) => new Date(r.getFullYear(), r.getMonth() + t, r.getDate(), r.getHours(), r.getMinutes(), r.getSeconds(), r.getMilliseconds());
-function MS(r, t) {
+const xc = 36e5, wc = (r, t) => new Date(r.getFullYear(), r.getMonth(), r.getDate() + t, r.getHours(), r.getMinutes(), r.getSeconds(), r.getMilliseconds()), Mc = (r, t) => new Date(r.getFullYear(), r.getMonth() + t, r.getDate(), r.getHours(), r.getMinutes(), r.getSeconds(), r.getMilliseconds());
+function NS(r, t) {
   switch (r) {
     case "hour":
       return new Date(t.getFullYear(), t.getMonth(), t.getDate(), t.getHours());
@@ -698,30 +698,30 @@ function MS(r, t) {
       return new Date(t.getFullYear(), 0, 1);
   }
 }
-function TS(r, t) {
+function BS(r, t) {
   let e;
-  return r === "hour" ? e = new Date(t.getFullYear(), t.getMonth(), t.getDate(), t.getHours()) : r === "day" ? e = new Date(t.getFullYear(), t.getMonth(), t.getDate()) : e = new Date(t.getFullYear(), t.getMonth(), 1), e.getTime() === t.getTime() ? e : r === "hour" ? new Date(e.getTime() + _c) : r === "day" ? bc(e, 1) : Sc(e, 1);
+  return r === "hour" ? e = new Date(t.getFullYear(), t.getMonth(), t.getDate(), t.getHours()) : r === "day" ? e = new Date(t.getFullYear(), t.getMonth(), t.getDate()) : e = new Date(t.getFullYear(), t.getMonth(), 1), e.getTime() === t.getTime() ? e : r === "hour" ? new Date(e.getTime() + xc) : r === "day" ? wc(e, 1) : Mc(e, 1);
 }
-const Yv = (r) => r.hours !== void 0 || r.days !== void 0 || r.months !== void 0;
-function Xv(r, t, e) {
+const jv = (r) => r.hours !== void 0 || r.days !== void 0 || r.months !== void 0;
+function Jv(r, t, e) {
   let i = r;
-  return t.months && (i = Sc(i, e * t.months)), t.days && (i = bc(i, e * t.days)), t.hours && (i = new Date(i.getTime() + e * t.hours * _c)), i;
+  return t.months && (i = Mc(i, e * t.months)), t.days && (i = wc(i, e * t.days)), t.hours && (i = new Date(i.getTime() + e * t.hours * xc)), i;
 }
-function Zv(r, t) {
+function td(r, t) {
   let e = r;
-  return t.offset_months && (e = Sc(e, t.offset_months)), t.offset_days && (e = bc(e, t.offset_days)), t.offset_hours && (e = new Date(e.getTime() + t.offset_hours * _c)), e;
+  return t.offset_months && (e = Mc(e, t.offset_months)), t.offset_days && (e = wc(e, t.offset_days)), t.offset_hours && (e = new Date(e.getTime() + t.offset_hours * xc)), e;
 }
-function eu(r, t) {
-  const e = Yv(r) ? r : { hours: 24 };
+function au(r, t) {
+  const e = jv(r) ? r : { hours: 24 };
   let i, n;
-  return r.start ? (i = MS(r.start, t), n = Yv(r) ? Xv(i, r, 1) : t) : (n = r.end ? TS(r.end, t) : t, i = Xv(n, e, -1)), { start: Zv(i, r), end: Zv(n, r) };
+  return r.start ? (i = NS(r.start, t), n = jv(r) ? Jv(i, r, 1) : t) : (n = r.end ? BS(r.end, t) : t, i = Jv(n, e, -1)), { start: td(i, r), end: td(n, r) };
 }
-function CS(r, t) {
+function zS(r, t) {
   let e = 0;
   for (; e < r.length && r[e][0] < t; ) e++;
   return e > 0 ? r.slice(e - 1) : r;
 }
-function AS(r, t, e) {
+function FS(r, t, e) {
   const i = [];
   let n;
   for (const o of r)
@@ -734,21 +734,21 @@ function AS(r, t, e) {
   const a = i[i.length - 1];
   return a && a[1] !== null && a[0] < e && i.push([e, a[1]]), i;
 }
-function DS(r) {
+function VS(r) {
   if (typeof r == "number") return Number.isFinite(r) ? r : null;
   if (typeof r != "string" || r.trim() === "") return null;
   const t = Number(r);
   return Number.isFinite(t) ? t : null;
 }
-function LS(r, t) {
+function $S(r, t) {
   let e = {};
   return r.map((i) => {
     i.a && (e = i.a);
     const n = t ? e[t] : i.s;
-    return [Math.round((i.lc ?? i.lu) * 1e3), DS(n)];
+    return [Math.round((i.lc ?? i.lu) * 1e3), VS(n)];
   });
 }
-async function IS(r, t, e, i, n, a, o = {}) {
+async function HS(r, t, e, i, n, a, o = {}) {
   const s = Object.fromEntries(t.map((h) => [h, []])), l = {}, u = {
     type: "history/stream",
     entity_ids: t,
@@ -761,13 +761,13 @@ async function IS(r, t, e, i, n, a, o = {}) {
     if (!(h != null && h.states)) return;
     const f = e.getTime();
     for (const [v, c] of Object.entries(h.states)) {
-      const d = c.map((g) => (g.a && (l[v] = g.a), g.a || !l[v] ? g : { ...g, a: l[v] })), p = LS(d, o[v]);
-      s[v] = CS([...s[v] ?? [], ...p], f);
+      const d = c.map((g) => (g.a && (l[v] = g.a), g.a || !l[v] ? g : { ...g, a: l[v] })), p = $S(d, o[v]);
+      s[v] = zS([...s[v] ?? [], ...p], f);
     }
     a({ ...s });
   }, u);
 }
-async function PS(r, t, e, i, n, a) {
+async function GS(r, t, e, i, n, a) {
   const o = await r.sendMessagePromise({
     type: "recorder/statistics_during_period",
     start_time: e.toISOString(),
@@ -783,17 +783,17 @@ async function PS(r, t, e, i, n, a) {
     });
   return s;
 }
-const qv = 1440, Kv = (r) => Math.round(Date.UTC(r.getFullYear(), r.getMonth(), r.getDate()) / 864e5);
-function RS(r, t, e) {
+const ed = 1440, rd = (r) => Math.round(Date.UTC(r.getFullYear(), r.getMonth(), r.getDate()) / 864e5);
+function WS(r, t, e) {
   const i = new Date(r);
-  if (t >= qv) {
-    const o = Math.max(1, Math.round(t / qv)), s = new Date(i.getFullYear(), i.getMonth(), i.getDate()), l = e === void 0 ? 0 : Kv(new Date(e)), u = ((Kv(i) - l) % o + o) % o;
+  if (t >= ed) {
+    const o = Math.max(1, Math.round(t / ed)), s = new Date(i.getFullYear(), i.getMonth(), i.getDate()), l = e === void 0 ? 0 : rd(new Date(e)), u = ((rd(i) - l) % o + o) % o;
     return new Date(s.getFullYear(), s.getMonth(), s.getDate() - u).getTime();
   }
   const n = i.getHours() * 60 + i.getMinutes(), a = Math.floor(n / t) * t;
   return new Date(i.getFullYear(), i.getMonth(), i.getDate(), 0, a).getTime();
 }
-function kS(r, t) {
+function US(r, t) {
   if (r.length === 0) return null;
   switch (t) {
     case "avg":
@@ -812,24 +812,24 @@ function kS(r, t) {
       return r[r.length - 1] - r[0];
   }
 }
-function Qv(r, t, e, i) {
+function id(r, t, e, i) {
   if (!(t > 0)) return r;
   const n = /* @__PURE__ */ new Map();
   for (const [a, o] of r) {
-    const s = RS(a, t, i);
+    const s = WS(a, t, i);
     n.has(s) || n.set(s, []), o !== null && n.get(s).push(o);
   }
-  return [...n.entries()].sort((a, o) => a[0] - o[0]).map(([a, o]) => [a, kS(o, e)]);
+  return [...n.entries()].sort((a, o) => a[0] - o[0]).map(([a, o]) => [a, US(o, e)]);
 }
-function jv(r, t, e) {
+function nd(r, t, e) {
   return t === 1 && e === 0 ? r : r.map(([i, n]) => [i, n === null ? null : n * t + e]);
 }
-const ES = ["start", "hour", "time", "datetime", "date", "from", "timestamp"], OS = ["value", "price", "state", "total"];
-function Jv(r) {
+const YS = ["start", "hour", "time", "datetime", "date", "from", "timestamp"], XS = ["value", "price", "state", "total"];
+function ad(r) {
   const t = typeof r == "number" ? r : typeof r == "string" && r.trim() !== "" ? Number(r) : NaN;
   return Number.isFinite(t) ? t : null;
 }
-function td(r) {
+function od(r) {
   if (typeof r == "number") return r < 1e11 ? r * 1e3 : r;
   if (typeof r != "string") return null;
   const t = /^(\d{4})-(\d{2})-(\d{2})$/.exec(r.trim());
@@ -837,8 +837,8 @@ function td(r) {
   const e = Date.parse(r);
   return Number.isNaN(e) ? null : e;
 }
-const ed = (r, t, e) => t ? r[t] : r[e.find((i) => i in r) ?? ""];
-function NS(r, t, e, i) {
+const sd = (r, t, e) => t ? r[t] : r[e.find((i) => i in r) ?? ""];
+function ZS(r, t, e, i) {
   const n = /* @__PURE__ */ new Map();
   for (const a of t.split(",").map((o) => o.trim()).filter(Boolean)) {
     const o = r[a];
@@ -846,16 +846,16 @@ function NS(r, t, e, i) {
       for (const s of o) {
         let l, u;
         if (Array.isArray(s))
-          l = td(s[0]), u = Jv(s[1]);
+          l = od(s[0]), u = ad(s[1]);
         else if (s && typeof s == "object")
-          l = td(ed(s, e, ES)), u = Jv(ed(s, i, OS));
+          l = od(sd(s, e, YS)), u = ad(sd(s, i, XS));
         else continue;
         l !== null && !n.has(l) && n.set(l, u);
       }
   }
   return [...n.entries()].sort((a, o) => a[0] - o[0]);
 }
-function Wy(r, t) {
+function Qy(r, t) {
   const e = new Date(r), i = (n) => new Date(e.getFullYear(), e.getMonth(), e.getDate() + n, e.getHours(), e.getMinutes()).getTime();
   if ("period" in t)
     switch (t.period) {
@@ -872,7 +872,7 @@ function Wy(r, t) {
     }
   return t.minutes >= 1440 && t.minutes % 1440 === 0 ? i(t.minutes / 1440) : r + t.minutes * 6e4;
 }
-function BS(r) {
+function qS(r) {
   const t = [];
   for (let i = 1; i < r.length; i++) t.push(r[i][0] - r[i - 1][0]);
   if (t.length === 0) return;
@@ -880,13 +880,13 @@ function BS(r) {
   const e = t[Math.floor(t.length / 2)];
   return e >= 27 * 864e5 ? { period: "month" } : Math.abs(e - 864e5) <= 36e5 ? { minutes: 1440 } : { minutes: Math.max(1, Math.round(e / 6e4)) };
 }
-function zS(r, t) {
-  return r.map(([e, i]) => [(e + Wy(e, t)) / 2, i]);
+function KS(r, t) {
+  return r.map(([e, i]) => [(e + Qy(e, t)) / 2, i]);
 }
-const Uy = (r) => r.map((t) => t[1]).filter((t) => t !== null);
-function FS(r, t, e) {
+const jy = (r) => r.map((t) => t[1]).filter((t) => t !== null);
+function QS(r, t, e) {
   if (t === "state") return null;
-  const i = Uy(r);
+  const i = jy(r);
   if (i.length === 0) return null;
   switch (t) {
     case "last":
@@ -903,11 +903,11 @@ function FS(r, t, e) {
       return i[i.length - 1] - i[0];
   }
 }
-function VS(r, t, e) {
-  const i = r.filter(([a, o]) => o !== null && o !== 0 && (!e || Wy(a, e) <= t)), n = Uy(i);
+function jS(r, t, e) {
+  const i = r.filter(([a, o]) => o !== null && o !== 0 && (!e || Qy(a, e) <= t)), n = jy(i);
   return n.length ? n.reduce((a, o) => a + o, 0) / n.length : null;
 }
-function $S(r) {
+function JS(r) {
   const t = r.filter((a) => a[1] !== null);
   if (t.length === 0) return null;
   let e = t[0], i = t[0], n = 0;
@@ -915,10 +915,10 @@ function $S(r) {
     a[1] < e[1] && (e = a), a[1] > i[1] && (i = a), n += a[1];
   return { min: e, max: i, avg: n / t.length };
 }
-function HS(r, t, e) {
+function tx(r, t, e) {
   return r === "bar" || r === "hbar" ? !0 : r !== "mixed" ? !1 : t === "bar" || e;
 }
-const xa = [
+const wa = [
   "#ff9800",
   "#00e5ff",
   "#8ab4f8",
@@ -927,24 +927,24 @@ const xa = [
   "#b388ff",
   "#dfc271",
   "#d06568"
-], Mo = {
+], Co = {
   text: "rgb(242,242,242)",
   axisText: "rgb(166,166,166)",
   grid: "rgb(50,52,56)",
   background: "rgb(32,33,36)"
 };
-function GS(r) {
+function ex(r) {
   const t = getComputedStyle(r), e = (i, n) => t.getPropertyValue(i).trim() || n;
   return {
-    text: e("--primary-text-color", Mo.text),
-    axisText: e("--secondary-text-color", Mo.axisText),
-    grid: e("--ha-color-border-neutral-quiet", e("--divider-color", Mo.grid)),
-    background: e("--ha-card-background", e("--card-background-color", Mo.background)),
+    text: e("--primary-text-color", Co.text),
+    axisText: e("--secondary-text-color", Co.axisText),
+    grid: e("--ha-color-border-neutral-quiet", e("--divider-color", Co.grid)),
+    background: e("--ha-card-background", e("--card-background-color", Co.background)),
     // Themes can set the default series colours: --charmex-color-1 … --charmex-color-8.
-    palette: xa.map((i, n) => e(`--charmex-color-${n + 1}`, i))
+    palette: wa.map((i, n) => e(`--charmex-color-${n + 1}`, i))
   };
 }
-const WS = {
+const rx = {
   black: "#000000",
   white: "#ffffff",
   red: "#ff0000",
@@ -1001,13 +1001,13 @@ const WS = {
   darkgray: "#a9a9a9",
   darkgrey: "#a9a9a9",
   slategray: "#708090"
-}, ru = /* @__PURE__ */ new Map();
-function US(r) {
+}, ou = /* @__PURE__ */ new Map();
+function ix(r) {
   var i, n;
   const t = r.toLowerCase();
   if (!/^[a-z]+$/.test(t) || t === "transparent" || t === "currentcolor") return;
-  if (ru.has(t)) return ru.get(t);
-  let e = WS[t];
+  if (ou.has(t)) return ou.get(t);
+  let e = rx[t];
   if (!e && typeof document < "u") {
     const a = (n = (i = document.createElement("canvas")).getContext) == null ? void 0 : n.call(i, "2d");
     if (a) {
@@ -1016,10 +1016,10 @@ function US(r) {
       o !== "#010203" && o.startsWith("#") && (e = o);
     }
   }
-  return e && ru.set(t, e), e;
+  return e && ou.set(t, e), e;
 }
-function In(r) {
-  const t = r.trim(), e = US(t) ?? t, i = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(e);
+function Pn(r) {
+  const t = r.trim(), e = ix(t) ?? t, i = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(e);
   if (i) {
     const a = i[1].length === 3 ? i[1].split("").map((o) => o + o).join("") : i[1];
     return [0, 2, 4].map((o) => parseInt(a.slice(o, o + 2), 16));
@@ -1027,16 +1027,16 @@ function In(r) {
   const n = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i.exec(e);
   return n ? [n[1], n[2], n[3]].map(Number) : void 0;
 }
-function rd(r, t) {
-  const e = In(r);
+function ld(r, t) {
+  const e = Pn(r);
   return e ? `rgba(${e[0]},${e[1]},${e[2]},${t})` : r.trim();
 }
-function xc(r, t) {
+function Tc(r, t) {
   if (!r || !r.relative) return r;
   const e = t.filter((o) => Number.isFinite(o)), i = e.length ? Math.min(...e) : 0, a = (e.length ? Math.max(...e) : 100) - i || 1;
   return { mode: r.mode, stops: r.stops.map((o) => ({ ...o, value: i + a * o.value / 100 })) };
 }
-function Yy(r, t, e) {
+function Jy(r, t, e) {
   const i = r ? [...r.stops].sort((d, p) => d.value - p.value) : [];
   if (i.length === 0) return e;
   if (t <= i[0].value) return i[0].color;
@@ -1044,19 +1044,19 @@ function Yy(r, t, e) {
   if (t >= n.value) return n.color;
   const a = i.findIndex((d, p) => t >= d.value && t < i[p + 1].value), o = i[a], s = i[a + 1];
   if (r.mode !== "gradient") return o.color;
-  const l = In(o.color), u = In(s.color);
+  const l = Pn(o.color), u = Pn(s.color);
   if (!l || !u) return o.color;
   const h = (t - o.value) / (s.value - o.value), [f, v, c] = l.map((d, p) => Math.round(d + (u[p] - d) * h));
   return `rgb(${f},${v},${c})`;
 }
-function YS(r, t, e, i) {
-  return t || (r == null || !Number.isFinite(r) ? i : Yy(e, r, i));
+function nx(r, t, e, i) {
+  return t || (r == null || !Number.isFinite(r) ? i : Jy(e, r, i));
 }
-function XS(r, t, e, i) {
+function ax(r, t, e, i) {
   const n = r.thresholds ?? e;
-  return r.in_chart && n ? xc(n, t) : i;
+  return r.in_chart && n ? Tc(n, t) : i;
 }
-function ZS(r) {
+function ox(r) {
   switch (r == null ? void 0 : r.number_format) {
     case "comma_decimal":
       return "en-US";
@@ -1070,8 +1070,8 @@ function ZS(r) {
       return (r == null ? void 0 : r.language) || "en";
   }
 }
-function Xy(r) {
-  const t = ZS(r), e = (r == null ? void 0 : r.number_format) !== "none", i = /* @__PURE__ */ new Map(), n = (a) => {
+function t0(r) {
+  const t = ox(r), e = (r == null ? void 0 : r.number_format) !== "none", i = /* @__PURE__ */ new Map(), n = (a) => {
     const o = a ?? -1;
     let s = i.get(o);
     if (!s) {
@@ -1087,18 +1087,27 @@ function Xy(r) {
   };
   return (a, o) => n(o).format(a);
 }
-const qS = (r) => Math.abs(r) >= 100 ? 0 : Math.abs(r) >= 10 ? 1 : 2, KS = 6.5, QS = 70;
-function jS(r, t, e, i, n) {
+const sx = (r) => Math.abs(r) >= 100 ? 0 : Math.abs(r) >= 10 ? 1 : 2, e0 = 6.5, r0 = 70;
+function lx(r, t, e, i, n) {
   if (r !== "auto") return r === "vertical";
   if (!n || !e || !i || !t.length) return !1;
-  const a = (n - QS) * e / i, o = Math.max(...t.map((s) => s.length)) * KS + 6;
+  const a = (n - r0) * e / i, o = Math.max(...t.map((s) => s.length)) * e0 + 6;
   return a < o;
 }
-function iu(r) {
-  const t = In(r);
+const ux = 7.2;
+function ud(r, t, e, i, n, a) {
+  const o = a === "center" ? e / 2 : a === "left" ? e - 8 : 8, s = a === "center" ? e / 2 : a === "right" ? e - 8 : 8, l = [];
+  for (let u = 0; u < t; u++) {
+    const h = Math.abs(u - r) * i - n / 2;
+    (u === r || h < (u > r ? o : s)) && l.push(u);
+  }
+  return l;
+}
+function su(r) {
+  const t = Pn(r);
   return t && 0.299 * t[0] + 0.587 * t[1] + 0.114 * t[2] > 150 ? "#111" : "#fff";
 }
-function JS(r, t) {
+function hx(r, t) {
   let e = -1, i = 1 / 0;
   if (r.forEach(([o, s], l) => {
     if (s === null) return;
@@ -1108,31 +1117,31 @@ function JS(r, t) {
   const n = r.slice(1).map((o, s) => o[0] - r[s][0]).sort((o, s) => o - s), a = n.length ? n[Math.floor(n.length / 2)] : 1 / 0;
   return i <= a ? e : -1;
 }
-function Qh(r) {
+function xs(r) {
   const t = r.slice(1).map((e, i) => e[0] - r[i][0]).filter((e) => e > 0).sort((e, i) => e - i);
   return t.length ? t[Math.floor(t.length / 2)] : 0;
 }
-const id = 864e5, tx = 14, nd = new Intl.DateTimeFormat("en", { month: "short" });
-function ex(r, t) {
-  const e = r.find((u) => u.length > 1), i = e ? Qh(e) : 0;
-  if (i < id * 0.8) return;
+const hd = 864e5, fx = 14, fd = new Intl.DateTimeFormat("en", { month: "short" });
+function cx(r, t) {
+  const e = r.find((u) => u.length > 1), i = e ? xs(e) : 0;
+  if (i < hd * 0.8) return;
   const n = [...new Set(r.flat().filter((u) => u[1] !== null).map((u) => u[0]))].filter((u) => !t || u >= t.start && u <= t.end).sort((u, h) => u - h);
   if (!n.length) return;
-  const a = i >= id * 25, o = Math.ceil(n.length / tx), s = n.filter((u, h) => h % o === 0);
+  const a = i >= hd * 25, o = Math.ceil(n.length / fx), s = n.filter((u, h) => h % o === 0);
   return { at: n, labels: s, format: (u) => {
     const h = new Date(u);
-    return a ? h.getMonth() === 0 ? `{b|${h.getFullYear()}}` : nd.format(h) : h.getDate() !== 1 ? String(h.getDate()) : h.getMonth() === 0 ? `{b|${h.getFullYear()}}` : `{b|${nd.format(h)}}`;
+    return a ? h.getMonth() === 0 ? `{b|${h.getFullYear()}}` : fd.format(h) : h.getDate() !== 1 ? String(h.getDate()) : h.getMonth() === 0 ? `{b|${h.getFullYear()}}` : `{b|${fd.format(h)}}`;
   } };
 }
-function rx(r, t) {
+function vx(r, t) {
   const e = [], i = new Date(r);
   let n = new Date(i.getFullYear(), i.getMonth(), i.getDate() + 1);
   for (; n.getTime() < t; )
     e.push(n.getTime()), n = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1);
   return e;
 }
-const To = (r) => String(r).padStart(2, "0");
-function ix(r) {
+const Ao = (r) => String(r).padStart(2, "0");
+function dx(r) {
   const t = /* @__PURE__ */ new Map(), e = [];
   for (const n of r)
     if (!(!n.starts || n.starts.length !== n.points.length)) {
@@ -1143,48 +1152,48 @@ function ix(r) {
   e.sort((n, a) => n - a);
   const i = e.length ? e[e.length >> 1] : 36e5;
   return ({ value: n }) => {
-    const a = new Date(t.get(n) ?? n), o = `${a.getFullYear()}-${To(a.getMonth() + 1)}`;
+    const a = new Date(t.get(n) ?? n), o = `${a.getFullYear()}-${Ao(a.getMonth() + 1)}`;
     if (i >= 27 * 864e5) return o;
-    const s = `${o}-${To(a.getDate())}`;
-    return i >= 828e5 ? s : `${s} ${To(a.getHours())}:${To(a.getMinutes())}`;
+    const s = `${o}-${Ao(a.getDate())}`;
+    return i >= 828e5 ? s : `${s} ${Ao(a.getHours())}:${Ao(a.getMinutes())}`;
   };
 }
-const nu = (r, t, e) => ({
+const lu = (r, t, e) => ({
   type: "linear",
   x: 0,
   y: 0,
   x2: r ? 0 : 1,
   y2: r ? 1 : 0,
   colorStops: [{ offset: 0, color: t }, { offset: 1, color: e }]
-}), Co = 16;
-function nx(r) {
+}), Do = 16;
+function px(r) {
   const t = [{ lt: r[0].value, color: r[0].color }];
   for (let e = 0; e < r.length - 1; e++) {
-    const i = r[e], n = r[e + 1], a = In(i.color), o = In(n.color);
+    const i = r[e], n = r[e + 1], a = Pn(i.color), o = Pn(n.color);
     if (!a || !o || n.value <= i.value) {
       t.push({ gte: i.value, lt: n.value, color: i.color });
       continue;
     }
-    const s = (n.value - i.value) / Co;
-    for (let l = 0; l < Co; l++) {
-      const u = (l + 0.5) / Co, [h, f, v] = a.map((d, p) => Math.round(d + (o[p] - d) * u)), c = l === Co - 1 ? n.value : i.value + (l + 1) * s;
+    const s = (n.value - i.value) / Do;
+    for (let l = 0; l < Do; l++) {
+      const u = (l + 0.5) / Do, [h, f, v] = a.map((d, p) => Math.round(d + (o[p] - d) * u)), c = l === Do - 1 ? n.value : i.value + (l + 1) * s;
       t.push({ gte: i.value + l * s, lt: c, color: `rgb(${h},${f},${v})` });
     }
   }
   return t.push({ gte: r[r.length - 1].value, color: r[r.length - 1].color }), t.filter((e) => !(e.gte !== void 0 && e.lt !== void 0 && e.lt <= e.gte));
 }
-function ax(r, t) {
+function gx(r, t) {
   const e = [...r.stops].sort((a, o) => a.value - o.value);
   if (e.length === 0) return;
   const i = { seriesIndex: t, dimension: 1, show: !1, type: "piecewise" };
-  if (r.mode === "gradient" && e.length > 1) return { ...i, pieces: ox(nx(e)) };
+  if (r.mode === "gradient" && e.length > 1) return { ...i, pieces: mx(px(e)) };
   const n = e.map((a, o) => {
     const s = e[o + 1], l = {};
     return o > 0 && (l.gte = a.value), s && (l.lt = s.value), o === 0 && !s && (l.gt = -1 / 0), l.color = a.color, l;
   });
   return { ...i, pieces: n };
 }
-function ox(r) {
+function mx(r) {
   const t = [];
   for (const e of r) {
     const i = t[t.length - 1];
@@ -1196,7 +1205,7 @@ function ox(r) {
   }
   return t;
 }
-function ad(r, t, e, i, n, a = !1, o = r === "left") {
+function cd(r, t, e, i, n, a = !1, o = r === "left") {
   return {
     type: "value",
     position: a ? "bottom" : r,
@@ -1212,15 +1221,15 @@ function ad(r, t, e, i, n, a = !1, o = r === "left") {
     axisLine: { show: !1 }
   };
 }
-const au = 38;
-function sx(r) {
+const uu = 38;
+function yx(r) {
   const t = r * 3 / 5 / 2, e = t * t / (r - t), i = t + e;
   return Math.round((i - r / 2) * 10) / 10;
 }
-const lx = 20;
-function ux(r, t, e, i, n, a, o = {}) {
+const _x = 20;
+function bx(r, t, e, i, n, a, o = {}) {
   var R;
-  const s = o.fmt ?? Xy(), l = [], u = [];
+  const s = o.fmt ?? t0(), l = [], u = [];
   r.series.forEach((L, k) => {
     var E;
     const z = (((E = t[k]) == null ? void 0 : E.entity) === L.entity ? t[k] : t.find((F) => F.entity === L.entity)) ?? { entity: L.entity, points: [] };
@@ -1235,20 +1244,20 @@ function ux(r, t, e, i, n, a, o = {}) {
     if (k !== void 0 && k !== "") return k;
     const z = u.find(({ s: E }) => f ? !0 : E.y_axis === L);
     return z ? z.s.unit || i(z.s.entity) : void 0;
-  }, d = f || !v || u.some(({ s: L }) => L.y_axis !== "right"), p = [ad("left", r.y_axes.left, c("left"), e, s, f)];
-  if (d || (p[0].show = !1), v && p.push(ad("right", r.y_axes.right, c("right"), e, s, !1, !d)), h) for (const L of p) L.show = !1;
+  }, d = f || !v || u.some(({ s: L }) => L.y_axis !== "right"), p = [cd("left", r.y_axes.left, c("left"), e, s, f)];
+  if (d || (p[0].show = !1), v && p.push(cd("right", r.y_axes.right, c("right"), e, s, !1, !d)), h) for (const L of p) L.show = !1;
   let g = n;
   if (f || u.some(({ s: L }) => L.type === "bar")) {
     let L = (n == null ? void 0 : n.start) ?? 1 / 0, k = (n == null ? void 0 : n.end) ?? -1 / 0;
     const z = (E) => f || E.type === "bar" ? "bar" : "line";
     for (const { s: E, d: F } of u) {
       if (z(E) !== "bar" || E.average_line) continue;
-      const H = F.points.filter((V) => V[1] !== null && (!n || V[0] >= n.start && V[0] <= n.end)), $ = Qh(F.points) / 2;
-      !H.length || !$ || (L = Math.min(L, H[0][0] - $), k = Math.max(k, H[H.length - 1][0] + $));
+      const $ = F.points.filter((V) => V[1] !== null && (!n || V[0] >= n.start && V[0] <= n.end)), H = xs(F.points) / 2;
+      !$.length || !H || (L = Math.min(L, $[0][0] - H), k = Math.max(k, $[$.length - 1][0] + H));
     }
     Number.isFinite(L) && Number.isFinite(k) && (g = { start: L, end: k });
   }
-  const y = ex(u.filter(({ s: L }) => f || L.type === "bar").map(({ d: L }) => L.points), g), _ = {
+  const y = cx(u.filter(({ s: L }) => f || L.type === "bar").map(({ d: L }) => L.points), g), _ = {
     type: "time",
     show: !h,
     ...g ? { min: g.start, max: g.end } : {},
@@ -1256,39 +1265,39 @@ function ux(r, t, e, i, n, a, o = {}) {
     ...y ? { axisTick: { customValues: y.at } } : {},
     axisLine: { lineStyle: { color: e.grid } },
     splitLine: { show: !1 }
-  }, b = ix(u.map(({ d: L }) => L));
+  }, b = dx(u.map(({ d: L }) => L));
   b && Object.assign(_, { axisPointer: { label: { formatter: b } } });
   const x = /* @__PURE__ */ new Map(), S = [], w = u.map(({ s: L, d: k, color: z }, E) => {
-    var Un;
+    var Yn;
     const F = v ? L.y_axis : "left";
     x.has(F) || x.set(F, E);
-    const H = f || L.type === "bar" ? "bar" : "line", $ = (tt) => f ? [tt[1], tt[0]] : tt;
-    H === "bar" && n && (k = { ...k, points: k.points.filter((tt) => tt[0] >= n.start && tt[0] <= n.end) });
+    const $ = f || L.type === "bar" ? "bar" : "line", H = (tt) => f ? [tt[1], tt[0]] : tt;
+    $ === "bar" && n && (k = { ...k, points: k.points.filter((tt) => tt[0] >= n.start && tt[0] <= n.end) });
     const V = {
       name: L.name ?? L.entity,
-      type: H,
-      data: k.points.map($),
+      type: $,
+      data: k.points.map(H),
       yAxisIndex: f ? 0 : F === "right" ? 1 : 0,
       color: z
     };
     L.stack && (V.stack = L.stack);
-    const lt = k.points.map((tt) => tt[1]).filter((tt) => tt !== null), ft = xc(L.thresholds ?? r.thresholds, lt), gt = !!ft && ft.stops.length > 0, Ft = gt ? [...ft.stops].sort((tt, Nt) => tt.value - Nt.value)[0].color : z;
+    const st = k.points.map((tt) => tt[1]).filter((tt) => tt !== null), ft = Tc(L.thresholds ?? r.thresholds, st), gt = !!ft && ft.stops.length > 0, Ft = gt ? [...ft.stops].sort((tt, Ot) => tt.value - Ot.value)[0].color : z;
     V.color = Ft;
-    const de = L.unit || r.y_axes[F].unit || i(L.entity) || c(F), se = (tt) => s(tt, L.decimals), Ot = (tt) => Yy(ft, tt, z);
-    if (L.show_tooltip ? V.tooltip = { valueFormatter: (tt) => typeof tt == "number" ? `${se(tt)}${de ? ` ${de}` : ""}` : "–" } : V.tooltip = { show: !1 }, L.labels === "all") {
+    const pe = L.unit || r.y_axes[F].unit || i(L.entity) || c(F), Qt = (tt) => s(tt, L.decimals), Et = (tt) => Jy(ft, tt, z);
+    if (L.show_tooltip ? V.tooltip = { valueFormatter: (tt) => typeof tt == "number" ? `${Qt(tt)}${pe ? ` ${pe}` : ""}` : "–" } : V.tooltip = { show: !1 }, L.labels === "all") {
       V.label = {
         show: !0,
         position: f ? "right" : "top",
         color: e.text,
         fontSize: 11,
-        formatter: (Nt) => {
-          const Ue = Nt.value[f ? 0 : 1];
-          return typeof Ue == "number" ? se(Ue) : "";
+        formatter: (Ot) => {
+          const ge = Ot.value[f ? 0 : 1];
+          return typeof ge == "number" ? Qt(ge) : "";
         }
       };
       const tt = g ? g.end - g.start : 0;
-      if (H === "bar" && !f && jS(L.label_direction ?? "auto", lt.map((Nt) => se(Nt)), Qh(k.points), tt, o.width)) {
-        const Nt = (Ct) => gt ? Ot(Ct) : L.gradient || z, Ue = V.label.formatter;
+      if ($ === "bar" && !f && lx(L.label_direction ?? "auto", st.map((Ot) => Qt(Ot)), xs(k.points), tt, o.width)) {
+        const Ot = (Lt) => gt ? Et(Lt) : L.gradient || z, ge = V.label.formatter;
         Object.assign(V.label, {
           rotate: 90,
           position: "insideBottom",
@@ -1299,65 +1308,71 @@ function ux(r, t, e, i, n, a, o = {}) {
             dark: { color: "#111", fontSize: 11, textBorderColor: "rgba(255,255,255,0.55)", textBorderWidth: 2 },
             light: { color: "#fff", fontSize: 11, textBorderColor: "rgba(0,0,0,0.55)", textBorderWidth: 2 }
           },
-          formatter: (Ct) => {
-            const kt = Ue(Ct), Yn = Ct.value[1];
-            return !kt || typeof Yn != "number" ? kt : `{${iu(Nt(Yn)) === "#111" ? "dark" : "light"}|${kt}}`;
+          formatter: (Lt) => {
+            const Nt = ge(Lt), Xn = Lt.value[1];
+            return !Nt || typeof Xn != "number" ? Nt : `{${su(Ot(Xn)) === "#111" ? "dark" : "light"}|${Nt}}`;
           }
         });
       }
       V.labelLayout = { hideOverlap: !0 };
     }
-    if (H === "line" ? (Object.assign(V, { showSymbol: !1, connectNulls: !1, sampling: "lttb" }), L.curve === "smooth" && (V.smooth = 0.4), L.curve === "step" && (V.step = "end"), V.lineStyle = {
+    if ($ === "line" ? (Object.assign(V, { showSymbol: !1, connectNulls: !1, sampling: "lttb" }), L.curve === "smooth" && (V.smooth = 0.4), L.curve === "step" && (V.step = "end"), V.lineStyle = {
       width: L.width,
-      color: gt ? void 0 : L.gradient ? nu(!1, z, L.gradient) : z,
+      color: gt ? void 0 : L.gradient ? lu(!1, z, L.gradient) : z,
       shadowBlur: L.glow,
       shadowColor: Ft,
       ...L.dash > 0 ? { type: [L.dash, L.dash] } : {}
-    }, L.type === "area" && (V.areaStyle = gt ? { opacity: L.fill } : { color: nu(!0, rd(z, L.fill), rd(z, 0)) })) : (V.barCategoryGap = `${r.bar_gap ?? 30}%`, V.itemStyle = {
-      color: gt ? void 0 : L.gradient ? nu(!f, z, L.gradient) : z,
+    }, L.type === "area" && (V.areaStyle = gt ? { opacity: L.fill } : { color: lu(!0, ld(z, L.fill), ld(z, 0)) })) : (V.barCategoryGap = `${r.bar_gap ?? 30}%`, V.itemStyle = {
+      color: gt ? void 0 : L.gradient ? lu(!f, z, L.gradient) : z,
       borderRadius: f ? [0, 4, 4, 0] : [4, 4, 0, 0],
       shadowBlur: L.glow,
       shadowColor: Ft
     }), ft) {
-      const tt = ax(ft, E);
+      const tt = gx(ft, E);
       tt && S.push(tt);
     }
-    const nt = E === 0 && r.now_badge && a !== void 0 && (!n || a >= n.start && a <= n.end) ? JS(k.points, a) : -1, Z = /* @__PURE__ */ new Map(), et = (tt) => (Z.has(tt) || Z.set(tt, { value: $(k.points[tt]) }), Z.get(tt));
-    if ((L.labels === "minmax" || L.labels === "none" && r.markers.values) && lt.length) {
-      const tt = k.points.map((Ct, kt) => [kt, Ct[1]]).filter((Ct) => Ct[1] !== null), Nt = tt.reduce((Ct, kt) => kt[1] < Ct[1] ? kt : Ct), Ue = tt.reduce((Ct, kt) => kt[1] > Ct[1] ? kt : Ct);
-      for (const [Ct, kt] of Ue[0] === Nt[0] ? [Nt] : [Nt, Ue])
-        Ct !== nt && (et(Ct).label = {
+    const et = E === 0 && r.now_badge && a !== void 0 && (!n || a >= n.start && a <= n.end) ? hx(k.points, a) : -1, Z = /* @__PURE__ */ new Map(), rt = (tt) => (Z.has(tt) || Z.set(tt, { value: H(k.points[tt]) }), Z.get(tt));
+    if ((L.labels === "minmax" || L.labels === "none" && r.markers.values) && st.length) {
+      const tt = k.points.map((Lt, Nt) => [Nt, Lt[1]]).filter((Lt) => Lt[1] !== null), Ot = tt.reduce((Lt, Nt) => Nt[1] < Lt[1] ? Nt : Lt), ge = tt.reduce((Lt, Nt) => Nt[1] > Lt[1] ? Nt : Lt);
+      for (const [Lt, Nt] of ge[0] === Ot[0] ? [Ot] : [Ot, ge])
+        Lt !== et && (rt(Lt).label = {
           show: !0,
           position: f ? "right" : "top",
-          color: Ot(kt),
+          color: Et(Nt),
           fontSize: 11,
           fontWeight: 600,
-          formatter: () => se(kt)
+          formatter: () => Qt(Nt)
         });
     }
-    if (nt >= 0) {
-      const tt = k.points[nt][1], Nt = Ot(tt), Ue = f ? 0 : nt <= 1 ? 1 : nt >= k.points.length - 2 ? -1 : 0, Ct = Ue ? [nt, nt + Ue].filter((Pe) => Pe >= 0 && Pe < k.points.length) : [nt], kt = Ct.reduce((Pe, Xn) => (k.points[Xn][1] ?? -1 / 0) > (k.points[Pe][1] ?? -1 / 0) ? Xn : Pe, nt), Yn = Ct.some((Pe) => {
-        var Xn;
-        return Pe !== nt && (L.labels === "all" || ((Xn = Z.get(Pe)) == null ? void 0 : Xn.label));
-      }), kv = (k.points[kt][1] ?? -1 / 0) >= Math.max(...lt), Kb = Yn && !kv;
-      if (Yn && kv)
-        for (const Pe of Ct) Pe !== nt && (et(Pe).label = { show: !1 });
-      const Qb = kt === nt ? k.points[nt] : [k.points[nt][0], k.points[kt][1]];
-      H === "bar" ? et(nt).itemStyle = { color: Nt, borderColor: e.text, borderWidth: 1.5 } : et(nt).symbol = "circle", V.markPoint ?? (V.markPoint = { data: [] }), V.markPoint.data.push({
-        coord: $(Qb),
+    if (et >= 0) {
+      const tt = k.points[et][1], Ot = Et(tt), ge = f ? 0 : et <= 1 ? 1 : et >= k.points.length - 2 ? -1 : 0, Lt = `${r.now_label || "Now"} ${Qt(tt)}${pe ? ` ${pe}` : ""}`, Nt = xs(k.points), Xn = g ? g.end - g.start : 0, To = o.width && Nt && Xn ? (o.width - r0) * Nt / Xn : 0, Nv = (Vt) => {
+        var wr;
+        return L.labels === "all" || !!((wr = Z.get(Vt)) != null && wr.label);
+      };
+      let Zn;
+      if (!f && To > 0) {
+        const Vt = Lt.length * ux + 16, wr = ge === 1 ? "left" : ge === -1 ? "right" : "center", Fv = $ === "bar" ? To * (1 - r.bar_gap / 100) : 0, sS = Math.max(Fv, Math.max(...st.map((uS) => Qt(uS).length)) * e0 + 6), lS = ud(et, k.points.length, Vt, To, sS, wr).filter(Nv);
+        Zn = [.../* @__PURE__ */ new Set([...ud(et, k.points.length, Vt, To, Fv, wr), ...lS])];
+      } else Zn = ge ? [et, et + ge].filter((Vt) => Vt >= 0 && Vt < k.points.length) : [et];
+      const tu = Zn.reduce((Vt, wr) => (k.points[wr][1] ?? -1 / 0) > (k.points[Vt][1] ?? -1 / 0) ? wr : Vt, et), Bv = Zn.some((Vt) => Vt !== et && Nv(Vt)), zv = (k.points[tu][1] ?? -1 / 0) >= Math.max(...st), aS = Bv && !zv;
+      if (Bv && zv)
+        for (const Vt of Zn) Vt !== et && (rt(Vt).label = { show: !1 });
+      const oS = tu === et ? k.points[et] : [k.points[et][0], k.points[tu][1]];
+      $ === "bar" ? rt(et).itemStyle = { color: Ot, borderColor: e.text, borderWidth: 1.5 } : rt(et).symbol = "circle", V.markPoint ?? (V.markPoint = { data: [] }), V.markPoint.data.push({
+        coord: H(oS),
         symbol: "circle",
         symbolSize: 1,
         itemStyle: { color: "transparent" },
         label: {
           show: !0,
           position: f ? "right" : "top",
-          distance: Kb ? 22 : 6,
+          distance: aS ? 22 : 6,
           // Near the plot's edges, grow the pill inwards so it neither clips nor covers the axis labels.
-          ...!f && nt <= 1 ? { align: "left", offset: [-8, 0] } : {},
-          ...!f && nt >= k.points.length - 2 && nt > 1 ? { align: "right", offset: [8, 0] } : {},
-          formatter: `${r.now_label || "Now"} ${se(tt)}${de ? ` ${de}` : ""}`,
-          backgroundColor: Nt,
-          color: iu(Nt),
+          ...!f && et <= 1 ? { align: "left", offset: [-8, 0] } : {},
+          ...!f && et >= k.points.length - 2 && et > 1 ? { align: "right", offset: [8, 0] } : {},
+          formatter: Lt,
+          backgroundColor: Ot,
+          color: su(Ot),
           borderRadius: 10,
           padding: [3, 8],
           fontSize: 12,
@@ -1365,14 +1380,14 @@ function ux(r, t, e, i, n, a, o = {}) {
         }
       });
     }
-    Z.size && (V.data = k.points.map((tt, Nt) => Z.get(Nt) ?? $(tt)));
-    const Lt = [], Wn = {
-      color: iu(Ft),
+    Z.size && (V.data = k.points.map((tt, Ot) => Z.get(Ot) ?? H(tt)));
+    const Dt = [], Un = {
+      color: su(Ft),
       fontSize: 10,
-      offset: [0, sx(au)],
-      formatter: (tt) => typeof tt.value == "number" ? se(tt.value) : ""
+      offset: [0, yx(uu)],
+      formatter: (tt) => typeof tt.value == "number" ? Qt(tt.value) : ""
     };
-    return r.markers.max && Lt.push({ type: "max", symbolSize: au, label: Wn }), r.markers.min && Lt.push({ type: "min", symbolSize: au, label: Wn }), Lt.length && (V.markPoint = { data: [...Lt, ...((Un = V.markPoint) == null ? void 0 : Un.data) ?? []], label: { color: e.text } }), r.markers.avg && (V.markLine = {
+    return r.markers.max && Dt.push({ type: "max", symbolSize: uu, label: Un }), r.markers.min && Dt.push({ type: "min", symbolSize: uu, label: Un }), Dt.length && (V.markPoint = { data: [...Dt, ...((Yn = V.markPoint) == null ? void 0 : Yn.data) ?? []], label: { color: e.text } }), r.markers.avg && (V.markLine = {
       symbol: "none",
       silent: !0,
       data: [{ type: "average" }],
@@ -1417,14 +1432,14 @@ function ux(r, t, e, i, n, a, o = {}) {
   if (r.day_lines && n && w.length > 0 && !f) {
     const L = w[0];
     L.markLine ?? (L.markLine = { symbol: "none", data: [] });
-    for (const k of rx(n.start, n.end))
+    for (const k of vx(n.start, n.end))
       L.markLine.data.push({ xAxis: k, label: { show: !1 }, lineStyle: { color: e.axisText, type: "dashed", width: 1, opacity: 0.6 } });
   }
   const C = !f && u.some(({ s: L }) => L.in_chart) && r.markers.max, D = !f && r.now_line && !r.now_badge && !!r.now_label, M = (r.legend === "top" ? 32 : 12) + (r.now_badge ? 18 : 0) + (C ? 30 : D ? 12 : 0), I = u.every(({ d: L }) => !L.points.some(([, k]) => k !== null)), P = {
     backgroundColor: "transparent",
     animationDuration: 300,
     textStyle: { color: e.text },
-    grid: h ? { left: 0, right: 0, top: r.series.some((L) => L.in_header) ? lx : 0, bottom: 0, containLabel: !1 } : { left: 8, right: 8, top: M, bottom: r.legend === "bottom" ? 32 : 8, containLabel: !0 },
+    grid: h ? { left: 0, right: 0, top: r.series.some((L) => L.in_header) ? _x : 0, bottom: 0, containLabel: !1 } : { left: 8, right: 8, top: M, bottom: r.legend === "bottom" ? 32 : 8, containLabel: !0 },
     legend: {
       show: !h && r.legend !== "none",
       [r.legend === "top" ? "top" : "bottom"]: 0,
@@ -1445,12 +1460,12 @@ function ux(r, t, e, i, n, a, o = {}) {
   };
   return S.length && (P.visualMap = S), { option: P, empty: I, warnings: l };
 }
-function jh(r, t) {
+function ef(r, t) {
   if (typeof r == "string") return r.includes("var(") ? t(r) : r;
   if (Array.isArray(r)) {
     let e = !1;
     const i = r.map((n) => {
-      const a = jh(n, t);
+      const a = ef(n, t);
       return a !== n && (e = !0), a;
     });
     return e ? i : r;
@@ -1459,17 +1474,17 @@ function jh(r, t) {
     let e = !1;
     const i = {};
     for (const [n, a] of Object.entries(r)) {
-      const o = jh(a, t);
+      const o = ef(a, t);
       o !== a && (e = !0), i[n] = o;
     }
     return e ? i : r;
   }
   return r;
 }
-const od = "rgb(1, 2, 3)";
-function hx(r) {
+const vd = "rgb(1, 2, 3)";
+function Sx(r) {
   const t = r.ownerDocument ?? document, e = t.createElement("span");
-  e.style.cssText = `position:absolute;width:0;height:0;overflow:hidden;visibility:hidden;color:${od}`;
+  e.style.cssText = `position:absolute;width:0;height:0;overflow:hidden;visibility:hidden;color:${vd}`;
   const i = t.createElement("span");
   e.appendChild(i), r.appendChild(e);
   const n = /* @__PURE__ */ new Map();
@@ -1477,11 +1492,11 @@ function hx(r) {
     const s = n.get(o);
     if (s !== void 0) return s;
     i.style.color = "", i.style.color = o;
-    const l = getComputedStyle(i).color, u = !l || l === od ? o : l;
+    const l = getComputedStyle(i).color, u = !l || l === vd ? o : l;
     return n.set(o, u), u;
   }, { dispose: () => e.remove() });
 }
-function fx(r) {
+function xx(r) {
   var t, e;
   return JSON.stringify([(t = r.themes) == null ? void 0 : t.theme, (e = r.themes) == null ? void 0 : e.darkMode, r.selectedTheme ?? null]);
 }
@@ -1499,52 +1514,52 @@ LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
 OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 PERFORMANCE OF THIS SOFTWARE.
 ***************************************************************************** */
-var Jh = function(r, t) {
-  return Jh = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(e, i) {
+var rf = function(r, t) {
+  return rf = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(e, i) {
     e.__proto__ = i;
   } || function(e, i) {
     for (var n in i) Object.prototype.hasOwnProperty.call(i, n) && (e[n] = i[n]);
-  }, Jh(r, t);
+  }, rf(r, t);
 };
 function O(r, t) {
   if (typeof t != "function" && t !== null)
     throw new TypeError("Class extends value " + String(t) + " is not a constructor or null");
-  Jh(r, t);
+  rf(r, t);
   function e() {
     this.constructor = r;
   }
   r.prototype = t === null ? Object.create(t) : (e.prototype = t.prototype, new e());
 }
-var cx = /* @__PURE__ */ function() {
+var Mx = /* @__PURE__ */ function() {
   function r() {
     this.firefox = !1, this.ie = !1, this.edge = !1, this.newEdge = !1, this.weChat = !1;
   }
   return r;
-}(), vx = /* @__PURE__ */ function() {
+}(), Tx = /* @__PURE__ */ function() {
   function r() {
-    this.browser = new cx(), this.node = !1, this.wxa = !1, this.worker = !1, this.svgSupported = !1, this.touchEventsSupported = !1, this.pointerEventsSupported = !1, this.domSupported = !1, this.transformSupported = !1, this.transform3dSupported = !1, this.hasGlobalWindow = typeof window < "u";
+    this.browser = new Mx(), this.node = !1, this.wxa = !1, this.worker = !1, this.svgSupported = !1, this.touchEventsSupported = !1, this.pointerEventsSupported = !1, this.domSupported = !1, this.transformSupported = !1, this.transform3dSupported = !1, this.hasGlobalWindow = typeof window < "u";
   }
   return r;
-}(), K = new vx();
-typeof wx == "object" && typeof wx.getSystemInfoSync == "function" ? (K.wxa = !0, K.touchEventsSupported = !0) : typeof document > "u" && typeof self < "u" ? K.worker = !0 : !K.hasGlobalWindow || "Deno" in window ? (K.node = !0, K.svgSupported = !0) : dx(navigator.userAgent, K);
-function dx(r, t) {
+}(), K = new Tx();
+typeof wx == "object" && typeof wx.getSystemInfoSync == "function" ? (K.wxa = !0, K.touchEventsSupported = !0) : typeof document > "u" && typeof self < "u" ? K.worker = !0 : !K.hasGlobalWindow || "Deno" in window ? (K.node = !0, K.svgSupported = !0) : Cx(navigator.userAgent, K);
+function Cx(r, t) {
   var e = t.browser, i = r.match(/Firefox\/([\d.]+)/), n = r.match(/MSIE\s([\d.]+)/) || r.match(/Trident\/.+?rv:(([\d.]+))/), a = r.match(/Edge?\/([\d.]+)/), o = /micromessenger/i.test(r);
   i && (e.firefox = !0, e.version = i[1]), n && (e.ie = !0, e.version = n[1]), a && (e.edge = !0, e.version = a[1], e.newEdge = +a[1].split(".")[0] > 18), o && (e.weChat = !0), t.svgSupported = typeof SVGRect < "u", t.touchEventsSupported = "ontouchstart" in window && !e.ie && !e.edge, t.pointerEventsSupported = "onpointerdown" in window && (e.edge || e.ie && +e.version >= 11), t.domSupported = typeof document < "u";
   var s = document.documentElement.style;
   t.transform3dSupported = (e.ie && "transition" in s || e.edge || "WebKitCSSMatrix" in window && "m11" in new WebKitCSSMatrix() || "MozPerspective" in s) && !("OTransition" in s), t.transformSupported = t.transform3dSupported || e.ie && +e.version >= 9;
 }
-var wc = 12, px = "sans-serif", ki = wc + "px " + px, gx = 20, mx = 100, yx = "007LLmW'55;N0500LLLLLLLLLL00NNNLzWW\\\\WQb\\0FWLg\\bWb\\WQ\\WrWWQ000CL5LLFLL0LL**F*gLLLL5F0LF\\FFF5.5N";
-function _x(r) {
+var Cc = 12, Ax = "sans-serif", Ei = Cc + "px " + Ax, Dx = 20, Lx = 100, Ix = "007LLmW'55;N0500LLLLLLLLLL00NNNLzWW\\\\WQb\\0FWLg\\bWb\\WQ\\WrWWQ000CL5LLFLL0LL**F*gLLLL5F0LF\\FFF5.5N";
+function Px(r) {
   var t = {};
   if (typeof JSON > "u")
     return t;
   for (var e = 0; e < r.length; e++) {
-    var i = String.fromCharCode(e + 32), n = (r.charCodeAt(e) - gx) / mx;
+    var i = String.fromCharCode(e + 32), n = (r.charCodeAt(e) - Dx) / Lx;
     t[i] = n;
   }
   return t;
 }
-var bx = _x(yx), En = {
+var Rx = Px(Ix), On = {
   createCanvas: function() {
     return typeof document < "u" && document.createElement("canvas");
   },
@@ -1552,18 +1567,18 @@ var bx = _x(yx), En = {
     var r, t;
     return function(e, i) {
       if (!r) {
-        var n = En.createCanvas();
+        var n = On.createCanvas();
         r = n && n.getContext("2d");
       }
       if (r)
-        return t !== i && (t = r.font = i || ki), r.measureText(e);
-      e = e || "", i = i || ki;
-      var a = /((?:\d+)?\.?\d*)px/.exec(i), o = a && +a[1] || wc, s = 0;
+        return t !== i && (t = r.font = i || Ei), r.measureText(e);
+      e = e || "", i = i || Ei;
+      var a = /((?:\d+)?\.?\d*)px/.exec(i), o = a && +a[1] || Cc, s = 0;
       if (i.indexOf("mono") >= 0)
         s = o * e.length;
       else
         for (var l = 0; l < e.length; l++) {
-          var u = bx[e[l]];
+          var u = Rx[e[l]];
           s += u == null ? o : u * o;
         }
       return { width: s };
@@ -1573,7 +1588,7 @@ var bx = _x(yx), En = {
     var i = new Image();
     return i.onload = t, i.onerror = e, i.src = r, i;
   }
-}, Zy = On([
+}, i0 = Nn([
   "Function",
   "RegExp",
   "Date",
@@ -1584,7 +1599,7 @@ var bx = _x(yx), En = {
   "Canvas"
 ], function(r, t) {
   return r["[object " + t + "]"] = !0, r;
-}, {}), qy = On([
+}, {}), n0 = Nn([
   "Int8",
   "Uint8",
   "Uint8Clamped",
@@ -1596,12 +1611,12 @@ var bx = _x(yx), En = {
   "Float64"
 ], function(r, t) {
   return r["[object " + t + "Array]"] = !0, r;
-}, {}), fo = Object.prototype.toString, yl = Array.prototype, Sx = yl.forEach, xx = yl.filter, Mc = yl.slice, Mx = yl.map, sd = (function() {
-}).constructor, Ao = sd ? sd.prototype : null, Tc = "__proto__", Tx = 2311;
-function Ky() {
-  return Tx++;
+}, {}), co = Object.prototype.toString, Sl = Array.prototype, kx = Sl.forEach, Ex = Sl.filter, Ac = Sl.slice, Ox = Sl.map, dd = (function() {
+}).constructor, Lo = dd ? dd.prototype : null, Dc = "__proto__", Nx = 2311;
+function a0() {
+  return Nx++;
 }
-function Cc() {
+function Lc() {
   for (var r = [], t = 0; t < arguments.length; t++)
     r[t] = arguments[t];
   typeof console < "u" && console.error.apply(console, r);
@@ -1609,15 +1624,15 @@ function Cc() {
 function q(r) {
   if (r == null || typeof r != "object")
     return r;
-  var t = r, e = fo.call(r);
+  var t = r, e = co.call(r);
   if (e === "[object Array]") {
-    if (!Ra(r)) {
+    if (!ka(r)) {
       t = [];
       for (var i = 0, n = r.length; i < n; i++)
         t[i] = q(r[i]);
     }
-  } else if (qy[e]) {
-    if (!Ra(r)) {
+  } else if (n0[e]) {
+    if (!ka(r)) {
       var a = r.constructor;
       if (a.from)
         t = a.from(r);
@@ -1627,10 +1642,10 @@ function q(r) {
           t[i] = r[i];
       }
     }
-  } else if (!Zy[e] && !Ra(r) && !Za(r)) {
+  } else if (!i0[e] && !ka(r) && !qa(r)) {
     t = {};
     for (var o in r)
-      r.hasOwnProperty(o) && o !== Tc && (t[o] = q(r[o]));
+      r.hasOwnProperty(o) && o !== Dc && (t[o] = q(r[o]));
   }
   return t;
 }
@@ -1638,9 +1653,9 @@ function ot(r, t, e) {
   if (!Y(t) || !Y(r))
     return e ? q(t) : r;
   for (var i in t)
-    if (t.hasOwnProperty(i) && i !== Tc) {
+    if (t.hasOwnProperty(i) && i !== Dc) {
       var n = r[i], a = t[i];
-      Y(a) && Y(n) && !B(a) && !B(n) && !Za(a) && !Za(n) && !ld(a) && !ld(n) && !Ra(a) && !Ra(n) ? ot(n, a, e) : (e || !(i in r)) && (r[i] = q(t[i]));
+      Y(a) && Y(n) && !B(a) && !B(n) && !qa(a) && !qa(n) && !pd(a) && !pd(n) && !ka(a) && !ka(n) ? ot(n, a, e) : (e || !(i in r)) && (r[i] = q(t[i]));
     }
   return r;
 }
@@ -1649,7 +1664,7 @@ function N(r, t) {
     Object.assign(r, t);
   else
     for (var e in t)
-      t.hasOwnProperty(e) && e !== Tc && (r[e] = t[e]);
+      t.hasOwnProperty(e) && e !== Dc && (r[e] = t[e]);
   return r;
 }
 function ht(r, t, e) {
@@ -1659,7 +1674,7 @@ function ht(r, t, e) {
   }
   return r;
 }
-function st(r, t) {
+function lt(r, t) {
   if (r) {
     if (r.indexOf)
       return r.indexOf(t);
@@ -1669,7 +1684,7 @@ function st(r, t) {
   }
   return -1;
 }
-function Cx(r, t) {
+function Bx(r, t) {
   var e = r.prototype;
   function i() {
   }
@@ -1678,7 +1693,7 @@ function Cx(r, t) {
     e.hasOwnProperty(n) && (r.prototype[n] = e[n]);
   r.prototype.constructor = r, r.superClass = t;
 }
-function He(r, t, e) {
+function Ge(r, t, e) {
   if (r = "prototype" in r ? r.prototype : r, t = "prototype" in t ? t.prototype : t, Object.getOwnPropertyNames)
     for (var i = Object.getOwnPropertyNames(t), n = 0; n < i.length; n++) {
       var a = i[n];
@@ -1687,12 +1702,12 @@ function He(r, t, e) {
   else
     ht(r, t);
 }
-function ie(r) {
+function ae(r) {
   return !r || typeof r == "string" ? !1 : typeof r.length == "number";
 }
 function A(r, t, e) {
   if (r && t)
-    if (r.forEach && r.forEach === Sx)
+    if (r.forEach && r.forEach === kx)
       r.forEach(t, e);
     else if (r.length === +r.length)
       for (var i = 0, n = r.length; i < n; i++)
@@ -1705,14 +1720,14 @@ function W(r, t, e) {
   if (!r)
     return [];
   if (!t)
-    return Ac(r);
-  if (r.map && r.map === Mx)
+    return Ic(r);
+  if (r.map && r.map === Ox)
     return r.map(t, e);
   for (var i = [], n = 0, a = r.length; n < a; n++)
     i.push(t.call(e, r[n], n, r));
   return i;
 }
-function On(r, t, e, i) {
+function Nn(r, t, e, i) {
   if (r && t) {
     for (var n = 0, a = r.length; n < a; n++)
       e = t.call(i, e, r[n], n, r);
@@ -1723,8 +1738,8 @@ function Mt(r, t, e) {
   if (!r)
     return [];
   if (!t)
-    return Ac(r);
-  if (r.filter && r.filter === xx)
+    return Ic(r);
+  if (r.filter && r.filter === Ex)
     return r.filter(t, e);
   for (var i = [], n = 0, a = r.length; n < a; n++)
     t.call(e, r[n], n, r) && i.push(r[n]);
@@ -1740,23 +1755,23 @@ function mt(r) {
     r.hasOwnProperty(e) && t.push(e);
   return t;
 }
-function Ax(r, t) {
+function zx(r, t) {
   for (var e = [], i = 2; i < arguments.length; i++)
     e[i - 2] = arguments[i];
   return function() {
-    return r.apply(t, e.concat(Mc.call(arguments)));
+    return r.apply(t, e.concat(Ac.call(arguments)));
   };
 }
-var U = Ao && X(Ao.bind) ? Ao.call.bind(Ao.bind) : Ax;
+var U = Lo && X(Lo.bind) ? Lo.call.bind(Lo.bind) : zx;
 function pt(r) {
   for (var t = [], e = 1; e < arguments.length; e++)
     t[e - 1] = arguments[e];
   return function() {
-    return r.apply(this, t.concat(Mc.call(arguments)));
+    return r.apply(this, t.concat(Ac.call(arguments)));
   };
 }
 function B(r) {
-  return Array.isArray ? Array.isArray(r) : fo.call(r) === "[object Array]";
+  return Array.isArray ? Array.isArray(r) : co.call(r) === "[object Array]";
 }
 function X(r) {
   return typeof r == "function";
@@ -1764,8 +1779,8 @@ function X(r) {
 function G(r) {
   return typeof r == "string";
 }
-function tf(r) {
-  return fo.call(r) === "[object String]";
+function nf(r) {
+  return co.call(r) === "[object String]";
 }
 function yt(r) {
   return typeof r == "number";
@@ -1774,25 +1789,25 @@ function Y(r) {
   var t = typeof r;
   return t === "function" || !!r && t === "object";
 }
-function ld(r) {
-  return !!Zy[fo.call(r)];
+function pd(r) {
+  return !!i0[co.call(r)];
 }
-function ne(r) {
-  return !!qy[fo.call(r)];
+function oe(r) {
+  return !!n0[co.call(r)];
 }
-function Za(r) {
+function qa(r) {
   return typeof r == "object" && typeof r.nodeType == "number" && typeof r.ownerDocument == "object";
 }
-function _l(r) {
+function xl(r) {
   return r.colorStops != null;
 }
-function Dx(r) {
+function Fx(r) {
   return r.image != null;
 }
-function Bs(r) {
+function Vs(r) {
   return r !== r;
 }
-function Ei() {
+function Oi() {
   for (var r = [], t = 0; t < arguments.length; t++)
     r[t] = arguments[t];
   for (var e = 0, i = r.length; e < i; e++)
@@ -1802,15 +1817,15 @@ function Ei() {
 function j(r, t) {
   return r ?? t;
 }
-function bs(r, t, e) {
+function ws(r, t, e) {
   return r ?? t ?? e;
 }
-function Ac(r) {
+function Ic(r) {
   for (var t = [], e = 1; e < arguments.length; e++)
     t[e - 1] = arguments[e];
-  return Mc.apply(r, t);
+  return Ac.apply(r, t);
 }
-function Qy(r) {
+function o0(r) {
   if (typeof r == "number")
     return [r, r, r, r];
   var t = r.length;
@@ -1823,14 +1838,14 @@ function er(r, t) {
 function je(r) {
   return r == null ? null : typeof r.trim == "function" ? r.trim() : r.replace(/^[\s\uFEFF\xA0]+|[\s\uFEFF\xA0]+$/g, "");
 }
-var jy = "__ec_primitive__";
-function ef(r) {
-  r[jy] = !0;
+var s0 = "__ec_primitive__";
+function af(r) {
+  r[s0] = !0;
 }
-function Ra(r) {
-  return r[jy];
+function ka(r) {
+  return r[s0];
 }
-var Lx = function() {
+var Vx = function() {
   function r() {
     this.data = {};
   }
@@ -1850,14 +1865,14 @@ var Lx = function() {
     for (var i in e)
       e.hasOwnProperty(i) && t(e[i], i);
   }, r;
-}(), Jy = typeof Map == "function";
-function Ix() {
-  return Jy ? /* @__PURE__ */ new Map() : new Lx();
+}(), l0 = typeof Map == "function";
+function $x() {
+  return l0 ? /* @__PURE__ */ new Map() : new Vx();
 }
-var Px = function() {
+var Hx = function() {
   function r(t) {
     var e = B(t);
-    this.data = Ix();
+    this.data = $x();
     var i = this;
     t instanceof r ? t.each(n) : t && A(t, n);
     function n(a, o) {
@@ -1876,22 +1891,22 @@ var Px = function() {
     });
   }, r.prototype.keys = function() {
     var t = this.data.keys();
-    return Jy ? Array.from(t) : t;
+    return l0 ? Array.from(t) : t;
   }, r.prototype.removeKey = function(t) {
     this.data.delete(t);
   }, r;
 }();
 function Q(r) {
-  return new Px(r);
+  return new Hx(r);
 }
-function Rx(r, t) {
+function Gx(r, t) {
   for (var e = new r.constructor(r.length + t.length), i = 0; i < r.length; i++)
     e[i] = r[i];
   for (var n = r.length, i = 0; i < t.length; i++)
     e[i + n] = t[i];
   return e;
 }
-function bl(r, t) {
+function wl(r, t) {
   var e;
   if (Object.create)
     e = Object.create(r);
@@ -1902,88 +1917,88 @@ function bl(r, t) {
   }
   return t && N(e, t), e;
 }
-function t0(r) {
+function u0(r) {
   var t = r.style;
   t.webkitUserSelect = "none", t.userSelect = "none", t.webkitTapHighlightColor = "rgba(0,0,0,0)", t["-webkit-touch-callout"] = "none";
 }
-function Oi(r, t) {
+function Ni(r, t) {
   return r.hasOwnProperty(t);
 }
-function Ut() {
+function Yt() {
 }
-var kx = 180 / Math.PI;
-function Nn(r, t) {
+var Wx = 180 / Math.PI;
+function Bn(r, t) {
   return r == null && (r = 0), t == null && (t = 0), [r, t];
 }
-function Ex(r) {
+function Ux(r) {
   return [r[0], r[1]];
 }
-function ud(r, t, e) {
+function gd(r, t, e) {
   return r[0] = t[0] + e[0], r[1] = t[1] + e[1], r;
 }
-function e0(r, t, e) {
+function h0(r, t, e) {
   return r[0] = t[0] - e[0], r[1] = t[1] - e[1], r;
 }
-function Ox(r) {
-  return Math.sqrt(Nx(r));
+function Yx(r) {
+  return Math.sqrt(Xx(r));
 }
-function Nx(r) {
+function Xx(r) {
   return r[0] * r[0] + r[1] * r[1];
 }
-function ou(r, t, e) {
+function hu(r, t, e) {
   return r[0] = t[0] * e, r[1] = t[1] * e, r;
 }
-function Dc(r, t) {
-  var e = Ox(t);
+function Pc(r, t) {
+  var e = Yx(t);
   return e === 0 ? (r[0] = 0, r[1] = 0) : (r[0] = t[0] / e, r[1] = t[1] / e), r;
 }
-function rf(r, t) {
+function of(r, t) {
   return Math.sqrt((r[0] - t[0]) * (r[0] - t[0]) + (r[1] - t[1]) * (r[1] - t[1]));
 }
-var nf = rf;
-function Bx(r, t) {
+var sf = of;
+function Zx(r, t) {
   return (r[0] - t[0]) * (r[0] - t[0]) + (r[1] - t[1]) * (r[1] - t[1]);
 }
-var _n = Bx;
-function su(r, t, e, i) {
+var bn = Zx;
+function fu(r, t, e, i) {
   return r[0] = t[0] + i * (e[0] - t[0]), r[1] = t[1] + i * (e[1] - t[1]), r;
 }
-function Ce(r, t, e) {
+function De(r, t, e) {
   var i = t[0], n = t[1];
   return r[0] = e[0] * i + e[2] * n + e[4], r[1] = e[1] * i + e[3] * n + e[5], r;
 }
-function cn(r, t, e) {
+function vn(r, t, e) {
   return r[0] = Math.min(t[0], e[0]), r[1] = Math.min(t[1], e[1]), r;
 }
-function vn(r, t, e) {
+function dn(r, t, e) {
   return r[0] = Math.max(t[0], e[0]), r[1] = Math.max(t[1], e[1]), r;
 }
-var Wi = /* @__PURE__ */ function() {
+var Ui = /* @__PURE__ */ function() {
   function r(t, e) {
     this.target = t, this.topTarget = e && e.topTarget;
   }
   return r;
-}(), zx = function() {
+}(), qx = function() {
   function r(t) {
     this.handler = t, t.on("mousedown", this._dragStart, this), t.on("mousemove", this._drag, this), t.on("mouseup", this._dragEnd, this);
   }
   return r.prototype._dragStart = function(t) {
     for (var e = t.target; e && !e.draggable; )
       e = e.parent || e.__hostTarget;
-    e && (this._draggingTarget = e, e.dragging = !0, this._x = t.offsetX, this._y = t.offsetY, this.handler.dispatchToElement(new Wi(e, t), "dragstart", t.event));
+    e && (this._draggingTarget = e, e.dragging = !0, this._x = t.offsetX, this._y = t.offsetY, this.handler.dispatchToElement(new Ui(e, t), "dragstart", t.event));
   }, r.prototype._drag = function(t) {
     var e = this._draggingTarget;
     if (e) {
       var i = t.offsetX, n = t.offsetY, a = i - this._x, o = n - this._y;
-      this._x = i, this._y = n, e.drift(a, o, t), this.handler.dispatchToElement(new Wi(e, t), "drag", t.event);
+      this._x = i, this._y = n, e.drift(a, o, t), this.handler.dispatchToElement(new Ui(e, t), "drag", t.event);
       var s = this.handler.findHover(i, n, e).target, l = this._dropTarget;
-      this._dropTarget = s, e !== s && (l && s !== l && this.handler.dispatchToElement(new Wi(l, t), "dragleave", t.event), s && s !== l && this.handler.dispatchToElement(new Wi(s, t), "dragenter", t.event));
+      this._dropTarget = s, e !== s && (l && s !== l && this.handler.dispatchToElement(new Ui(l, t), "dragleave", t.event), s && s !== l && this.handler.dispatchToElement(new Ui(s, t), "dragenter", t.event));
     }
   }, r.prototype._dragEnd = function(t) {
     var e = this._draggingTarget;
-    e && (e.dragging = !1), this.handler.dispatchToElement(new Wi(e, t), "dragend", t.event), this._dropTarget && this.handler.dispatchToElement(new Wi(this._dropTarget, t), "drop", t.event), this._draggingTarget = null, this._dropTarget = null;
+    e && (e.dragging = !1), this.handler.dispatchToElement(new Ui(e, t), "dragend", t.event), this._dropTarget && this.handler.dispatchToElement(new Ui(this._dropTarget, t), "drop", t.event), this._draggingTarget = null, this._dropTarget = null;
   }, r;
-}(), Ge = function() {
+}(), We = function() {
   function r(t) {
     t && (this._$eventProcessor = t);
   }
@@ -2076,24 +2091,24 @@ var Wi = /* @__PURE__ */ function() {
       }
     return a && a.afterTrigger && a.afterTrigger(t), this;
   }, r;
-}(), Fx = Math.log(2);
-function af(r, t, e, i, n, a) {
+}(), Kx = Math.log(2);
+function lf(r, t, e, i, n, a) {
   var o = i + "-" + n, s = r.length;
   if (a.hasOwnProperty(o))
     return a[o];
   if (t === 1) {
-    var l = Math.round(Math.log((1 << s) - 1 & ~n) / Fx);
+    var l = Math.round(Math.log((1 << s) - 1 & ~n) / Kx);
     return r[e][l];
   }
   for (var u = i | 1 << e, h = e + 1; i & 1 << h; )
     h++;
   for (var f = 0, v = 0, c = 0; v < s; v++) {
     var d = 1 << v;
-    d & n || (f += (c % 2 ? -1 : 1) * r[e][v] * af(r, t - 1, h, u, n | d, a), c++);
+    d & n || (f += (c % 2 ? -1 : 1) * r[e][v] * lf(r, t - 1, h, u, n | d, a), c++);
   }
   return a[o] = f, f;
 }
-function hd(r, t) {
+function md(r, t) {
   var e = [
     [r[0], r[1], 1, 0, 0, 0, -t[0] * r[0], -t[0] * r[1]],
     [0, 0, 0, r[0], r[1], 1, -t[1] * r[0], -t[1] * r[1]],
@@ -2103,30 +2118,30 @@ function hd(r, t) {
     [0, 0, 0, r[4], r[5], 1, -t[5] * r[4], -t[5] * r[5]],
     [r[6], r[7], 1, 0, 0, 0, -t[6] * r[6], -t[6] * r[7]],
     [0, 0, 0, r[6], r[7], 1, -t[7] * r[6], -t[7] * r[7]]
-  ], i = {}, n = af(e, 8, 0, 0, 0, i);
+  ], i = {}, n = lf(e, 8, 0, 0, 0, i);
   if (n !== 0) {
     for (var a = [], o = 0; o < 8; o++)
       for (var s = 0; s < 8; s++)
-        a[s] == null && (a[s] = 0), a[s] += ((o + s) % 2 ? -1 : 1) * af(e, 7, o === 0 ? 1 : 0, 1 << o, 1 << s, i) / n * t[o];
+        a[s] == null && (a[s] = 0), a[s] += ((o + s) % 2 ? -1 : 1) * lf(e, 7, o === 0 ? 1 : 0, 1 << o, 1 << s, i) / n * t[o];
     return function(l, u, h) {
       var f = u * a[6] + h * a[7] + 1;
       l[0] = (u * a[0] + h * a[1] + a[2]) / f, l[1] = (u * a[3] + h * a[4] + a[5]) / f;
     };
   }
 }
-var fd = "___zrEVENTSAVED", lu = [];
-function Vx(r, t, e, i, n) {
-  return of(lu, t, i, n, !0) && of(r, e, lu[0], lu[1]);
+var yd = "___zrEVENTSAVED", cu = [];
+function Qx(r, t, e, i, n) {
+  return uf(cu, t, i, n, !0) && uf(r, e, cu[0], cu[1]);
 }
-function of(r, t, e, i, n) {
-  if (t.getBoundingClientRect && K.domSupported && !r0(t)) {
-    var a = t[fd] || (t[fd] = {}), o = $x(t, a), s = Hx(o, a, n);
+function uf(r, t, e, i, n) {
+  if (t.getBoundingClientRect && K.domSupported && !f0(t)) {
+    var a = t[yd] || (t[yd] = {}), o = jx(t, a), s = Jx(o, a, n);
     if (s)
       return s(r, e, i), !0;
   }
   return !1;
 }
-function $x(r, t) {
+function jx(r, t) {
   var e = t.markers;
   if (e)
     return e;
@@ -2151,65 +2166,65 @@ function $x(r, t) {
   }
   return e;
 }
-function Hx(r, t, e) {
+function Jx(r, t, e) {
   for (var i = e ? "invTrans" : "trans", n = t[i], a = t.srcCoords, o = [], s = [], l = !0, u = 0; u < 4; u++) {
     var h = r[u].getBoundingClientRect(), f = 2 * u, v = h.left, c = h.top;
     o.push(v, c), l = l && a && v === a[f] && c === a[f + 1], s.push(r[u].offsetLeft, r[u].offsetTop);
   }
-  return l && n ? n : (t.srcCoords = o, t[i] = e ? hd(s, o) : hd(o, s));
+  return l && n ? n : (t.srcCoords = o, t[i] = e ? md(s, o) : md(o, s));
 }
-function r0(r) {
+function f0(r) {
   return r.nodeName.toUpperCase() === "CANVAS";
 }
-var Gx = /([&<>"'])/g, Wx = {
+var tw = /([&<>"'])/g, ew = {
   "&": "&amp;",
   "<": "&lt;",
   ">": "&gt;",
   '"': "&quot;",
   "'": "&#39;"
 };
-function jt(r) {
-  return r == null ? "" : (r + "").replace(Gx, function(t, e) {
-    return Wx[e];
+function te(r) {
+  return r == null ? "" : (r + "").replace(tw, function(t, e) {
+    return ew[e];
   });
 }
-var Ux = /^(?:mouse|pointer|contextmenu|drag|drop)|click/, uu = [], Yx = K.browser.firefox && +K.browser.version.split(".")[0] < 39;
-function sf(r, t, e, i) {
-  return e = e || {}, i ? cd(r, t, e) : Yx && t.layerX != null && t.layerX !== t.offsetX ? (e.zrX = t.layerX, e.zrY = t.layerY) : t.offsetX != null ? (e.zrX = t.offsetX, e.zrY = t.offsetY) : cd(r, t, e), e;
+var rw = /^(?:mouse|pointer|contextmenu|drag|drop)|click/, vu = [], iw = K.browser.firefox && +K.browser.version.split(".")[0] < 39;
+function hf(r, t, e, i) {
+  return e = e || {}, i ? _d(r, t, e) : iw && t.layerX != null && t.layerX !== t.offsetX ? (e.zrX = t.layerX, e.zrY = t.layerY) : t.offsetX != null ? (e.zrX = t.offsetX, e.zrY = t.offsetY) : _d(r, t, e), e;
 }
-function cd(r, t, e) {
+function _d(r, t, e) {
   if (K.domSupported && r.getBoundingClientRect) {
     var i = t.clientX, n = t.clientY;
-    if (r0(r)) {
+    if (f0(r)) {
       var a = r.getBoundingClientRect();
       e.zrX = i - a.left, e.zrY = n - a.top;
       return;
-    } else if (of(uu, r, i, n)) {
-      e.zrX = uu[0], e.zrY = uu[1];
+    } else if (uf(vu, r, i, n)) {
+      e.zrX = vu[0], e.zrY = vu[1];
       return;
     }
   }
   e.zrX = e.zrY = 0;
 }
-function Lc(r) {
+function Rc(r) {
   return r || window.event;
 }
-function _e(r, t, e) {
-  if (t = Lc(t), t.zrX != null)
+function Se(r, t, e) {
+  if (t = Rc(t), t.zrX != null)
     return t;
   var i = t.type, n = i && i.indexOf("touch") >= 0;
   if (n) {
     var o = i !== "touchend" ? t.targetTouches[0] : t.changedTouches[0];
-    o && sf(r, o, t, e);
+    o && hf(r, o, t, e);
   } else {
-    sf(r, t, t, e);
-    var a = Xx(t);
+    hf(r, t, t, e);
+    var a = nw(t);
     t.zrDelta = a ? a / 120 : -(t.detail || 0) / 3;
   }
   var s = t.button;
-  return t.which == null && s !== void 0 && Ux.test(t.type) && (t.which = s & 1 ? 1 : s & 2 ? 3 : s & 4 ? 2 : 0), t;
+  return t.which == null && s !== void 0 && rw.test(t.type) && (t.which = s & 1 ? 1 : s & 2 ? 3 : s & 4 ? 2 : 0), t;
 }
-function Xx(r) {
+function nw(r) {
   var t = r.wheelDelta;
   if (t)
     return t;
@@ -2219,19 +2234,19 @@ function Xx(r) {
   var n = Math.abs(i !== 0 ? i : e), a = i > 0 ? -1 : i < 0 ? 1 : e > 0 ? -1 : 1;
   return 3 * n * a;
 }
-function Zx(r, t, e, i) {
+function aw(r, t, e, i) {
   r.addEventListener(t, e, i);
 }
-function qx(r, t, e, i) {
+function ow(r, t, e, i) {
   r.removeEventListener(t, e, i);
 }
 var gr = function(r) {
   r.preventDefault(), r.stopPropagation(), r.cancelBubble = !0;
 };
-function vd(r) {
+function bd(r) {
   return r.which === 2 || r.which === 3;
 }
-var Kx = function() {
+var sw = function() {
   function r() {
     this._track = [];
   }
@@ -2248,39 +2263,39 @@ var Kx = function() {
         target: e,
         event: t
       }, o = 0, s = n.length; o < s; o++) {
-        var l = n[o], u = sf(i, l, {});
+        var l = n[o], u = hf(i, l, {});
         a.points.push([u.zrX, u.zrY]), a.touches.push(l);
       }
       this._track.push(a);
     }
   }, r.prototype._recognize = function(t) {
-    for (var e in hu)
-      if (hu.hasOwnProperty(e)) {
-        var i = hu[e](this._track, t);
+    for (var e in du)
+      if (du.hasOwnProperty(e)) {
+        var i = du[e](this._track, t);
         if (i)
           return i;
       }
   }, r;
 }();
-function dd(r) {
+function Sd(r) {
   var t = r[1][0] - r[0][0], e = r[1][1] - r[0][1];
   return Math.sqrt(t * t + e * e);
 }
-function Qx(r) {
+function lw(r) {
   return [
     (r[0][0] + r[1][0]) / 2,
     (r[0][1] + r[1][1]) / 2
   ];
 }
-var hu = {
+var du = {
   pinch: function(r, t) {
     var e = r.length;
     if (e) {
       var i = (r[e - 1] || {}).points, n = (r[e - 2] || {}).points || i;
       if (n && n.length > 1 && i && i.length > 1) {
-        var a = dd(i) / dd(n);
+        var a = Sd(i) / Sd(n);
         !isFinite(a) && (a = 1), t.pinchScale = a;
-        var o = Qx(i);
+        var o = lw(i);
         return t.pinchX = o[0], t.pinchY = o[1], {
           type: "pinch",
           target: r[0].target,
@@ -2290,36 +2305,36 @@ var hu = {
     }
   }
 };
-function bn() {
+function Sn() {
   return [1, 0, 0, 1, 0, 0];
 }
-function Ic(r) {
+function kc(r) {
   return r[0] = 1, r[1] = 0, r[2] = 0, r[3] = 1, r[4] = 0, r[5] = 0, r;
 }
-function jx(r, t) {
+function uw(r, t) {
   return r[0] = t[0], r[1] = t[1], r[2] = t[2], r[3] = t[3], r[4] = t[4], r[5] = t[5], r;
 }
-function Sn(r, t, e) {
+function xn(r, t, e) {
   var i = t[0] * e[0] + t[2] * e[1], n = t[1] * e[0] + t[3] * e[1], a = t[0] * e[2] + t[2] * e[3], o = t[1] * e[2] + t[3] * e[3], s = t[0] * e[4] + t[2] * e[5] + t[4], l = t[1] * e[4] + t[3] * e[5] + t[5];
   return r[0] = i, r[1] = n, r[2] = a, r[3] = o, r[4] = s, r[5] = l, r;
 }
-function lf(r, t, e) {
+function ff(r, t, e) {
   return r[0] = t[0], r[1] = t[1], r[2] = t[2], r[3] = t[3], r[4] = t[4] + e[0], r[5] = t[5] + e[1], r;
 }
-function Pc(r, t, e, i) {
+function Ec(r, t, e, i) {
   i === void 0 && (i = [0, 0]);
   var n = t[0], a = t[2], o = t[4], s = t[1], l = t[3], u = t[5], h = Math.sin(e), f = Math.cos(e);
   return r[0] = n * f + s * h, r[1] = -n * h + s * f, r[2] = a * f + l * h, r[3] = -a * h + f * l, r[4] = f * (o - i[0]) + h * (u - i[1]) + i[0], r[5] = f * (u - i[1]) - h * (o - i[0]) + i[1], r;
 }
-function Jx(r, t, e) {
+function hw(r, t, e) {
   var i = e[0], n = e[1];
   return r[0] = t[0] * i, r[1] = t[1] * n, r[2] = t[2] * i, r[3] = t[3] * n, r[4] = t[4] * i, r[5] = t[5] * n, r;
 }
-function Sl(r, t) {
+function Ml(r, t) {
   var e = t[0], i = t[2], n = t[4], a = t[1], o = t[3], s = t[5], l = e * o - a * i;
   return l ? (l = 1 / l, r[0] = o * l, r[1] = -a * l, r[2] = -i * l, r[3] = e * l, r[4] = (i * s - o * n) * l, r[5] = (a * n - e * s) * l, r) : null;
 }
-var it = function() {
+var nt = function() {
   function r(t, e) {
     this.x = t || 0, this.y = e || 0;
   }
@@ -2387,18 +2402,18 @@ var it = function() {
     var a = 1 - n;
     t.x = a * e.x + n * i.x, t.y = a * e.y + n * i.y;
   }, r;
-}(), Do = Math.min, Lo = Math.max, Yr = new it(), Xr = new it(), Zr = new it(), qr = new it(), qn = new it(), Kn = new it(), ut = function() {
+}(), Io = Math.min, Po = Math.max, Xr = new nt(), Zr = new nt(), qr = new nt(), Kr = new nt(), Kn = new nt(), Qn = new nt(), ut = function() {
   function r(t, e, i, n) {
     i < 0 && (t = t + i, i = -i), n < 0 && (e = e + n, n = -n), this.x = t, this.y = e, this.width = i, this.height = n;
   }
   return r.prototype.union = function(t) {
-    var e = Do(t.x, this.x), i = Do(t.y, this.y);
-    isFinite(this.x) && isFinite(this.width) ? this.width = Lo(t.x + t.width, this.x + this.width) - e : this.width = t.width, isFinite(this.y) && isFinite(this.height) ? this.height = Lo(t.y + t.height, this.y + this.height) - i : this.height = t.height, this.x = e, this.y = i;
+    var e = Io(t.x, this.x), i = Io(t.y, this.y);
+    isFinite(this.x) && isFinite(this.width) ? this.width = Po(t.x + t.width, this.x + this.width) - e : this.width = t.width, isFinite(this.y) && isFinite(this.height) ? this.height = Po(t.y + t.height, this.y + this.height) - i : this.height = t.height, this.x = e, this.y = i;
   }, r.prototype.applyTransform = function(t) {
     r.applyTransform(this, this, t);
   }, r.prototype.calculateTransform = function(t) {
-    var e = this, i = t.width / e.width, n = t.height / e.height, a = bn();
-    return lf(a, a, [-e.x, -e.y]), Jx(a, a, [i, n]), lf(a, a, [t.x, t.y]), a;
+    var e = this, i = t.width / e.width, n = t.height / e.height, a = Sn();
+    return ff(a, a, [-e.x, -e.y]), hw(a, a, [i, n]), ff(a, a, [t.x, t.y]), a;
   }, r.prototype.intersect = function(t, e) {
     if (!t)
       return !1;
@@ -2406,9 +2421,9 @@ var it = function() {
     var i = this, n = i.x, a = i.x + i.width, o = i.y, s = i.y + i.height, l = t.x, u = t.x + t.width, h = t.y, f = t.y + t.height, v = !(a < l || u < n || s < h || f < o);
     if (e) {
       var c = 1 / 0, d = 0, p = Math.abs(a - l), g = Math.abs(u - n), m = Math.abs(s - h), y = Math.abs(f - o), _ = Math.min(p, g), b = Math.min(m, y);
-      a < l || u < n ? _ > d && (d = _, p < g ? it.set(Kn, -p, 0) : it.set(Kn, g, 0)) : _ < c && (c = _, p < g ? it.set(qn, p, 0) : it.set(qn, -g, 0)), s < h || f < o ? b > d && (d = b, m < y ? it.set(Kn, 0, -m) : it.set(Kn, 0, y)) : _ < c && (c = _, m < y ? it.set(qn, 0, m) : it.set(qn, 0, -y));
+      a < l || u < n ? _ > d && (d = _, p < g ? nt.set(Qn, -p, 0) : nt.set(Qn, g, 0)) : _ < c && (c = _, p < g ? nt.set(Kn, p, 0) : nt.set(Kn, -g, 0)), s < h || f < o ? b > d && (d = b, m < y ? nt.set(Qn, 0, -m) : nt.set(Qn, 0, y)) : _ < c && (c = _, m < y ? nt.set(Kn, 0, m) : nt.set(Kn, 0, -y));
     }
-    return e && it.copy(e, v ? qn : Kn), v;
+    return e && nt.copy(e, v ? Kn : Qn), v;
   }, r.prototype.contain = function(t, e) {
     var i = this;
     return t >= i.x && t <= i.x + i.width && e >= i.y && e <= i.y + i.height;
@@ -2441,12 +2456,12 @@ var it = function() {
       t.x = e.x * n + o, t.y = e.y * a + s, t.width = e.width * n, t.height = e.height * a, t.width < 0 && (t.x += t.width, t.width = -t.width), t.height < 0 && (t.y += t.height, t.height = -t.height);
       return;
     }
-    Yr.x = Zr.x = e.x, Yr.y = qr.y = e.y, Xr.x = qr.x = e.x + e.width, Xr.y = Zr.y = e.y + e.height, Yr.transform(i), qr.transform(i), Xr.transform(i), Zr.transform(i), t.x = Do(Yr.x, Xr.x, Zr.x, qr.x), t.y = Do(Yr.y, Xr.y, Zr.y, qr.y);
-    var l = Lo(Yr.x, Xr.x, Zr.x, qr.x), u = Lo(Yr.y, Xr.y, Zr.y, qr.y);
+    Xr.x = qr.x = e.x, Xr.y = Kr.y = e.y, Zr.x = Kr.x = e.x + e.width, Zr.y = qr.y = e.y + e.height, Xr.transform(i), Kr.transform(i), Zr.transform(i), qr.transform(i), t.x = Io(Xr.x, Zr.x, qr.x, Kr.x), t.y = Io(Xr.y, Zr.y, qr.y, Kr.y);
+    var l = Po(Xr.x, Zr.x, qr.x, Kr.x), u = Po(Xr.y, Zr.y, qr.y, Kr.y);
     t.width = l - t.x, t.height = u - t.y;
   }, r;
-}(), i0 = "silent";
-function tw(r, t, e) {
+}(), c0 = "silent";
+function fw(r, t, e) {
   return {
     type: r,
     event: e,
@@ -2462,13 +2477,13 @@ function tw(r, t, e) {
     wheelDelta: e.zrDelta,
     zrByTouch: e.zrByTouch,
     which: e.which,
-    stop: ew
+    stop: cw
   };
 }
-function ew() {
+function cw() {
   gr(this.event);
 }
-var rw = function(r) {
+var vw = function(r) {
   O(t, r);
   function t() {
     var e = r !== null && r.apply(this, arguments) || this;
@@ -2477,12 +2492,12 @@ var rw = function(r) {
   return t.prototype.dispose = function() {
   }, t.prototype.setCursor = function() {
   }, t;
-}(Ge), Qn = /* @__PURE__ */ function() {
+}(We), jn = /* @__PURE__ */ function() {
   function r(t, e) {
     this.x = t, this.y = e;
   }
   return r;
-}(), iw = [
+}(), dw = [
   "click",
   "dblclick",
   "mousewheel",
@@ -2491,26 +2506,26 @@ var rw = function(r) {
   "mousedown",
   "mousemove",
   "contextmenu"
-], fu = new ut(0, 0, 0, 0), n0 = function(r) {
+], pu = new ut(0, 0, 0, 0), v0 = function(r) {
   O(t, r);
   function t(e, i, n, a, o) {
     var s = r.call(this) || this;
-    return s._hovered = new Qn(0, 0), s.storage = e, s.painter = i, s.painterRoot = a, s._pointerSize = o, n = n || new rw(), s.proxy = null, s.setHandlerProxy(n), s._draggingMgr = new zx(s), s;
+    return s._hovered = new jn(0, 0), s.storage = e, s.painter = i, s.painterRoot = a, s._pointerSize = o, n = n || new vw(), s.proxy = null, s.setHandlerProxy(n), s._draggingMgr = new qx(s), s;
   }
   return t.prototype.setHandlerProxy = function(e) {
-    this.proxy && this.proxy.dispose(), e && (A(iw, function(i) {
+    this.proxy && this.proxy.dispose(), e && (A(dw, function(i) {
       e.on && e.on(i, this[i], this);
     }, this), e.handler = this), this.proxy = e;
   }, t.prototype.mousemove = function(e) {
-    var i = e.zrX, n = e.zrY, a = a0(this, i, n), o = this._hovered, s = o.target;
+    var i = e.zrX, n = e.zrY, a = d0(this, i, n), o = this._hovered, s = o.target;
     s && !s.__zr && (o = this.findHover(o.x, o.y), s = o.target);
-    var l = this._hovered = a ? new Qn(i, n) : this.findHover(i, n), u = l.target, h = this.proxy;
+    var l = this._hovered = a ? new jn(i, n) : this.findHover(i, n), u = l.target, h = this.proxy;
     h.setCursor && h.setCursor(u ? u.cursor : "default"), s && u !== s && this.dispatchToElement(o, "mouseout", e), this.dispatchToElement(l, "mousemove", e), u && u !== s && this.dispatchToElement(l, "mouseover", e);
   }, t.prototype.mouseout = function(e) {
     var i = e.zrEventControl;
     i !== "only_globalout" && this.dispatchToElement(this._hovered, "mouseout", e), i !== "no_globalout" && this.trigger("globalout", { type: "globalout", event: e });
   }, t.prototype.resize = function() {
-    this._hovered = new Qn(0, 0);
+    this._hovered = new jn(0, 0);
   }, t.prototype.dispatch = function(e, i) {
     var n = this[e];
     n && n.call(this, i);
@@ -2523,57 +2538,57 @@ var rw = function(r) {
     e = e || {};
     var a = e.target;
     if (!(a && a.silent)) {
-      for (var o = "on" + i, s = tw(i, e, n); a && (a[o] && (s.cancelBubble = !!a[o].call(a, s)), a.trigger(i, s), a = a.__hostTarget ? a.__hostTarget : a.parent, !s.cancelBubble); )
+      for (var o = "on" + i, s = fw(i, e, n); a && (a[o] && (s.cancelBubble = !!a[o].call(a, s)), a.trigger(i, s), a = a.__hostTarget ? a.__hostTarget : a.parent, !s.cancelBubble); )
         ;
       s.cancelBubble || (this.trigger(i, s), this.painter && this.painter.eachOtherLayer && this.painter.eachOtherLayer(function(l) {
         typeof l[o] == "function" && l[o].call(l, s), l.trigger && l.trigger(i, s);
       }));
     }
   }, t.prototype.findHover = function(e, i, n) {
-    var a = this.storage.getDisplayList(), o = new Qn(e, i);
-    if (pd(a, o, e, i, n), this._pointerSize && !o.target) {
+    var a = this.storage.getDisplayList(), o = new jn(e, i);
+    if (xd(a, o, e, i, n), this._pointerSize && !o.target) {
       for (var s = [], l = this._pointerSize, u = l / 2, h = new ut(e - u, i - u, l, l), f = a.length - 1; f >= 0; f--) {
         var v = a[f];
-        v !== n && !v.ignore && !v.ignoreCoarsePointer && (!v.parent || !v.parent.ignoreCoarsePointer) && (fu.copy(v.getBoundingRect()), v.transform && fu.applyTransform(v.transform), fu.intersect(h) && s.push(v));
+        v !== n && !v.ignore && !v.ignoreCoarsePointer && (!v.parent || !v.parent.ignoreCoarsePointer) && (pu.copy(v.getBoundingRect()), v.transform && pu.applyTransform(v.transform), pu.intersect(h) && s.push(v));
       }
       if (s.length)
         for (var c = 4, d = Math.PI / 12, p = Math.PI * 2, g = 0; g < u; g += c)
           for (var m = 0; m < p; m += d) {
             var y = e + g * Math.cos(m), _ = i + g * Math.sin(m);
-            if (pd(s, o, y, _, n), o.target)
+            if (xd(s, o, y, _, n), o.target)
               return o;
           }
     }
     return o;
   }, t.prototype.processGesture = function(e, i) {
-    this._gestureMgr || (this._gestureMgr = new Kx());
+    this._gestureMgr || (this._gestureMgr = new sw());
     var n = this._gestureMgr;
     i === "start" && n.clear();
     var a = n.recognize(e, this.findHover(e.zrX, e.zrY, null).target, this.proxy.dom);
     if (i === "end" && n.clear(), a) {
       var o = a.type;
       e.gestureEvent = o;
-      var s = new Qn();
+      var s = new jn();
       s.target = a.target, this.dispatchToElement(s, o, a.event);
     }
   }, t;
-}(Ge);
+}(We);
 A(["click", "mousedown", "mouseup", "mousewheel", "dblclick", "contextmenu"], function(r) {
-  n0.prototype[r] = function(t) {
-    var e = t.zrX, i = t.zrY, n = a0(this, e, i), a, o;
+  v0.prototype[r] = function(t) {
+    var e = t.zrX, i = t.zrY, n = d0(this, e, i), a, o;
     if ((r !== "mouseup" || !n) && (a = this.findHover(e, i), o = a.target), r === "mousedown")
       this._downEl = o, this._downPoint = [t.zrX, t.zrY], this._upEl = o;
     else if (r === "mouseup")
       this._upEl = o;
     else if (r === "click") {
-      if (this._downEl !== this._upEl || !this._downPoint || nf(this._downPoint, [t.zrX, t.zrY]) > 4)
+      if (this._downEl !== this._upEl || !this._downPoint || sf(this._downPoint, [t.zrX, t.zrY]) > 4)
         return;
       this._downPoint = null;
     }
     this.dispatchToElement(a, r, t);
   };
 });
-function nw(r, t, e) {
+function pw(r, t, e) {
   if (r[r.rectHover ? "rectContain" : "contain"](t, e)) {
     for (var i = r, n = void 0, a = !1; i; ) {
       if (i.ignoreClip && (a = !0), !a) {
@@ -2585,49 +2600,49 @@ function nw(r, t, e) {
       var s = i.__hostTarget;
       i = s || i.parent;
     }
-    return n ? i0 : !0;
+    return n ? c0 : !0;
   }
   return !1;
 }
-function pd(r, t, e, i, n) {
+function xd(r, t, e, i, n) {
   for (var a = r.length - 1; a >= 0; a--) {
     var o = r[a], s = void 0;
-    if (o !== n && !o.ignore && (s = nw(o, e, i)) && (!t.topTarget && (t.topTarget = o), s !== i0)) {
+    if (o !== n && !o.ignore && (s = pw(o, e, i)) && (!t.topTarget && (t.topTarget = o), s !== c0)) {
       t.target = o;
       break;
     }
   }
 }
-function a0(r, t, e) {
+function d0(r, t, e) {
   var i = r.painter;
   return t < 0 || t > i.getWidth() || e < 0 || e > i.getHeight();
 }
-var o0 = 32, jn = 7;
-function aw(r) {
-  for (var t = 0; r >= o0; )
+var p0 = 32, Jn = 7;
+function gw(r) {
+  for (var t = 0; r >= p0; )
     t |= r & 1, r >>= 1;
   return r + t;
 }
-function gd(r, t, e, i) {
+function wd(r, t, e, i) {
   var n = t + 1;
   if (n === e)
     return 1;
   if (i(r[n++], r[t]) < 0) {
     for (; n < e && i(r[n], r[n - 1]) < 0; )
       n++;
-    ow(r, t, n);
+    mw(r, t, n);
   } else
     for (; n < e && i(r[n], r[n - 1]) >= 0; )
       n++;
   return n - t;
 }
-function ow(r, t, e) {
+function mw(r, t, e) {
   for (e--; t < e; ) {
     var i = r[t];
     r[t++] = r[e], r[e--] = i;
   }
 }
-function md(r, t, e, i, n) {
+function Md(r, t, e, i, n) {
   for (i === t && i++; i < e; i++) {
     for (var a = r[i], o = t, s = i, l; o < s; )
       l = o + s >>> 1, n(a, r[l]) < 0 ? s = l : o = l + 1;
@@ -2647,7 +2662,7 @@ function md(r, t, e, i, n) {
     r[o] = a;
   }
 }
-function cu(r, t, e, i, n, a) {
+function gu(r, t, e, i, n, a) {
   var o = 0, s = 0, l = 1;
   if (a(r, t[e + n]) > 0) {
     for (s = i - n; l < s && a(r, t[e + n + l]) > 0; )
@@ -2666,7 +2681,7 @@ function cu(r, t, e, i, n, a) {
   }
   return l;
 }
-function vu(r, t, e, i, n, a) {
+function mu(r, t, e, i, n, a) {
   var o = 0, s = 0, l = 1;
   if (a(r, t[e + n]) < 0) {
     for (s = n + 1; l < s && a(r, t[e + n - l]) < 0; )
@@ -2685,8 +2700,8 @@ function vu(r, t, e, i, n, a) {
   }
   return l;
 }
-function sw(r, t) {
-  var e = jn, i, n, a = 0, o = [];
+function yw(r, t) {
+  var e = Jn, i, n, a = 0, o = [];
   i = [], n = [];
   function s(c, d) {
     i[a] = c, n[a] = d, a += 1;
@@ -2710,8 +2725,8 @@ function sw(r, t) {
   function h(c) {
     var d = i[c], p = n[c], g = i[c + 1], m = n[c + 1];
     n[c] = p + m, c === a - 3 && (i[c + 1] = i[c + 2], n[c + 1] = n[c + 2]), a--;
-    var y = vu(r[g], r, d, p, 0, t);
-    d += y, p -= y, p !== 0 && (m = cu(r[d + p - 1], r, g, m, m - 1, t), m !== 0 && (p <= m ? f(d, p, g, m) : v(d, p, g, m)));
+    var y = mu(r[g], r, d, p, 0, t);
+    d += y, p -= y, p !== 0 && (m = gu(r[d + p - 1], r, g, m, m - 1, t), m !== 0 && (p <= m ? f(d, p, g, m) : v(d, p, g, m)));
   }
   function f(c, d, p, g) {
     var m = 0;
@@ -2745,7 +2760,7 @@ function sw(r, t) {
       if (T)
         break;
       do {
-        if (S = vu(r[_], o, y, d, 0, t), S !== 0) {
+        if (S = mu(r[_], o, y, d, 0, t), S !== 0) {
           for (m = 0; m < S; m++)
             r[b + m] = o[y + m];
           if (b += S, y += S, d -= S, d <= 1) {
@@ -2757,7 +2772,7 @@ function sw(r, t) {
           T = !0;
           break;
         }
-        if (w = cu(o[y], r, _, g, 0, t), w !== 0) {
+        if (w = gu(o[y], r, _, g, 0, t), w !== 0) {
           for (m = 0; m < w; m++)
             r[b + m] = r[_ + m];
           if (b += w, _ += w, g -= w, g === 0) {
@@ -2770,7 +2785,7 @@ function sw(r, t) {
           break;
         }
         x--;
-      } while (S >= jn || w >= jn);
+      } while (S >= Jn || w >= Jn);
       if (T)
         break;
       x < 0 && (x = 0), x += 2;
@@ -2818,7 +2833,7 @@ function sw(r, t) {
       if (D)
         break;
       do {
-        if (T = d - vu(o[_], r, c, d, d - 1, t), T !== 0) {
+        if (T = d - mu(o[_], r, c, d, d - 1, t), T !== 0) {
           for (b -= T, y -= T, d -= T, S = b + 1, x = y + 1, m = T - 1; m >= 0; m--)
             r[S + m] = r[x + m];
           if (d === 0) {
@@ -2830,7 +2845,7 @@ function sw(r, t) {
           D = !0;
           break;
         }
-        if (C = g - cu(r[y], o, 0, g, g - 1, t), C !== 0) {
+        if (C = g - gu(r[y], o, 0, g, g - 1, t), C !== 0) {
           for (b -= C, _ -= C, g -= C, S = b + 1, x = _ + 1, m = 0; m < C; m++)
             r[S + m] = o[x + m];
           if (g <= 1) {
@@ -2843,7 +2858,7 @@ function sw(r, t) {
           break;
         }
         w--;
-      } while (T >= jn || C >= jn);
+      } while (T >= Jn || C >= Jn);
       if (D)
         break;
       w < 0 && (w = 0), w += 2;
@@ -2865,36 +2880,36 @@ function sw(r, t) {
     pushRun: s
   };
 }
-function Ss(r, t, e, i) {
+function Ms(r, t, e, i) {
   e || (e = 0), i || (i = r.length);
   var n = i - e;
   if (!(n < 2)) {
     var a = 0;
-    if (n < o0) {
-      a = gd(r, e, i, t), md(r, e, i, e + a, t);
+    if (n < p0) {
+      a = wd(r, e, i, t), Md(r, e, i, e + a, t);
       return;
     }
-    var o = sw(r, t), s = aw(n);
+    var o = yw(r, t), s = gw(n);
     do {
-      if (a = gd(r, e, i, t), a < s) {
+      if (a = wd(r, e, i, t), a < s) {
         var l = n;
-        l > s && (l = s), md(r, e, e + l, e + a, t), a = l;
+        l > s && (l = s), Md(r, e, e + l, e + a, t), a = l;
       }
       o.pushRun(e, a), o.mergeRuns(), n -= a, e += a;
     } while (n !== 0);
     o.forceMergeRuns();
   }
 }
-var he = 1, wa = 2, un = 4, yd = !1;
-function du() {
-  yd || (yd = !0, console.warn("z / z2 / zlevel of displayable is invalid, which may cause unexpected errors"));
+var fe = 1, Ma = 2, hn = 4, Td = !1;
+function yu() {
+  Td || (Td = !0, console.warn("z / z2 / zlevel of displayable is invalid, which may cause unexpected errors"));
 }
-function _d(r, t) {
+function Cd(r, t) {
   return r.zlevel === t.zlevel ? r.z === t.z ? r.z2 - t.z2 : r.z - t.z : r.zlevel - t.zlevel;
 }
-var lw = function() {
+var _w = function() {
   function r() {
-    this._roots = [], this._displayList = [], this._displayListLen = 0, this.displayableSortFunc = _d;
+    this._roots = [], this._displayList = [], this._displayListLen = 0, this.displayableSortFunc = Cd;
   }
   return r.prototype.traverse = function(t, e) {
     for (var i = 0; i < this._roots.length; i++)
@@ -2907,7 +2922,7 @@ var lw = function() {
     this._displayListLen = 0;
     for (var e = this._roots, i = this._displayList, n = 0, a = e.length; n < a; n++)
       this._updateAndAddDisplayable(e[n], null, t);
-    i.length = this._displayListLen, Ss(i, _d);
+    i.length = this._displayListLen, Ms(i, Cd);
   }, r.prototype._updateAndAddDisplayable = function(t, e, i) {
     if (!(t.ignore && !i)) {
       t.beforeUpdate(), t.update(), t.afterUpdate();
@@ -2922,12 +2937,12 @@ var lw = function() {
       if (t.childrenRef) {
         for (var s = t.childrenRef(), l = 0; l < s.length; l++) {
           var u = s[l];
-          t.__dirty && (u.__dirty |= he), this._updateAndAddDisplayable(u, e, i);
+          t.__dirty && (u.__dirty |= fe), this._updateAndAddDisplayable(u, e, i);
         }
         t.__dirty = 0;
       } else {
         var h = t;
-        e && e.length ? h.__clipPaths = e : h.__clipPaths && h.__clipPaths.length > 0 && (h.__clipPaths = []), isNaN(h.z) && (du(), h.z = 0), isNaN(h.z2) && (du(), h.z2 = 0), isNaN(h.zlevel) && (du(), h.zlevel = 0), this._displayList[this._displayListLen++] = h;
+        e && e.length ? h.__clipPaths = e : h.__clipPaths && h.__clipPaths.length > 0 && (h.__clipPaths = []), isNaN(h.z) && (yu(), h.z = 0), isNaN(h.z2) && (yu(), h.z2 = 0), isNaN(h.zlevel) && (yu(), h.zlevel = 0), this._displayList[this._displayListLen++] = h;
       }
       var f = t.getDecalElement && t.getDecalElement();
       f && this._updateAndAddDisplayable(f, e, i);
@@ -2944,7 +2959,7 @@ var lw = function() {
         this.delRoot(t[e]);
       return;
     }
-    var n = st(this._roots, t);
+    var n = lt(this._roots, t);
     n >= 0 && this._roots.splice(n, 1);
   }, r.prototype.delAllRoots = function() {
     this._roots = [], this._displayList = [], this._displayListLen = 0;
@@ -2953,11 +2968,11 @@ var lw = function() {
   }, r.prototype.dispose = function() {
     this._displayList = null, this._roots = null;
   }, r;
-}(), zs;
-zs = K.hasGlobalWindow && (window.requestAnimationFrame && window.requestAnimationFrame.bind(window) || window.msRequestAnimationFrame && window.msRequestAnimationFrame.bind(window) || window.mozRequestAnimationFrame || window.webkitRequestAnimationFrame) || function(r) {
+}(), $s;
+$s = K.hasGlobalWindow && (window.requestAnimationFrame && window.requestAnimationFrame.bind(window) || window.msRequestAnimationFrame && window.msRequestAnimationFrame.bind(window) || window.mozRequestAnimationFrame || window.webkitRequestAnimationFrame) || function(r) {
   return setTimeout(r, 16);
 };
-var ka = {
+var Ea = {
   linear: function(r) {
     return r;
   },
@@ -3049,33 +3064,33 @@ var ka = {
     return (r *= 2) < 1 ? 0.5 * (r * r * ((t + 1) * r - t)) : 0.5 * ((r -= 2) * r * ((t + 1) * r + t) + 2);
   },
   bounceIn: function(r) {
-    return 1 - ka.bounceOut(1 - r);
+    return 1 - Ea.bounceOut(1 - r);
   },
   bounceOut: function(r) {
     return r < 1 / 2.75 ? 7.5625 * r * r : r < 2 / 2.75 ? 7.5625 * (r -= 1.5 / 2.75) * r + 0.75 : r < 2.5 / 2.75 ? 7.5625 * (r -= 2.25 / 2.75) * r + 0.9375 : 7.5625 * (r -= 2.625 / 2.75) * r + 0.984375;
   },
   bounceInOut: function(r) {
-    return r < 0.5 ? ka.bounceIn(r * 2) * 0.5 : ka.bounceOut(r * 2 - 1) * 0.5 + 0.5;
+    return r < 0.5 ? Ea.bounceIn(r * 2) * 0.5 : Ea.bounceOut(r * 2 - 1) * 0.5 + 0.5;
   }
-}, Io = Math.pow, Vr = Math.sqrt, Fs = 1e-8, s0 = 1e-4, bd = Vr(3), Po = 1 / 3, Qe = Nn(), xe = Nn(), xn = Nn();
-function Or(r) {
-  return r > -Fs && r < Fs;
+}, Ro = Math.pow, $r = Math.sqrt, Hs = 1e-8, g0 = 1e-4, Ad = $r(3), ko = 1 / 3, Qe = Bn(), Me = Bn(), wn = Bn();
+function Nr(r) {
+  return r > -Hs && r < Hs;
 }
-function l0(r) {
-  return r > Fs || r < -Fs;
+function m0(r) {
+  return r > Hs || r < -Hs;
 }
 function Rt(r, t, e, i, n) {
   var a = 1 - n;
   return a * a * (a * r + 3 * n * t) + n * n * (n * i + 3 * a * e);
 }
-function Sd(r, t, e, i, n) {
+function Dd(r, t, e, i, n) {
   var a = 1 - n;
   return 3 * (((t - r) * a + 2 * (e - t) * n) * a + (i - e) * n * n);
 }
-function Vs(r, t, e, i, n, a) {
+function Gs(r, t, e, i, n, a) {
   var o = i + 3 * (t - e) - r, s = 3 * (e - t * 2 + r), l = 3 * (t - r), u = r - n, h = s * s - 3 * o * l, f = s * l - 9 * o * u, v = l * l - 3 * s * u, c = 0;
-  if (Or(h) && Or(f))
-    if (Or(s))
+  if (Nr(h) && Nr(f))
+    if (Nr(s))
       a[0] = 0;
     else {
       var d = -l / s;
@@ -3083,140 +3098,140 @@ function Vs(r, t, e, i, n, a) {
     }
   else {
     var p = f * f - 4 * h * v;
-    if (Or(p)) {
+    if (Nr(p)) {
       var g = f / h, d = -s / o + g, m = -g / 2;
       d >= 0 && d <= 1 && (a[c++] = d), m >= 0 && m <= 1 && (a[c++] = m);
     } else if (p > 0) {
-      var y = Vr(p), _ = h * s + 1.5 * o * (-f + y), b = h * s + 1.5 * o * (-f - y);
-      _ < 0 ? _ = -Io(-_, Po) : _ = Io(_, Po), b < 0 ? b = -Io(-b, Po) : b = Io(b, Po);
+      var y = $r(p), _ = h * s + 1.5 * o * (-f + y), b = h * s + 1.5 * o * (-f - y);
+      _ < 0 ? _ = -Ro(-_, ko) : _ = Ro(_, ko), b < 0 ? b = -Ro(-b, ko) : b = Ro(b, ko);
       var d = (-s - (_ + b)) / (3 * o);
       d >= 0 && d <= 1 && (a[c++] = d);
     } else {
-      var x = (2 * h * s - 3 * o * f) / (2 * Vr(h * h * h)), S = Math.acos(x) / 3, w = Vr(h), T = Math.cos(S), d = (-s - 2 * w * T) / (3 * o), m = (-s + w * (T + bd * Math.sin(S))) / (3 * o), C = (-s + w * (T - bd * Math.sin(S))) / (3 * o);
+      var x = (2 * h * s - 3 * o * f) / (2 * $r(h * h * h)), S = Math.acos(x) / 3, w = $r(h), T = Math.cos(S), d = (-s - 2 * w * T) / (3 * o), m = (-s + w * (T + Ad * Math.sin(S))) / (3 * o), C = (-s + w * (T - Ad * Math.sin(S))) / (3 * o);
       d >= 0 && d <= 1 && (a[c++] = d), m >= 0 && m <= 1 && (a[c++] = m), C >= 0 && C <= 1 && (a[c++] = C);
     }
   }
   return c;
 }
-function u0(r, t, e, i, n) {
+function y0(r, t, e, i, n) {
   var a = 6 * e - 12 * t + 6 * r, o = 9 * t + 3 * i - 3 * r - 9 * e, s = 3 * t - 3 * r, l = 0;
-  if (Or(o)) {
-    if (l0(a)) {
+  if (Nr(o)) {
+    if (m0(a)) {
       var u = -s / a;
       u >= 0 && u <= 1 && (n[l++] = u);
     }
   } else {
     var h = a * a - 4 * o * s;
-    if (Or(h))
+    if (Nr(h))
       n[0] = -a / (2 * o);
     else if (h > 0) {
-      var f = Vr(h), u = (-a + f) / (2 * o), v = (-a - f) / (2 * o);
+      var f = $r(h), u = (-a + f) / (2 * o), v = (-a - f) / (2 * o);
       u >= 0 && u <= 1 && (n[l++] = u), v >= 0 && v <= 1 && (n[l++] = v);
     }
   }
   return l;
 }
-function $s(r, t, e, i, n, a) {
+function Ws(r, t, e, i, n, a) {
   var o = (t - r) * n + r, s = (e - t) * n + t, l = (i - e) * n + e, u = (s - o) * n + o, h = (l - s) * n + s, f = (h - u) * n + u;
   a[0] = r, a[1] = o, a[2] = u, a[3] = f, a[4] = f, a[5] = h, a[6] = l, a[7] = i;
 }
-function h0(r, t, e, i, n, a, o, s, l, u, h) {
+function _0(r, t, e, i, n, a, o, s, l, u, h) {
   var f, v = 5e-3, c = 1 / 0, d, p, g, m;
   Qe[0] = l, Qe[1] = u;
   for (var y = 0; y < 1; y += 0.05)
-    xe[0] = Rt(r, e, n, o, y), xe[1] = Rt(t, i, a, s, y), g = _n(Qe, xe), g < c && (f = y, c = g);
+    Me[0] = Rt(r, e, n, o, y), Me[1] = Rt(t, i, a, s, y), g = bn(Qe, Me), g < c && (f = y, c = g);
   c = 1 / 0;
-  for (var _ = 0; _ < 32 && !(v < s0); _++)
-    d = f - v, p = f + v, xe[0] = Rt(r, e, n, o, d), xe[1] = Rt(t, i, a, s, d), g = _n(xe, Qe), d >= 0 && g < c ? (f = d, c = g) : (xn[0] = Rt(r, e, n, o, p), xn[1] = Rt(t, i, a, s, p), m = _n(xn, Qe), p <= 1 && m < c ? (f = p, c = m) : v *= 0.5);
-  return h && (h[0] = Rt(r, e, n, o, f), h[1] = Rt(t, i, a, s, f)), Vr(c);
+  for (var _ = 0; _ < 32 && !(v < g0); _++)
+    d = f - v, p = f + v, Me[0] = Rt(r, e, n, o, d), Me[1] = Rt(t, i, a, s, d), g = bn(Me, Qe), d >= 0 && g < c ? (f = d, c = g) : (wn[0] = Rt(r, e, n, o, p), wn[1] = Rt(t, i, a, s, p), m = bn(wn, Qe), p <= 1 && m < c ? (f = p, c = m) : v *= 0.5);
+  return h && (h[0] = Rt(r, e, n, o, f), h[1] = Rt(t, i, a, s, f)), $r(c);
 }
-function uw(r, t, e, i, n, a, o, s, l) {
+function bw(r, t, e, i, n, a, o, s, l) {
   for (var u = r, h = t, f = 0, v = 1 / l, c = 1; c <= l; c++) {
     var d = c * v, p = Rt(r, e, n, o, d), g = Rt(t, i, a, s, d), m = p - u, y = g - h;
     f += Math.sqrt(m * m + y * y), u = p, h = g;
   }
   return f;
 }
-function Gt(r, t, e, i) {
+function Wt(r, t, e, i) {
   var n = 1 - i;
   return n * (n * r + 2 * i * t) + i * i * e;
 }
-function xd(r, t, e, i) {
+function Ld(r, t, e, i) {
   return 2 * ((1 - i) * (t - r) + i * (e - t));
 }
-function hw(r, t, e, i, n) {
+function Sw(r, t, e, i, n) {
   var a = r - 2 * t + e, o = 2 * (t - r), s = r - i, l = 0;
-  if (Or(a)) {
-    if (l0(o)) {
+  if (Nr(a)) {
+    if (m0(o)) {
       var u = -s / o;
       u >= 0 && u <= 1 && (n[l++] = u);
     }
   } else {
     var h = o * o - 4 * a * s;
-    if (Or(h)) {
+    if (Nr(h)) {
       var u = -o / (2 * a);
       u >= 0 && u <= 1 && (n[l++] = u);
     } else if (h > 0) {
-      var f = Vr(h), u = (-o + f) / (2 * a), v = (-o - f) / (2 * a);
+      var f = $r(h), u = (-o + f) / (2 * a), v = (-o - f) / (2 * a);
       u >= 0 && u <= 1 && (n[l++] = u), v >= 0 && v <= 1 && (n[l++] = v);
     }
   }
   return l;
 }
-function f0(r, t, e) {
+function b0(r, t, e) {
   var i = r + e - 2 * t;
   return i === 0 ? 0.5 : (r - t) / i;
 }
-function Hs(r, t, e, i, n) {
+function Us(r, t, e, i, n) {
   var a = (t - r) * i + r, o = (e - t) * i + t, s = (o - a) * i + a;
   n[0] = r, n[1] = a, n[2] = s, n[3] = s, n[4] = o, n[5] = e;
 }
-function c0(r, t, e, i, n, a, o, s, l) {
+function S0(r, t, e, i, n, a, o, s, l) {
   var u, h = 5e-3, f = 1 / 0;
   Qe[0] = o, Qe[1] = s;
   for (var v = 0; v < 1; v += 0.05) {
-    xe[0] = Gt(r, e, n, v), xe[1] = Gt(t, i, a, v);
-    var c = _n(Qe, xe);
+    Me[0] = Wt(r, e, n, v), Me[1] = Wt(t, i, a, v);
+    var c = bn(Qe, Me);
     c < f && (u = v, f = c);
   }
   f = 1 / 0;
-  for (var d = 0; d < 32 && !(h < s0); d++) {
+  for (var d = 0; d < 32 && !(h < g0); d++) {
     var p = u - h, g = u + h;
-    xe[0] = Gt(r, e, n, p), xe[1] = Gt(t, i, a, p);
-    var c = _n(xe, Qe);
+    Me[0] = Wt(r, e, n, p), Me[1] = Wt(t, i, a, p);
+    var c = bn(Me, Qe);
     if (p >= 0 && c < f)
       u = p, f = c;
     else {
-      xn[0] = Gt(r, e, n, g), xn[1] = Gt(t, i, a, g);
-      var m = _n(xn, Qe);
+      wn[0] = Wt(r, e, n, g), wn[1] = Wt(t, i, a, g);
+      var m = bn(wn, Qe);
       g <= 1 && m < f ? (u = g, f = m) : h *= 0.5;
     }
   }
-  return l && (l[0] = Gt(r, e, n, u), l[1] = Gt(t, i, a, u)), Vr(f);
+  return l && (l[0] = Wt(r, e, n, u), l[1] = Wt(t, i, a, u)), $r(f);
 }
-function fw(r, t, e, i, n, a, o) {
+function xw(r, t, e, i, n, a, o) {
   for (var s = r, l = t, u = 0, h = 1 / o, f = 1; f <= o; f++) {
-    var v = f * h, c = Gt(r, e, n, v), d = Gt(t, i, a, v), p = c - s, g = d - l;
+    var v = f * h, c = Wt(r, e, n, v), d = Wt(t, i, a, v), p = c - s, g = d - l;
     u += Math.sqrt(p * p + g * g), s = c, l = d;
   }
   return u;
 }
-var cw = /cubic-bezier\(([0-9,\.e ]+)\)/;
-function v0(r) {
-  var t = r && cw.exec(r);
+var ww = /cubic-bezier\(([0-9,\.e ]+)\)/;
+function x0(r) {
+  var t = r && ww.exec(r);
   if (t) {
     var e = t[1].split(","), i = +je(e[0]), n = +je(e[1]), a = +je(e[2]), o = +je(e[3]);
     if (isNaN(i + n + a + o))
       return;
     var s = [];
     return function(l) {
-      return l <= 0 ? 0 : l >= 1 ? 1 : Vs(0, i, a, 1, l, s) && Rt(0, n, o, 1, s[0]);
+      return l <= 0 ? 0 : l >= 1 ? 1 : Gs(0, i, a, 1, l, s) && Rt(0, n, o, 1, s[0]);
     };
   }
 }
-var vw = function() {
+var Mw = function() {
   function r(t) {
-    this._inited = !1, this._startTime = 0, this._pausedTime = 0, this._paused = !1, this._life = t.life || 1e3, this._delay = t.delay || 0, this.loop = t.loop || !1, this.onframe = t.onframe || Ut, this.ondestroy = t.ondestroy || Ut, this.onrestart = t.onrestart || Ut, t.easing && this.setEasing(t.easing);
+    this._inited = !1, this._startTime = 0, this._pausedTime = 0, this._paused = !1, this._life = t.life || 1e3, this._delay = t.delay || 0, this.loop = t.loop || !1, this.onframe = t.onframe || Yt, this.ondestroy = t.ondestroy || Yt, this.onrestart = t.onrestart || Yt, t.easing && this.setEasing(t.easing);
   }
   return r.prototype.step = function(t, e) {
     if (this._inited || (this._startTime = t + this._delay, this._inited = !0), this._paused) {
@@ -3238,19 +3253,19 @@ var vw = function() {
   }, r.prototype.resume = function() {
     this._paused = !1;
   }, r.prototype.setEasing = function(t) {
-    this.easing = t, this.easingFunc = X(t) ? t : ka[t] || v0(t);
+    this.easing = t, this.easingFunc = X(t) ? t : Ea[t] || x0(t);
   }, r;
-}(), d0 = /* @__PURE__ */ function() {
+}(), w0 = /* @__PURE__ */ function() {
   function r(t) {
     this.value = t;
   }
   return r;
-}(), dw = function() {
+}(), Tw = function() {
   function r() {
     this._len = 0;
   }
   return r.prototype.insert = function(t) {
-    var e = new d0(t);
+    var e = new w0(t);
     return this.insertEntry(e), e;
   }, r.prototype.insertEntry = function(t) {
     this.head ? (this.tail.next = t, t.prev = this.tail, t.next = null, this.tail = t) : this.head = this.tail = t, this._len++;
@@ -3262,9 +3277,9 @@ var vw = function() {
   }, r.prototype.clear = function() {
     this.head = this.tail = null, this._len = 0;
   }, r;
-}(), co = function() {
+}(), vo = function() {
   function r(t) {
-    this._list = new dw(), this._maxSize = 10, this._map = {}, this._maxSize = t;
+    this._list = new Tw(), this._maxSize = 10, this._map = {}, this._maxSize = t;
   }
   return r.prototype.put = function(t, e) {
     var i = this._list, n = this._map, a = null;
@@ -3274,7 +3289,7 @@ var vw = function() {
         var l = i.head;
         i.remove(l), delete n[l.key], a = l.value, this._lastRemovedEntry = l;
       }
-      s ? s.value = e : s = new d0(e), s.key = t, i.insertEntry(s), n[t] = s;
+      s ? s.value = e : s = new w0(e), s.key = t, i.insertEntry(s), n[t] = s;
     }
     return a;
   }, r.prototype.get = function(t) {
@@ -3286,7 +3301,7 @@ var vw = function() {
   }, r.prototype.len = function() {
     return this._list.len();
   }, r;
-}(), wd = {
+}(), Id = {
   transparent: [0, 0, 0, 0],
   aliceblue: [240, 248, 255, 1],
   antiquewhite: [250, 235, 215, 1],
@@ -3436,65 +3451,65 @@ var vw = function() {
   yellow: [255, 255, 0, 1],
   yellowgreen: [154, 205, 50, 1]
 };
-function ze(r) {
+function Fe(r) {
   return r = Math.round(r), r < 0 ? 0 : r > 255 ? 255 : r;
 }
-function pw(r) {
+function Cw(r) {
   return r = Math.round(r), r < 0 ? 0 : r > 360 ? 360 : r;
 }
-function qa(r) {
+function Ka(r) {
   return r < 0 ? 0 : r > 1 ? 1 : r;
 }
-function pu(r) {
+function _u(r) {
   var t = r;
-  return t.length && t.charAt(t.length - 1) === "%" ? ze(parseFloat(t) / 100 * 255) : ze(parseInt(t, 10));
+  return t.length && t.charAt(t.length - 1) === "%" ? Fe(parseFloat(t) / 100 * 255) : Fe(parseInt(t, 10));
 }
-function Ai(r) {
+function Di(r) {
   var t = r;
-  return t.length && t.charAt(t.length - 1) === "%" ? qa(parseFloat(t) / 100) : qa(parseFloat(t));
+  return t.length && t.charAt(t.length - 1) === "%" ? Ka(parseFloat(t) / 100) : Ka(parseFloat(t));
 }
-function gu(r, t, e) {
+function bu(r, t, e) {
   return e < 0 ? e += 1 : e > 1 && (e -= 1), e * 6 < 1 ? r + (t - r) * e * 6 : e * 2 < 1 ? t : e * 3 < 2 ? r + (t - r) * (2 / 3 - e) * 6 : r;
 }
-function Nr(r, t, e) {
+function Br(r, t, e) {
   return r + (t - r) * e;
 }
-function me(r, t, e, i, n) {
+function _e(r, t, e, i, n) {
   return r[0] = t, r[1] = e, r[2] = i, r[3] = n, r;
 }
-function uf(r, t) {
+function cf(r, t) {
   return r[0] = t[0], r[1] = t[1], r[2] = t[2], r[3] = t[3], r;
 }
-var p0 = new co(20), Ro = null;
-function Ui(r, t) {
-  Ro && uf(Ro, t), Ro = p0.put(r, Ro || t.slice());
+var M0 = new vo(20), Eo = null;
+function Yi(r, t) {
+  Eo && cf(Eo, t), Eo = M0.put(r, Eo || t.slice());
 }
-function Ae(r, t) {
+function Le(r, t) {
   if (r) {
     t = t || [];
-    var e = p0.get(r);
+    var e = M0.get(r);
     if (e)
-      return uf(t, e);
+      return cf(t, e);
     r = r + "";
     var i = r.replace(/ /g, "").toLowerCase();
-    if (i in wd)
-      return uf(t, wd[i]), Ui(r, t), t;
+    if (i in Id)
+      return cf(t, Id[i]), Yi(r, t), t;
     var n = i.length;
     if (i.charAt(0) === "#") {
       if (n === 4 || n === 5) {
         var a = parseInt(i.slice(1, 4), 16);
         if (!(a >= 0 && a <= 4095)) {
-          me(t, 0, 0, 0, 1);
+          _e(t, 0, 0, 0, 1);
           return;
         }
-        return me(t, (a & 3840) >> 4 | (a & 3840) >> 8, a & 240 | (a & 240) >> 4, a & 15 | (a & 15) << 4, n === 5 ? parseInt(i.slice(4), 16) / 15 : 1), Ui(r, t), t;
+        return _e(t, (a & 3840) >> 4 | (a & 3840) >> 8, a & 240 | (a & 240) >> 4, a & 15 | (a & 15) << 4, n === 5 ? parseInt(i.slice(4), 16) / 15 : 1), Yi(r, t), t;
       } else if (n === 7 || n === 9) {
         var a = parseInt(i.slice(1, 7), 16);
         if (!(a >= 0 && a <= 16777215)) {
-          me(t, 0, 0, 0, 1);
+          _e(t, 0, 0, 0, 1);
           return;
         }
-        return me(t, (a & 16711680) >> 16, (a & 65280) >> 8, a & 255, n === 9 ? parseInt(i.slice(7), 16) / 255 : 1), Ui(r, t), t;
+        return _e(t, (a & 16711680) >> 16, (a & 65280) >> 8, a & 255, n === 9 ? parseInt(i.slice(7), 16) / 255 : 1), Yi(r, t), t;
       }
       return;
     }
@@ -3504,37 +3519,37 @@ function Ae(r, t) {
       switch (l) {
         case "rgba":
           if (u.length !== 4)
-            return u.length === 3 ? me(t, +u[0], +u[1], +u[2], 1) : me(t, 0, 0, 0, 1);
-          h = Ai(u.pop());
+            return u.length === 3 ? _e(t, +u[0], +u[1], +u[2], 1) : _e(t, 0, 0, 0, 1);
+          h = Di(u.pop());
         case "rgb":
           if (u.length >= 3)
-            return me(t, pu(u[0]), pu(u[1]), pu(u[2]), u.length === 3 ? h : Ai(u[3])), Ui(r, t), t;
-          me(t, 0, 0, 0, 1);
+            return _e(t, _u(u[0]), _u(u[1]), _u(u[2]), u.length === 3 ? h : Di(u[3])), Yi(r, t), t;
+          _e(t, 0, 0, 0, 1);
           return;
         case "hsla":
           if (u.length !== 4) {
-            me(t, 0, 0, 0, 1);
+            _e(t, 0, 0, 0, 1);
             return;
           }
-          return u[3] = Ai(u[3]), hf(u, t), Ui(r, t), t;
+          return u[3] = Di(u[3]), vf(u, t), Yi(r, t), t;
         case "hsl":
           if (u.length !== 3) {
-            me(t, 0, 0, 0, 1);
+            _e(t, 0, 0, 0, 1);
             return;
           }
-          return hf(u, t), Ui(r, t), t;
+          return vf(u, t), Yi(r, t), t;
         default:
           return;
       }
     }
-    me(t, 0, 0, 0, 1);
+    _e(t, 0, 0, 0, 1);
   }
 }
-function hf(r, t) {
-  var e = (parseFloat(r[0]) % 360 + 360) % 360 / 360, i = Ai(r[1]), n = Ai(r[2]), a = n <= 0.5 ? n * (i + 1) : n + i - n * i, o = n * 2 - a;
-  return t = t || [], me(t, ze(gu(o, a, e + 1 / 3) * 255), ze(gu(o, a, e) * 255), ze(gu(o, a, e - 1 / 3) * 255), 1), r.length === 4 && (t[3] = r[3]), t;
+function vf(r, t) {
+  var e = (parseFloat(r[0]) % 360 + 360) % 360 / 360, i = Di(r[1]), n = Di(r[2]), a = n <= 0.5 ? n * (i + 1) : n + i - n * i, o = n * 2 - a;
+  return t = t || [], _e(t, Fe(bu(o, a, e + 1 / 3) * 255), Fe(bu(o, a, e) * 255), Fe(bu(o, a, e - 1 / 3) * 255), 1), r.length === 4 && (t[3] = r[3]), t;
 }
-function gw(r) {
+function Aw(r) {
   if (r) {
     var t = r[0] / 255, e = r[1] / 255, i = r[2] / 255, n = Math.min(t, e, i), a = Math.max(t, e, i), o = a - n, s = (a + n) / 2, l, u;
     if (o === 0)
@@ -3548,28 +3563,28 @@ function gw(r) {
     return r[3] != null && c.push(r[3]), c;
   }
 }
-function Md(r, t) {
-  var e = Ae(r);
+function Pd(r, t) {
+  var e = Le(r);
   if (e) {
     for (var i = 0; i < 3; i++)
       e[i] = e[i] * (1 - t) | 0, e[i] > 255 ? e[i] = 255 : e[i] < 0 && (e[i] = 0);
     return vr(e, e.length === 4 ? "rgba" : "rgb");
   }
 }
-function mu(r, t, e) {
+function Su(r, t, e) {
   if (!(!(t && t.length) || !(r >= 0 && r <= 1))) {
     e = e || [];
     var i = r * (t.length - 1), n = Math.floor(i), a = Math.ceil(i), o = t[n], s = t[a], l = i - n;
-    return e[0] = ze(Nr(o[0], s[0], l)), e[1] = ze(Nr(o[1], s[1], l)), e[2] = ze(Nr(o[2], s[2], l)), e[3] = qa(Nr(o[3], s[3], l)), e;
+    return e[0] = Fe(Br(o[0], s[0], l)), e[1] = Fe(Br(o[1], s[1], l)), e[2] = Fe(Br(o[2], s[2], l)), e[3] = Ka(Br(o[3], s[3], l)), e;
   }
 }
-function mw(r, t, e) {
+function Dw(r, t, e) {
   if (!(!(t && t.length) || !(r >= 0 && r <= 1))) {
-    var i = r * (t.length - 1), n = Math.floor(i), a = Math.ceil(i), o = Ae(t[n]), s = Ae(t[a]), l = i - n, u = vr([
-      ze(Nr(o[0], s[0], l)),
-      ze(Nr(o[1], s[1], l)),
-      ze(Nr(o[2], s[2], l)),
-      qa(Nr(o[3], s[3], l))
+    var i = r * (t.length - 1), n = Math.floor(i), a = Math.ceil(i), o = Le(t[n]), s = Le(t[a]), l = i - n, u = vr([
+      Fe(Br(o[0], s[0], l)),
+      Fe(Br(o[1], s[1], l)),
+      Fe(Br(o[2], s[2], l)),
+      Ka(Br(o[3], s[3], l))
     ], "rgba");
     return e ? {
       color: u,
@@ -3579,15 +3594,15 @@ function mw(r, t, e) {
     } : u;
   }
 }
-function yu(r, t, e, i) {
-  var n = Ae(r);
+function xu(r, t, e, i) {
+  var n = Le(r);
   if (r)
-    return n = gw(n), t != null && (n[0] = pw(t)), e != null && (n[1] = Ai(e)), i != null && (n[2] = Ai(i)), vr(hf(n), "rgba");
+    return n = Aw(n), t != null && (n[0] = Cw(t)), e != null && (n[1] = Di(e)), i != null && (n[2] = Di(i)), vr(vf(n), "rgba");
 }
-function yw(r, t) {
-  var e = Ae(r);
+function Lw(r, t) {
+  var e = Le(r);
   if (e && t != null)
-    return e[3] = qa(t), vr(e, "rgba");
+    return e[3] = Ka(t), vr(e, "rgba");
 }
 function vr(r, t) {
   if (!(!r || !r.length)) {
@@ -3595,30 +3610,30 @@ function vr(r, t) {
     return (t === "rgba" || t === "hsva" || t === "hsla") && (e += "," + r[3]), t + "(" + e + ")";
   }
 }
-function Gs(r, t) {
-  var e = Ae(r);
+function Ys(r, t) {
+  var e = Le(r);
   return e ? (0.299 * e[0] + 0.587 * e[1] + 0.114 * e[2]) * e[3] / 255 + (1 - e[3]) * t : 0;
 }
-var Td = new co(100);
-function Cd(r) {
+var Rd = new vo(100);
+function kd(r) {
   if (G(r)) {
-    var t = Td.get(r);
-    return t || (t = Md(r, -0.1), Td.put(r, t)), t;
-  } else if (_l(r)) {
+    var t = Rd.get(r);
+    return t || (t = Pd(r, -0.1), Rd.put(r, t)), t;
+  } else if (xl(r)) {
     var e = N({}, r);
     return e.colorStops = W(r.colorStops, function(i) {
       return {
         offset: i.offset,
-        color: Md(i.color, -0.1)
+        color: Pd(i.color, -0.1)
       };
     }), e;
   }
   return r;
 }
-function _w(r) {
+function Iw(r) {
   return r.type === "linear";
 }
-function bw(r) {
+function Pw(r) {
   return r.type === "radial";
 }
 (function() {
@@ -3630,16 +3645,16 @@ function bw(r) {
     return null;
   };
 })();
-var ff = Array.prototype.slice;
+var df = Array.prototype.slice;
 function ur(r, t, e) {
   return (t - r) * e + r;
 }
-function _u(r, t, e, i) {
+function wu(r, t, e, i) {
   for (var n = t.length, a = 0; a < n; a++)
     r[a] = ur(t[a], e[a], i);
   return r;
 }
-function Sw(r, t, e, i) {
+function Rw(r, t, e, i) {
   for (var n = t.length, a = n && t[0].length, o = 0; o < n; o++) {
     r[o] || (r[o] = []);
     for (var s = 0; s < a; s++)
@@ -3647,12 +3662,12 @@ function Sw(r, t, e, i) {
   }
   return r;
 }
-function ko(r, t, e, i) {
+function Oo(r, t, e, i) {
   for (var n = t.length, a = 0; a < n; a++)
     r[a] = t[a] + e[a] * i;
   return r;
 }
-function Ad(r, t, e, i) {
+function Ed(r, t, e, i) {
   for (var n = t.length, a = n && t[0].length, o = 0; o < n; o++) {
     r[o] || (r[o] = []);
     for (var s = 0; s < a; s++)
@@ -3660,14 +3675,14 @@ function Ad(r, t, e, i) {
   }
   return r;
 }
-function xw(r, t) {
+function kw(r, t) {
   for (var e = r.length, i = t.length, n = e > i ? t : r, a = Math.min(e, i), o = n[a - 1] || { color: [0, 0, 0, 0], offset: 0 }, s = a; s < Math.max(e, i); s++)
     n.push({
       offset: o.offset,
       color: o.color.slice()
     });
 }
-function ww(r, t, e) {
+function Ew(r, t, e) {
   var i = r, n = t;
   if (!(!i.push || !n.push)) {
     var a = i.length, o = n.length;
@@ -3677,7 +3692,7 @@ function ww(r, t, e) {
         i.length = o;
       else
         for (var l = a; l < o; l++)
-          i.push(e === 1 ? n[l] : ff.call(n[l]));
+          i.push(e === 1 ? n[l] : df.call(n[l]));
     }
     for (var u = i[0] && i[0].length, l = 0; l < i.length; l++)
       if (e === 1)
@@ -3687,32 +3702,32 @@ function ww(r, t, e) {
           isNaN(i[l][h]) && (i[l][h] = n[l][h]);
   }
 }
-function xs(r) {
-  if (ie(r)) {
+function Ts(r) {
+  if (ae(r)) {
     var t = r.length;
-    if (ie(r[0])) {
+    if (ae(r[0])) {
       for (var e = [], i = 0; i < t; i++)
-        e.push(ff.call(r[i]));
+        e.push(df.call(r[i]));
       return e;
     }
-    return ff.call(r);
+    return df.call(r);
   }
   return r;
 }
-function ws(r) {
+function Cs(r) {
   return r[0] = Math.floor(r[0]) || 0, r[1] = Math.floor(r[1]) || 0, r[2] = Math.floor(r[2]) || 0, r[3] = r[3] == null ? 1 : r[3], "rgba(" + r.join(",") + ")";
 }
-function Mw(r) {
-  return ie(r && r[0]) ? 2 : 1;
+function Ow(r) {
+  return ae(r && r[0]) ? 2 : 1;
 }
-var Eo = 0, Ms = 1, g0 = 2, Ma = 3, cf = 4, vf = 5, Dd = 6;
-function Ld(r) {
-  return r === cf || r === vf;
+var No = 0, As = 1, T0 = 2, Ta = 3, pf = 4, gf = 5, Od = 6;
+function Nd(r) {
+  return r === pf || r === gf;
 }
-function Oo(r) {
-  return r === Ms || r === g0;
+function Bo(r) {
+  return r === As || r === T0;
 }
-var Jn = [0, 0, 0, 0], Tw = function() {
+var ta = [0, 0, 0, 0], Nw = function() {
   function r(t) {
     this.keyframes = [], this.discrete = !1, this._invalid = !1, this._needsSort = !1, this._lastFr = 0, this._lastFrP = 0, this.propName = t;
   }
@@ -3726,54 +3741,54 @@ var Jn = [0, 0, 0, 0], Tw = function() {
     return this._additiveTrack;
   }, r.prototype.addKeyframe = function(t, e, i) {
     this._needsSort = !0;
-    var n = this.keyframes, a = n.length, o = !1, s = Dd, l = e;
-    if (ie(e)) {
-      var u = Mw(e);
+    var n = this.keyframes, a = n.length, o = !1, s = Od, l = e;
+    if (ae(e)) {
+      var u = Ow(e);
       s = u, (u === 1 && !yt(e[0]) || u === 2 && !yt(e[0][0])) && (o = !0);
-    } else if (yt(e) && !Bs(e))
-      s = Eo;
+    } else if (yt(e) && !Vs(e))
+      s = No;
     else if (G(e))
       if (!isNaN(+e))
-        s = Eo;
+        s = No;
       else {
-        var h = Ae(e);
-        h && (l = h, s = Ma);
+        var h = Le(e);
+        h && (l = h, s = Ta);
       }
-    else if (_l(e)) {
+    else if (xl(e)) {
       var f = N({}, l);
       f.colorStops = W(e.colorStops, function(c) {
         return {
           offset: c.offset,
-          color: Ae(c.color)
+          color: Le(c.color)
         };
-      }), _w(e) ? s = cf : bw(e) && (s = vf), l = f;
+      }), Iw(e) ? s = pf : Pw(e) && (s = gf), l = f;
     }
-    a === 0 ? this.valType = s : (s !== this.valType || s === Dd) && (o = !0), this.discrete = this.discrete || o;
+    a === 0 ? this.valType = s : (s !== this.valType || s === Od) && (o = !0), this.discrete = this.discrete || o;
     var v = {
       time: t,
       value: l,
       rawValue: e,
       percent: 0
     };
-    return i && (v.easing = i, v.easingFunc = X(i) ? i : ka[i] || v0(i)), n.push(v), v;
+    return i && (v.easing = i, v.easingFunc = X(i) ? i : Ea[i] || x0(i)), n.push(v), v;
   }, r.prototype.prepare = function(t, e) {
     var i = this.keyframes;
     this._needsSort && i.sort(function(p, g) {
       return p.time - g.time;
     });
-    for (var n = this.valType, a = i.length, o = i[a - 1], s = this.discrete, l = Oo(n), u = Ld(n), h = 0; h < a; h++) {
+    for (var n = this.valType, a = i.length, o = i[a - 1], s = this.discrete, l = Bo(n), u = Nd(n), h = 0; h < a; h++) {
       var f = i[h], v = f.value, c = o.value;
-      f.percent = f.time / t, s || (l && h !== a - 1 ? ww(v, c, n) : u && xw(v.colorStops, c.colorStops));
+      f.percent = f.time / t, s || (l && h !== a - 1 ? Ew(v, c, n) : u && kw(v.colorStops, c.colorStops));
     }
-    if (!s && n !== vf && e && this.needsAnimate() && e.needsAnimate() && n === e.valType && !e._finished) {
+    if (!s && n !== gf && e && this.needsAnimate() && e.needsAnimate() && n === e.valType && !e._finished) {
       this._additiveTrack = e;
       for (var d = i[0].value, h = 0; h < a; h++)
-        n === Eo ? i[h].additiveValue = i[h].value - d : n === Ma ? i[h].additiveValue = ko([], i[h].value, d, -1) : Oo(n) && (i[h].additiveValue = n === Ms ? ko([], i[h].value, d, -1) : Ad([], i[h].value, d, -1));
+        n === No ? i[h].additiveValue = i[h].value - d : n === Ta ? i[h].additiveValue = Oo([], i[h].value, d, -1) : Bo(n) && (i[h].additiveValue = n === As ? Oo([], i[h].value, d, -1) : Ed([], i[h].value, d, -1));
     }
   }, r.prototype.step = function(t, e) {
     if (!this._finished) {
       this._additiveTrack && this._additiveTrack._finished && (this._additiveTrack = null);
-      var i = this._additiveTrack != null, n = i ? "additiveValue" : "value", a = this.valType, o = this.keyframes, s = o.length, l = this.propName, u = a === Ma, h, f = this._lastFr, v = Math.min, c, d;
+      var i = this._additiveTrack != null, n = i ? "additiveValue" : "value", a = this.valType, o = this.keyframes, s = o.length, l = this.propName, u = a === Ta, h, f = this._lastFr, v = Math.min, c, d;
       if (s === 1)
         c = d = o[0];
       else {
@@ -3795,13 +3810,13 @@ var Jn = [0, 0, 0, 0], Tw = function() {
         this._lastFr = h, this._lastFrP = e;
         var g = d.percent - c.percent, m = g === 0 ? 1 : v((e - c.percent) / g, 1);
         d.easingFunc && (m = d.easingFunc(m));
-        var y = i ? this._additiveValue : u ? Jn : t[l];
-        if ((Oo(a) || u) && !y && (y = this._additiveValue = []), this.discrete)
+        var y = i ? this._additiveValue : u ? ta : t[l];
+        if ((Bo(a) || u) && !y && (y = this._additiveValue = []), this.discrete)
           t[l] = m < 1 ? c.rawValue : d.rawValue;
-        else if (Oo(a))
-          a === Ms ? _u(y, c[n], d[n], m) : Sw(y, c[n], d[n], m);
-        else if (Ld(a)) {
-          var _ = c[n], b = d[n], x = a === cf;
+        else if (Bo(a))
+          a === As ? wu(y, c[n], d[n], m) : Rw(y, c[n], d[n], m);
+        else if (Nd(a)) {
+          var _ = c[n], b = d[n], x = a === pf;
           t[l] = {
             type: x ? "linear" : "radial",
             x: ur(_.x, b.x, m),
@@ -3810,13 +3825,13 @@ var Jn = [0, 0, 0, 0], Tw = function() {
               var C = b.colorStops[T];
               return {
                 offset: ur(w.offset, C.offset, m),
-                color: ws(_u([], w.color, C.color, m))
+                color: Cs(wu([], w.color, C.color, m))
               };
             }),
             global: b.global
           }, x ? (t[l].x2 = ur(_.x2, b.x2, m), t[l].y2 = ur(_.y2, b.y2, m)) : t[l].r = ur(_.r, b.r, m);
         } else if (u)
-          _u(y, c[n], d[n], m), i || (t[l] = ws(y));
+          wu(y, c[n], d[n], m), i || (t[l] = Cs(y));
         else {
           var S = ur(c[n], d[n], m);
           i ? this._additiveValue = S : t[l] = S;
@@ -3826,12 +3841,12 @@ var Jn = [0, 0, 0, 0], Tw = function() {
     }
   }, r.prototype._addToTarget = function(t) {
     var e = this.valType, i = this.propName, n = this._additiveValue;
-    e === Eo ? t[i] = t[i] + n : e === Ma ? (Ae(t[i], Jn), ko(Jn, Jn, n, 1), t[i] = ws(Jn)) : e === Ms ? ko(t[i], t[i], n, 1) : e === g0 && Ad(t[i], t[i], n, 1);
+    e === No ? t[i] = t[i] + n : e === Ta ? (Le(t[i], ta), Oo(ta, ta, n, 1), t[i] = Cs(ta)) : e === As ? Oo(t[i], t[i], n, 1) : e === T0 && Ed(t[i], t[i], n, 1);
   }, r;
-}(), Rc = function() {
+}(), Oc = function() {
   function r(t, e, i, n) {
     if (this._tracks = {}, this._trackKeys = [], this._maxTime = 0, this._started = 0, this._clip = null, this._target = t, this._loop = e, e && n) {
-      Cc("Can' use additive animation on looped animation.");
+      Lc("Can' use additive animation on looped animation.");
       return;
     }
     this._additiveAnimators = n, this._allowDiscrete = i;
@@ -3852,18 +3867,18 @@ var Jn = [0, 0, 0, 0], Tw = function() {
     for (var a = this._tracks, o = 0; o < i.length; o++) {
       var s = i[o], l = a[s];
       if (!l) {
-        l = a[s] = new Tw(s);
+        l = a[s] = new Nw(s);
         var u = void 0, h = this._getAdditiveTrack(s);
         if (h) {
           var f = h.keyframes, v = f[f.length - 1];
-          u = v && v.value, h.valType === Ma && u && (u = ws(u));
+          u = v && v.value, h.valType === Ta && u && (u = Cs(u));
         } else
           u = this._target[s];
         if (u == null)
           continue;
-        t > 0 && l.addKeyframe(0, xs(u), n), this._trackKeys.push(s);
+        t > 0 && l.addKeyframe(0, Ts(u), n), this._trackKeys.push(s);
       }
-      l.addKeyframe(t, xs(e[s]), n);
+      l.addKeyframe(t, Ts(e[s]), n);
     }
     return this._maxTime = Math.max(this._maxTime, t), this;
   }, r.prototype.pause = function() {
@@ -3910,7 +3925,7 @@ var Jn = [0, 0, 0, 0], Tw = function() {
             i.push(s);
       }
       if (i.length || this._force) {
-        var v = new vw({
+        var v = new Mw({
           life: n,
           loop: this._loop,
           delay: this._delay || 0,
@@ -3983,7 +3998,7 @@ var Jn = [0, 0, 0, 0], Tw = function() {
         var a = e[n], o = this._tracks[a];
         if (!(!o || o.isFinished())) {
           var s = o.keyframes, l = s[i ? 0 : s.length - 1];
-          l && (t[a] = xs(l.rawValue));
+          l && (t[a] = Ts(l.rawValue));
         }
       }
     }
@@ -4001,10 +4016,10 @@ var Jn = [0, 0, 0, 0], Tw = function() {
     }
   }, r;
 }();
-function dn() {
+function pn() {
   return (/* @__PURE__ */ new Date()).getTime();
 }
-var Cw = function(r) {
+var Bw = function(r) {
   O(t, r);
   function t(e) {
     var i = r.call(this) || this;
@@ -4025,7 +4040,7 @@ var Cw = function(r) {
     var i = e.getClip();
     i && this.removeClip(i), e.animation = null;
   }, t.prototype.update = function(e) {
-    for (var i = dn() - this._pausedTime, n = i - this._time, a = this._head; a; ) {
+    for (var i = pn() - this._pausedTime, n = i - this._time, a = this._head; a; ) {
       var o = a.next, s = a.step(i, n);
       s && (a.ondestroy(), this.removeClip(a)), a = o;
     }
@@ -4034,17 +4049,17 @@ var Cw = function(r) {
     var e = this;
     this._running = !0;
     function i() {
-      e._running && (zs(i), !e._paused && e.update());
+      e._running && ($s(i), !e._paused && e.update());
     }
-    zs(i);
+    $s(i);
   }, t.prototype.start = function() {
-    this._running || (this._time = dn(), this._pausedTime = 0, this._startLoop());
+    this._running || (this._time = pn(), this._pausedTime = 0, this._startLoop());
   }, t.prototype.stop = function() {
     this._running = !1;
   }, t.prototype.pause = function() {
-    this._paused || (this._pauseStart = dn(), this._paused = !0);
+    this._paused || (this._pauseStart = pn(), this._paused = !0);
   }, t.prototype.resume = function() {
-    this._paused && (this._pausedTime += dn() - this._pauseStart, this._paused = !1);
+    this._paused && (this._pausedTime += pn() - this._pauseStart, this._paused = !1);
   }, t.prototype.clear = function() {
     for (var e = this._head; e; ) {
       var i = e.next;
@@ -4055,10 +4070,10 @@ var Cw = function(r) {
     return this._head == null;
   }, t.prototype.animate = function(e, i) {
     i = i || {}, this.start();
-    var n = new Rc(e, i.loop);
+    var n = new Oc(e, i.loop);
     return this.addAnimator(n), n;
   }, t;
-}(Ge), Aw = 300, bu = K.domSupported, Su = function() {
+}(We), zw = 300, Mu = K.domSupported, Tu = function() {
   var r = [
     "click",
     "dblclick",
@@ -4087,91 +4102,91 @@ var Cw = function(r) {
     touch: t,
     pointer: i
   };
-}(), Id = {
+}(), Bd = {
   mouse: ["mousemove", "mouseup"],
   pointer: ["pointermove", "pointerup"]
-}, Pd = !1;
-function df(r) {
+}, zd = !1;
+function mf(r) {
   var t = r.pointerType;
   return t === "pen" || t === "touch";
 }
-function Dw(r) {
+function Fw(r) {
   r.touching = !0, r.touchTimer != null && (clearTimeout(r.touchTimer), r.touchTimer = null), r.touchTimer = setTimeout(function() {
     r.touching = !1, r.touchTimer = null;
   }, 700);
 }
-function xu(r) {
+function Cu(r) {
   r && (r.zrByTouch = !0);
 }
-function Lw(r, t) {
-  return _e(r.dom, new Iw(r, t), !0);
+function Vw(r, t) {
+  return Se(r.dom, new $w(r, t), !0);
 }
-function m0(r, t) {
+function C0(r, t) {
   for (var e = t, i = !1; e && e.nodeType !== 9 && !(i = e.domBelongToZr || e !== t && e === r.painterRoot); )
     e = e.parentNode;
   return i;
 }
-var Iw = /* @__PURE__ */ function() {
+var $w = /* @__PURE__ */ function() {
   function r(t, e) {
-    this.stopPropagation = Ut, this.stopImmediatePropagation = Ut, this.preventDefault = Ut, this.type = e.type, this.target = this.currentTarget = t.dom, this.pointerType = e.pointerType, this.clientX = e.clientX, this.clientY = e.clientY;
+    this.stopPropagation = Yt, this.stopImmediatePropagation = Yt, this.preventDefault = Yt, this.type = e.type, this.target = this.currentTarget = t.dom, this.pointerType = e.pointerType, this.clientX = e.clientX, this.clientY = e.clientY;
   }
   return r;
-}(), Oe = {
+}(), Ne = {
   mousedown: function(r) {
-    r = _e(this.dom, r), this.__mayPointerCapture = [r.zrX, r.zrY], this.trigger("mousedown", r);
+    r = Se(this.dom, r), this.__mayPointerCapture = [r.zrX, r.zrY], this.trigger("mousedown", r);
   },
   mousemove: function(r) {
-    r = _e(this.dom, r);
+    r = Se(this.dom, r);
     var t = this.__mayPointerCapture;
     t && (r.zrX !== t[0] || r.zrY !== t[1]) && this.__togglePointerCapture(!0), this.trigger("mousemove", r);
   },
   mouseup: function(r) {
-    r = _e(this.dom, r), this.__togglePointerCapture(!1), this.trigger("mouseup", r);
+    r = Se(this.dom, r), this.__togglePointerCapture(!1), this.trigger("mouseup", r);
   },
   mouseout: function(r) {
-    r = _e(this.dom, r);
+    r = Se(this.dom, r);
     var t = r.toElement || r.relatedTarget;
-    m0(this, t) || (this.__pointerCapturing && (r.zrEventControl = "no_globalout"), this.trigger("mouseout", r));
+    C0(this, t) || (this.__pointerCapturing && (r.zrEventControl = "no_globalout"), this.trigger("mouseout", r));
   },
   wheel: function(r) {
-    Pd = !0, r = _e(this.dom, r), this.trigger("mousewheel", r);
+    zd = !0, r = Se(this.dom, r), this.trigger("mousewheel", r);
   },
   mousewheel: function(r) {
-    Pd || (r = _e(this.dom, r), this.trigger("mousewheel", r));
+    zd || (r = Se(this.dom, r), this.trigger("mousewheel", r));
   },
   touchstart: function(r) {
-    r = _e(this.dom, r), xu(r), this.__lastTouchMoment = /* @__PURE__ */ new Date(), this.handler.processGesture(r, "start"), Oe.mousemove.call(this, r), Oe.mousedown.call(this, r);
+    r = Se(this.dom, r), Cu(r), this.__lastTouchMoment = /* @__PURE__ */ new Date(), this.handler.processGesture(r, "start"), Ne.mousemove.call(this, r), Ne.mousedown.call(this, r);
   },
   touchmove: function(r) {
-    r = _e(this.dom, r), xu(r), this.handler.processGesture(r, "change"), Oe.mousemove.call(this, r);
+    r = Se(this.dom, r), Cu(r), this.handler.processGesture(r, "change"), Ne.mousemove.call(this, r);
   },
   touchend: function(r) {
-    r = _e(this.dom, r), xu(r), this.handler.processGesture(r, "end"), Oe.mouseup.call(this, r), +/* @__PURE__ */ new Date() - +this.__lastTouchMoment < Aw && Oe.click.call(this, r);
+    r = Se(this.dom, r), Cu(r), this.handler.processGesture(r, "end"), Ne.mouseup.call(this, r), +/* @__PURE__ */ new Date() - +this.__lastTouchMoment < zw && Ne.click.call(this, r);
   },
   pointerdown: function(r) {
-    Oe.mousedown.call(this, r);
+    Ne.mousedown.call(this, r);
   },
   pointermove: function(r) {
-    df(r) || Oe.mousemove.call(this, r);
+    mf(r) || Ne.mousemove.call(this, r);
   },
   pointerup: function(r) {
-    Oe.mouseup.call(this, r);
+    Ne.mouseup.call(this, r);
   },
   pointerout: function(r) {
-    df(r) || Oe.mouseout.call(this, r);
+    mf(r) || Ne.mouseout.call(this, r);
   }
 };
 A(["click", "dblclick", "contextmenu"], function(r) {
-  Oe[r] = function(t) {
-    t = _e(this.dom, t), this.trigger(r, t);
+  Ne[r] = function(t) {
+    t = Se(this.dom, t), this.trigger(r, t);
   };
 });
-var pf = {
+var yf = {
   pointermove: function(r) {
-    df(r) || pf.mousemove.call(this, r);
+    mf(r) || yf.mousemove.call(this, r);
   },
   pointerup: function(r) {
-    pf.mouseup.call(this, r);
+    yf.mouseup.call(this, r);
   },
   mousemove: function(r) {
     this.trigger("mousemove", r);
@@ -4181,69 +4196,69 @@ var pf = {
     this.__togglePointerCapture(!1), this.trigger("mouseup", r), t && (r.zrEventControl = "only_globalout", this.trigger("mouseout", r));
   }
 };
-function Pw(r, t) {
+function Hw(r, t) {
   var e = t.domHandlers;
-  K.pointerEventsSupported ? A(Su.pointer, function(i) {
-    Ts(t, i, function(n) {
+  K.pointerEventsSupported ? A(Tu.pointer, function(i) {
+    Ds(t, i, function(n) {
       e[i].call(r, n);
     });
-  }) : (K.touchEventsSupported && A(Su.touch, function(i) {
-    Ts(t, i, function(n) {
-      e[i].call(r, n), Dw(t);
+  }) : (K.touchEventsSupported && A(Tu.touch, function(i) {
+    Ds(t, i, function(n) {
+      e[i].call(r, n), Fw(t);
     });
-  }), A(Su.mouse, function(i) {
-    Ts(t, i, function(n) {
-      n = Lc(n), t.touching || e[i].call(r, n);
+  }), A(Tu.mouse, function(i) {
+    Ds(t, i, function(n) {
+      n = Rc(n), t.touching || e[i].call(r, n);
     });
   }));
 }
-function Rw(r, t) {
-  K.pointerEventsSupported ? A(Id.pointer, e) : K.touchEventsSupported || A(Id.mouse, e);
+function Gw(r, t) {
+  K.pointerEventsSupported ? A(Bd.pointer, e) : K.touchEventsSupported || A(Bd.mouse, e);
   function e(i) {
     function n(a) {
-      a = Lc(a), m0(r, a.target) || (a = Lw(r, a), t.domHandlers[i].call(r, a));
+      a = Rc(a), C0(r, a.target) || (a = Vw(r, a), t.domHandlers[i].call(r, a));
     }
-    Ts(t, i, n, { capture: !0 });
+    Ds(t, i, n, { capture: !0 });
   }
 }
-function Ts(r, t, e, i) {
-  r.mounted[t] = e, r.listenerOpts[t] = i, Zx(r.domTarget, t, e, i);
+function Ds(r, t, e, i) {
+  r.mounted[t] = e, r.listenerOpts[t] = i, aw(r.domTarget, t, e, i);
 }
-function wu(r) {
+function Au(r) {
   var t = r.mounted;
   for (var e in t)
-    t.hasOwnProperty(e) && qx(r.domTarget, e, t[e], r.listenerOpts[e]);
+    t.hasOwnProperty(e) && ow(r.domTarget, e, t[e], r.listenerOpts[e]);
   r.mounted = {};
 }
-var Rd = /* @__PURE__ */ function() {
+var Fd = /* @__PURE__ */ function() {
   function r(t, e) {
     this.mounted = {}, this.listenerOpts = {}, this.touching = !1, this.domTarget = t, this.domHandlers = e;
   }
   return r;
-}(), kw = function(r) {
+}(), Ww = function(r) {
   O(t, r);
   function t(e, i) {
     var n = r.call(this) || this;
-    return n.__pointerCapturing = !1, n.dom = e, n.painterRoot = i, n._localHandlerScope = new Rd(e, Oe), bu && (n._globalHandlerScope = new Rd(document, pf)), Pw(n, n._localHandlerScope), n;
+    return n.__pointerCapturing = !1, n.dom = e, n.painterRoot = i, n._localHandlerScope = new Fd(e, Ne), Mu && (n._globalHandlerScope = new Fd(document, yf)), Hw(n, n._localHandlerScope), n;
   }
   return t.prototype.dispose = function() {
-    wu(this._localHandlerScope), bu && wu(this._globalHandlerScope);
+    Au(this._localHandlerScope), Mu && Au(this._globalHandlerScope);
   }, t.prototype.setCursor = function(e) {
     this.dom.style && (this.dom.style.cursor = e || "default");
   }, t.prototype.__togglePointerCapture = function(e) {
-    if (this.__mayPointerCapture = null, bu && +this.__pointerCapturing ^ +e) {
+    if (this.__mayPointerCapture = null, Mu && +this.__pointerCapturing ^ +e) {
       this.__pointerCapturing = e;
       var i = this._globalHandlerScope;
-      e ? Rw(this, i) : wu(i);
+      e ? Gw(this, i) : Au(i);
     }
   }, t;
-}(Ge), y0 = 1;
-K.hasGlobalWindow && (y0 = Math.max(window.devicePixelRatio || window.screen && window.screen.deviceXDPI / window.screen.logicalXDPI || 1, 1));
-var Ws = y0, gf = 0.4, mf = "#333", yf = "#ccc", Ew = "#eee", kd = Ic, Ed = 5e-5;
-function Kr(r) {
-  return r > Ed || r < -Ed;
+}(We), A0 = 1;
+K.hasGlobalWindow && (A0 = Math.max(window.devicePixelRatio || window.screen && window.screen.deviceXDPI / window.screen.logicalXDPI || 1, 1));
+var Xs = A0, _f = 0.4, bf = "#333", Sf = "#ccc", Uw = "#eee", Vd = kc, $d = 5e-5;
+function Qr(r) {
+  return r > $d || r < -$d;
 }
-var Qr = [], Yi = [], Mu = bn(), Tu = Math.abs, xl = function() {
+var jr = [], Xi = [], Du = Sn(), Lu = Math.abs, Tl = function() {
   function r() {
   }
   return r.prototype.getLocalTransform = function(t) {
@@ -4257,22 +4272,22 @@ var Qr = [], Yi = [], Mu = bn(), Tu = Math.abs, xl = function() {
   }, r.prototype.setOrigin = function(t) {
     this.originX = t[0], this.originY = t[1];
   }, r.prototype.needLocalTransform = function() {
-    return Kr(this.rotation) || Kr(this.x) || Kr(this.y) || Kr(this.scaleX - 1) || Kr(this.scaleY - 1) || Kr(this.skewX) || Kr(this.skewY);
+    return Qr(this.rotation) || Qr(this.x) || Qr(this.y) || Qr(this.scaleX - 1) || Qr(this.scaleY - 1) || Qr(this.skewX) || Qr(this.skewY);
   }, r.prototype.updateTransform = function() {
     var t = this.parent && this.parent.transform, e = this.needLocalTransform(), i = this.transform;
     if (!(e || t)) {
-      i && (kd(i), this.invTransform = null);
+      i && (Vd(i), this.invTransform = null);
       return;
     }
-    i = i || bn(), e ? this.getLocalTransform(i) : kd(i), t && (e ? Sn(i, t, i) : jx(i, t)), this.transform = i, this._resolveGlobalScaleRatio(i);
+    i = i || Sn(), e ? this.getLocalTransform(i) : Vd(i), t && (e ? xn(i, t, i) : uw(i, t)), this.transform = i, this._resolveGlobalScaleRatio(i);
   }, r.prototype._resolveGlobalScaleRatio = function(t) {
     var e = this.globalScaleRatio;
     if (e != null && e !== 1) {
-      this.getGlobalScale(Qr);
-      var i = Qr[0] < 0 ? -1 : 1, n = Qr[1] < 0 ? -1 : 1, a = ((Qr[0] - i) * e + i) / Qr[0] || 0, o = ((Qr[1] - n) * e + n) / Qr[1] || 0;
+      this.getGlobalScale(jr);
+      var i = jr[0] < 0 ? -1 : 1, n = jr[1] < 0 ? -1 : 1, a = ((jr[0] - i) * e + i) / jr[0] || 0, o = ((jr[1] - n) * e + n) / jr[1] || 0;
       t[0] *= a, t[1] *= a, t[2] *= o, t[3] *= o;
     }
-    this.invTransform = this.invTransform || bn(), Sl(this.invTransform, t);
+    this.invTransform = this.invTransform || Sn(), Ml(this.invTransform, t);
   }, r.prototype.getComputedTransform = function() {
     for (var t = this, e = []; t; )
       e.push(t), t = t.parent;
@@ -4287,24 +4302,24 @@ var Qr = [], Yi = [], Mu = bn(), Tu = Math.abs, xl = function() {
   }, r.prototype.decomposeTransform = function() {
     if (this.transform) {
       var t = this.parent, e = this.transform;
-      t && t.transform && (t.invTransform = t.invTransform || bn(), Sn(Yi, t.invTransform, e), e = Yi);
+      t && t.transform && (t.invTransform = t.invTransform || Sn(), xn(Xi, t.invTransform, e), e = Xi);
       var i = this.originX, n = this.originY;
-      (i || n) && (Mu[4] = i, Mu[5] = n, Sn(Yi, e, Mu), Yi[4] -= i, Yi[5] -= n, e = Yi), this.setLocalTransform(e);
+      (i || n) && (Du[4] = i, Du[5] = n, xn(Xi, e, Du), Xi[4] -= i, Xi[5] -= n, e = Xi), this.setLocalTransform(e);
     }
   }, r.prototype.getGlobalScale = function(t) {
     var e = this.transform;
     return t = t || [], e ? (t[0] = Math.sqrt(e[0] * e[0] + e[1] * e[1]), t[1] = Math.sqrt(e[2] * e[2] + e[3] * e[3]), e[0] < 0 && (t[0] = -t[0]), e[3] < 0 && (t[1] = -t[1]), t) : (t[0] = 1, t[1] = 1, t);
   }, r.prototype.transformCoordToLocal = function(t, e) {
     var i = [t, e], n = this.invTransform;
-    return n && Ce(i, i, n), i;
+    return n && De(i, i, n), i;
   }, r.prototype.transformCoordToGlobal = function(t, e) {
     var i = [t, e], n = this.transform;
-    return n && Ce(i, i, n), i;
+    return n && De(i, i, n), i;
   }, r.prototype.getLineScale = function() {
     var t = this.transform;
-    return t && Tu(t[0] - 1) > 1e-10 && Tu(t[3] - 1) > 1e-10 ? Math.sqrt(Tu(t[0] * t[3] - t[2] * t[1])) : 1;
+    return t && Lu(t[0] - 1) > 1e-10 && Lu(t[3] - 1) > 1e-10 ? Math.sqrt(Lu(t[0] * t[3] - t[2] * t[1])) : 1;
   }, r.prototype.copyTransform = function(t) {
-    Ow(this, t);
+    Yw(this, t);
   }, r.getLocalTransform = function(t, e) {
     e = e || [];
     var i = t.originX || 0, n = t.originY || 0, a = t.scaleX, o = t.scaleY, s = t.anchorX, l = t.anchorY, u = t.rotation || 0, h = t.x, f = t.y, v = t.skewX ? Math.tan(t.skewX) : 0, c = t.skewY ? Math.tan(-t.skewY) : 0;
@@ -4313,12 +4328,12 @@ var Qr = [], Yi = [], Mu = bn(), Tu = Math.abs, xl = function() {
       e[4] = -d * a - v * p * o, e[5] = -p * o - c * d * a;
     } else
       e[4] = e[5] = 0;
-    return e[0] = a, e[3] = o, e[1] = c * a, e[2] = v * o, u && Pc(e, e, u), e[4] += i + h, e[5] += n + f, e;
+    return e[0] = a, e[3] = o, e[1] = c * a, e[2] = v * o, u && Ec(e, e, u), e[4] += i + h, e[5] += n + f, e;
   }, r.initDefaultProps = function() {
     var t = r.prototype;
     t.scaleX = t.scaleY = t.globalScaleRatio = 1, t.x = t.y = t.originX = t.originY = t.skewX = t.skewY = t.rotation = t.anchorX = t.anchorY = 0;
   }(), r;
-}(), Ka = [
+}(), Qa = [
   "x",
   "y",
   "originX",
@@ -4331,48 +4346,48 @@ var Qr = [], Yi = [], Mu = bn(), Tu = Math.abs, xl = function() {
   "skewX",
   "skewY"
 ];
-function Ow(r, t) {
-  for (var e = 0; e < Ka.length; e++) {
-    var i = Ka[e];
+function Yw(r, t) {
+  for (var e = 0; e < Qa.length; e++) {
+    var i = Qa[e];
     r[i] = t[i];
   }
 }
-var Od = {};
-function fe(r, t) {
-  t = t || ki;
-  var e = Od[t];
-  e || (e = Od[t] = new co(500));
+var Hd = {};
+function ce(r, t) {
+  t = t || Ei;
+  var e = Hd[t];
+  e || (e = Hd[t] = new vo(500));
   var i = e.get(r);
-  return i == null && (i = En.measureText(r, t).width, e.put(r, i)), i;
+  return i == null && (i = On.measureText(r, t).width, e.put(r, i)), i;
 }
-function Nd(r, t, e, i) {
-  var n = fe(r, t), a = Ec(t), o = Ta(0, n, e), s = hn(0, a, i), l = new ut(o, s, n, a);
+function Gd(r, t, e, i) {
+  var n = ce(r, t), a = Bc(t), o = Ca(0, n, e), s = fn(0, a, i), l = new ut(o, s, n, a);
   return l;
 }
-function kc(r, t, e, i) {
+function Nc(r, t, e, i) {
   var n = ((r || "") + "").split(`
 `), a = n.length;
   if (a === 1)
-    return Nd(n[0], t, e, i);
+    return Gd(n[0], t, e, i);
   for (var o = new ut(0, 0, 0, 0), s = 0; s < n.length; s++) {
-    var l = Nd(n[s], t, e, i);
+    var l = Gd(n[s], t, e, i);
     s === 0 ? o.copy(l) : o.union(l);
   }
   return o;
 }
-function Ta(r, t, e) {
+function Ca(r, t, e) {
   return e === "right" ? r -= t : e === "center" && (r -= t / 2), r;
 }
-function hn(r, t, e) {
+function fn(r, t, e) {
   return e === "middle" ? r -= t / 2 : e === "bottom" && (r -= t), r;
 }
-function Ec(r) {
-  return fe("国", r);
+function Bc(r) {
+  return ce("国", r);
 }
 function rr(r, t) {
   return typeof r == "string" ? r.lastIndexOf("%") >= 0 ? parseFloat(r) / 100 * t : parseFloat(r) : r;
 }
-function Us(r, t, e) {
+function Zs(r, t, e) {
   var i = t.position || "inside", n = t.distance != null ? t.distance : 5, a = e.height, o = e.width, s = a / 2, l = e.x, u = e.y, h = "left", f = "top";
   if (i instanceof Array)
     l += rr(i[0], e.width), u += rr(i[1], e.height), h = null, f = null;
@@ -4420,11 +4435,11 @@ function Us(r, t, e) {
     }
   return r = r || {}, r.x = l, r.y = u, r.align = h, r.verticalAlign = f, r;
 }
-var Cu = "__zr_normal__", Au = Ka.concat(["ignore"]), Nw = On(Ka, function(r, t) {
+var Iu = "__zr_normal__", Pu = Qa.concat(["ignore"]), Xw = Nn(Qa, function(r, t) {
   return r[t] = !0, r;
-}, { ignore: !1 }), Xi = {}, Bw = new ut(0, 0, 0, 0), wl = function() {
+}, { ignore: !1 }), Zi = {}, Zw = new ut(0, 0, 0, 0), Cl = function() {
   function r(t) {
-    this.id = Ky(), this.animators = [], this.currentStates = [], this.states = {}, this._init(t);
+    this.id = a0(), this.animators = [], this.currentStates = [], this.states = {}, this._init(t);
   }
   return r.prototype._init = function(t) {
     this.attr(t);
@@ -4451,8 +4466,8 @@ var Cu = "__zr_normal__", Au = Ka.concat(["ignore"]), Nw = On(Ka, function(r, t)
       a.parent = n ? this : null;
       var u = !1;
       if (a.copyTransform(e), i.position != null) {
-        var h = Bw;
-        i.layoutRect ? h.copy(i.layoutRect) : h.copy(this.getBoundingRect()), n || h.applyTransform(this.transform), this.calculateTextPosition ? this.calculateTextPosition(Xi, i, h) : Us(Xi, i, h), a.x = Xi.x, a.y = Xi.y, o = Xi.align, s = Xi.verticalAlign;
+        var h = Zw;
+        i.layoutRect ? h.copy(i.layoutRect) : h.copy(this.getBoundingRect()), n || h.applyTransform(this.transform), this.calculateTextPosition ? this.calculateTextPosition(Zi, i, h) : Zs(Zi, i, h), a.x = Zi.x, a.y = Zi.y, o = Zi.align, s = Zi.verticalAlign;
         var f = i.origin;
         if (f && i.rotation != null) {
           var v = void 0, c = void 0;
@@ -4463,7 +4478,7 @@ var Cu = "__zr_normal__", Au = Ka.concat(["ignore"]), Nw = On(Ka, function(r, t)
       var d = i.offset;
       d && (a.x += d[0], a.y += d[1], u || (a.originX = -d[0], a.originY = -d[1]));
       var p = i.inside == null ? typeof i.position == "string" && i.position.indexOf("inside") >= 0 : i.inside, g = this._innerTextDefaultStyle || (this._innerTextDefaultStyle = {}), m = void 0, y = void 0, _ = void 0;
-      p && this.canBeInsideText() ? (m = i.insideFill, y = i.insideStroke, (m == null || m === "auto") && (m = this.getInsideTextFill()), (y == null || y === "auto") && (y = this.getInsideTextStroke(m), _ = !0)) : (m = i.outsideFill, y = i.outsideStroke, (m == null || m === "auto") && (m = this.getOutsideFill()), (y == null || y === "auto") && (y = this.getOutsideStroke(m), _ = !0)), m = m || "#000", (m !== g.fill || y !== g.stroke || _ !== g.autoStroke || o !== g.align || s !== g.verticalAlign) && (l = !0, g.fill = m, g.stroke = y, g.autoStroke = _, g.align = o, g.verticalAlign = s, e.setDefaultTextStyle(g)), e.__dirty |= he, l && e.dirtyStyle(!0);
+      p && this.canBeInsideText() ? (m = i.insideFill, y = i.insideStroke, (m == null || m === "auto") && (m = this.getInsideTextFill()), (y == null || y === "auto") && (y = this.getInsideTextStroke(m), _ = !0)) : (m = i.outsideFill, y = i.outsideStroke, (m == null || m === "auto") && (m = this.getOutsideFill()), (y == null || y === "auto") && (y = this.getOutsideStroke(m), _ = !0)), m = m || "#000", (m !== g.fill || y !== g.stroke || _ !== g.autoStroke || o !== g.align || s !== g.verticalAlign) && (l = !0, g.fill = m, g.stroke = y, g.autoStroke = _, g.align = o, g.verticalAlign = s, e.setDefaultTextStyle(g)), e.__dirty |= fe, l && e.dirtyStyle(!0);
     }
   }, r.prototype.canBeInsideText = function() {
     return !0;
@@ -4472,9 +4487,9 @@ var Cu = "__zr_normal__", Au = Ka.concat(["ignore"]), Nw = On(Ka, function(r, t)
   }, r.prototype.getInsideTextStroke = function(t) {
     return "#000";
   }, r.prototype.getOutsideFill = function() {
-    return this.__zr && this.__zr.isDarkMode() ? yf : mf;
+    return this.__zr && this.__zr.isDarkMode() ? Sf : bf;
   }, r.prototype.getOutsideStroke = function(t) {
-    var e = this.__zr && this.__zr.getBackgroundColor(), i = typeof e == "string" && Ae(e);
+    var e = this.__zr && this.__zr.getBackgroundColor(), i = typeof e == "string" && Le(e);
     i || (i = [255, 255, 255, 1]);
     for (var n = i[3], a = this.__zr.isDarkMode(), o = 0; o < 3; o++)
       i[o] = i[o] * n + (a ? 0 : 255) * (1 - n);
@@ -4499,14 +4514,14 @@ var Cu = "__zr_normal__", Au = Ka.concat(["ignore"]), Nw = On(Ka, function(r, t)
     this._innerSaveToNormal(t);
     for (var e = this._normalState, i = 0; i < this.animators.length; i++) {
       var n = this.animators[i], a = n.__fromStateTransition;
-      if (!(n.getLoop() || a && a !== Cu)) {
+      if (!(n.getLoop() || a && a !== Iu)) {
         var o = n.targetName, s = o ? e[o] : e;
         n.saveTo(s);
       }
     }
   }, r.prototype._innerSaveToNormal = function(t) {
     var e = this._normalState;
-    e || (e = this._normalState = {}), t.textConfig && !e.textConfig && (e.textConfig = this.textConfig), this._savePrimaryToNormal(t, e, Au);
+    e || (e = this._normalState = {}), t.textConfig && !e.textConfig && (e.textConfig = this.textConfig), this._savePrimaryToNormal(t, e, Pu);
   }, r.prototype._savePrimaryToNormal = function(t, e, i) {
     for (var n = 0; n < i.length; n++) {
       var a = i[n];
@@ -4520,22 +4535,22 @@ var Cu = "__zr_normal__", Au = Ka.concat(["ignore"]), Nw = On(Ka, function(r, t)
     var e = this.states;
     return e[t] || (e[t] = {}), e[t];
   }, r.prototype.clearStates = function(t) {
-    this.useState(Cu, !1, t);
+    this.useState(Iu, !1, t);
   }, r.prototype.useState = function(t, e, i, n) {
-    var a = t === Cu, o = this.hasState();
+    var a = t === Iu, o = this.hasState();
     if (!(!o && a)) {
       var s = this.currentStates, l = this.stateTransition;
-      if (!(st(s, t) >= 0 && (e || s.length === 1))) {
+      if (!(lt(s, t) >= 0 && (e || s.length === 1))) {
         var u;
         if (this.stateProxy && !a && (u = this.stateProxy(t)), u || (u = this.states && this.states[t]), !u && !a) {
-          Cc("State " + t + " not exists.");
+          Lc("State " + t + " not exists.");
           return;
         }
         a || this.saveCurrentToNormalState(u);
         var h = !!(u && u.hoverLayer || n);
         h && this._toggleHoverLayerFlag(!0), this._applyStateObj(t, u, this._normalState, e, !i && !this.__inHover && l && l.duration > 0, l);
         var f = this._textContent, v = this._textGuide;
-        return f && f.useState(t, e, i, h), v && v.useState(t, e, i, h), a ? (this.currentStates = [], this._normalState = {}) : e ? this.currentStates.push(t) : this.currentStates = [t], this._updateAnimationTargets(), this.markRedraw(), !h && this.__inHover && (this._toggleHoverLayerFlag(!1), this.__dirty &= ~he), u;
+        return f && f.useState(t, e, i, h), v && v.useState(t, e, i, h), a ? (this.currentStates = [], this._normalState = {}) : e ? this.currentStates.push(t) : this.currentStates = [t], this._updateAnimationTargets(), this.markRedraw(), !h && this.__inHover && (this._toggleHoverLayerFlag(!1), this.__dirty &= ~fe), u;
       }
     }
   }, r.prototype.useStates = function(t, e, i) {
@@ -4561,7 +4576,7 @@ var Cu = "__zr_normal__", Au = Ka.concat(["ignore"]), Nw = On(Ka, function(r, t)
       var c = this._mergeStates(n), d = this.stateTransition;
       this.saveCurrentToNormalState(c), this._applyStateObj(t.join(","), c, this._normalState, !1, !e && !this.__inHover && d && d.duration > 0, d);
       var p = this._textContent, g = this._textGuide;
-      p && p.useStates(t, e, v), g && g.useStates(t, e, v), this._updateAnimationTargets(), this.currentStates = t.slice(), this.markRedraw(), !v && this.__inHover && (this._toggleHoverLayerFlag(!1), this.__dirty &= ~he);
+      p && p.useStates(t, e, v), g && g.useStates(t, e, v), this._updateAnimationTargets(), this.currentStates = t.slice(), this.markRedraw(), !v && this.__inHover && (this._toggleHoverLayerFlag(!1), this.__dirty &= ~fe);
     }
   }, r.prototype.isSilent = function() {
     for (var t = this.silent, e = this.parent; !t && e; ) {
@@ -4578,13 +4593,13 @@ var Cu = "__zr_normal__", Au = Ka.concat(["ignore"]), Nw = On(Ka, function(r, t)
       e.targetName && e.changeTarget(this[e.targetName]);
     }
   }, r.prototype.removeState = function(t) {
-    var e = st(this.currentStates, t);
+    var e = lt(this.currentStates, t);
     if (e >= 0) {
       var i = this.currentStates.slice();
       i.splice(e, 1), this.useStates(i);
     }
   }, r.prototype.replaceState = function(t, e, i) {
-    var n = this.currentStates.slice(), a = st(n, t), o = st(n, e) >= 0;
+    var n = this.currentStates.slice(), a = lt(n, t), o = lt(n, e) >= 0;
     a >= 0 ? o ? n.splice(a, 1) : n[a] = e : i && !o && n.push(e), this.useStates(n);
   }, r.prototype.toggleState = function(t, e) {
     e ? this.useState(t, !0) : this.removeState(t);
@@ -4597,8 +4612,8 @@ var Cu = "__zr_normal__", Au = Ka.concat(["ignore"]), Nw = On(Ka, function(r, t)
   }, r.prototype._applyStateObj = function(t, e, i, n, a, o) {
     var s = !(e && n);
     e && e.textConfig ? (this.textConfig = N({}, n ? this.textConfig : i.textConfig), N(this.textConfig, e.textConfig)) : s && i.textConfig && (this.textConfig = i.textConfig);
-    for (var l = {}, u = !1, h = 0; h < Au.length; h++) {
-      var f = Au[h], v = a && Nw[f];
+    for (var l = {}, u = !1, h = 0; h < Pu.length; h++) {
+      var f = Pu[h], v = a && Xw[f];
       e && e[f] != null ? v ? (u = !0, l[f] = e[f]) : this[f] = e[f] : s && i[f] != null && (v ? (u = !0, l[f] = i[f]) : this[f] = i[f]);
     }
     if (!a)
@@ -4625,7 +4640,7 @@ var Cu = "__zr_normal__", Au = Ka.concat(["ignore"]), Nw = On(Ka, function(r, t)
     return this._textContent;
   }, r.prototype.setTextContent = function(t) {
     var e = this._textContent;
-    e !== t && (e && e !== t && this.removeTextContent(), t.innerTransformable = new xl(), this._attachComponent(t), this._textContent = t, this.markRedraw());
+    e !== t && (e && e !== t && this.removeTextContent(), t.innerTransformable = new Tl(), this._attachComponent(t), this._textContent = t, this.markRedraw());
   }, r.prototype.setTextConfig = function(t) {
     this.textConfig || (this.textConfig = {}), N(this.textConfig, t), this.markRedraw();
   }, r.prototype.removeTextConfig = function() {
@@ -4641,7 +4656,7 @@ var Cu = "__zr_normal__", Au = Ka.concat(["ignore"]), Nw = On(Ka, function(r, t)
     var t = this._textGuide;
     t && (this._detachComponent(t), this._textGuide = null, this.markRedraw());
   }, r.prototype.markRedraw = function() {
-    this.__dirty |= he;
+    this.__dirty |= fe;
     var t = this.__zr;
     t && (this.__inHover ? t.refreshHover() : t.refresh()), this.__hostTarget && this.__hostTarget.markRedraw();
   }, r.prototype.dirty = function() {
@@ -4669,14 +4684,14 @@ var Cu = "__zr_normal__", Au = Ka.concat(["ignore"]), Nw = On(Ka, function(r, t)
       this._clipPath && this._clipPath.removeSelfFromZr(t), this._textContent && this._textContent.removeSelfFromZr(t), this._textGuide && this._textGuide.removeSelfFromZr(t);
     }
   }, r.prototype.animate = function(t, e, i) {
-    var n = t ? this[t] : this, a = new Rc(n, e, i);
+    var n = t ? this[t] : this, a = new Oc(n, e, i);
     return t && (a.targetName = t), this.addAnimator(a, t), a;
   }, r.prototype.addAnimator = function(t, e) {
     var i = this.__zr, n = this;
     t.during(function() {
       n.updateDuringAnimation(e);
     }).done(function() {
-      var a = n.animators, o = st(a, t);
+      var a = n.animators, o = lt(a, t);
       o >= 0 && a.splice(o, 1);
     }), this.animators.push(t), i && i.animation.addAnimator(t), i && i.wakeUp();
   }, r.prototype.updateDuringAnimation = function(t) {
@@ -4688,11 +4703,11 @@ var Cu = "__zr_normal__", Au = Ka.concat(["ignore"]), Nw = On(Ka, function(r, t)
     }
     return this.animators = a, this;
   }, r.prototype.animateTo = function(t, e, i) {
-    Du(this, t, e, i);
+    Ru(this, t, e, i);
   }, r.prototype.animateFrom = function(t, e, i) {
-    Du(this, t, e, i, !0);
+    Ru(this, t, e, i, !0);
   }, r.prototype._transitionState = function(t, e, i, n) {
-    for (var a = Du(this, e, i, n), o = 0; o < a.length; o++)
+    for (var a = Ru(this, e, i, n), o = 0; o < a.length; o++)
       a[o].__fromStateTransition = t;
   }, r.prototype.getBoundingRect = function() {
     return null;
@@ -4700,7 +4715,7 @@ var Cu = "__zr_normal__", Au = Ka.concat(["ignore"]), Nw = On(Ka, function(r, t)
     return null;
   }, r.initDefaultProps = function() {
     var t = r.prototype;
-    t.type = "element", t.name = "", t.ignore = t.silent = t.isGroup = t.draggable = t.dragging = t.ignoreClip = t.__inHover = !1, t.__dirty = he;
+    t.type = "element", t.name = "", t.ignore = t.silent = t.isGroup = t.draggable = t.dragging = t.ignoreClip = t.__inHover = !1, t.__dirty = fe;
     function e(i, n, a, o) {
       Object.defineProperty(t, i, {
         get: function() {
@@ -4735,12 +4750,12 @@ var Cu = "__zr_normal__", Au = Ka.concat(["ignore"]), Nw = On(Ka, function(r, t)
     Object.defineProperty && (e("position", "_legacyPos", "x", "y"), e("scale", "_legacyScale", "scaleX", "scaleY"), e("origin", "_legacyOrigin", "originX", "originY"));
   }(), r;
 }();
-He(wl, Ge);
-He(wl, xl);
-function Du(r, t, e, i, n) {
+Ge(Cl, We);
+Ge(Cl, Tl);
+function Ru(r, t, e, i, n) {
   e = e || {};
   var a = [];
-  _0(r, "", r, t, e, i, a, n);
+  D0(r, "", r, t, e, i, a, n);
   var o = a.length, s = !1, l = e.done, u = e.aborted, h = function() {
     s = !0, o--, o <= 0 && (s ? l && l() : u && u());
   }, f = function() {
@@ -4755,34 +4770,34 @@ function Du(r, t, e, i, n) {
   }
   return a;
 }
-function Lu(r, t, e) {
+function ku(r, t, e) {
   for (var i = 0; i < e; i++)
     r[i] = t[i];
 }
-function zw(r) {
-  return ie(r[0]);
+function qw(r) {
+  return ae(r[0]);
 }
-function Fw(r, t, e) {
-  if (ie(t[e]))
-    if (ie(r[e]) || (r[e] = []), ne(t[e])) {
+function Kw(r, t, e) {
+  if (ae(t[e]))
+    if (ae(r[e]) || (r[e] = []), oe(t[e])) {
       var i = t[e].length;
-      r[e].length !== i && (r[e] = new t[e].constructor(i), Lu(r[e], t[e], i));
+      r[e].length !== i && (r[e] = new t[e].constructor(i), ku(r[e], t[e], i));
     } else {
       var n = t[e], a = r[e], o = n.length;
-      if (zw(n))
+      if (qw(n))
         for (var s = n[0].length, l = 0; l < o; l++)
-          a[l] ? Lu(a[l], n[l], s) : a[l] = Array.prototype.slice.call(n[l]);
+          a[l] ? ku(a[l], n[l], s) : a[l] = Array.prototype.slice.call(n[l]);
       else
-        Lu(a, n, o);
+        ku(a, n, o);
       a.length = n.length;
     }
   else
     r[e] = t[e];
 }
-function Vw(r, t) {
-  return r === t || ie(r) && ie(t) && $w(r, t);
+function Qw(r, t) {
+  return r === t || ae(r) && ae(t) && jw(r, t);
 }
-function $w(r, t) {
+function jw(r, t) {
   var e = r.length;
   if (e !== t.length)
     return !1;
@@ -4791,16 +4806,16 @@ function $w(r, t) {
       return !1;
   return !0;
 }
-function _0(r, t, e, i, n, a, o, s) {
+function D0(r, t, e, i, n, a, o, s) {
   for (var l = mt(i), u = n.duration, h = n.delay, f = n.additive, v = n.setToFinal, c = !Y(a), d = r.animators, p = [], g = 0; g < l.length; g++) {
     var m = l[g], y = i[m];
     if (y != null && e[m] != null && (c || a[m]))
-      if (Y(y) && !ie(y) && !_l(y)) {
+      if (Y(y) && !ae(y) && !xl(y)) {
         if (t) {
           s || (e[m] = y, r.updateDuringAnimation(t));
           continue;
         }
-        _0(r, m, e[m], y, n, a && a[m], o, s);
+        D0(r, m, e[m], y, n, a && a[m], o, s);
       } else
         p.push(m);
     else s || (e[m] = y, r.updateDuringAnimation(t), p.push(m));
@@ -4812,13 +4827,13 @@ function _0(r, t, e, i, n, a, o, s) {
       if (x.targetName === t) {
         var S = x.stopTracks(p);
         if (S) {
-          var w = st(d, x);
+          var w = lt(d, x);
           d.splice(w, 1);
         }
       }
     }
   if (n.force || (p = Mt(p, function(M) {
-    return !Vw(i[M], e[M]);
+    return !Qw(i[M], e[M]);
   }), _ = p.length), _ > 0 || n.force && !o.length) {
     var T = void 0, C = void 0, D = void 0;
     if (s) {
@@ -4831,10 +4846,10 @@ function _0(r, t, e, i, n, a, o, s) {
       D = {};
       for (var b = 0; b < _; b++) {
         var m = p[b];
-        D[m] = xs(e[m]), Fw(e, i, m);
+        D[m] = Ts(e[m]), Kw(e, i, m);
       }
     }
-    var x = new Rc(e, !1, !1, f ? Mt(d, function(I) {
+    var x = new Oc(e, !1, !1, f ? Mt(d, function(I) {
       return I.targetName === t;
     }) : null);
     x.targetName = t, n.scope && (x.scope = n.scope), v && T && x.whenWithKeys(0, T, p), D && x.whenWithKeys(0, D, p), x.whenWithKeys(u ?? 500, s ? C : i, p).delay(h || 0), r.addAnimator(x, t), o.push(x);
@@ -4867,7 +4882,7 @@ var St = function(r) {
     }
     return this;
   }, t.prototype.replace = function(e, i) {
-    var n = st(this._children, e);
+    var n = lt(this._children, e);
     return n >= 0 && this.replaceAt(i, n), this;
   }, t.prototype.replaceAt = function(e, i) {
     var n = this._children, a = n[i];
@@ -4882,7 +4897,7 @@ var St = function(r) {
     var i = this.__zr;
     i && i !== e.__zr && e.addSelfToZr(i), i && i.refresh();
   }, t.prototype.remove = function(e) {
-    var i = this.__zr, n = this._children, a = st(n, e);
+    var i = this.__zr, n = this._children, a = lt(n, e);
     return a < 0 ? this : (n.splice(a, 1), e.parent = null, i && e.removeSelfFromZr(i), i && i.refresh(), this);
   }, t.prototype.removeAll = function() {
     for (var e = this._children, i = this.__zr, n = 0; n < e.length; n++) {
@@ -4924,7 +4939,7 @@ var St = function(r) {
     }
     return o || i;
   }, t;
-}(wl);
+}(Cl);
 St.prototype.type = "group";
 /*!
 * ZRender, a high performance 2d drawing library.
@@ -4935,32 +4950,32 @@ St.prototype.type = "group";
 * LICENSE
 * https://github.com/ecomfe/zrender/blob/master/LICENSE.txt
 */
-var Cs = {}, b0 = {};
-function Hw(r) {
-  delete b0[r];
+var Ls = {}, L0 = {};
+function Jw(r) {
+  delete L0[r];
 }
-function Gw(r) {
+function tM(r) {
   if (!r)
     return !1;
   if (typeof r == "string")
-    return Gs(r, 1) < gf;
+    return Ys(r, 1) < _f;
   if (r.colorStops) {
     for (var t = r.colorStops, e = 0, i = t.length, n = 0; n < i; n++)
-      e += Gs(t[n].color, 1);
-    return e /= i, e < gf;
+      e += Ys(t[n].color, 1);
+    return e /= i, e < _f;
   }
   return !1;
 }
-var Ww = function() {
+var eM = function() {
   function r(t, e, i) {
     var n = this;
     this._sleepAfterStill = 10, this._stillFrameAccum = 0, this._needsRefresh = !0, this._needsRefreshHover = !0, this._darkMode = !1, i = i || {}, this.dom = e, this.id = t;
-    var a = new lw(), o = i.renderer || "canvas";
-    Cs[o] || (o = mt(Cs)[0]), i.useDirtyRect = i.useDirtyRect == null ? !1 : i.useDirtyRect;
-    var s = new Cs[o](e, a, i, t), l = i.ssr || s.ssrOnly;
+    var a = new _w(), o = i.renderer || "canvas";
+    Ls[o] || (o = mt(Ls)[0]), i.useDirtyRect = i.useDirtyRect == null ? !1 : i.useDirtyRect;
+    var s = new Ls[o](e, a, i, t), l = i.ssr || s.ssrOnly;
     this.storage = a, this.painter = s;
-    var u = !K.node && !K.worker && !l ? new kw(s.getViewportRoot(), s.root) : null, h = i.useCoarsePointer, f = h == null || h === "auto" ? K.touchEventsSupported : !!h, v = 44, c;
-    f && (c = j(i.pointerSize, v)), this.handler = new n0(a, s, u, s.root, c), this.animation = new Cw({
+    var u = !K.node && !K.worker && !l ? new Ww(s.getViewportRoot(), s.root) : null, h = i.useCoarsePointer, f = h == null || h === "auto" ? K.touchEventsSupported : !!h, v = 44, c;
+    f && (c = j(i.pointerSize, v)), this.handler = new v0(a, s, u, s.root, c), this.animation = new Bw({
       stage: {
         update: l ? null : function() {
           return n._flush(!0);
@@ -4975,7 +4990,7 @@ var Ww = function() {
   }, r.prototype.configLayer = function(t, e) {
     this._disposed || (this.painter.configLayer && this.painter.configLayer(t, e), this.refresh());
   }, r.prototype.setBackgroundColor = function(t) {
-    this._disposed || (this.painter.setBackgroundColor && this.painter.setBackgroundColor(t), this.refresh(), this._backgroundColor = t, this._darkMode = Gw(t));
+    this._disposed || (this.painter.setBackgroundColor && this.painter.setBackgroundColor(t), this.refresh(), this._backgroundColor = t, this._darkMode = tM(t));
   }, r.prototype.getBackgroundColor = function() {
     return this._backgroundColor;
   }, r.prototype.setDarkMode = function(t) {
@@ -4989,9 +5004,9 @@ var Ww = function() {
   }, r.prototype.flush = function() {
     this._disposed || this._flush(!1);
   }, r.prototype._flush = function(t) {
-    var e, i = dn();
+    var e, i = pn();
     this._needsRefresh && (e = !0, this.refreshImmediately(t)), this._needsRefreshHover && (e = !0, this.refreshHoverImmediately());
-    var n = dn();
+    var n = pn();
     e ? (this._stillFrameAccum = 0, this.trigger("rendered", {
       elapsedTime: n - i
     })) : this._sleepAfterStill > 0 && (this._stillFrameAccum++, this._stillFrameAccum > this._sleepAfterStill && this.animation.stop());
@@ -5031,18 +5046,18 @@ var Ww = function() {
       this.storage.delAllRoots(), this.painter.clear();
     }
   }, r.prototype.dispose = function() {
-    this._disposed || (this.animation.stop(), this.clear(), this.storage.dispose(), this.painter.dispose(), this.handler.dispose(), this.animation = this.storage = this.painter = this.handler = null, this._disposed = !0, Hw(this.id));
+    this._disposed || (this.animation.stop(), this.clear(), this.storage.dispose(), this.painter.dispose(), this.handler.dispose(), this.animation = this.storage = this.painter = this.handler = null, this._disposed = !0, Jw(this.id));
   }, r;
 }();
-function Bd(r, t) {
-  var e = new Ww(Ky(), r, t);
-  return b0[e.id] = e, e;
+function Wd(r, t) {
+  var e = new eM(a0(), r, t);
+  return L0[e.id] = e, e;
 }
-function Uw(r, t) {
-  Cs[r] = t;
+function rM(r, t) {
+  Ls[r] = t;
 }
-var zd = 1e-4, S0 = 20;
-function Yw(r) {
+var Ud = 1e-4, I0 = 20;
+function iM(r) {
   return r.replace(/^\s+|\s+$/g, "");
 }
 function xt(r, t, e, i) {
@@ -5084,12 +5099,12 @@ function wt(r, t) {
       r = "100%";
       break;
   }
-  return G(r) ? Yw(r).match(/%$/) ? parseFloat(r) / 100 * t : parseFloat(r) : r == null ? NaN : +r;
+  return G(r) ? iM(r).match(/%$/) ? parseFloat(r) / 100 * t : parseFloat(r) : r == null ? NaN : +r;
 }
-function Dt(r, t, e) {
-  return t == null && (t = 10), t = Math.min(Math.max(0, t), S0), r = (+r).toFixed(t), e ? r : +r;
+function At(r, t, e) {
+  return t == null && (t = 10), t = Math.min(Math.max(0, t), I0), r = (+r).toFixed(t), e ? r : +r;
 }
-function bi(r) {
+function Si(r) {
   return r.sort(function(t, e) {
     return t - e;
   }), r;
@@ -5102,33 +5117,33 @@ function Je(r) {
       if (Math.round(r * t) / t === r)
         return e;
   }
-  return Xw(r);
+  return nM(r);
 }
-function Xw(r) {
+function nM(r) {
   var t = r.toString().toLowerCase(), e = t.indexOf("e"), i = e > 0 ? +t.slice(e + 1) : 0, n = e > 0 ? e : t.length, a = t.indexOf("."), o = a < 0 ? 0 : n - 1 - a;
   return Math.max(0, o - i);
 }
-function x0(r, t) {
+function P0(r, t) {
   var e = Math.log, i = Math.LN10, n = Math.floor(e(r[1] - r[0]) / i), a = Math.round(e(Math.abs(t[1] - t[0])) / i), o = Math.min(Math.max(-n + a, 0), 20);
   return isFinite(o) ? o : 20;
 }
-function Zw(r, t) {
+function aM(r, t) {
   var e = Math.max(Je(r), Je(t)), i = r + t;
-  return e > S0 ? i : Dt(i, e);
+  return e > I0 ? i : At(i, e);
 }
-function w0(r) {
+function R0(r) {
   var t = Math.PI * 2;
   return (r % t + t) % t;
 }
-function Ys(r) {
-  return r > -zd && r < zd;
+function qs(r) {
+  return r > -Ud && r < Ud;
 }
-var qw = /^(?:(\d{4})(?:[-\/](\d{1,2})(?:[-\/](\d{1,2})(?:[T ](\d{1,2})(?::(\d{1,2})(?::(\d{1,2})(?:[.,](\d+))?)?)?(Z|[\+\-]\d\d:?\d\d)?)?)?)?)?$/;
+var oM = /^(?:(\d{4})(?:[-\/](\d{1,2})(?:[-\/](\d{1,2})(?:[T ](\d{1,2})(?::(\d{1,2})(?::(\d{1,2})(?:[.,](\d+))?)?)?(Z|[\+\-]\d\d:?\d\d)?)?)?)?)?$/;
 function mr(r) {
   if (r instanceof Date)
     return r;
   if (G(r)) {
-    var t = qw.exec(r);
+    var t = oM.exec(r);
     if (!t)
       return /* @__PURE__ */ new Date(NaN);
     if (t[8]) {
@@ -5140,20 +5155,20 @@ function mr(r) {
     return /* @__PURE__ */ new Date(NaN);
   return new Date(Math.round(r));
 }
-function Kw(r) {
-  return Math.pow(10, Oc(r));
+function sM(r) {
+  return Math.pow(10, zc(r));
 }
-function Oc(r) {
+function zc(r) {
   if (r === 0)
     return 0;
   var t = Math.floor(Math.log(r) / Math.LN10);
   return r / Math.pow(10, t) >= 10 && t++, t;
 }
-function M0(r, t) {
-  var e = Oc(r), i = Math.pow(10, e), n = r / i, a;
+function k0(r, t) {
+  var e = zc(r), i = Math.pow(10, e), n = r / i, a;
   return n < 1.5 ? a = 1 : n < 2.5 ? a = 2 : n < 4 ? a = 3 : n < 7 ? a = 5 : a = 10, r = a * i, e >= -20 ? +r.toFixed(e < 0 ? -e : 0) : r;
 }
-function Fd(r) {
+function Yd(r) {
   r.sort(function(l, u) {
     return s(l, u, 0) ? -1 : 1;
   });
@@ -5167,33 +5182,33 @@ function Fd(r) {
     return l.interval[h] < u.interval[h] || l.interval[h] === u.interval[h] && (l.close[h] - u.close[h] === (h ? -1 : 1) || !h && s(l, u, 1));
   }
 }
-function Xs(r) {
+function Ks(r) {
   var t = parseFloat(r);
   return t == r && (t !== 0 || !G(r) || r.indexOf("x") <= 0) ? t : NaN;
 }
-function Qw(r) {
-  return !isNaN(Xs(r));
+function lM(r) {
+  return !isNaN(Ks(r));
 }
-function T0() {
+function E0() {
   return Math.round(Math.random() * 9);
 }
-function C0(r, t) {
-  return t === 0 ? r : C0(t, r % t);
+function O0(r, t) {
+  return t === 0 ? r : O0(t, r % t);
 }
-function Vd(r, t) {
-  return r == null ? t : t == null ? r : r * t / C0(r, t);
+function Xd(r, t) {
+  return r == null ? t : t == null ? r : r * t / O0(r, t);
 }
-function Jt(r) {
+function ee(r) {
   throw new Error(r);
 }
-function $d(r, t, e) {
+function Zd(r, t, e) {
   return (t - r) * e + r;
 }
-var A0 = "series\0", jw = "\0_ec_\0";
+var N0 = "series\0", uM = "\0_ec_\0";
 function Bt(r) {
   return r instanceof Array ? r : r == null ? [] : [r];
 }
-function _f(r, t, e) {
+function xf(r, t, e) {
   if (r) {
     r[t] = r[t] || {}, r.emphasis = r.emphasis || {}, r.emphasis[t] = r.emphasis[t] || {};
     for (var i = 0, n = e.length; i < n; i++) {
@@ -5202,14 +5217,14 @@ function _f(r, t, e) {
     }
   }
 }
-var Hd = ["fontStyle", "fontWeight", "fontSize", "fontFamily", "rich", "tag", "color", "textBorderColor", "textBorderWidth", "width", "height", "lineHeight", "align", "verticalAlign", "baseline", "shadowColor", "shadowBlur", "shadowOffsetX", "shadowOffsetY", "textShadowColor", "textShadowBlur", "textShadowOffsetX", "textShadowOffsetY", "backgroundColor", "borderColor", "borderWidth", "borderRadius", "padding"];
-function vo(r) {
+var qd = ["fontStyle", "fontWeight", "fontSize", "fontFamily", "rich", "tag", "color", "textBorderColor", "textBorderWidth", "width", "height", "lineHeight", "align", "verticalAlign", "baseline", "shadowColor", "shadowBlur", "shadowOffsetX", "shadowOffsetY", "textShadowColor", "textShadowBlur", "textShadowOffsetX", "textShadowOffsetY", "backgroundColor", "borderColor", "borderWidth", "borderRadius", "padding"];
+function po(r) {
   return Y(r) && !B(r) && !(r instanceof Date) ? r.value : r;
 }
-function Jw(r) {
+function hM(r) {
   return Y(r) && !(r instanceof Array);
 }
-function tM(r, t, e) {
+function fM(r, t, e) {
   var i = e === "normalMerge", n = e === "replaceMerge", a = e === "replaceAll";
   r = r || [], t = (t || []).slice();
   var o = Q();
@@ -5219,17 +5234,17 @@ function tM(r, t, e) {
       return;
     }
   });
-  var s = eM(r, o, e);
-  return (i || n) && rM(s, r, o, t), i && iM(s, t), i || n ? nM(s, t, n) : a && aM(s, t), oM(s), s;
+  var s = cM(r, o, e);
+  return (i || n) && vM(s, r, o, t), i && dM(s, t), i || n ? pM(s, t, n) : a && gM(s, t), mM(s), s;
 }
-function eM(r, t, e) {
+function cM(r, t, e) {
   var i = [];
   if (e === "replaceAll")
     return i;
   for (var n = 0; n < r.length; n++) {
     var a = r[n];
     a && a.id != null && t.set(a.id, n), i.push({
-      existing: e === "replaceMerge" || Qa(a) ? null : a,
+      existing: e === "replaceMerge" || ja(a) ? null : a,
       newOption: null,
       keyInfo: null,
       brandNew: null
@@ -5237,10 +5252,10 @@ function eM(r, t, e) {
   }
   return i;
 }
-function rM(r, t, e, i) {
+function vM(r, t, e, i) {
   A(i, function(n, a) {
     if (!(!n || n.id == null)) {
-      var o = Ea(n.id), s = e.get(o);
+      var o = Oa(n.id), s = e.get(o);
       if (s != null) {
         var l = r[s];
         er(!l.newOption, 'Duplicated option on id "' + o + '".'), l.newOption = n, l.existing = t[s], i[a] = null;
@@ -5248,26 +5263,26 @@ function rM(r, t, e, i) {
     }
   });
 }
-function iM(r, t) {
+function dM(r, t) {
   A(t, function(e, i) {
     if (!(!e || e.name == null))
       for (var n = 0; n < r.length; n++) {
         var a = r[n].existing;
-        if (!r[n].newOption && a && (a.id == null || e.id == null) && !Qa(e) && !Qa(a) && D0("name", a, e)) {
+        if (!r[n].newOption && a && (a.id == null || e.id == null) && !ja(e) && !ja(a) && B0("name", a, e)) {
           r[n].newOption = e, t[i] = null;
           return;
         }
       }
   });
 }
-function nM(r, t, e) {
+function pM(r, t, e) {
   A(t, function(i) {
     if (i) {
       for (
         var n, a = 0;
         // Be `!resultItem` only when `nextIdx >= result.length`.
-        (n = r[a]) && (n.newOption || Qa(n.existing) || // In mode "replaceMerge", here no not-mapped-non-internal-existing.
-        n.existing && i.id != null && !D0("id", i, n.existing));
+        (n = r[a]) && (n.newOption || ja(n.existing) || // In mode "replaceMerge", here no not-mapped-non-internal-existing.
+        n.existing && i.id != null && !B0("id", i, n.existing));
       )
         a++;
       n ? (n.newOption = i, n.brandNew = e) : r.push({
@@ -5279,7 +5294,7 @@ function nM(r, t, e) {
     }
   });
 }
-function aM(r, t) {
+function gM(r, t) {
   A(t, function(e) {
     r.push({
       newOption: e,
@@ -5289,7 +5304,7 @@ function aM(r, t) {
     });
   });
 }
-function oM(r) {
+function mM(r) {
   var t = Q();
   A(r, function(e) {
     var i = e.existing;
@@ -5300,10 +5315,10 @@ function oM(r) {
   }), A(r, function(e, i) {
     var n = e.existing, a = e.newOption, o = e.keyInfo;
     if (Y(a)) {
-      if (o.name = a.name != null ? Ea(a.name) : n ? n.name : A0 + i, n)
-        o.id = Ea(n.id);
+      if (o.name = a.name != null ? Oa(a.name) : n ? n.name : N0 + i, n)
+        o.id = Oa(n.id);
       else if (a.id != null)
-        o.id = Ea(a.id);
+        o.id = Oa(a.id);
       else {
         var s = 0;
         do
@@ -5314,39 +5329,39 @@ function oM(r) {
     }
   });
 }
-function D0(r, t, e) {
-  var i = Fe(t[r], null), n = Fe(e[r], null);
+function B0(r, t, e) {
+  var i = Ve(t[r], null), n = Ve(e[r], null);
   return i != null && n != null && i === n;
 }
-function Ea(r) {
-  return Fe(r, "");
+function Oa(r) {
+  return Ve(r, "");
 }
-function Fe(r, t) {
-  return r == null ? t : G(r) ? r : yt(r) || tf(r) ? r + "" : t;
+function Ve(r, t) {
+  return r == null ? t : G(r) ? r : yt(r) || nf(r) ? r + "" : t;
 }
-function Nc(r) {
+function Fc(r) {
   var t = r.name;
-  return !!(t && t.indexOf(A0));
+  return !!(t && t.indexOf(N0));
 }
-function Qa(r) {
-  return r && r.id != null && Ea(r.id).indexOf(jw) === 0;
+function ja(r) {
+  return r && r.id != null && Oa(r.id).indexOf(uM) === 0;
 }
-function sM(r, t, e) {
+function yM(r, t, e) {
   A(r, function(i) {
     var n = i.newOption;
-    Y(n) && (i.keyInfo.mainType = t, i.keyInfo.subType = lM(t, n, i.existing, e));
+    Y(n) && (i.keyInfo.mainType = t, i.keyInfo.subType = _M(t, n, i.existing, e));
   });
 }
-function lM(r, t, e, i) {
+function _M(r, t, e, i) {
   var n = t.type ? t.type : e ? e.subType : i.determineSubType(r, t);
   return n;
 }
-function uM(r, t) {
+function bM(r, t) {
   var e = {}, i = {};
   return n(r || [], e), n(t || [], i, e), [a(e), a(i)];
   function n(o, s, l) {
     for (var u = 0, h = o.length; u < h; u++) {
-      var f = Fe(o[u].seriesId, null);
+      var f = Ve(o[u].seriesId, null);
       if (f == null)
         return;
       for (var v = Bt(o[u].dataIndex), c = l && l[f], d = 0, p = v.length; d < p; d++) {
@@ -5371,7 +5386,7 @@ function uM(r, t) {
     return l;
   }
 }
-function Ni(r, t) {
+function Bi(r, t) {
   if (t.dataIndexInside != null)
     return t.dataIndexInside;
   if (t.dataIndex != null)
@@ -5384,16 +5399,16 @@ function Ni(r, t) {
     }) : r.indexOfName(t.name);
 }
 function _t() {
-  var r = "__ec_inner_" + hM++;
+  var r = "__ec_inner_" + SM++;
   return function(t) {
     return t[r] || (t[r] = {});
   };
 }
-var hM = T0();
-function Iu(r, t, e) {
-  var i = Bc(t, e), n = i.mainTypeSpecified, a = i.queryOptionMap, o = i.others, s = o, l = e ? e.defaultMainType : null;
+var SM = E0();
+function Eu(r, t, e) {
+  var i = Vc(t, e), n = i.mainTypeSpecified, a = i.queryOptionMap, o = i.others, s = o, l = e ? e.defaultMainType : null;
   return !n && l && a.set(l, {}), a.each(function(u, h) {
-    var f = po(r, h, u, {
+    var f = go(r, h, u, {
       useDefault: l === h,
       enableAll: e && e.enableAll != null ? e.enableAll : !0,
       enableNone: e && e.enableNone != null ? e.enableNone : !0
@@ -5401,7 +5416,7 @@ function Iu(r, t, e) {
     s[h + "Models"] = f.models, s[h + "Model"] = f.models[0];
   }), s;
 }
-function Bc(r, t) {
+function Vc(r, t) {
   var e;
   if (G(r)) {
     var i = {};
@@ -5415,7 +5430,7 @@ function Bc(r, t) {
       return;
     }
     var u = l.match(/^(\w+)(Index|Id|Name)$/) || [], h = u[1], f = (u[2] || "").toLowerCase();
-    if (!(!h || !f || t && t.includeMainTypes && st(t.includeMainTypes, h) < 0)) {
+    if (!(!h || !f || t && t.includeMainTypes && lt(t.includeMainTypes, h) < 0)) {
       o = o || !!h;
       var v = n.get(h) || n.set(h, {});
       v[f] = s;
@@ -5426,17 +5441,17 @@ function Bc(r, t) {
     others: a
   };
 }
-var re = {
+var ne = {
   useDefault: !0,
   enableAll: !1,
   enableNone: !1
-}, fM = {
+}, xM = {
   useDefault: !1,
   enableAll: !0,
   enableNone: !0
 };
-function po(r, t, e, i) {
-  i = i || re;
+function go(r, t, e, i) {
+  i = i || ne;
   var n = e.index, a = e.id, o = e.name, s = {
     models: null,
     specified: n != null || a != null || o != null
@@ -5452,22 +5467,22 @@ function po(r, t, e, i) {
     name: o
   }), s);
 }
-function L0(r, t, e) {
+function z0(r, t, e) {
   r.setAttribute ? r.setAttribute(t, e) : r[t] = e;
 }
-function cM(r, t) {
+function wM(r, t) {
   return r.getAttribute ? r.getAttribute(t) : r[t];
 }
-function vM(r) {
+function MM(r) {
   return r === "auto" ? K.domSupported ? "html" : "richText" : r || "html";
 }
-function I0(r, t, e, i, n) {
+function F0(r, t, e, i, n) {
   var a = t == null || t === "auto";
   if (i == null)
     return i;
   if (yt(i)) {
-    var o = $d(e || 0, i, n);
-    return Dt(o, a ? Math.max(Je(e || 0), Je(i)) : t);
+    var o = Zd(e || 0, i, n);
+    return At(o, a ? Math.max(Je(e || 0), Je(i)) : t);
   } else {
     if (G(i))
       return n < 1 ? e : i;
@@ -5476,35 +5491,35 @@ function I0(r, t, e, i, n) {
       if (v && v.type === "ordinal")
         s[f] = (n < 1 && l ? l : u)[f];
       else {
-        var c = l && l[f] ? l[f] : 0, d = u[f], o = $d(c, d, n);
-        s[f] = Dt(o, a ? Math.max(Je(c), Je(d)) : t);
+        var c = l && l[f] ? l[f] : 0, d = u[f], o = Zd(c, d, n);
+        s[f] = At(o, a ? Math.max(Je(c), Je(d)) : t);
       }
     }
     return s;
   }
 }
-var dM = ".", jr = "___EC__COMPONENT__CONTAINER___", P0 = "___EC__EXTENDED_CLASS___";
+var TM = ".", Jr = "___EC__COMPONENT__CONTAINER___", V0 = "___EC__EXTENDED_CLASS___";
 function tr(r) {
   var t = {
     main: "",
     sub: ""
   };
   if (r) {
-    var e = r.split(dM);
+    var e = r.split(TM);
     t.main = e[0] || "", t.sub = e[1] || "";
   }
   return t;
 }
-function pM(r) {
+function CM(r) {
   er(/^[a-zA-Z0-9_]+([.][a-zA-Z0-9_]+)?$/.test(r), 'componentType "' + r + '" illegal');
 }
-function gM(r) {
-  return !!(r && r[P0]);
+function AM(r) {
+  return !!(r && r[V0]);
 }
-function zc(r, t) {
+function $c(r, t) {
   r.$constructor = r, r.extend = function(e) {
     var i = this, n;
-    return mM(i) ? n = /** @class */
+    return DM(i) ? n = /** @class */
     function(a) {
       O(o, a);
       function o() {
@@ -5513,40 +5528,40 @@ function zc(r, t) {
       return o;
     }(i) : (n = function() {
       (e.$constructor || i).apply(this, arguments);
-    }, Cx(n, this)), N(n.prototype, e), n[P0] = !0, n.extend = this.extend, n.superCall = bM, n.superApply = SM, n.superClass = i, n;
+    }, Bx(n, this)), N(n.prototype, e), n[V0] = !0, n.extend = this.extend, n.superCall = PM, n.superApply = RM, n.superClass = i, n;
   };
 }
-function mM(r) {
+function DM(r) {
   return X(r) && /^class\s/.test(Function.prototype.toString.call(r));
 }
-function R0(r, t) {
+function $0(r, t) {
   r.extend = t.extend;
 }
-var yM = Math.round(Math.random() * 10);
-function _M(r) {
-  var t = ["__\0is_clz", yM++].join("_");
+var LM = Math.round(Math.random() * 10);
+function IM(r) {
+  var t = ["__\0is_clz", LM++].join("_");
   r.prototype[t] = !0, r.isInstance = function(e) {
     return !!(e && e[t]);
   };
 }
-function bM(r, t) {
+function PM(r, t) {
   for (var e = [], i = 2; i < arguments.length; i++)
     e[i - 2] = arguments[i];
   return this.superClass.prototype[t].apply(r, e);
 }
-function SM(r, t, e) {
+function RM(r, t, e) {
   return this.superClass.prototype[t].apply(r, e);
 }
-function Ml(r) {
+function Al(r) {
   var t = {};
   r.registerClass = function(i) {
     var n = i.type || i.prototype.type;
     if (n) {
-      pM(n), i.prototype.type = n;
+      CM(n), i.prototype.type = n;
       var a = tr(n);
       if (!a.sub)
         t[a.main] = i;
-      else if (a.sub !== jr) {
+      else if (a.sub !== Jr) {
         var o = e(a);
         o[a.sub] = i;
       }
@@ -5554,13 +5569,13 @@ function Ml(r) {
     return i;
   }, r.getClass = function(i, n, a) {
     var o = t[i];
-    if (o && o[jr] && (o = n ? o[n] : null), a && !o)
+    if (o && o[Jr] && (o = n ? o[n] : null), a && !o)
       throw new Error(n ? "Component " + i + "." + (n || "") + " is used but not imported." : i + ".type should be specified.");
     return o;
   }, r.getClassesByMainType = function(i) {
     var n = tr(i), a = [], o = t[n.main];
-    return o && o[jr] ? A(o, function(s, l) {
-      l !== jr && a.push(s);
+    return o && o[Jr] ? A(o, function(s, l) {
+      l !== Jr && a.push(s);
     }) : a.push(o), a;
   }, r.hasClass = function(i) {
     var n = tr(i);
@@ -5572,20 +5587,20 @@ function Ml(r) {
     }), i;
   }, r.hasSubTypes = function(i) {
     var n = tr(i), a = t[n.main];
-    return a && a[jr];
+    return a && a[Jr];
   };
   function e(i) {
     var n = t[i.main];
-    return (!n || !n[jr]) && (n = t[i.main] = {}, n[jr] = !0), n;
+    return (!n || !n[Jr]) && (n = t[i.main] = {}, n[Jr] = !0), n;
   }
 }
-function ja(r, t) {
+function Ja(r, t) {
   for (var e = 0; e < r.length; e++)
     r[e][1] || (r[e][1] = r[e][0]);
   return t = t || !1, function(i, n, a) {
     for (var o = {}, s = 0; s < r.length; s++) {
       var l = r[s][1];
-      if (!(n && st(n, l) >= 0 || a && st(a, l) < 0)) {
+      if (!(n && lt(n, l) >= 0 || a && lt(a, l) < 0)) {
         var u = i.getShallow(l, t);
         u != null && (o[r[s][0]] = u);
       }
@@ -5593,7 +5608,7 @@ function ja(r, t) {
     return o;
   };
 }
-var xM = [
+var kM = [
   ["fill", "color"],
   ["shadowBlur"],
   ["shadowOffsetX"],
@@ -5602,30 +5617,30 @@ var xM = [
   ["shadowColor"]
   // Option decal is in `DecalObject` but style.decal is in `PatternObject`.
   // So do not transfer decal directly.
-], wM = ja(xM), MM = (
+], EM = Ja(kM), OM = (
   /** @class */
   function() {
     function r() {
     }
     return r.prototype.getAreaStyle = function(t, e) {
-      return wM(this, t, e);
+      return EM(this, t, e);
     }, r;
   }()
-), bf = new co(50);
-function TM(r) {
+), wf = new vo(50);
+function NM(r) {
   if (typeof r == "string") {
-    var t = bf.get(r);
+    var t = wf.get(r);
     return t && t.image;
   } else
     return r;
 }
-function k0(r, t, e, i, n) {
+function H0(r, t, e, i, n) {
   if (r)
     if (typeof r == "string") {
       if (t && t.__zrImageSrc === r || !e)
         return t;
-      var a = bf.get(r), o = { hostEl: e, cb: i, cbPayload: n };
-      return a ? (t = a.image, !Tl(t) && a.pending.push(o)) : (t = En.loadImage(r, Gd, Gd), t.__zrImageSrc = r, bf.put(r, t.__cachedImgObj = {
+      var a = wf.get(r), o = { hostEl: e, cb: i, cbPayload: n };
+      return a ? (t = a.image, !Dl(t) && a.pending.push(o)) : (t = On.loadImage(r, Kd, Kd), t.__zrImageSrc = r, wf.put(r, t.__cachedImgObj = {
         image: t,
         pending: [o]
       })), t;
@@ -5633,7 +5648,7 @@ function k0(r, t, e, i, n) {
       return r;
   else return t;
 }
-function Gd() {
+function Kd() {
   var r = this.__cachedImgObj;
   this.onload = this.onerror = this.__cachedImgObj = null;
   for (var t = 0; t < r.pending.length; t++) {
@@ -5642,43 +5657,43 @@ function Gd() {
   }
   r.pending.length = 0;
 }
-function Tl(r) {
+function Dl(r) {
   return r && r.width && r.height;
 }
-var Pu = /\{([a-zA-Z0-9_]+)\|([^}]*)\}/g;
-function CM(r, t, e, i, n, a) {
+var Ou = /\{([a-zA-Z0-9_]+)\|([^}]*)\}/g;
+function BM(r, t, e, i, n, a) {
   if (!e) {
     r.text = "", r.isTruncated = !1;
     return;
   }
   var o = (t + "").split(`
 `);
-  a = E0(e, i, n, a);
+  a = G0(e, i, n, a);
   for (var s = !1, l = {}, u = 0, h = o.length; u < h; u++)
-    O0(l, o[u], a), o[u] = l.textLine, s = s || l.isTruncated;
+    W0(l, o[u], a), o[u] = l.textLine, s = s || l.isTruncated;
   r.text = o.join(`
 `), r.isTruncated = s;
 }
-function E0(r, t, e, i) {
+function G0(r, t, e, i) {
   i = i || {};
   var n = N({}, i);
   n.font = t, e = j(e, "..."), n.maxIterations = j(i.maxIterations, 2);
   var a = n.minChar = j(i.minChar, 0);
-  n.cnCharWidth = fe("国", t);
-  var o = n.ascCharWidth = fe("a", t);
+  n.cnCharWidth = ce("国", t);
+  var o = n.ascCharWidth = ce("a", t);
   n.placeholder = j(i.placeholder, "");
   for (var s = r = Math.max(0, r - 1), l = 0; l < a && s >= o; l++)
     s -= o;
-  var u = fe(e, t);
+  var u = ce(e, t);
   return u > s && (e = "", u = 0), s = r - u, n.ellipsis = e, n.ellipsisWidth = u, n.contentWidth = s, n.containerWidth = r, n;
 }
-function O0(r, t, e) {
+function W0(r, t, e) {
   var i = e.containerWidth, n = e.font, a = e.contentWidth;
   if (!i) {
     r.textLine = "", r.isTruncated = !1;
     return;
   }
-  var o = fe(t, n);
+  var o = ce(t, n);
   if (o <= i) {
     r.textLine = t, r.isTruncated = !1;
     return;
@@ -5688,22 +5703,22 @@ function O0(r, t, e) {
       t += e.ellipsis;
       break;
     }
-    var l = s === 0 ? AM(t, a, e.ascCharWidth, e.cnCharWidth) : o > 0 ? Math.floor(t.length * a / o) : 0;
-    t = t.substr(0, l), o = fe(t, n);
+    var l = s === 0 ? zM(t, a, e.ascCharWidth, e.cnCharWidth) : o > 0 ? Math.floor(t.length * a / o) : 0;
+    t = t.substr(0, l), o = ce(t, n);
   }
   t === "" && (t = e.placeholder), r.textLine = t, r.isTruncated = !0;
 }
-function AM(r, t, e, i) {
+function zM(r, t, e, i) {
   for (var n = 0, a = 0, o = r.length; a < o && n < t; a++) {
     var s = r.charCodeAt(a);
     n += 0 <= s && s <= 127 ? e : i;
   }
   return a;
 }
-function DM(r, t) {
+function FM(r, t) {
   r != null && (r += "");
-  var e = t.overflow, i = t.padding, n = t.font, a = e === "truncate", o = Ec(n), s = j(t.lineHeight, o), l = !!t.backgroundColor, u = t.lineOverflow === "truncate", h = !1, f = t.width, v;
-  f != null && (e === "break" || e === "breakAll") ? v = r ? N0(r, t.font, f, e === "breakAll", 0).lines : [] : v = r ? r.split(`
+  var e = t.overflow, i = t.padding, n = t.font, a = e === "truncate", o = Bc(n), s = j(t.lineHeight, o), l = !!t.backgroundColor, u = t.lineOverflow === "truncate", h = !1, f = t.width, v;
+  f != null && (e === "break" || e === "breakAll") ? v = r ? U0(r, t.font, f, e === "breakAll", 0).lines : [] : v = r ? r.split(`
 `) : [];
   var c = v.length * s, d = j(t.height, c);
   if (c > d && u) {
@@ -5711,13 +5726,13 @@ function DM(r, t) {
     h = h || v.length > p, v = v.slice(0, p);
   }
   if (r && a && f != null)
-    for (var g = E0(f, n, t.ellipsis, {
+    for (var g = G0(f, n, t.ellipsis, {
       minChar: t.truncateMinChar,
       placeholder: t.placeholder
     }), m = {}, y = 0; y < v.length; y++)
-      O0(m, v[y], g), v[y] = m.textLine, h = h || m.isTruncated;
+      W0(m, v[y], g), v[y] = m.textLine, h = h || m.isTruncated;
   for (var _ = d, b = 0, y = 0; y < v.length; y++)
-    b = Math.max(fe(v[y], n), b);
+    b = Math.max(ce(v[y], n), b);
   f == null && (f = b);
   var x = b;
   return i && (_ += i[0] + i[2], x += i[1] + i[3], f += i[1] + i[3]), l && (x = f), {
@@ -5733,54 +5748,54 @@ function DM(r, t) {
     isTruncated: h
   };
 }
-var LM = /* @__PURE__ */ function() {
+var VM = /* @__PURE__ */ function() {
   function r() {
   }
   return r;
-}(), Wd = /* @__PURE__ */ function() {
+}(), Qd = /* @__PURE__ */ function() {
   function r(t) {
     this.tokens = [], t && (this.tokens = t);
   }
   return r;
-}(), IM = /* @__PURE__ */ function() {
+}(), $M = /* @__PURE__ */ function() {
   function r() {
     this.width = 0, this.height = 0, this.contentWidth = 0, this.contentHeight = 0, this.outerWidth = 0, this.outerHeight = 0, this.lines = [], this.isTruncated = !1;
   }
   return r;
 }();
-function PM(r, t) {
-  var e = new IM();
+function HM(r, t) {
+  var e = new $M();
   if (r != null && (r += ""), !r)
     return e;
-  for (var i = t.width, n = t.height, a = t.overflow, o = (a === "break" || a === "breakAll") && i != null ? { width: i, accumWidth: 0, breakAll: a === "breakAll" } : null, s = Pu.lastIndex = 0, l; (l = Pu.exec(r)) != null; ) {
+  for (var i = t.width, n = t.height, a = t.overflow, o = (a === "break" || a === "breakAll") && i != null ? { width: i, accumWidth: 0, breakAll: a === "breakAll" } : null, s = Ou.lastIndex = 0, l; (l = Ou.exec(r)) != null; ) {
     var u = l.index;
-    u > s && Ru(e, r.substring(s, u), t, o), Ru(e, l[2], t, o, l[1]), s = Pu.lastIndex;
+    u > s && Nu(e, r.substring(s, u), t, o), Nu(e, l[2], t, o, l[1]), s = Ou.lastIndex;
   }
-  s < r.length && Ru(e, r.substring(s, r.length), t, o);
+  s < r.length && Nu(e, r.substring(s, r.length), t, o);
   var h = [], f = 0, v = 0, c = t.padding, d = a === "truncate", p = t.lineOverflow === "truncate", g = {};
-  function m(H, $, V) {
-    H.width = $, H.lineHeight = V, f += V, v = Math.max(v, $);
+  function m($, H, V) {
+    $.width = H, $.lineHeight = V, f += V, v = Math.max(v, H);
   }
   t: for (var y = 0; y < e.lines.length; y++) {
     for (var _ = e.lines[y], b = 0, x = 0, S = 0; S < _.tokens.length; S++) {
       var w = _.tokens[S], T = w.styleName && t.rich[w.styleName] || {}, C = w.textPadding = T.padding, D = C ? C[1] + C[3] : 0, M = w.font = T.font || t.font;
-      w.contentHeight = Ec(M);
+      w.contentHeight = Bc(M);
       var I = j(T.height, w.contentHeight);
-      if (w.innerHeight = I, C && (I += C[0] + C[2]), w.height = I, w.lineHeight = bs(T.lineHeight, t.lineHeight, I), w.align = T && T.align || t.align, w.verticalAlign = T && T.verticalAlign || "middle", p && n != null && f + w.lineHeight > n) {
+      if (w.innerHeight = I, C && (I += C[0] + C[2]), w.height = I, w.lineHeight = ws(T.lineHeight, t.lineHeight, I), w.align = T && T.align || t.align, w.verticalAlign = T && T.verticalAlign || "middle", p && n != null && f + w.lineHeight > n) {
         var P = e.lines.length;
         S > 0 ? (_.tokens = _.tokens.slice(0, S), m(_, x, b), e.lines = e.lines.slice(0, y + 1)) : e.lines = e.lines.slice(0, y), e.isTruncated = e.isTruncated || e.lines.length < P;
         break t;
       }
       var R = T.width, L = R == null || R === "auto";
       if (typeof R == "string" && R.charAt(R.length - 1) === "%")
-        w.percentWidth = R, h.push(w), w.contentWidth = fe(w.text, M);
+        w.percentWidth = R, h.push(w), w.contentWidth = ce(w.text, M);
       else {
         if (L) {
           var k = T.backgroundColor, z = k && k.image;
-          z && (z = TM(z), Tl(z) && (w.width = Math.max(w.width, z.width * I / z.height)));
+          z && (z = NM(z), Dl(z) && (w.width = Math.max(w.width, z.width * I / z.height)));
         }
         var E = d && i != null ? i - x : null;
-        E != null && E < w.width ? !L || E < D ? (w.text = "", w.width = w.contentWidth = 0) : (CM(g, w.text, E - D, M, t.ellipsis, { minChar: t.truncateMinChar }), w.text = g.text, e.isTruncated = e.isTruncated || g.isTruncated, w.width = w.contentWidth = fe(w.text, M)) : w.contentWidth = fe(w.text, M);
+        E != null && E < w.width ? !L || E < D ? (w.text = "", w.width = w.contentWidth = 0) : (BM(g, w.text, E - D, M, t.ellipsis, { minChar: t.truncateMinChar }), w.text = g.text, e.isTruncated = e.isTruncated || g.isTruncated, w.width = w.contentWidth = ce(w.text, M)) : w.contentWidth = ce(w.text, M);
       }
       w.width += D, x += w.width, T && (b = Math.max(b, w.lineHeight));
     }
@@ -5793,7 +5808,7 @@ function PM(r, t) {
   }
   return e;
 }
-function Ru(r, t, e, i, n) {
+function Nu(r, t, e, i, n) {
   var a = t === "", o = n && e.rich[n] || {}, s = r.lines, l = o.font || e.font, u = !1, h, f;
   if (i) {
     var v = o.padding, c = v ? v[1] + v[3] : 0;
@@ -5802,32 +5817,32 @@ function Ru(r, t, e, i, n) {
       s.length > 0 && d + i.accumWidth > i.width && (h = t.split(`
 `), u = !0), i.accumWidth = d;
     } else {
-      var p = N0(t, l, i.width, i.breakAll, i.accumWidth);
+      var p = U0(t, l, i.width, i.breakAll, i.accumWidth);
       i.accumWidth = p.accumWidth + c, f = p.linesWidths, h = p.lines;
     }
   } else
     h = t.split(`
 `);
   for (var g = 0; g < h.length; g++) {
-    var m = h[g], y = new LM();
-    if (y.styleName = n, y.text = m, y.isLineHolder = !m && !a, typeof o.width == "number" ? y.width = o.width : y.width = f ? f[g] : fe(m, l), !g && !u) {
-      var _ = (s[s.length - 1] || (s[0] = new Wd())).tokens, b = _.length;
+    var m = h[g], y = new VM();
+    if (y.styleName = n, y.text = m, y.isLineHolder = !m && !a, typeof o.width == "number" ? y.width = o.width : y.width = f ? f[g] : ce(m, l), !g && !u) {
+      var _ = (s[s.length - 1] || (s[0] = new Qd())).tokens, b = _.length;
       b === 1 && _[0].isLineHolder ? _[0] = y : (m || !b || a) && _.push(y);
     } else
-      s.push(new Wd([y]));
+      s.push(new Qd([y]));
   }
 }
-function RM(r) {
+function GM(r) {
   var t = r.charCodeAt(0);
   return t >= 32 && t <= 591 || t >= 880 && t <= 4351 || t >= 4608 && t <= 5119 || t >= 7680 && t <= 8303;
 }
-var kM = On(",&?/;] ".split(""), function(r, t) {
+var WM = Nn(",&?/;] ".split(""), function(r, t) {
   return r[t] = !0, r;
 }, {});
-function EM(r) {
-  return RM(r) ? !!kM[r] : !0;
+function UM(r) {
+  return GM(r) ? !!WM[r] : !0;
 }
-function N0(r, t, e, i, n) {
+function U0(r, t, e, i, n) {
   for (var a = [], o = [], s = "", l = "", u = 0, h = 0, f = 0; f < r.length; f++) {
     var v = r.charAt(f);
     if (v === `
@@ -5835,7 +5850,7 @@ function N0(r, t, e, i, n) {
       l && (s += l, h += u), a.push(s), o.push(h), s = "", l = "", u = 0, h = 0;
       continue;
     }
-    var c = fe(v, t), d = i ? !1 : !EM(v);
+    var c = ce(v, t), d = i ? !1 : !UM(v);
     if (a.length ? h + c > e : n + h + c > e) {
       h ? (s || l) && (d ? (s || (s = l, l = "", u = 0, h = u), a.push(s), o.push(h - u), l += v, u += c, s = "", h = u) : (l && (s += l, l = "", u = 0), a.push(s), o.push(h), s = v, h = c)) : d ? (a.push(l), o.push(u), l = v, u = c) : (a.push(v), o.push(c));
       continue;
@@ -5848,14 +5863,14 @@ function N0(r, t, e, i, n) {
     linesWidths: o
   };
 }
-var Sf = "__zr_style_" + Math.round(Math.random() * 10), Di = {
+var Mf = "__zr_style_" + Math.round(Math.random() * 10), Li = {
   shadowBlur: 0,
   shadowOffsetX: 0,
   shadowOffsetY: 0,
   shadowColor: "#000",
   opacity: 1,
   blend: "source-over"
-}, Cl = {
+}, Ll = {
   style: {
     shadowBlur: !0,
     shadowOffsetX: !0,
@@ -5864,8 +5879,8 @@ var Sf = "__zr_style_" + Math.round(Math.random() * 10), Di = {
     opacity: !0
   }
 };
-Di[Sf] = !0;
-var Ud = ["z", "z2", "invisible"], OM = ["invisible"], go = function(r) {
+Li[Mf] = !0;
+var jd = ["z", "z2", "invisible"], YM = ["invisible"], mo = function(r) {
   O(t, r);
   function t(e) {
     return r.call(this, e) || this;
@@ -5882,7 +5897,7 @@ var Ud = ["z", "z2", "invisible"], OM = ["invisible"], go = function(r) {
   }, t.prototype.innerAfterBrush = function() {
   }, t.prototype.shouldBePainted = function(e, i, n, a) {
     var o = this.transform;
-    if (this.ignore || this.invisible || this.style.opacity === 0 || this.culling && NM(this, e, i) || o && !o[0] && !o[3])
+    if (this.ignore || this.invisible || this.style.opacity === 0 || this.culling && XM(this, e, i) || o && !o[0] && !o[3])
       return !1;
     if (n && this.__clipPaths) {
       for (var s = 0; s < this.__clipPaths.length; ++s)
@@ -5925,23 +5940,23 @@ var Ud = ["z", "z2", "invisible"], OM = ["invisible"], go = function(r) {
   }, t.prototype.setStyle = function(e, i) {
     return typeof e == "string" ? this.style[e] = i : N(this.style, e), this.dirtyStyle(), this;
   }, t.prototype.dirtyStyle = function(e) {
-    e || this.markRedraw(), this.__dirty |= wa, this._rect && (this._rect = null);
+    e || this.markRedraw(), this.__dirty |= Ma, this._rect && (this._rect = null);
   }, t.prototype.dirty = function() {
     this.dirtyStyle();
   }, t.prototype.styleChanged = function() {
-    return !!(this.__dirty & wa);
+    return !!(this.__dirty & Ma);
   }, t.prototype.styleUpdated = function() {
-    this.__dirty &= ~wa;
+    this.__dirty &= ~Ma;
   }, t.prototype.createStyle = function(e) {
-    return bl(Di, e);
+    return wl(Li, e);
   }, t.prototype.useStyle = function(e) {
-    e[Sf] || (e = this.createStyle(e)), this.__inHover ? this.__hoverStyle = e : this.style = e, this.dirtyStyle();
+    e[Mf] || (e = this.createStyle(e)), this.__inHover ? this.__hoverStyle = e : this.style = e, this.dirtyStyle();
   }, t.prototype.isStyleObject = function(e) {
-    return e[Sf];
+    return e[Mf];
   }, t.prototype._innerSaveToNormal = function(e) {
     r.prototype._innerSaveToNormal.call(this, e);
     var i = this._normalState;
-    e.style && !i.style && (i.style = this._mergeStyle(this.createStyle(), this.style)), this._savePrimaryToNormal(e, i, Ud);
+    e.style && !i.style && (i.style = this._mergeStyle(this.createStyle(), this.style)), this._savePrimaryToNormal(e, i, jd);
   }, t.prototype._applyStateObj = function(e, i, n, a, o, s) {
     r.prototype._applyStateObj.call(this, e, i, n, a, o, s);
     var l = !(i && a), u;
@@ -5962,7 +5977,7 @@ var Ud = ["z", "z2", "invisible"], OM = ["invisible"], go = function(r) {
         }, s, this.getAnimationStyleProps());
       } else
         this.useStyle(u);
-    for (var p = this.__inHover ? OM : Ud, v = 0; v < p.length; v++) {
+    for (var p = this.__inHover ? YM : jd, v = 0; v < p.length; v++) {
       var c = p[v];
       i && i[c] != null ? this[c] = i[c] : l && n[c] != null && (this[c] = n[c]);
     }
@@ -5975,50 +5990,50 @@ var Ud = ["z", "z2", "invisible"], OM = ["invisible"], go = function(r) {
   }, t.prototype._mergeStyle = function(e, i) {
     return N(e, i), e;
   }, t.prototype.getAnimationStyleProps = function() {
-    return Cl;
+    return Ll;
   }, t.initDefaultProps = function() {
     var e = t.prototype;
-    e.type = "displayable", e.invisible = !1, e.z = 0, e.z2 = 0, e.zlevel = 0, e.culling = !1, e.cursor = "pointer", e.rectHover = !1, e.incremental = !1, e._rect = null, e.dirtyRectTolerance = 0, e.__dirty = he | wa;
+    e.type = "displayable", e.invisible = !1, e.z = 0, e.z2 = 0, e.zlevel = 0, e.culling = !1, e.cursor = "pointer", e.rectHover = !1, e.incremental = !1, e._rect = null, e.dirtyRectTolerance = 0, e.__dirty = fe | Ma;
   }(), t;
-}(wl), ku = new ut(0, 0, 0, 0), Eu = new ut(0, 0, 0, 0);
-function NM(r, t, e) {
-  return ku.copy(r.getBoundingRect()), r.transform && ku.applyTransform(r.transform), Eu.width = t, Eu.height = e, !ku.intersect(Eu);
+}(Cl), Bu = new ut(0, 0, 0, 0), zu = new ut(0, 0, 0, 0);
+function XM(r, t, e) {
+  return Bu.copy(r.getBoundingRect()), r.transform && Bu.applyTransform(r.transform), zu.width = t, zu.height = e, !Bu.intersect(zu);
 }
-var we = Math.min, Me = Math.max, Ou = Math.sin, Nu = Math.cos, Jr = Math.PI * 2, No = Nn(), Bo = Nn(), zo = Nn();
-function Yd(r, t, e, i, n, a) {
-  n[0] = we(r, e), n[1] = we(t, i), a[0] = Me(r, e), a[1] = Me(t, i);
+var Te = Math.min, Ce = Math.max, Fu = Math.sin, Vu = Math.cos, ti = Math.PI * 2, zo = Bn(), Fo = Bn(), Vo = Bn();
+function Jd(r, t, e, i, n, a) {
+  n[0] = Te(r, e), n[1] = Te(t, i), a[0] = Ce(r, e), a[1] = Ce(t, i);
 }
-var Xd = [], Zd = [];
-function BM(r, t, e, i, n, a, o, s, l, u) {
-  var h = u0, f = Rt, v = h(r, e, n, o, Xd);
+var tp = [], ep = [];
+function ZM(r, t, e, i, n, a, o, s, l, u) {
+  var h = y0, f = Rt, v = h(r, e, n, o, tp);
   l[0] = 1 / 0, l[1] = 1 / 0, u[0] = -1 / 0, u[1] = -1 / 0;
   for (var c = 0; c < v; c++) {
-    var d = f(r, e, n, o, Xd[c]);
-    l[0] = we(d, l[0]), u[0] = Me(d, u[0]);
+    var d = f(r, e, n, o, tp[c]);
+    l[0] = Te(d, l[0]), u[0] = Ce(d, u[0]);
   }
-  v = h(t, i, a, s, Zd);
+  v = h(t, i, a, s, ep);
   for (var c = 0; c < v; c++) {
-    var p = f(t, i, a, s, Zd[c]);
-    l[1] = we(p, l[1]), u[1] = Me(p, u[1]);
+    var p = f(t, i, a, s, ep[c]);
+    l[1] = Te(p, l[1]), u[1] = Ce(p, u[1]);
   }
-  l[0] = we(r, l[0]), u[0] = Me(r, u[0]), l[0] = we(o, l[0]), u[0] = Me(o, u[0]), l[1] = we(t, l[1]), u[1] = Me(t, u[1]), l[1] = we(s, l[1]), u[1] = Me(s, u[1]);
+  l[0] = Te(r, l[0]), u[0] = Ce(r, u[0]), l[0] = Te(o, l[0]), u[0] = Ce(o, u[0]), l[1] = Te(t, l[1]), u[1] = Ce(t, u[1]), l[1] = Te(s, l[1]), u[1] = Ce(s, u[1]);
 }
-function zM(r, t, e, i, n, a, o, s) {
-  var l = f0, u = Gt, h = Me(we(l(r, e, n), 1), 0), f = Me(we(l(t, i, a), 1), 0), v = u(r, e, n, h), c = u(t, i, a, f);
-  o[0] = we(r, n, v), o[1] = we(t, a, c), s[0] = Me(r, n, v), s[1] = Me(t, a, c);
+function qM(r, t, e, i, n, a, o, s) {
+  var l = b0, u = Wt, h = Ce(Te(l(r, e, n), 1), 0), f = Ce(Te(l(t, i, a), 1), 0), v = u(r, e, n, h), c = u(t, i, a, f);
+  o[0] = Te(r, n, v), o[1] = Te(t, a, c), s[0] = Ce(r, n, v), s[1] = Ce(t, a, c);
 }
-function FM(r, t, e, i, n, a, o, s, l) {
-  var u = cn, h = vn, f = Math.abs(n - a);
-  if (f % Jr < 1e-4 && f > 1e-4) {
+function KM(r, t, e, i, n, a, o, s, l) {
+  var u = vn, h = dn, f = Math.abs(n - a);
+  if (f % ti < 1e-4 && f > 1e-4) {
     s[0] = r - e, s[1] = t - i, l[0] = r + e, l[1] = t + i;
     return;
   }
-  if (No[0] = Nu(n) * e + r, No[1] = Ou(n) * i + t, Bo[0] = Nu(a) * e + r, Bo[1] = Ou(a) * i + t, u(s, No, Bo), h(l, No, Bo), n = n % Jr, n < 0 && (n = n + Jr), a = a % Jr, a < 0 && (a = a + Jr), n > a && !o ? a += Jr : n < a && o && (n += Jr), o) {
+  if (zo[0] = Vu(n) * e + r, zo[1] = Fu(n) * i + t, Fo[0] = Vu(a) * e + r, Fo[1] = Fu(a) * i + t, u(s, zo, Fo), h(l, zo, Fo), n = n % ti, n < 0 && (n = n + ti), a = a % ti, a < 0 && (a = a + ti), n > a && !o ? a += ti : n < a && o && (n += ti), o) {
     var v = a;
     a = n, n = v;
   }
   for (var c = 0; c < a; c += Math.PI / 2)
-    c > n && (zo[0] = Nu(c) * e + r, zo[1] = Ou(c) * i + t, u(s, zo, s), h(l, zo, l));
+    c > n && (Vo[0] = Vu(c) * e + r, Vo[1] = Fu(c) * i + t, u(s, Vo, s), h(l, Vo, l));
 }
 var dt = {
   M: 1,
@@ -6028,18 +6043,18 @@ var dt = {
   A: 5,
   Z: 6,
   R: 7
-}, ti = [], ei = [], Ye = [], wr = [], Xe = [], Ze = [], Bu = Math.min, zu = Math.max, ri = Math.cos, ii = Math.sin, or = Math.abs, xf = Math.PI, Rr = xf * 2, Fu = typeof Float32Array < "u", ta = [];
-function Vu(r) {
-  var t = Math.round(r / xf * 1e8) / 1e8;
-  return t % 2 * xf;
+}, ei = [], ri = [], Ye = [], Mr = [], Xe = [], Ze = [], $u = Math.min, Hu = Math.max, ii = Math.cos, ni = Math.sin, or = Math.abs, Tf = Math.PI, kr = Tf * 2, Gu = typeof Float32Array < "u", ea = [];
+function Wu(r) {
+  var t = Math.round(r / Tf * 1e8) / 1e8;
+  return t % 2 * Tf;
 }
-function VM(r, t) {
-  var e = Vu(r[0]);
-  e < 0 && (e += Rr);
+function QM(r, t) {
+  var e = Wu(r[0]);
+  e < 0 && (e += kr);
   var i = e - r[0], n = r[1];
-  n += i, !t && n - e >= Rr ? n = e + Rr : t && e - n >= Rr ? n = e - Rr : !t && e > n ? n = e + (Rr - Vu(e - n)) : t && e < n && (n = e - (Rr - Vu(n - e))), r[0] = e, r[1] = n;
+  n += i, !t && n - e >= kr ? n = e + kr : t && e - n >= kr ? n = e - kr : !t && e > n ? n = e + (kr - Wu(e - n)) : t && e < n && (n = e - (kr - Wu(n - e))), r[0] = e, r[1] = n;
 }
-var Wr = function() {
+var Ur = function() {
   function r(t) {
     this.dpr = 1, this._xi = 0, this._yi = 0, this._x0 = 0, this._y0 = 0, this._len = 0, t && (this._saveData = !1), this._saveData && (this.data = []);
   }
@@ -6048,7 +6063,7 @@ var Wr = function() {
   }, r.prototype.getVersion = function() {
     return this._version;
   }, r.prototype.setScale = function(t, e, i) {
-    i = i || 0, i > 0 && (this._ux = or(i / Ws / t) || 0, this._uy = or(i / Ws / e) || 0);
+    i = i || 0, i > 0 && (this._ux = or(i / Xs / t) || 0, this._uy = or(i / Xs / e) || 0);
   }, r.prototype.setDPR = function(t) {
     this.dpr = t;
   }, r.prototype.setContext = function(t) {
@@ -6075,9 +6090,9 @@ var Wr = function() {
   }, r.prototype.quadraticCurveTo = function(t, e, i, n) {
     return this._drawPendingPt(), this.addData(dt.Q, t, e, i, n), this._ctx && this._ctx.quadraticCurveTo(t, e, i, n), this._xi = i, this._yi = n, this;
   }, r.prototype.arc = function(t, e, i, n, a, o) {
-    this._drawPendingPt(), ta[0] = n, ta[1] = a, VM(ta, o), n = ta[0], a = ta[1];
+    this._drawPendingPt(), ea[0] = n, ea[1] = a, QM(ea, o), n = ea[0], a = ea[1];
     var s = a - n;
-    return this.addData(dt.A, t, e, i, i, n, s, 0, o ? 0 : 1), this._ctx && this._ctx.arc(t, e, i, n, a, o), this._xi = ri(a) * i + t, this._yi = ii(a) * i + e, this;
+    return this.addData(dt.A, t, e, i, i, n, s, 0, o ? 0 : 1), this._ctx && this._ctx.arc(t, e, i, n, a, o), this._xi = ii(a) * i + t, this._yi = ni(a) * i + e, this;
   }, r.prototype.arcTo = function(t, e, i, n, a) {
     return this._drawPendingPt(), this._ctx && this._ctx.arcTo(t, e, i, n, a), this;
   }, r.prototype.rect = function(t, e, i, n) {
@@ -6094,7 +6109,7 @@ var Wr = function() {
     return this._len;
   }, r.prototype.setData = function(t) {
     var e = t.length;
-    !(this.data && this.data.length === e) && Fu && (this.data = new Float32Array(e));
+    !(this.data && this.data.length === e) && Gu && (this.data = new Float32Array(e));
     for (var i = 0; i < e; i++)
       this.data[i] = t[i];
     this._len = e;
@@ -6102,7 +6117,7 @@ var Wr = function() {
     t instanceof Array || (t = [t]);
     for (var e = t.length, i = 0, n = this._len, a = 0; a < e; a++)
       i += t[a].len();
-    Fu && this.data instanceof Float32Array && (this.data = new Float32Array(n + i));
+    Gu && this.data instanceof Float32Array && (this.data = new Float32Array(n + i));
     for (var a = 0; a < e; a++)
       for (var o = t[a].data, s = 0; s < o.length; s++)
         this.data[n++] = o[s];
@@ -6126,10 +6141,10 @@ var Wr = function() {
     if (this._saveData) {
       this._drawPendingPt();
       var t = this.data;
-      t instanceof Array && (t.length = this._len, Fu && this._len > 11 && (this.data = new Float32Array(t)));
+      t instanceof Array && (t.length = this._len, Gu && this._len > 11 && (this.data = new Float32Array(t)));
     }
   }, r.prototype.getBoundingRect = function() {
-    Ye[0] = Ye[1] = Xe[0] = Xe[1] = Number.MAX_VALUE, wr[0] = wr[1] = Ze[0] = Ze[1] = -Number.MAX_VALUE;
+    Ye[0] = Ye[1] = Xe[0] = Xe[1] = Number.MAX_VALUE, Mr[0] = Mr[1] = Ze[0] = Ze[1] = -Number.MAX_VALUE;
     var t = this.data, e = 0, i = 0, n = 0, a = 0, o;
     for (o = 0; o < this._len; ) {
       var s = t[o++], l = o === 1;
@@ -6138,32 +6153,32 @@ var Wr = function() {
           e = n = t[o++], i = a = t[o++], Xe[0] = n, Xe[1] = a, Ze[0] = n, Ze[1] = a;
           break;
         case dt.L:
-          Yd(e, i, t[o], t[o + 1], Xe, Ze), e = t[o++], i = t[o++];
+          Jd(e, i, t[o], t[o + 1], Xe, Ze), e = t[o++], i = t[o++];
           break;
         case dt.C:
-          BM(e, i, t[o++], t[o++], t[o++], t[o++], t[o], t[o + 1], Xe, Ze), e = t[o++], i = t[o++];
+          ZM(e, i, t[o++], t[o++], t[o++], t[o++], t[o], t[o + 1], Xe, Ze), e = t[o++], i = t[o++];
           break;
         case dt.Q:
-          zM(e, i, t[o++], t[o++], t[o], t[o + 1], Xe, Ze), e = t[o++], i = t[o++];
+          qM(e, i, t[o++], t[o++], t[o], t[o + 1], Xe, Ze), e = t[o++], i = t[o++];
           break;
         case dt.A:
           var u = t[o++], h = t[o++], f = t[o++], v = t[o++], c = t[o++], d = t[o++] + c;
           o += 1;
           var p = !t[o++];
-          l && (n = ri(c) * f + u, a = ii(c) * v + h), FM(u, h, f, v, c, d, p, Xe, Ze), e = ri(d) * f + u, i = ii(d) * v + h;
+          l && (n = ii(c) * f + u, a = ni(c) * v + h), KM(u, h, f, v, c, d, p, Xe, Ze), e = ii(d) * f + u, i = ni(d) * v + h;
           break;
         case dt.R:
           n = e = t[o++], a = i = t[o++];
           var g = t[o++], m = t[o++];
-          Yd(n, a, n + g, a + m, Xe, Ze);
+          Jd(n, a, n + g, a + m, Xe, Ze);
           break;
         case dt.Z:
           e = n, i = a;
           break;
       }
-      cn(Ye, Ye, Xe), vn(wr, wr, Ze);
+      vn(Ye, Ye, Xe), dn(Mr, Mr, Ze);
     }
-    return o === 0 && (Ye[0] = Ye[1] = wr[0] = wr[1] = 0), new ut(Ye[0], Ye[1], wr[0] - Ye[0], wr[1] - Ye[1]);
+    return o === 0 && (Ye[0] = Ye[1] = Mr[0] = Mr[1] = 0), new ut(Ye[0], Ye[1], Mr[0] - Ye[0], Mr[1] - Ye[1]);
   }, r.prototype._calculateLength = function() {
     var t = this.data, e = this._len, i = this._ux, n = this._uy, a = 0, o = 0, s = 0, l = 0;
     this._pathSegLen || (this._pathSegLen = []);
@@ -6182,17 +6197,17 @@ var Wr = function() {
         }
         case dt.C: {
           var b = t[v++], x = t[v++], g = t[v++], m = t[v++], S = t[v++], w = t[v++];
-          p = uw(a, o, b, x, g, m, S, w, 10), a = S, o = w;
+          p = bw(a, o, b, x, g, m, S, w, 10), a = S, o = w;
           break;
         }
         case dt.Q: {
           var b = t[v++], x = t[v++], g = t[v++], m = t[v++];
-          p = fw(a, o, b, x, g, m, 10), a = g, o = m;
+          p = xw(a, o, b, x, g, m, 10), a = g, o = m;
           break;
         }
         case dt.A:
           var T = t[v++], C = t[v++], D = t[v++], M = t[v++], I = t[v++], P = t[v++], R = P + I;
-          v += 1, d && (s = ri(I) * D + T, l = ii(I) * M + C), p = zu(D, M) * Bu(Rr, Math.abs(P)), a = ri(R) * D + T, o = ii(R) * M + C;
+          v += 1, d && (s = ii(I) * D + T, l = ni(I) * M + C), p = Hu(D, M) * $u(kr, Math.abs(P)), a = ii(R) * D + T, o = ni(R) * M + C;
           break;
         case dt.R: {
           s = a = t[v++], l = o = t[v++];
@@ -6244,7 +6259,7 @@ var Wr = function() {
               var M = d[m++];
               if (g + M > y) {
                 var I = (y - g) / M;
-                $s(u, R, k, E, I, ti), $s(h, L, z, F, I, ei), t.bezierCurveTo(ti[1], ei[1], ti[2], ei[2], ti[3], ei[3]);
+                Ws(u, R, k, E, I, ei), Ws(h, L, z, F, I, ri), t.bezierCurveTo(ei[1], ri[1], ei[2], ri[2], ei[3], ri[3]);
                 break t;
               }
               g += M;
@@ -6258,7 +6273,7 @@ var Wr = function() {
               var M = d[m++];
               if (g + M > y) {
                 var I = (y - g) / M;
-                Hs(u, R, k, I, ti), Hs(h, L, z, I, ei), t.quadraticCurveTo(ti[1], ei[1], ti[2], ei[2]);
+                Us(u, R, k, I, ei), Us(h, L, z, I, ri), t.quadraticCurveTo(ei[1], ri[1], ei[2], ri[2]);
                 break t;
               }
               g += M;
@@ -6267,28 +6282,28 @@ var Wr = function() {
             break;
           }
           case dt.A:
-            var H = i[S++], $ = i[S++], V = i[S++], lt = i[S++], ft = i[S++], gt = i[S++], Ft = i[S++], de = !i[S++], se = V > lt ? V : lt, Ot = or(V - lt) > 1e-3, nt = ft + gt, Z = !1;
+            var $ = i[S++], H = i[S++], V = i[S++], st = i[S++], ft = i[S++], gt = i[S++], Ft = i[S++], pe = !i[S++], Qt = V > st ? V : st, Et = or(V - st) > 1e-3, et = ft + gt, Z = !1;
             if (c) {
               var M = d[m++];
-              g + M > y && (nt = ft + gt * (y - g) / M, Z = !0), g += M;
+              g + M > y && (et = ft + gt * (y - g) / M, Z = !0), g += M;
             }
-            if (Ot && t.ellipse ? t.ellipse(H, $, V, lt, Ft, ft, nt, de) : t.arc(H, $, se, ft, nt, de), Z)
+            if (Et && t.ellipse ? t.ellipse($, H, V, st, Ft, ft, et, pe) : t.arc($, H, Qt, ft, et, pe), Z)
               break t;
-            T && (s = ri(ft) * V + H, l = ii(ft) * lt + $), u = ri(nt) * V + H, h = ii(nt) * lt + $;
+            T && (s = ii(ft) * V + $, l = ni(ft) * st + H), u = ii(et) * V + $, h = ni(et) * st + H;
             break;
           case dt.R:
             s = u = i[S], l = h = i[S + 1], f = i[S++], v = i[S++];
-            var et = i[S++], xr = i[S++];
+            var rt = i[S++], xr = i[S++];
             if (c) {
               var M = d[m++];
               if (g + M > y) {
-                var Lt = y - g;
-                t.moveTo(f, v), t.lineTo(f + Bu(Lt, et), v), Lt -= et, Lt > 0 && t.lineTo(f + et, v + Bu(Lt, xr)), Lt -= xr, Lt > 0 && t.lineTo(f + zu(et - Lt, 0), v + xr), Lt -= et, Lt > 0 && t.lineTo(f, v + zu(xr - Lt, 0));
+                var Dt = y - g;
+                t.moveTo(f, v), t.lineTo(f + $u(Dt, rt), v), Dt -= rt, Dt > 0 && t.lineTo(f + rt, v + $u(Dt, xr)), Dt -= xr, Dt > 0 && t.lineTo(f + Hu(rt - Dt, 0), v + xr), Dt -= rt, Dt > 0 && t.lineTo(f, v + Hu(xr - Dt, 0));
                 break t;
               }
               g += M;
             }
-            t.rect(f, v, et, xr);
+            t.rect(f, v, rt, xr);
             break;
           case dt.Z:
             if (c) {
@@ -6311,7 +6326,7 @@ var Wr = function() {
     t._saveData = !0, t._ux = 0, t._uy = 0, t._pendingPtDist = 0, t._version = 0;
   }(), r;
 }();
-function Zi(r, t, e, i, n, a, o) {
+function qi(r, t, e, i, n, a, o) {
   if (n === 0)
     return !1;
   var s = n, l = 0, u = r;
@@ -6324,30 +6339,30 @@ function Zi(r, t, e, i, n, a, o) {
   var h = l * a - o + u, f = h * h / (l * l + 1);
   return f <= s / 2 * s / 2;
 }
-function $M(r, t, e, i, n, a, o, s, l, u, h) {
+function jM(r, t, e, i, n, a, o, s, l, u, h) {
   if (l === 0)
     return !1;
   var f = l;
   if (h > t + f && h > i + f && h > a + f && h > s + f || h < t - f && h < i - f && h < a - f && h < s - f || u > r + f && u > e + f && u > n + f && u > o + f || u < r - f && u < e - f && u < n - f && u < o - f)
     return !1;
-  var v = h0(r, t, e, i, n, a, o, s, u, h, null);
+  var v = _0(r, t, e, i, n, a, o, s, u, h, null);
   return v <= f / 2;
 }
-function HM(r, t, e, i, n, a, o, s, l) {
+function JM(r, t, e, i, n, a, o, s, l) {
   if (o === 0)
     return !1;
   var u = o;
   if (l > t + u && l > i + u && l > a + u || l < t - u && l < i - u && l < a - u || s > r + u && s > e + u && s > n + u || s < r - u && s < e - u && s < n - u)
     return !1;
-  var h = c0(r, t, e, i, n, a, s, l, null);
+  var h = S0(r, t, e, i, n, a, s, l, null);
   return h <= u / 2;
 }
-var qd = Math.PI * 2;
+var rp = Math.PI * 2;
 function hr(r) {
-  return r %= qd, r < 0 && (r += qd), r;
+  return r %= rp, r < 0 && (r += rp), r;
 }
-var ea = Math.PI * 2;
-function GM(r, t, e, i, n, a, o, s, l) {
+var ra = Math.PI * 2;
+function tT(r, t, e, i, n, a, o, s, l) {
   if (o === 0)
     return !1;
   var u = o;
@@ -6355,18 +6370,18 @@ function GM(r, t, e, i, n, a, o, s, l) {
   var h = Math.sqrt(s * s + l * l);
   if (h - u > e || h + u < e)
     return !1;
-  if (Math.abs(i - n) % ea < 1e-4)
+  if (Math.abs(i - n) % ra < 1e-4)
     return !0;
   if (a) {
     var f = i;
     i = hr(n), n = hr(f);
   } else
     i = hr(i), n = hr(n);
-  i > n && (n += ea);
+  i > n && (n += ra);
   var v = Math.atan2(l, s);
-  return v < 0 && (v += ea), v >= i && v <= n || v + ea >= i && v + ea <= n;
+  return v < 0 && (v += ra), v >= i && v <= n || v + ra >= i && v + ra <= n;
 }
-function ni(r, t, e, i, n, a) {
+function ai(r, t, e, i, n, a) {
   if (a > t && a > i || a < t && a < i || i === t)
     return 0;
   var o = (a - t) / (i - t), s = i < t ? 1 : -1;
@@ -6374,144 +6389,144 @@ function ni(r, t, e, i, n, a) {
   var l = o * (e - r) + r;
   return l === n ? 1 / 0 : l > n ? s : 0;
 }
-var Mr = Wr.CMD, ai = Math.PI * 2, WM = 1e-4;
-function UM(r, t) {
-  return Math.abs(r - t) < WM;
+var Tr = Ur.CMD, oi = Math.PI * 2, eT = 1e-4;
+function rT(r, t) {
+  return Math.abs(r - t) < eT;
 }
-var Zt = [-1, -1, -1], Se = [-1, -1];
-function YM() {
-  var r = Se[0];
-  Se[0] = Se[1], Se[1] = r;
+var qt = [-1, -1, -1], we = [-1, -1];
+function iT() {
+  var r = we[0];
+  we[0] = we[1], we[1] = r;
 }
-function XM(r, t, e, i, n, a, o, s, l, u) {
+function nT(r, t, e, i, n, a, o, s, l, u) {
   if (u > t && u > i && u > a && u > s || u < t && u < i && u < a && u < s)
     return 0;
-  var h = Vs(t, i, a, s, u, Zt);
+  var h = Gs(t, i, a, s, u, qt);
   if (h === 0)
     return 0;
   for (var f = 0, v = -1, c = void 0, d = void 0, p = 0; p < h; p++) {
-    var g = Zt[p], m = g === 0 || g === 1 ? 0.5 : 1, y = Rt(r, e, n, o, g);
-    y < l || (v < 0 && (v = u0(t, i, a, s, Se), Se[1] < Se[0] && v > 1 && YM(), c = Rt(t, i, a, s, Se[0]), v > 1 && (d = Rt(t, i, a, s, Se[1]))), v === 2 ? g < Se[0] ? f += c < t ? m : -m : g < Se[1] ? f += d < c ? m : -m : f += s < d ? m : -m : g < Se[0] ? f += c < t ? m : -m : f += s < c ? m : -m);
+    var g = qt[p], m = g === 0 || g === 1 ? 0.5 : 1, y = Rt(r, e, n, o, g);
+    y < l || (v < 0 && (v = y0(t, i, a, s, we), we[1] < we[0] && v > 1 && iT(), c = Rt(t, i, a, s, we[0]), v > 1 && (d = Rt(t, i, a, s, we[1]))), v === 2 ? g < we[0] ? f += c < t ? m : -m : g < we[1] ? f += d < c ? m : -m : f += s < d ? m : -m : g < we[0] ? f += c < t ? m : -m : f += s < c ? m : -m);
   }
   return f;
 }
-function ZM(r, t, e, i, n, a, o, s) {
+function aT(r, t, e, i, n, a, o, s) {
   if (s > t && s > i && s > a || s < t && s < i && s < a)
     return 0;
-  var l = hw(t, i, a, s, Zt);
+  var l = Sw(t, i, a, s, qt);
   if (l === 0)
     return 0;
-  var u = f0(t, i, a);
+  var u = b0(t, i, a);
   if (u >= 0 && u <= 1) {
-    for (var h = 0, f = Gt(t, i, a, u), v = 0; v < l; v++) {
-      var c = Zt[v] === 0 || Zt[v] === 1 ? 0.5 : 1, d = Gt(r, e, n, Zt[v]);
-      d < o || (Zt[v] < u ? h += f < t ? c : -c : h += a < f ? c : -c);
+    for (var h = 0, f = Wt(t, i, a, u), v = 0; v < l; v++) {
+      var c = qt[v] === 0 || qt[v] === 1 ? 0.5 : 1, d = Wt(r, e, n, qt[v]);
+      d < o || (qt[v] < u ? h += f < t ? c : -c : h += a < f ? c : -c);
     }
     return h;
   } else {
-    var c = Zt[0] === 0 || Zt[0] === 1 ? 0.5 : 1, d = Gt(r, e, n, Zt[0]);
+    var c = qt[0] === 0 || qt[0] === 1 ? 0.5 : 1, d = Wt(r, e, n, qt[0]);
     return d < o ? 0 : a < t ? c : -c;
   }
 }
-function qM(r, t, e, i, n, a, o, s) {
+function oT(r, t, e, i, n, a, o, s) {
   if (s -= t, s > e || s < -e)
     return 0;
   var l = Math.sqrt(e * e - s * s);
-  Zt[0] = -l, Zt[1] = l;
+  qt[0] = -l, qt[1] = l;
   var u = Math.abs(i - n);
   if (u < 1e-4)
     return 0;
-  if (u >= ai - 1e-4) {
-    i = 0, n = ai;
+  if (u >= oi - 1e-4) {
+    i = 0, n = oi;
     var h = a ? 1 : -1;
-    return o >= Zt[0] + r && o <= Zt[1] + r ? h : 0;
+    return o >= qt[0] + r && o <= qt[1] + r ? h : 0;
   }
   if (i > n) {
     var f = i;
     i = n, n = f;
   }
-  i < 0 && (i += ai, n += ai);
+  i < 0 && (i += oi, n += oi);
   for (var v = 0, c = 0; c < 2; c++) {
-    var d = Zt[c];
+    var d = qt[c];
     if (d + r > o) {
       var p = Math.atan2(s, d), h = a ? 1 : -1;
-      p < 0 && (p = ai + p), (p >= i && p <= n || p + ai >= i && p + ai <= n) && (p > Math.PI / 2 && p < Math.PI * 1.5 && (h = -h), v += h);
+      p < 0 && (p = oi + p), (p >= i && p <= n || p + oi >= i && p + oi <= n) && (p > Math.PI / 2 && p < Math.PI * 1.5 && (h = -h), v += h);
     }
   }
   return v;
 }
-function B0(r, t, e, i, n) {
+function Y0(r, t, e, i, n) {
   for (var a = r.data, o = r.len(), s = 0, l = 0, u = 0, h = 0, f = 0, v, c, d = 0; d < o; ) {
     var p = a[d++], g = d === 1;
-    switch (p === Mr.M && d > 1 && (e || (s += ni(l, u, h, f, i, n))), g && (l = a[d], u = a[d + 1], h = l, f = u), p) {
-      case Mr.M:
+    switch (p === Tr.M && d > 1 && (e || (s += ai(l, u, h, f, i, n))), g && (l = a[d], u = a[d + 1], h = l, f = u), p) {
+      case Tr.M:
         h = a[d++], f = a[d++], l = h, u = f;
         break;
-      case Mr.L:
+      case Tr.L:
         if (e) {
-          if (Zi(l, u, a[d], a[d + 1], t, i, n))
+          if (qi(l, u, a[d], a[d + 1], t, i, n))
             return !0;
         } else
-          s += ni(l, u, a[d], a[d + 1], i, n) || 0;
+          s += ai(l, u, a[d], a[d + 1], i, n) || 0;
         l = a[d++], u = a[d++];
         break;
-      case Mr.C:
+      case Tr.C:
         if (e) {
-          if ($M(l, u, a[d++], a[d++], a[d++], a[d++], a[d], a[d + 1], t, i, n))
+          if (jM(l, u, a[d++], a[d++], a[d++], a[d++], a[d], a[d + 1], t, i, n))
             return !0;
         } else
-          s += XM(l, u, a[d++], a[d++], a[d++], a[d++], a[d], a[d + 1], i, n) || 0;
+          s += nT(l, u, a[d++], a[d++], a[d++], a[d++], a[d], a[d + 1], i, n) || 0;
         l = a[d++], u = a[d++];
         break;
-      case Mr.Q:
+      case Tr.Q:
         if (e) {
-          if (HM(l, u, a[d++], a[d++], a[d], a[d + 1], t, i, n))
+          if (JM(l, u, a[d++], a[d++], a[d], a[d + 1], t, i, n))
             return !0;
         } else
-          s += ZM(l, u, a[d++], a[d++], a[d], a[d + 1], i, n) || 0;
+          s += aT(l, u, a[d++], a[d++], a[d], a[d + 1], i, n) || 0;
         l = a[d++], u = a[d++];
         break;
-      case Mr.A:
+      case Tr.A:
         var m = a[d++], y = a[d++], _ = a[d++], b = a[d++], x = a[d++], S = a[d++];
         d += 1;
         var w = !!(1 - a[d++]);
-        v = Math.cos(x) * _ + m, c = Math.sin(x) * b + y, g ? (h = v, f = c) : s += ni(l, u, v, c, i, n);
+        v = Math.cos(x) * _ + m, c = Math.sin(x) * b + y, g ? (h = v, f = c) : s += ai(l, u, v, c, i, n);
         var T = (i - m) * b / _ + m;
         if (e) {
-          if (GM(m, y, b, x, x + S, w, t, T, n))
+          if (tT(m, y, b, x, x + S, w, t, T, n))
             return !0;
         } else
-          s += qM(m, y, b, x, x + S, w, T, n);
+          s += oT(m, y, b, x, x + S, w, T, n);
         l = Math.cos(x + S) * _ + m, u = Math.sin(x + S) * b + y;
         break;
-      case Mr.R:
+      case Tr.R:
         h = l = a[d++], f = u = a[d++];
         var C = a[d++], D = a[d++];
         if (v = h + C, c = f + D, e) {
-          if (Zi(h, f, v, f, t, i, n) || Zi(v, f, v, c, t, i, n) || Zi(v, c, h, c, t, i, n) || Zi(h, c, h, f, t, i, n))
+          if (qi(h, f, v, f, t, i, n) || qi(v, f, v, c, t, i, n) || qi(v, c, h, c, t, i, n) || qi(h, c, h, f, t, i, n))
             return !0;
         } else
-          s += ni(v, f, v, c, i, n), s += ni(h, c, h, f, i, n);
+          s += ai(v, f, v, c, i, n), s += ai(h, c, h, f, i, n);
         break;
-      case Mr.Z:
+      case Tr.Z:
         if (e) {
-          if (Zi(l, u, h, f, t, i, n))
+          if (qi(l, u, h, f, t, i, n))
             return !0;
         } else
-          s += ni(l, u, h, f, i, n);
+          s += ai(l, u, h, f, i, n);
         l = h, u = f;
         break;
     }
   }
-  return !e && !UM(u, f) && (s += ni(l, u, h, f, i, n) || 0), s !== 0;
+  return !e && !rT(u, f) && (s += ai(l, u, h, f, i, n) || 0), s !== 0;
 }
-function KM(r, t, e) {
-  return B0(r, 0, !1, t, e);
+function sT(r, t, e) {
+  return Y0(r, 0, !1, t, e);
 }
-function QM(r, t, e, i) {
-  return B0(r, t, !0, e, i);
+function lT(r, t, e, i) {
+  return Y0(r, t, !0, e, i);
 }
-var z0 = ht({
+var X0 = ht({
   fill: "#000",
   stroke: null,
   strokePercent: 1,
@@ -6523,7 +6538,7 @@ var z0 = ht({
   miterLimit: 10,
   strokeNoScale: !1,
   strokeFirst: !1
-}, Di), jM = {
+}, Li), uT = {
   style: ht({
     fill: !0,
     stroke: !0,
@@ -6533,8 +6548,8 @@ var z0 = ht({
     lineDashOffset: !0,
     lineWidth: !0,
     miterLimit: !0
-  }, Cl.style)
-}, $u = Ka.concat([
+  }, Ll.style)
+}, Uu = Qa.concat([
   "invisible",
   "culling",
   "z",
@@ -6559,9 +6574,9 @@ var z0 = ht({
       for (var o in i)
         a[o] !== i[o] && (a[o] = i[o]);
       a.fill = i.fill ? i.decal : null, a.decal = null, a.shadowColor = null, i.strokeFirst && (a.stroke = null);
-      for (var s = 0; s < $u.length; ++s)
-        n[$u[s]] = this[$u[s]];
-      n.__dirty |= he;
+      for (var s = 0; s < Uu.length; ++s)
+        n[Uu[s]] = this[Uu[s]];
+      n.__dirty |= fe;
     } else this._decalEl && (this._decalEl = null);
   }, t.prototype.getDecalElement = function() {
     return this._decalEl;
@@ -6585,26 +6600,26 @@ var z0 = ht({
     var e = this.style.fill;
     if (e !== "none") {
       if (G(e)) {
-        var i = Gs(e, 0);
-        return i > 0.5 ? mf : i > 0.2 ? Ew : yf;
+        var i = Ys(e, 0);
+        return i > 0.5 ? bf : i > 0.2 ? Uw : Sf;
       } else if (e)
-        return yf;
+        return Sf;
     }
-    return mf;
+    return bf;
   }, t.prototype.getInsideTextStroke = function(e) {
     var i = this.style.fill;
     if (G(i)) {
-      var n = this.__zr, a = !!(n && n.isDarkMode()), o = Gs(e, 0) < gf;
+      var n = this.__zr, a = !!(n && n.isDarkMode()), o = Ys(e, 0) < _f;
       if (a === o)
         return i;
     }
   }, t.prototype.buildPath = function(e, i, n) {
   }, t.prototype.pathUpdated = function() {
-    this.__dirty &= ~un;
+    this.__dirty &= ~hn;
   }, t.prototype.getUpdatedPathProxy = function(e) {
     return !this.path && this.createPathProxy(), this.path.beginPath(), this.buildPath(this.path, this.shape, e), this.path;
   }, t.prototype.createPathProxy = function() {
-    this.path = new Wr(!1);
+    this.path = new Ur(!1);
   }, t.prototype.hasStroke = function() {
     var e = this.style, i = e.stroke;
     return !(i == null || i === "none" || !(e.lineWidth > 0));
@@ -6617,7 +6632,7 @@ var z0 = ht({
       var a = !1;
       this.path || (a = !0, this.createPathProxy());
       var o = this.path;
-      (a || this.__dirty & un) && (o.beginPath(), this.buildPath(o, this.shape, !1), this.pathUpdated()), e = o.getBoundingRect();
+      (a || this.__dirty & hn) && (o.beginPath(), this.buildPath(o, this.shape, !1), this.pathUpdated()), e = o.getBoundingRect();
     }
     if (this._rect = e, this.hasStroke() && this.path && this.path.len() > 0) {
       var s = this._rectStroke || (this._rectStroke = e.clone());
@@ -6639,15 +6654,15 @@ var z0 = ht({
       var s = this.path;
       if (this.hasStroke()) {
         var l = o.lineWidth, u = o.strokeNoScale ? this.getLineScale() : 1;
-        if (u > 1e-10 && (this.hasFill() || (l = Math.max(l, this.strokeContainThreshold)), QM(s, l / u, e, i)))
+        if (u > 1e-10 && (this.hasFill() || (l = Math.max(l, this.strokeContainThreshold)), lT(s, l / u, e, i)))
           return !0;
       }
       if (this.hasFill())
-        return KM(s, e, i);
+        return sT(s, e, i);
     }
     return !1;
   }, t.prototype.dirtyShape = function() {
-    this.__dirty |= un, this._rect && (this._rect = null), this._decalEl && this._decalEl.dirtyShape(), this.markRedraw();
+    this.__dirty |= hn, this._rect && (this._rect = null), this._decalEl && this._decalEl.dirtyShape(), this.markRedraw();
   }, t.prototype.dirty = function() {
     this.dirtyStyle(), this.dirtyShape();
   }, t.prototype.animateShape = function(e) {
@@ -6660,9 +6675,9 @@ var z0 = ht({
     var n = this.shape;
     return n || (n = this.shape = {}), typeof e == "string" ? n[e] = i : N(n, e), this.dirtyShape(), this;
   }, t.prototype.shapeChanged = function() {
-    return !!(this.__dirty & un);
+    return !!(this.__dirty & hn);
   }, t.prototype.createStyle = function(e) {
-    return bl(z0, e);
+    return wl(X0, e);
   }, t.prototype._innerSaveToNormal = function(e) {
     r.prototype._innerSaveToNormal.call(this, e);
     var i = this._normalState;
@@ -6689,7 +6704,7 @@ var z0 = ht({
     }
     return n && (i.shape = n), i;
   }, t.prototype.getAnimationStyleProps = function() {
-    return jM;
+    return uT;
   }, t.prototype.isZeroArea = function() {
     return !1;
   }, t.extend = function(e) {
@@ -6710,17 +6725,17 @@ var z0 = ht({
     return i;
   }, t.initDefaultProps = function() {
     var e = t.prototype;
-    e.type = "path", e.strokeContainThreshold = 5, e.segmentIgnoreThreshold = 0, e.subPixelOptimize = !1, e.autoBatch = !1, e.__dirty = he | wa | un;
+    e.type = "path", e.strokeContainThreshold = 5, e.segmentIgnoreThreshold = 0, e.subPixelOptimize = !1, e.autoBatch = !1, e.__dirty = fe | Ma | hn;
   }(), t;
-}(go), JM = ht({
+}(mo), hT = ht({
   strokeFirst: !0,
-  font: ki,
+  font: Ei,
   x: 0,
   y: 0,
   textAlign: "left",
   textBaseline: "top",
   miterLimit: 2
-}, z0), Zs = function(r) {
+}, X0), Qs = function(r) {
   O(t, r);
   function t() {
     return r !== null && r.apply(this, arguments) || this;
@@ -6732,7 +6747,7 @@ var z0 = ht({
     var e = this.style, i = e.fill;
     return i != null && i !== "none";
   }, t.prototype.createStyle = function(e) {
-    return bl(JM, e);
+    return wl(hT, e);
   }, t.prototype.setBoundingRect = function(e) {
     this._rect = e;
   }, t.prototype.getBoundingRect = function() {
@@ -6740,7 +6755,7 @@ var z0 = ht({
     if (!this._rect) {
       var i = e.text;
       i != null ? i += "" : i = "";
-      var n = kc(i, e.font, e.textAlign, e.textBaseline);
+      var n = Nc(i, e.font, e.textAlign, e.textBaseline);
       if (n.x += e.x || 0, n.y += e.y || 0, this.hasStroke()) {
         var a = e.lineWidth;
         n.x -= a / 2, n.y -= a / 2, n.width += a, n.height += a;
@@ -6752,12 +6767,12 @@ var z0 = ht({
     var e = t.prototype;
     e.dirtyRectTolerance = 10;
   }(), t;
-}(go);
-Zs.prototype.type = "tspan";
-var tT = ht({
+}(mo);
+Qs.prototype.type = "tspan";
+var fT = ht({
   x: 0,
   y: 0
-}, Di), eT = {
+}, Li), cT = {
   style: ht({
     x: !0,
     y: !0,
@@ -6767,9 +6782,9 @@ var tT = ht({
     sy: !0,
     sWidth: !0,
     sHeight: !0
-  }, Cl.style)
+  }, Ll.style)
 };
-function rT(r) {
+function vT(r) {
   return !!(r && typeof r != "string" && r.width && r.height);
 }
 var _r = function(r) {
@@ -6778,12 +6793,12 @@ var _r = function(r) {
     return r !== null && r.apply(this, arguments) || this;
   }
   return t.prototype.createStyle = function(e) {
-    return bl(tT, e);
+    return wl(fT, e);
   }, t.prototype._getSize = function(e) {
     var i = this.style, n = i[e];
     if (n != null)
       return n;
-    var a = rT(i.image) ? i.image : this.__image;
+    var a = vT(i.image) ? i.image : this.__image;
     if (!a)
       return 0;
     var o = e === "width" ? "height" : "width", s = i[o];
@@ -6793,70 +6808,70 @@ var _r = function(r) {
   }, t.prototype.getHeight = function() {
     return this._getSize("height");
   }, t.prototype.getAnimationStyleProps = function() {
-    return eT;
+    return cT;
   }, t.prototype.getBoundingRect = function() {
     var e = this.style;
     return this._rect || (this._rect = new ut(e.x || 0, e.y || 0, this.getWidth(), this.getHeight())), this._rect;
   }, t;
-}(go);
+}(mo);
 _r.prototype.type = "image";
-function iT(r, t) {
+function dT(r, t) {
   var e = t.x, i = t.y, n = t.width, a = t.height, o = t.r, s, l, u, h;
   n < 0 && (e = e + n, n = -n), a < 0 && (i = i + a, a = -a), typeof o == "number" ? s = l = u = h = o : o instanceof Array ? o.length === 1 ? s = l = u = h = o[0] : o.length === 2 ? (s = u = o[0], l = h = o[1]) : o.length === 3 ? (s = o[0], l = h = o[1], u = o[2]) : (s = o[0], l = o[1], u = o[2], h = o[3]) : s = l = u = h = 0;
   var f;
   s + l > n && (f = s + l, s *= n / f, l *= n / f), u + h > n && (f = u + h, u *= n / f, h *= n / f), l + u > a && (f = l + u, l *= a / f, u *= a / f), s + h > a && (f = s + h, s *= a / f, h *= a / f), r.moveTo(e + s, i), r.lineTo(e + n - l, i), l !== 0 && r.arc(e + n - l, i + l, l, -Math.PI / 2, 0), r.lineTo(e + n, i + a - u), u !== 0 && r.arc(e + n - u, i + a - u, u, 0, Math.PI / 2), r.lineTo(e + h, i + a), h !== 0 && r.arc(e + h, i + a - h, h, Math.PI / 2, Math.PI), r.lineTo(e, i + s), s !== 0 && r.arc(e + s, i + s, s, Math.PI, Math.PI * 1.5);
 }
-var pn = Math.round;
-function F0(r, t, e) {
+var gn = Math.round;
+function Z0(r, t, e) {
   if (t) {
     var i = t.x1, n = t.x2, a = t.y1, o = t.y2;
     r.x1 = i, r.x2 = n, r.y1 = a, r.y2 = o;
     var s = e && e.lineWidth;
-    return s && (pn(i * 2) === pn(n * 2) && (r.x1 = r.x2 = Si(i, s, !0)), pn(a * 2) === pn(o * 2) && (r.y1 = r.y2 = Si(a, s, !0))), r;
+    return s && (gn(i * 2) === gn(n * 2) && (r.x1 = r.x2 = xi(i, s, !0)), gn(a * 2) === gn(o * 2) && (r.y1 = r.y2 = xi(a, s, !0))), r;
   }
 }
-function V0(r, t, e) {
+function q0(r, t, e) {
   if (t) {
     var i = t.x, n = t.y, a = t.width, o = t.height;
     r.x = i, r.y = n, r.width = a, r.height = o;
     var s = e && e.lineWidth;
-    return s && (r.x = Si(i, s, !0), r.y = Si(n, s, !0), r.width = Math.max(Si(i + a, s, !1) - r.x, a === 0 ? 0 : 1), r.height = Math.max(Si(n + o, s, !1) - r.y, o === 0 ? 0 : 1)), r;
+    return s && (r.x = xi(i, s, !0), r.y = xi(n, s, !0), r.width = Math.max(xi(i + a, s, !1) - r.x, a === 0 ? 0 : 1), r.height = Math.max(xi(n + o, s, !1) - r.y, o === 0 ? 0 : 1)), r;
   }
 }
-function Si(r, t, e) {
+function xi(r, t, e) {
   if (!t)
     return r;
-  var i = pn(r * 2);
-  return (i + pn(t)) % 2 === 0 ? i / 2 : (i + (e ? 1 : -1)) / 2;
+  var i = gn(r * 2);
+  return (i + gn(t)) % 2 === 0 ? i / 2 : (i + (e ? 1 : -1)) / 2;
 }
-var nT = /* @__PURE__ */ function() {
+var pT = /* @__PURE__ */ function() {
   function r() {
     this.x = 0, this.y = 0, this.width = 0, this.height = 0;
   }
   return r;
-}(), aT = {}, bt = function(r) {
+}(), gT = {}, bt = function(r) {
   O(t, r);
   function t(e) {
     return r.call(this, e) || this;
   }
   return t.prototype.getDefaultShape = function() {
-    return new nT();
+    return new pT();
   }, t.prototype.buildPath = function(e, i) {
     var n, a, o, s;
     if (this.subPixelOptimize) {
-      var l = V0(aT, i, this.style);
+      var l = q0(gT, i, this.style);
       n = l.x, a = l.y, o = l.width, s = l.height, l.r = i.r, i = l;
     } else
       n = i.x, a = i.y, o = i.width, s = i.height;
-    i.r ? iT(e, i) : e.rect(n, a, o, s);
+    i.r ? dT(e, i) : e.rect(n, a, o, s);
   }, t.prototype.isZeroArea = function() {
     return !this.shape.width || !this.shape.height;
   }, t;
 }(vt);
 bt.prototype.type = "rect";
-var Kd = {
+var ip = {
   fill: "#000"
-}, Qd = 2, oT = {
+}, np = 2, mT = {
   style: ht({
     fill: !0,
     stroke: !0,
@@ -6876,12 +6891,12 @@ var Kd = {
     borderColor: !0,
     borderWidth: !0,
     borderRadius: !0
-  }, Cl.style)
+  }, Ll.style)
 }, It = function(r) {
   O(t, r);
   function t(e) {
     var i = r.call(this) || this;
-    return i.type = "text", i._children = [], i._defaultStyle = Kd, i.attr(e), i;
+    return i.type = "text", i._children = [], i._defaultStyle = ip, i.attr(e), i;
   }
   return t.prototype.childrenRef = function() {
     return this._children;
@@ -6900,7 +6915,7 @@ var Kd = {
   }, t.prototype.getComputedTransform = function() {
     return this.__hostTarget && (this.__hostTarget.getComputedTransform(), this.__hostTarget.updateInnerText(!0)), r.prototype.getComputedTransform.call(this);
   }, t.prototype._updateSubTexts = function() {
-    this._childCursor = 0, fT(this.style), this.style.rich ? this._updateRichTexts() : this._updatePlainTexts(), this._children.length = this._childCursor, this.styleUpdated();
+    this._childCursor = 0, xT(this.style), this.style.rich ? this._updateRichTexts() : this._updatePlainTexts(), this._children.length = this._childCursor, this.styleUpdated();
   }, t.prototype.addSelfToZr = function(e) {
     r.prototype.addSelfToZr.call(this, e);
     for (var i = 0; i < this._children.length; i++)
@@ -6919,7 +6934,7 @@ var Kd = {
     }
     return this._rect;
   }, t.prototype.setDefaultTextStyle = function(e) {
-    this._defaultStyle = e || Kd;
+    this._defaultStyle = e || ip;
   }, t.prototype.setTextContent = function(e) {
   }, t.prototype._mergeStyle = function(e, i) {
     if (!i)
@@ -6932,30 +6947,30 @@ var Kd = {
       e[o] = e[o] || {}, N(e[o], i[o]);
     }
   }, t.prototype.getAnimationStyleProps = function() {
-    return oT;
+    return mT;
   }, t.prototype._getOrCreateChild = function(e) {
     var i = this._children[this._childCursor];
     return (!i || !(i instanceof e)) && (i = new e()), this._children[this._childCursor++] = i, i.__zr = this.__zr, i.parent = this, i;
   }, t.prototype._updatePlainTexts = function() {
-    var e = this.style, i = e.font || ki, n = e.padding, a = np(e), o = DM(a, e), s = Hu(e), l = !!e.backgroundColor, u = o.outerHeight, h = o.outerWidth, f = o.contentWidth, v = o.lines, c = o.lineHeight, d = this._defaultStyle;
+    var e = this.style, i = e.font || Ei, n = e.padding, a = fp(e), o = FM(a, e), s = Yu(e), l = !!e.backgroundColor, u = o.outerHeight, h = o.outerWidth, f = o.contentWidth, v = o.lines, c = o.lineHeight, d = this._defaultStyle;
     this.isTruncated = !!o.isTruncated;
-    var p = e.x || 0, g = e.y || 0, m = e.align || d.align || "left", y = e.verticalAlign || d.verticalAlign || "top", _ = p, b = hn(g, o.contentHeight, y);
+    var p = e.x || 0, g = e.y || 0, m = e.align || d.align || "left", y = e.verticalAlign || d.verticalAlign || "top", _ = p, b = fn(g, o.contentHeight, y);
     if (s || n) {
-      var x = Ta(p, h, m), S = hn(g, u, y);
+      var x = Ca(p, h, m), S = fn(g, u, y);
       s && this._renderBackground(e, e, x, S, h, u);
     }
-    b += c / 2, n && (_ = ip(p, m, n), y === "top" ? b += n[0] : y === "bottom" && (b -= n[2]));
-    for (var w = 0, T = !1, C = rp("fill" in e ? e.fill : (T = !0, d.fill)), D = ep("stroke" in e ? e.stroke : !l && (!d.autoStroke || T) ? (w = Qd, d.stroke) : null), M = e.textShadowBlur > 0, I = e.width != null && (e.overflow === "truncate" || e.overflow === "break" || e.overflow === "breakAll"), P = o.calculatedLineHeight, R = 0; R < v.length; R++) {
-      var L = this._getOrCreateChild(Zs), k = L.createStyle();
-      L.useStyle(k), k.text = v[R], k.x = _, k.y = b, k.textAlign = m, k.textBaseline = "middle", k.opacity = e.opacity, k.strokeFirst = !0, M && (k.shadowBlur = e.textShadowBlur || 0, k.shadowColor = e.textShadowColor || "transparent", k.shadowOffsetX = e.textShadowOffsetX || 0, k.shadowOffsetY = e.textShadowOffsetY || 0), k.stroke = D, k.fill = C, D && (k.lineWidth = e.lineWidth || w, k.lineDash = e.lineDash, k.lineDashOffset = e.lineDashOffset || 0), k.font = i, Jd(k, e), b += c, I && L.setBoundingRect(new ut(Ta(k.x, f, k.textAlign), hn(k.y, P, k.textBaseline), f, P));
+    b += c / 2, n && (_ = hp(p, m, n), y === "top" ? b += n[0] : y === "bottom" && (b -= n[2]));
+    for (var w = 0, T = !1, C = up("fill" in e ? e.fill : (T = !0, d.fill)), D = lp("stroke" in e ? e.stroke : !l && (!d.autoStroke || T) ? (w = np, d.stroke) : null), M = e.textShadowBlur > 0, I = e.width != null && (e.overflow === "truncate" || e.overflow === "break" || e.overflow === "breakAll"), P = o.calculatedLineHeight, R = 0; R < v.length; R++) {
+      var L = this._getOrCreateChild(Qs), k = L.createStyle();
+      L.useStyle(k), k.text = v[R], k.x = _, k.y = b, k.textAlign = m, k.textBaseline = "middle", k.opacity = e.opacity, k.strokeFirst = !0, M && (k.shadowBlur = e.textShadowBlur || 0, k.shadowColor = e.textShadowColor || "transparent", k.shadowOffsetX = e.textShadowOffsetX || 0, k.shadowOffsetY = e.textShadowOffsetY || 0), k.stroke = D, k.fill = C, D && (k.lineWidth = e.lineWidth || w, k.lineDash = e.lineDash, k.lineDashOffset = e.lineDashOffset || 0), k.font = i, op(k, e), b += c, I && L.setBoundingRect(new ut(Ca(k.x, f, k.textAlign), fn(k.y, P, k.textBaseline), f, P));
     }
   }, t.prototype._updateRichTexts = function() {
-    var e = this.style, i = np(e), n = PM(i, e), a = n.width, o = n.outerWidth, s = n.outerHeight, l = e.padding, u = e.x || 0, h = e.y || 0, f = this._defaultStyle, v = e.align || f.align, c = e.verticalAlign || f.verticalAlign;
+    var e = this.style, i = fp(e), n = HM(i, e), a = n.width, o = n.outerWidth, s = n.outerHeight, l = e.padding, u = e.x || 0, h = e.y || 0, f = this._defaultStyle, v = e.align || f.align, c = e.verticalAlign || f.verticalAlign;
     this.isTruncated = !!n.isTruncated;
-    var d = Ta(u, o, v), p = hn(h, s, c), g = d, m = p;
+    var d = Ca(u, o, v), p = fn(h, s, c), g = d, m = p;
     l && (g += l[3], m += l[0]);
     var y = g + a;
-    Hu(e) && this._renderBackground(e, e, d, p, o, s);
+    Yu(e) && this._renderBackground(e, e, d, p, o, s);
     for (var _ = !!e.backgroundColor, b = 0; b < n.lines.length; b++) {
       for (var x = n.lines[b], S = x.tokens, w = S.length, T = x.lineHeight, C = x.width, D = 0, M = g, I = y, P = w - 1, R = void 0; D < w && (R = S[D], !R.align || R.align === "left"); )
         this._placeToken(R, e, T, m, M, "left", _), C -= R.width, M += R.width, D++;
@@ -6970,16 +6985,16 @@ var Kd = {
     u.text = e.text;
     var h = e.verticalAlign, f = a + n / 2;
     h === "top" ? f = a + e.height / 2 : h === "bottom" && (f = a + n - e.height / 2);
-    var v = !e.isLineHolder && Hu(u);
+    var v = !e.isLineHolder && Yu(u);
     v && this._renderBackground(u, i, s === "right" ? o - e.width : s === "center" ? o - e.width / 2 : o, f - e.height / 2, e.width, e.height);
     var c = !!u.backgroundColor, d = e.textPadding;
-    d && (o = ip(o, s, d), f -= e.height / 2 - d[0] - e.innerHeight / 2);
-    var p = this._getOrCreateChild(Zs), g = p.createStyle();
+    d && (o = hp(o, s, d), f -= e.height / 2 - d[0] - e.innerHeight / 2);
+    var p = this._getOrCreateChild(Qs), g = p.createStyle();
     p.useStyle(g);
-    var m = this._defaultStyle, y = !1, _ = 0, b = rp("fill" in u ? u.fill : "fill" in i ? i.fill : (y = !0, m.fill)), x = ep("stroke" in u ? u.stroke : "stroke" in i ? i.stroke : !c && !l && (!m.autoStroke || y) ? (_ = Qd, m.stroke) : null), S = u.textShadowBlur > 0 || i.textShadowBlur > 0;
-    g.text = e.text, g.x = o, g.y = f, S && (g.shadowBlur = u.textShadowBlur || i.textShadowBlur || 0, g.shadowColor = u.textShadowColor || i.textShadowColor || "transparent", g.shadowOffsetX = u.textShadowOffsetX || i.textShadowOffsetX || 0, g.shadowOffsetY = u.textShadowOffsetY || i.textShadowOffsetY || 0), g.textAlign = s, g.textBaseline = "middle", g.font = e.font || ki, g.opacity = bs(u.opacity, i.opacity, 1), Jd(g, u), x && (g.lineWidth = bs(u.lineWidth, i.lineWidth, _), g.lineDash = j(u.lineDash, i.lineDash), g.lineDashOffset = i.lineDashOffset || 0, g.stroke = x), b && (g.fill = b);
+    var m = this._defaultStyle, y = !1, _ = 0, b = up("fill" in u ? u.fill : "fill" in i ? i.fill : (y = !0, m.fill)), x = lp("stroke" in u ? u.stroke : "stroke" in i ? i.stroke : !c && !l && (!m.autoStroke || y) ? (_ = np, m.stroke) : null), S = u.textShadowBlur > 0 || i.textShadowBlur > 0;
+    g.text = e.text, g.x = o, g.y = f, S && (g.shadowBlur = u.textShadowBlur || i.textShadowBlur || 0, g.shadowColor = u.textShadowColor || i.textShadowColor || "transparent", g.shadowOffsetX = u.textShadowOffsetX || i.textShadowOffsetX || 0, g.shadowOffsetY = u.textShadowOffsetY || i.textShadowOffsetY || 0), g.textAlign = s, g.textBaseline = "middle", g.font = e.font || Ei, g.opacity = ws(u.opacity, i.opacity, 1), op(g, u), x && (g.lineWidth = ws(u.lineWidth, i.lineWidth, _), g.lineDash = j(u.lineDash, i.lineDash), g.lineDashOffset = i.lineDashOffset || 0, g.stroke = x), b && (g.fill = b);
     var w = e.contentWidth, T = e.contentHeight;
-    p.setBoundingRect(new ut(Ta(g.x, w, g.textAlign), hn(g.y, T, g.textBaseline), w, T));
+    p.setBoundingRect(new ut(Ca(g.x, w, g.textAlign), fn(g.y, T, g.textBaseline), w, T));
   }, t.prototype._renderBackground = function(e, i, n, a, o, s) {
     var l = e.backgroundColor, u = e.borderWidth, h = e.borderColor, f = l && l.image, v = l && !f, c = e.borderRadius, d = this, p, g;
     if (v || e.lineHeight || u && h) {
@@ -7002,60 +7017,60 @@ var Kd = {
       y.lineWidth = u, y.stroke = h, y.strokeOpacity = j(e.strokeOpacity, 1), y.lineDash = e.borderDash, y.lineDashOffset = e.borderDashOffset || 0, p.strokeContainThreshold = 0, p.hasFill() && p.hasStroke() && (y.strokeFirst = !0, y.lineWidth *= 2);
     }
     var b = (p || g).style;
-    b.shadowBlur = e.shadowBlur || 0, b.shadowColor = e.shadowColor || "transparent", b.shadowOffsetX = e.shadowOffsetX || 0, b.shadowOffsetY = e.shadowOffsetY || 0, b.opacity = bs(e.opacity, i.opacity, 1);
+    b.shadowBlur = e.shadowBlur || 0, b.shadowColor = e.shadowColor || "transparent", b.shadowOffsetX = e.shadowOffsetX || 0, b.shadowOffsetY = e.shadowOffsetY || 0, b.opacity = ws(e.opacity, i.opacity, 1);
   }, t.makeFont = function(e) {
     var i = "";
-    return hT(e) && (i = [
+    return ST(e) && (i = [
       e.fontStyle,
       e.fontWeight,
-      uT(e.fontSize),
+      bT(e.fontSize),
       e.fontFamily || "sans-serif"
     ].join(" ")), i && je(i) || e.textFont || e.font;
   }, t;
-}(go), sT = { left: !0, right: 1, center: 1 }, lT = { top: 1, bottom: 1, middle: 1 }, jd = ["fontStyle", "fontWeight", "fontSize", "fontFamily"];
-function uT(r) {
-  return typeof r == "string" && (r.indexOf("px") !== -1 || r.indexOf("rem") !== -1 || r.indexOf("em") !== -1) ? r : isNaN(+r) ? wc + "px" : r + "px";
+}(mo), yT = { left: !0, right: 1, center: 1 }, _T = { top: 1, bottom: 1, middle: 1 }, ap = ["fontStyle", "fontWeight", "fontSize", "fontFamily"];
+function bT(r) {
+  return typeof r == "string" && (r.indexOf("px") !== -1 || r.indexOf("rem") !== -1 || r.indexOf("em") !== -1) ? r : isNaN(+r) ? Cc + "px" : r + "px";
 }
-function Jd(r, t) {
-  for (var e = 0; e < jd.length; e++) {
-    var i = jd[e], n = t[i];
+function op(r, t) {
+  for (var e = 0; e < ap.length; e++) {
+    var i = ap[e], n = t[i];
     n != null && (r[i] = n);
   }
 }
-function hT(r) {
+function ST(r) {
   return r.fontSize != null || r.fontFamily || r.fontWeight;
 }
-function fT(r) {
-  return tp(r), A(r.rich, tp), r;
+function xT(r) {
+  return sp(r), A(r.rich, sp), r;
 }
-function tp(r) {
+function sp(r) {
   if (r) {
     r.font = It.makeFont(r);
     var t = r.align;
-    t === "middle" && (t = "center"), r.align = t == null || sT[t] ? t : "left";
+    t === "middle" && (t = "center"), r.align = t == null || yT[t] ? t : "left";
     var e = r.verticalAlign;
-    e === "center" && (e = "middle"), r.verticalAlign = e == null || lT[e] ? e : "top";
+    e === "center" && (e = "middle"), r.verticalAlign = e == null || _T[e] ? e : "top";
     var i = r.padding;
-    i && (r.padding = Qy(r.padding));
+    i && (r.padding = o0(r.padding));
   }
 }
-function ep(r, t) {
+function lp(r, t) {
   return r == null || t <= 0 || r === "transparent" || r === "none" ? null : r.image || r.colorStops ? "#000" : r;
 }
-function rp(r) {
+function up(r) {
   return r == null || r === "none" ? null : r.image || r.colorStops ? "#000" : r;
 }
-function ip(r, t, e) {
+function hp(r, t, e) {
   return t === "right" ? r - e[1] : t === "center" ? r + e[3] / 2 - e[1] / 2 : r + e[3];
 }
-function np(r) {
+function fp(r) {
   var t = r.text;
   return t != null && (t += ""), t;
 }
-function Hu(r) {
+function Yu(r) {
   return !!(r.backgroundColor || r.lineHeight || r.borderWidth && r.borderColor);
 }
-var at = _t(), cT = function(r, t, e, i) {
+var at = _t(), wT = function(r, t, e, i) {
   if (i) {
     var n = at(i);
     n.dataIndex = e, n.dataType = t, n.seriesIndex = r, n.ssrType = "chart", i.type === "group" && i.traverse(function(a) {
@@ -7063,55 +7078,55 @@ var at = _t(), cT = function(r, t, e, i) {
       o.seriesIndex = r, o.dataIndex = e, o.dataType = t, o.ssrType = "chart";
     });
   }
-}, ap = 1, op = {}, $0 = _t(), Fc = _t(), Vc = 0, Al = 1, Dl = 2, ae = ["emphasis", "blur", "select"], qs = ["normal", "emphasis", "blur", "select"], vT = 10, dT = 9, Li = "highlight", As = "downplay", Oa = "select", Ds = "unselect", Na = "toggleSelect";
-function qi(r) {
+}, cp = 1, vp = {}, K0 = _t(), Hc = _t(), Gc = 0, Il = 1, Pl = 2, se = ["emphasis", "blur", "select"], js = ["normal", "emphasis", "blur", "select"], MT = 10, TT = 9, Ii = "highlight", Is = "downplay", Na = "select", Ps = "unselect", Ba = "toggleSelect";
+function Ki(r) {
   return r != null && r !== "none";
 }
-function Ll(r, t, e) {
+function Rl(r, t, e) {
   r.onHoverStateChange && (r.hoverState || 0) !== e && r.onHoverStateChange(t), r.hoverState = e;
 }
-function H0(r) {
-  Ll(r, "emphasis", Dl);
+function Q0(r) {
+  Rl(r, "emphasis", Pl);
 }
-function G0(r) {
-  r.hoverState === Dl && Ll(r, "normal", Vc);
+function j0(r) {
+  r.hoverState === Pl && Rl(r, "normal", Gc);
 }
-function $c(r) {
-  Ll(r, "blur", Al);
+function Wc(r) {
+  Rl(r, "blur", Il);
 }
-function W0(r) {
-  r.hoverState === Al && Ll(r, "normal", Vc);
+function J0(r) {
+  r.hoverState === Il && Rl(r, "normal", Gc);
 }
-function pT(r) {
+function CT(r) {
   r.selected = !0;
 }
-function gT(r) {
+function AT(r) {
   r.selected = !1;
 }
-function sp(r, t, e) {
+function dp(r, t, e) {
   t(r, e);
 }
 function br(r, t, e) {
-  sp(r, t, e), r.isGroup && r.traverse(function(i) {
-    sp(i, t, e);
+  dp(r, t, e), r.isGroup && r.traverse(function(i) {
+    dp(i, t, e);
   });
 }
-function lp(r, t) {
+function pp(r, t) {
   switch (t) {
     case "emphasis":
-      r.hoverState = Dl;
+      r.hoverState = Pl;
       break;
     case "normal":
-      r.hoverState = Vc;
+      r.hoverState = Gc;
       break;
     case "blur":
-      r.hoverState = Al;
+      r.hoverState = Il;
       break;
     case "select":
       r.selected = !0;
   }
 }
-function mT(r, t, e, i) {
+function DT(r, t, e, i) {
   for (var n = r.style, a = {}, o = 0; o < t.length; o++) {
     var s = t[o], l = n[s];
     a[s] = l ?? (i && i[s]);
@@ -7122,33 +7137,33 @@ function mT(r, t, e, i) {
   }
   return a;
 }
-function yT(r, t, e, i) {
-  var n = e && st(e, "select") >= 0, a = !1;
+function LT(r, t, e, i) {
+  var n = e && lt(e, "select") >= 0, a = !1;
   if (r instanceof vt) {
-    var o = $0(r), s = n && o.selectFill || o.normalFill, l = n && o.selectStroke || o.normalStroke;
-    if (qi(s) || qi(l)) {
+    var o = K0(r), s = n && o.selectFill || o.normalFill, l = n && o.selectStroke || o.normalStroke;
+    if (Ki(s) || Ki(l)) {
       i = i || {};
       var u = i.style || {};
-      u.fill === "inherit" ? (a = !0, i = N({}, i), u = N({}, u), u.fill = s) : !qi(u.fill) && qi(s) ? (a = !0, i = N({}, i), u = N({}, u), u.fill = Cd(s)) : !qi(u.stroke) && qi(l) && (a || (i = N({}, i), u = N({}, u)), u.stroke = Cd(l)), i.style = u;
+      u.fill === "inherit" ? (a = !0, i = N({}, i), u = N({}, u), u.fill = s) : !Ki(u.fill) && Ki(s) ? (a = !0, i = N({}, i), u = N({}, u), u.fill = kd(s)) : !Ki(u.stroke) && Ki(l) && (a || (i = N({}, i), u = N({}, u)), u.stroke = kd(l)), i.style = u;
     }
   }
   if (i && i.z2 == null) {
     a || (i = N({}, i));
     var h = r.z2EmphasisLift;
-    i.z2 = r.z2 + (h ?? vT);
+    i.z2 = r.z2 + (h ?? MT);
   }
   return i;
 }
-function _T(r, t, e) {
+function IT(r, t, e) {
   if (e && e.z2 == null) {
     e = N({}, e);
     var i = r.z2SelectLift;
-    e.z2 = r.z2 + (i ?? dT);
+    e.z2 = r.z2 + (i ?? TT);
   }
   return e;
 }
-function bT(r, t, e) {
-  var i = st(r.currentStates, t) >= 0, n = r.style.opacity, a = i ? null : mT(r, ["opacity"], t, {
+function PT(r, t, e) {
+  var i = lt(r.currentStates, t) >= 0, n = r.style.opacity, a = i ? null : DT(r, ["opacity"], t, {
     opacity: 1
   });
   e = e || {};
@@ -7158,68 +7173,68 @@ function bT(r, t, e) {
     opacity: i ? n : a.opacity * 0.1
   }, o), e.style = o), e;
 }
-function Gu(r, t) {
+function Xu(r, t) {
   var e = this.states[r];
   if (this.style) {
     if (r === "emphasis")
-      return yT(this, r, t, e);
+      return LT(this, r, t, e);
     if (r === "blur")
-      return bT(this, r, e);
+      return PT(this, r, e);
     if (r === "select")
-      return _T(this, r, e);
+      return IT(this, r, e);
   }
   return e;
 }
-function ST(r) {
-  r.stateProxy = Gu;
+function RT(r) {
+  r.stateProxy = Xu;
   var t = r.getTextContent(), e = r.getTextGuideLine();
-  t && (t.stateProxy = Gu), e && (e.stateProxy = Gu);
+  t && (t.stateProxy = Xu), e && (e.stateProxy = Xu);
 }
-function up(r, t) {
-  !Z0(r, t) && !r.__highByOuter && br(r, H0);
+function gp(r, t) {
+  !i_(r, t) && !r.__highByOuter && br(r, Q0);
 }
-function hp(r, t) {
-  !Z0(r, t) && !r.__highByOuter && br(r, G0);
-}
-function Ja(r, t) {
-  r.__highByOuter |= 1 << (t || 0), br(r, H0);
+function mp(r, t) {
+  !i_(r, t) && !r.__highByOuter && br(r, j0);
 }
 function to(r, t) {
-  !(r.__highByOuter &= ~(1 << (t || 0))) && br(r, G0);
+  r.__highByOuter |= 1 << (t || 0), br(r, Q0);
 }
-function U0(r) {
-  br(r, $c);
+function eo(r, t) {
+  !(r.__highByOuter &= ~(1 << (t || 0))) && br(r, j0);
 }
-function Hc(r) {
-  br(r, W0);
+function t_(r) {
+  br(r, Wc);
 }
-function Y0(r) {
-  br(r, pT);
+function Uc(r) {
+  br(r, J0);
 }
-function X0(r) {
-  br(r, gT);
+function e_(r) {
+  br(r, CT);
 }
-function Z0(r, t) {
+function r_(r) {
+  br(r, AT);
+}
+function i_(r, t) {
   return r.__highDownSilentOnTouch && t.zrByTouch;
 }
-function q0(r) {
+function n_(r) {
   var t = r.getModel(), e = [], i = [];
   t.eachComponent(function(n, a) {
-    var o = Fc(a), s = n === "series", l = s ? r.getViewOfSeriesModel(a) : r.getViewOfComponentModel(a);
+    var o = Hc(a), s = n === "series", l = s ? r.getViewOfSeriesModel(a) : r.getViewOfComponentModel(a);
     !s && i.push(l), o.isBlured && (l.group.traverse(function(u) {
-      W0(u);
+      J0(u);
     }), s && e.push(a)), o.isBlured = !1;
   }), A(i, function(n) {
     n && n.toggleBlurSeries && n.toggleBlurSeries(e, !1, t);
   });
 }
-function wf(r, t, e, i) {
+function Cf(r, t, e, i) {
   var n = i.getModel();
   e = e || "coordinateSystem";
   function a(u, h) {
     for (var f = 0; f < h.length; f++) {
       var v = u.getItemGraphicEl(h[f]);
-      v && Hc(v);
+      v && Uc(v);
     }
   }
   if (r != null && !(!t || t === "none")) {
@@ -7234,13 +7249,13 @@ function wf(r, t, e, i) {
       (e === "series" && !h || e === "coordinateSystem" && !v || t === "series" && h)) {
         var c = i.getViewOfSeriesModel(u);
         if (c.group.traverse(function(g) {
-          g.__highByOuter && h && t === "self" || $c(g);
-        }), ie(t))
+          g.__highByOuter && h && t === "self" || Wc(g);
+        }), ae(t))
           a(u.getData(), t);
         else if (Y(t))
           for (var d = mt(t), p = 0; p < d.length; p++)
             a(u.getData(d[p]), t[d[p]]);
-        l.push(u), Fc(u).isBlured = !0;
+        l.push(u), Hc(u).isBlured = !0;
       }
     }), n.eachComponent(function(u, h) {
       if (u !== "series") {
@@ -7250,22 +7265,22 @@ function wf(r, t, e, i) {
     });
   }
 }
-function Mf(r, t, e) {
+function Af(r, t, e) {
   if (!(r == null || t == null)) {
     var i = e.getModel().getComponent(r, t);
     if (i) {
-      Fc(i).isBlured = !0;
+      Hc(i).isBlured = !0;
       var n = e.getViewOfComponentModel(i);
       !n || !n.focusBlurEnabled || n.group.traverse(function(a) {
-        $c(a);
+        Wc(a);
       });
     }
   }
 }
-function xT(r, t, e) {
+function kT(r, t, e) {
   var i = r.seriesIndex, n = r.getData(t.dataType);
   if (n) {
-    var a = Ni(n, t);
+    var a = Bi(n, t);
     a = (B(a) ? a[0] : a) || 0;
     var o = n.getItemGraphicEl(a);
     if (!o)
@@ -7273,14 +7288,14 @@ function xT(r, t, e) {
         o = n.getItemGraphicEl(l++);
     if (o) {
       var u = at(o);
-      wf(i, u.focus, u.blurScope, e);
+      Cf(i, u.focus, u.blurScope, e);
     } else {
       var h = r.get(["emphasis", "focus"]), f = r.get(["emphasis", "blurScope"]);
-      h != null && wf(i, h, f, e);
+      h != null && Cf(i, h, f, e);
     }
   }
 }
-function Gc(r, t, e, i) {
+function Yc(r, t, e, i) {
   var n = {
     focusSelf: !1,
     dispatchers: null
@@ -7303,35 +7318,35 @@ function Gc(r, t, e, i) {
     dispatchers: s
   };
 }
-function wT(r, t, e) {
-  var i = at(r), n = Gc(i.componentMainType, i.componentIndex, i.componentHighDownName, e), a = n.dispatchers, o = n.focusSelf;
-  a ? (o && Mf(i.componentMainType, i.componentIndex, e), A(a, function(s) {
-    return up(s, t);
-  })) : (wf(i.seriesIndex, i.focus, i.blurScope, e), i.focus === "self" && Mf(i.componentMainType, i.componentIndex, e), up(r, t));
+function ET(r, t, e) {
+  var i = at(r), n = Yc(i.componentMainType, i.componentIndex, i.componentHighDownName, e), a = n.dispatchers, o = n.focusSelf;
+  a ? (o && Af(i.componentMainType, i.componentIndex, e), A(a, function(s) {
+    return gp(s, t);
+  })) : (Cf(i.seriesIndex, i.focus, i.blurScope, e), i.focus === "self" && Af(i.componentMainType, i.componentIndex, e), gp(r, t));
 }
-function MT(r, t, e) {
-  q0(e);
-  var i = at(r), n = Gc(i.componentMainType, i.componentIndex, i.componentHighDownName, e).dispatchers;
+function OT(r, t, e) {
+  n_(e);
+  var i = at(r), n = Yc(i.componentMainType, i.componentIndex, i.componentHighDownName, e).dispatchers;
   n ? A(n, function(a) {
-    return hp(a, t);
-  }) : hp(r, t);
+    return mp(a, t);
+  }) : mp(r, t);
 }
-function TT(r, t, e) {
-  if (Af(t)) {
-    var i = t.dataType, n = r.getData(i), a = Ni(n, t);
-    B(a) || (a = [a]), r[t.type === Na ? "toggleSelect" : t.type === Oa ? "select" : "unselect"](a, i);
+function NT(r, t, e) {
+  if (If(t)) {
+    var i = t.dataType, n = r.getData(i), a = Bi(n, t);
+    B(a) || (a = [a]), r[t.type === Ba ? "toggleSelect" : t.type === Na ? "select" : "unselect"](a, i);
   }
 }
-function fp(r) {
+function yp(r) {
   var t = r.getAllData();
   A(t, function(e) {
     var i = e.data, n = e.type;
     i.eachItemGraphicEl(function(a, o) {
-      r.isSelected(o, n) ? Y0(a) : X0(a);
+      r.isSelected(o, n) ? e_(a) : r_(a);
     });
   });
 }
-function CT(r) {
+function BT(r) {
   var t = [];
   return r.eachSeries(function(e) {
     var i = e.getAllData();
@@ -7348,60 +7363,60 @@ function CT(r) {
     });
   }), t;
 }
-function Ks(r, t, e) {
-  Wc(r, !0), br(r, ST), DT(r, t, e);
+function Js(r, t, e) {
+  Xc(r, !0), br(r, RT), FT(r, t, e);
 }
-function AT(r) {
-  Wc(r, !1);
+function zT(r) {
+  Xc(r, !1);
 }
-function eo(r, t, e, i) {
-  i ? AT(r) : Ks(r, t, e);
+function ro(r, t, e, i) {
+  i ? zT(r) : Js(r, t, e);
 }
-function DT(r, t, e) {
+function FT(r, t, e) {
   var i = at(r);
   t != null ? (i.focus = t, i.blurScope = e) : i.focus && (i.focus = null);
 }
-var cp = ["emphasis", "blur", "select"], LT = {
+var _p = ["emphasis", "blur", "select"], VT = {
   itemStyle: "getItemStyle",
   lineStyle: "getLineStyle",
   areaStyle: "getAreaStyle"
 };
-function Tf(r, t, e, i) {
+function Df(r, t, e, i) {
   e = e || "itemStyle";
-  for (var n = 0; n < cp.length; n++) {
-    var a = cp[n], o = t.getModel([a, e]), s = r.ensureState(a);
-    s.style = o[LT[e]]();
+  for (var n = 0; n < _p.length; n++) {
+    var a = _p[n], o = t.getModel([a, e]), s = r.ensureState(a);
+    s.style = o[VT[e]]();
   }
 }
-function Wc(r, t) {
+function Xc(r, t) {
   var e = t === !1, i = r;
   r.highDownSilentOnTouch && (i.__highDownSilentOnTouch = r.highDownSilentOnTouch), (!e || i.__highDownDispatcher) && (i.__highByOuter = i.__highByOuter || 0, i.__highDownDispatcher = !e);
 }
-function Cf(r) {
+function Lf(r) {
   return !!(r && r.__highDownDispatcher);
 }
-function IT(r) {
-  var t = op[r];
-  return t == null && ap <= 32 && (t = op[r] = ap++), t;
+function $T(r) {
+  var t = vp[r];
+  return t == null && cp <= 32 && (t = vp[r] = cp++), t;
 }
-function Af(r) {
+function If(r) {
   var t = r.type;
-  return t === Oa || t === Ds || t === Na;
+  return t === Na || t === Ps || t === Ba;
 }
-function vp(r) {
+function bp(r) {
   var t = r.type;
-  return t === Li || t === As;
+  return t === Ii || t === Is;
 }
-function PT(r) {
-  var t = $0(r);
+function HT(r) {
+  var t = K0(r);
   t.normalFill = r.style.fill, t.normalStroke = r.style.stroke;
   var e = r.states.select || {};
   t.selectFill = e.style && e.style.fill || null, t.selectStroke = e.style && e.style.stroke || null;
 }
-var Ki = Wr.CMD, RT = [[], [], []], dp = Math.sqrt, kT = Math.atan2;
-function ET(r, t) {
+var Qi = Ur.CMD, GT = [[], [], []], Sp = Math.sqrt, WT = Math.atan2;
+function UT(r, t) {
   if (t) {
-    var e = r.data, i = r.len(), n, a, o, s, l, u, h = Ki.M, f = Ki.C, v = Ki.L, c = Ki.R, d = Ki.A, p = Ki.Q;
+    var e = r.data, i = r.len(), n, a, o, s, l, u, h = Qi.M, f = Qi.C, v = Qi.L, c = Qi.R, d = Qi.A, p = Qi.Q;
     for (o = 0, s = 0; o < i; ) {
       switch (n = e[o++], s = o, a = 0, n) {
         case h:
@@ -7417,50 +7432,50 @@ function ET(r, t) {
           a = 2;
           break;
         case d:
-          var g = t[4], m = t[5], y = dp(t[0] * t[0] + t[1] * t[1]), _ = dp(t[2] * t[2] + t[3] * t[3]), b = kT(-t[1] / _, t[0] / y);
+          var g = t[4], m = t[5], y = Sp(t[0] * t[0] + t[1] * t[1]), _ = Sp(t[2] * t[2] + t[3] * t[3]), b = WT(-t[1] / _, t[0] / y);
           e[o] *= y, e[o++] += g, e[o] *= _, e[o++] += m, e[o++] *= y, e[o++] *= _, e[o++] += b, e[o++] += b, o += 2, s = o;
           break;
         case c:
-          u[0] = e[o++], u[1] = e[o++], Ce(u, u, t), e[s++] = u[0], e[s++] = u[1], u[0] += e[o++], u[1] += e[o++], Ce(u, u, t), e[s++] = u[0], e[s++] = u[1];
+          u[0] = e[o++], u[1] = e[o++], De(u, u, t), e[s++] = u[0], e[s++] = u[1], u[0] += e[o++], u[1] += e[o++], De(u, u, t), e[s++] = u[0], e[s++] = u[1];
       }
       for (l = 0; l < a; l++) {
-        var x = RT[l];
-        x[0] = e[o++], x[1] = e[o++], Ce(x, x, t), e[s++] = x[0], e[s++] = x[1];
+        var x = GT[l];
+        x[0] = e[o++], x[1] = e[o++], De(x, x, t), e[s++] = x[0], e[s++] = x[1];
       }
     }
     r.increaseVersion();
   }
 }
-var Wu = Math.sqrt, Fo = Math.sin, Vo = Math.cos, ra = Math.PI;
-function pp(r) {
+var Zu = Math.sqrt, $o = Math.sin, Ho = Math.cos, ia = Math.PI;
+function xp(r) {
   return Math.sqrt(r[0] * r[0] + r[1] * r[1]);
 }
-function Df(r, t) {
-  return (r[0] * t[0] + r[1] * t[1]) / (pp(r) * pp(t));
+function Pf(r, t) {
+  return (r[0] * t[0] + r[1] * t[1]) / (xp(r) * xp(t));
 }
-function gp(r, t) {
-  return (r[0] * t[1] < r[1] * t[0] ? -1 : 1) * Math.acos(Df(r, t));
+function wp(r, t) {
+  return (r[0] * t[1] < r[1] * t[0] ? -1 : 1) * Math.acos(Pf(r, t));
 }
-function mp(r, t, e, i, n, a, o, s, l, u, h) {
-  var f = l * (ra / 180), v = Vo(f) * (r - e) / 2 + Fo(f) * (t - i) / 2, c = -1 * Fo(f) * (r - e) / 2 + Vo(f) * (t - i) / 2, d = v * v / (o * o) + c * c / (s * s);
-  d > 1 && (o *= Wu(d), s *= Wu(d));
-  var p = (n === a ? -1 : 1) * Wu((o * o * (s * s) - o * o * (c * c) - s * s * (v * v)) / (o * o * (c * c) + s * s * (v * v))) || 0, g = p * o * c / s, m = p * -s * v / o, y = (r + e) / 2 + Vo(f) * g - Fo(f) * m, _ = (t + i) / 2 + Fo(f) * g + Vo(f) * m, b = gp([1, 0], [(v - g) / o, (c - m) / s]), x = [(v - g) / o, (c - m) / s], S = [(-1 * v - g) / o, (-1 * c - m) / s], w = gp(x, S);
-  if (Df(x, S) <= -1 && (w = ra), Df(x, S) >= 1 && (w = 0), w < 0) {
-    var T = Math.round(w / ra * 1e6) / 1e6;
-    w = ra * 2 + T % 2 * ra;
+function Mp(r, t, e, i, n, a, o, s, l, u, h) {
+  var f = l * (ia / 180), v = Ho(f) * (r - e) / 2 + $o(f) * (t - i) / 2, c = -1 * $o(f) * (r - e) / 2 + Ho(f) * (t - i) / 2, d = v * v / (o * o) + c * c / (s * s);
+  d > 1 && (o *= Zu(d), s *= Zu(d));
+  var p = (n === a ? -1 : 1) * Zu((o * o * (s * s) - o * o * (c * c) - s * s * (v * v)) / (o * o * (c * c) + s * s * (v * v))) || 0, g = p * o * c / s, m = p * -s * v / o, y = (r + e) / 2 + Ho(f) * g - $o(f) * m, _ = (t + i) / 2 + $o(f) * g + Ho(f) * m, b = wp([1, 0], [(v - g) / o, (c - m) / s]), x = [(v - g) / o, (c - m) / s], S = [(-1 * v - g) / o, (-1 * c - m) / s], w = wp(x, S);
+  if (Pf(x, S) <= -1 && (w = ia), Pf(x, S) >= 1 && (w = 0), w < 0) {
+    var T = Math.round(w / ia * 1e6) / 1e6;
+    w = ia * 2 + T % 2 * ia;
   }
   h.addData(u, y, _, o, s, b, w, f, a);
 }
-var OT = /([mlvhzcqtsa])([^mlvhzcqtsa]*)/ig, NT = /-?([0-9]*\.)?[0-9]+([eE]-?[0-9]+)?/g;
-function BT(r) {
-  var t = new Wr();
+var YT = /([mlvhzcqtsa])([^mlvhzcqtsa]*)/ig, XT = /-?([0-9]*\.)?[0-9]+([eE]-?[0-9]+)?/g;
+function ZT(r) {
+  var t = new Ur();
   if (!r)
     return t;
-  var e = 0, i = 0, n = e, a = i, o, s = Wr.CMD, l = r.match(OT);
+  var e = 0, i = 0, n = e, a = i, o, s = Ur.CMD, l = r.match(YT);
   if (!l)
     return t;
   for (var u = 0; u < l.length; u++) {
-    for (var h = l[u], f = h.charAt(0), v = void 0, c = h.match(NT) || [], d = c.length, p = 0; p < d; p++)
+    for (var h = l[u], f = h.charAt(0), v = void 0, c = h.match(XT) || [], d = c.length, p = 0; p < d; p++)
       c[p] = parseFloat(c[p]);
     for (var g = 0; g < d; ) {
       var m = void 0, y = void 0, _ = void 0, b = void 0, x = void 0, S = void 0, w = void 0, T = e, C = i, D = void 0, M = void 0;
@@ -7514,10 +7529,10 @@ function BT(r) {
           m = e, y = i, D = t.len(), M = t.data, o === s.Q && (m += e - M[D - 4], y += i - M[D - 3]), e += c[g++], i += c[g++], v = s.Q, t.addData(v, m, y, e, i);
           break;
         case "A":
-          _ = c[g++], b = c[g++], x = c[g++], S = c[g++], w = c[g++], T = e, C = i, e = c[g++], i = c[g++], v = s.A, mp(T, C, e, i, S, w, _, b, x, v, t);
+          _ = c[g++], b = c[g++], x = c[g++], S = c[g++], w = c[g++], T = e, C = i, e = c[g++], i = c[g++], v = s.A, Mp(T, C, e, i, S, w, _, b, x, v, t);
           break;
         case "a":
-          _ = c[g++], b = c[g++], x = c[g++], S = c[g++], w = c[g++], T = e, C = i, e += c[g++], i += c[g++], v = s.A, mp(T, C, e, i, S, w, _, b, x, v, t);
+          _ = c[g++], b = c[g++], x = c[g++], S = c[g++], w = c[g++], T = e, C = i, e += c[g++], i += c[g++], v = s.A, Mp(T, C, e, i, S, w, _, b, x, v, t);
           break;
       }
     }
@@ -7525,7 +7540,7 @@ function BT(r) {
   }
   return t.toStatic(), t;
 }
-var K0 = function(r) {
+var a_ = function(r) {
   O(t, r);
   function t() {
     return r !== null && r.apply(this, arguments) || this;
@@ -7533,13 +7548,13 @@ var K0 = function(r) {
   return t.prototype.applyTransform = function(e) {
   }, t;
 }(vt);
-function Q0(r) {
+function o_(r) {
   return r.setData != null;
 }
-function j0(r, t) {
-  var e = BT(r), i = N({}, t);
+function s_(r, t) {
+  var e = ZT(r), i = N({}, t);
   return i.buildPath = function(n) {
-    if (Q0(n)) {
+    if (o_(n)) {
       n.setData(e.data);
       var a = n.getContext();
       a && n.rebuildPath(a, 1);
@@ -7548,80 +7563,80 @@ function j0(r, t) {
       e.rebuildPath(a, 1);
     }
   }, i.applyTransform = function(n) {
-    ET(e, n), this.dirtyShape();
+    UT(e, n), this.dirtyShape();
   }, i;
 }
-function zT(r, t) {
-  return new K0(j0(r, t));
+function qT(r, t) {
+  return new a_(s_(r, t));
 }
-function FT(r, t) {
-  var e = j0(r, t), i = function(n) {
+function KT(r, t) {
+  var e = s_(r, t), i = function(n) {
     O(a, n);
     function a(o) {
       var s = n.call(this, o) || this;
       return s.applyTransform = e.applyTransform, s.buildPath = e.buildPath, s;
     }
     return a;
-  }(K0);
+  }(a_);
   return i;
 }
-function VT(r, t) {
+function QT(r, t) {
   for (var e = [], i = r.length, n = 0; n < i; n++) {
     var a = r[n];
     e.push(a.getUpdatedPathProxy(!0));
   }
   var o = new vt(t);
   return o.createPathProxy(), o.buildPath = function(s) {
-    if (Q0(s)) {
+    if (o_(s)) {
       s.appendPath(e);
       var l = s.getContext();
       l && s.rebuildPath(l, 1);
     }
   }, o;
 }
-var $T = /* @__PURE__ */ function() {
+var jT = /* @__PURE__ */ function() {
   function r() {
     this.cx = 0, this.cy = 0, this.r = 0;
   }
   return r;
-}(), Il = function(r) {
+}(), kl = function(r) {
   O(t, r);
   function t(e) {
     return r.call(this, e) || this;
   }
   return t.prototype.getDefaultShape = function() {
-    return new $T();
+    return new jT();
   }, t.prototype.buildPath = function(e, i) {
     e.moveTo(i.cx + i.r, i.cy), e.arc(i.cx, i.cy, i.r, 0, Math.PI * 2);
   }, t;
 }(vt);
-Il.prototype.type = "circle";
-var HT = /* @__PURE__ */ function() {
+kl.prototype.type = "circle";
+var JT = /* @__PURE__ */ function() {
   function r() {
     this.cx = 0, this.cy = 0, this.rx = 0, this.ry = 0;
   }
   return r;
-}(), Uc = function(r) {
+}(), Zc = function(r) {
   O(t, r);
   function t(e) {
     return r.call(this, e) || this;
   }
   return t.prototype.getDefaultShape = function() {
-    return new HT();
+    return new JT();
   }, t.prototype.buildPath = function(e, i) {
     var n = 0.5522848, a = i.cx, o = i.cy, s = i.rx, l = i.ry, u = s * n, h = l * n;
     e.moveTo(a - s, o), e.bezierCurveTo(a - s, o - h, a - u, o - l, a, o - l), e.bezierCurveTo(a + u, o - l, a + s, o - h, a + s, o), e.bezierCurveTo(a + s, o + h, a + u, o + l, a, o + l), e.bezierCurveTo(a - u, o + l, a - s, o + h, a - s, o), e.closePath();
   }, t;
 }(vt);
-Uc.prototype.type = "ellipse";
-var J0 = Math.PI, Uu = J0 * 2, oi = Math.sin, Qi = Math.cos, GT = Math.acos, Vt = Math.atan2, yp = Math.abs, Ba = Math.sqrt, Ca = Math.max, qe = Math.min, Ee = 1e-4;
-function WT(r, t, e, i, n, a, o, s) {
+Zc.prototype.type = "ellipse";
+var l_ = Math.PI, qu = l_ * 2, si = Math.sin, ji = Math.cos, tC = Math.acos, $t = Math.atan2, Tp = Math.abs, za = Math.sqrt, Aa = Math.max, qe = Math.min, Oe = 1e-4;
+function eC(r, t, e, i, n, a, o, s) {
   var l = e - r, u = i - t, h = o - n, f = s - a, v = f * l - h * u;
-  if (!(v * v < Ee))
+  if (!(v * v < Oe))
     return v = (h * (t - a) - f * (r - n)) / v, [r + v * l, t + v * u];
 }
-function $o(r, t, e, i, n, a, o) {
-  var s = r - e, l = t - i, u = (o ? a : -a) / Ba(s * s + l * l), h = u * l, f = -u * s, v = r + h, c = t + f, d = e + h, p = i + f, g = (v + d) / 2, m = (c + p) / 2, y = d - v, _ = p - c, b = y * y + _ * _, x = n - a, S = v * p - d * c, w = (_ < 0 ? -1 : 1) * Ba(Ca(0, x * x * b - S * S)), T = (S * _ - y * w) / b, C = (-S * y - _ * w) / b, D = (S * _ + y * w) / b, M = (-S * y + _ * w) / b, I = T - g, P = C - m, R = D - g, L = M - m;
+function Go(r, t, e, i, n, a, o) {
+  var s = r - e, l = t - i, u = (o ? a : -a) / za(s * s + l * l), h = u * l, f = -u * s, v = r + h, c = t + f, d = e + h, p = i + f, g = (v + d) / 2, m = (c + p) / 2, y = d - v, _ = p - c, b = y * y + _ * _, x = n - a, S = v * p - d * c, w = (_ < 0 ? -1 : 1) * za(Aa(0, x * x * b - S * S)), T = (S * _ - y * w) / b, C = (-S * y - _ * w) / b, D = (S * _ + y * w) / b, M = (-S * y + _ * w) / b, I = T - g, P = C - m, R = D - g, L = M - m;
   return I * I + P * P > R * R + L * L && (T = D, C = M), {
     cx: T,
     cy: C,
@@ -7631,7 +7646,7 @@ function $o(r, t, e, i, n, a, o) {
     y1: C * (n / x - 1)
   };
 }
-function UT(r) {
+function rC(r) {
   var t;
   if (B(r)) {
     var e = r.length;
@@ -7642,8 +7657,8 @@ function UT(r) {
     t = [r, r, r, r];
   return t;
 }
-function YT(r, t) {
-  var e, i = Ca(t.r, 0), n = Ca(t.r0 || 0, 0), a = i > 0, o = n > 0;
+function iC(r, t) {
+  var e, i = Aa(t.r, 0), n = Aa(t.r0 || 0, 0), a = i > 0, o = n > 0;
   if (!(!a && !o)) {
     if (a || (i = n, n = 0), n > i) {
       var s = i;
@@ -7651,37 +7666,37 @@ function YT(r, t) {
     }
     var l = t.startAngle, u = t.endAngle;
     if (!(isNaN(l) || isNaN(u))) {
-      var h = t.cx, f = t.cy, v = !!t.clockwise, c = yp(u - l), d = c > Uu && c % Uu;
-      if (d > Ee && (c = d), !(i > Ee))
+      var h = t.cx, f = t.cy, v = !!t.clockwise, c = Tp(u - l), d = c > qu && c % qu;
+      if (d > Oe && (c = d), !(i > Oe))
         r.moveTo(h, f);
-      else if (c > Uu - Ee)
-        r.moveTo(h + i * Qi(l), f + i * oi(l)), r.arc(h, f, i, l, u, !v), n > Ee && (r.moveTo(h + n * Qi(u), f + n * oi(u)), r.arc(h, f, n, u, l, v));
+      else if (c > qu - Oe)
+        r.moveTo(h + i * ji(l), f + i * si(l)), r.arc(h, f, i, l, u, !v), n > Oe && (r.moveTo(h + n * ji(u), f + n * si(u)), r.arc(h, f, n, u, l, v));
       else {
-        var p = void 0, g = void 0, m = void 0, y = void 0, _ = void 0, b = void 0, x = void 0, S = void 0, w = void 0, T = void 0, C = void 0, D = void 0, M = void 0, I = void 0, P = void 0, R = void 0, L = i * Qi(l), k = i * oi(l), z = n * Qi(u), E = n * oi(u), F = c > Ee;
+        var p = void 0, g = void 0, m = void 0, y = void 0, _ = void 0, b = void 0, x = void 0, S = void 0, w = void 0, T = void 0, C = void 0, D = void 0, M = void 0, I = void 0, P = void 0, R = void 0, L = i * ji(l), k = i * si(l), z = n * ji(u), E = n * si(u), F = c > Oe;
         if (F) {
-          var H = t.cornerRadius;
-          H && (e = UT(H), p = e[0], g = e[1], m = e[2], y = e[3]);
-          var $ = yp(i - n) / 2;
-          if (_ = qe($, m), b = qe($, y), x = qe($, p), S = qe($, g), C = w = Ca(_, b), D = T = Ca(x, S), (w > Ee || T > Ee) && (M = i * Qi(u), I = i * oi(u), P = n * Qi(l), R = n * oi(l), c < J0)) {
-            var V = WT(L, k, P, R, M, I, z, E);
+          var $ = t.cornerRadius;
+          $ && (e = rC($), p = e[0], g = e[1], m = e[2], y = e[3]);
+          var H = Tp(i - n) / 2;
+          if (_ = qe(H, m), b = qe(H, y), x = qe(H, p), S = qe(H, g), C = w = Aa(_, b), D = T = Aa(x, S), (w > Oe || T > Oe) && (M = i * ji(u), I = i * si(u), P = n * ji(l), R = n * si(l), c < l_)) {
+            var V = eC(L, k, P, R, M, I, z, E);
             if (V) {
-              var lt = L - V[0], ft = k - V[1], gt = M - V[0], Ft = I - V[1], de = 1 / oi(GT((lt * gt + ft * Ft) / (Ba(lt * lt + ft * ft) * Ba(gt * gt + Ft * Ft))) / 2), se = Ba(V[0] * V[0] + V[1] * V[1]);
-              C = qe(w, (i - se) / (de + 1)), D = qe(T, (n - se) / (de - 1));
+              var st = L - V[0], ft = k - V[1], gt = M - V[0], Ft = I - V[1], pe = 1 / si(tC((st * gt + ft * Ft) / (za(st * st + ft * ft) * za(gt * gt + Ft * Ft))) / 2), Qt = za(V[0] * V[0] + V[1] * V[1]);
+              C = qe(w, (i - Qt) / (pe + 1)), D = qe(T, (n - Qt) / (pe - 1));
             }
           }
         }
         if (!F)
           r.moveTo(h + L, f + k);
-        else if (C > Ee) {
-          var Ot = qe(m, C), nt = qe(y, C), Z = $o(P, R, L, k, i, Ot, v), et = $o(M, I, z, E, i, nt, v);
-          r.moveTo(h + Z.cx + Z.x0, f + Z.cy + Z.y0), C < w && Ot === nt ? r.arc(h + Z.cx, f + Z.cy, C, Vt(Z.y0, Z.x0), Vt(et.y0, et.x0), !v) : (Ot > 0 && r.arc(h + Z.cx, f + Z.cy, Ot, Vt(Z.y0, Z.x0), Vt(Z.y1, Z.x1), !v), r.arc(h, f, i, Vt(Z.cy + Z.y1, Z.cx + Z.x1), Vt(et.cy + et.y1, et.cx + et.x1), !v), nt > 0 && r.arc(h + et.cx, f + et.cy, nt, Vt(et.y1, et.x1), Vt(et.y0, et.x0), !v));
+        else if (C > Oe) {
+          var Et = qe(m, C), et = qe(y, C), Z = Go(P, R, L, k, i, Et, v), rt = Go(M, I, z, E, i, et, v);
+          r.moveTo(h + Z.cx + Z.x0, f + Z.cy + Z.y0), C < w && Et === et ? r.arc(h + Z.cx, f + Z.cy, C, $t(Z.y0, Z.x0), $t(rt.y0, rt.x0), !v) : (Et > 0 && r.arc(h + Z.cx, f + Z.cy, Et, $t(Z.y0, Z.x0), $t(Z.y1, Z.x1), !v), r.arc(h, f, i, $t(Z.cy + Z.y1, Z.cx + Z.x1), $t(rt.cy + rt.y1, rt.cx + rt.x1), !v), et > 0 && r.arc(h + rt.cx, f + rt.cy, et, $t(rt.y1, rt.x1), $t(rt.y0, rt.x0), !v));
         } else
           r.moveTo(h + L, f + k), r.arc(h, f, i, l, u, !v);
-        if (!(n > Ee) || !F)
+        if (!(n > Oe) || !F)
           r.lineTo(h + z, f + E);
-        else if (D > Ee) {
-          var Ot = qe(p, D), nt = qe(g, D), Z = $o(z, E, M, I, n, -nt, v), et = $o(L, k, P, R, n, -Ot, v);
-          r.lineTo(h + Z.cx + Z.x0, f + Z.cy + Z.y0), D < T && Ot === nt ? r.arc(h + Z.cx, f + Z.cy, D, Vt(Z.y0, Z.x0), Vt(et.y0, et.x0), !v) : (nt > 0 && r.arc(h + Z.cx, f + Z.cy, nt, Vt(Z.y0, Z.x0), Vt(Z.y1, Z.x1), !v), r.arc(h, f, n, Vt(Z.cy + Z.y1, Z.cx + Z.x1), Vt(et.cy + et.y1, et.cx + et.x1), v), Ot > 0 && r.arc(h + et.cx, f + et.cy, Ot, Vt(et.y1, et.x1), Vt(et.y0, et.x0), !v));
+        else if (D > Oe) {
+          var Et = qe(p, D), et = qe(g, D), Z = Go(z, E, M, I, n, -et, v), rt = Go(L, k, P, R, n, -Et, v);
+          r.lineTo(h + Z.cx + Z.x0, f + Z.cy + Z.y0), D < T && Et === et ? r.arc(h + Z.cx, f + Z.cy, D, $t(Z.y0, Z.x0), $t(rt.y0, rt.x0), !v) : (et > 0 && r.arc(h + Z.cx, f + Z.cy, et, $t(Z.y0, Z.x0), $t(Z.y1, Z.x1), !v), r.arc(h, f, n, $t(Z.cy + Z.y1, Z.cx + Z.x1), $t(rt.cy + rt.y1, rt.cx + rt.x1), v), Et > 0 && r.arc(h + rt.cx, f + rt.cy, Et, $t(rt.y1, rt.x1), $t(rt.y0, rt.x0), !v));
         } else
           r.lineTo(h + z, f + E), r.arc(h, f, n, u, l, v);
       }
@@ -7689,73 +7704,73 @@ function YT(r, t) {
     }
   }
 }
-var XT = /* @__PURE__ */ function() {
+var nC = /* @__PURE__ */ function() {
   function r() {
     this.cx = 0, this.cy = 0, this.r0 = 0, this.r = 0, this.startAngle = 0, this.endAngle = Math.PI * 2, this.clockwise = !0, this.cornerRadius = 0;
   }
   return r;
-}(), Bn = function(r) {
+}(), zn = function(r) {
   O(t, r);
   function t(e) {
     return r.call(this, e) || this;
   }
   return t.prototype.getDefaultShape = function() {
-    return new XT();
+    return new nC();
   }, t.prototype.buildPath = function(e, i) {
-    YT(e, i);
+    iC(e, i);
   }, t.prototype.isZeroArea = function() {
     return this.shape.startAngle === this.shape.endAngle || this.shape.r === this.shape.r0;
   }, t;
 }(vt);
-Bn.prototype.type = "sector";
-var ZT = /* @__PURE__ */ function() {
+zn.prototype.type = "sector";
+var aC = /* @__PURE__ */ function() {
   function r() {
     this.cx = 0, this.cy = 0, this.r = 0, this.r0 = 0;
   }
   return r;
-}(), Yc = function(r) {
+}(), qc = function(r) {
   O(t, r);
   function t(e) {
     return r.call(this, e) || this;
   }
   return t.prototype.getDefaultShape = function() {
-    return new ZT();
+    return new aC();
   }, t.prototype.buildPath = function(e, i) {
     var n = i.cx, a = i.cy, o = Math.PI * 2;
     e.moveTo(n + i.r, a), e.arc(n, a, i.r, 0, o, !1), e.moveTo(n + i.r0, a), e.arc(n, a, i.r0, 0, o, !0);
   }, t;
 }(vt);
-Yc.prototype.type = "ring";
-function qT(r, t, e, i) {
+qc.prototype.type = "ring";
+function oC(r, t, e, i) {
   var n = [], a = [], o = [], s = [], l, u, h, f;
   if (i) {
     h = [1 / 0, 1 / 0], f = [-1 / 0, -1 / 0];
     for (var v = 0, c = r.length; v < c; v++)
-      cn(h, h, r[v]), vn(f, f, r[v]);
-    cn(h, h, i[0]), vn(f, f, i[1]);
+      vn(h, h, r[v]), dn(f, f, r[v]);
+    vn(h, h, i[0]), dn(f, f, i[1]);
   }
   for (var v = 0, c = r.length; v < c; v++) {
     var d = r[v];
     if (e)
       l = r[v ? v - 1 : c - 1], u = r[(v + 1) % c];
     else if (v === 0 || v === c - 1) {
-      n.push(Ex(r[v]));
+      n.push(Ux(r[v]));
       continue;
     } else
       l = r[v - 1], u = r[v + 1];
-    e0(a, u, l), ou(a, a, t);
-    var p = rf(d, l), g = rf(d, u), m = p + g;
-    m !== 0 && (p /= m, g /= m), ou(o, a, -p), ou(s, a, g);
-    var y = ud([], d, o), _ = ud([], d, s);
-    i && (vn(y, y, h), cn(y, y, f), vn(_, _, h), cn(_, _, f)), n.push(y), n.push(_);
+    h0(a, u, l), hu(a, a, t);
+    var p = of(d, l), g = of(d, u), m = p + g;
+    m !== 0 && (p /= m, g /= m), hu(o, a, -p), hu(s, a, g);
+    var y = gd([], d, o), _ = gd([], d, s);
+    i && (dn(y, y, h), vn(y, y, f), dn(_, _, h), vn(_, _, f)), n.push(y), n.push(_);
   }
   return e && n.push(n.shift()), n;
 }
-function t_(r, t, e) {
+function u_(r, t, e) {
   var i = t.smooth, n = t.points;
   if (n && n.length >= 2) {
     if (i) {
-      var a = qT(n, i, e, t.smoothConstraint);
+      var a = oC(n, i, e, t.smoothConstraint);
       r.moveTo(n[0][0], n[0][1]);
       for (var o = n.length, s = 0; s < (e ? o : o - 1); s++) {
         var l = a[s * 2], u = a[s * 2 + 1], h = n[(s + 1) % o];
@@ -7769,29 +7784,29 @@ function t_(r, t, e) {
     e && r.closePath();
   }
 }
-var KT = /* @__PURE__ */ function() {
+var sC = /* @__PURE__ */ function() {
   function r() {
     this.points = null, this.smooth = 0, this.smoothConstraint = null;
   }
   return r;
-}(), mo = function(r) {
+}(), yo = function(r) {
   O(t, r);
   function t(e) {
     return r.call(this, e) || this;
   }
   return t.prototype.getDefaultShape = function() {
-    return new KT();
+    return new sC();
   }, t.prototype.buildPath = function(e, i) {
-    t_(e, i, !0);
+    u_(e, i, !0);
   }, t;
 }(vt);
-mo.prototype.type = "polygon";
-var QT = /* @__PURE__ */ function() {
+yo.prototype.type = "polygon";
+var lC = /* @__PURE__ */ function() {
   function r() {
     this.points = null, this.percent = 1, this.smooth = 0, this.smoothConstraint = null;
   }
   return r;
-}(), yo = function(r) {
+}(), _o = function(r) {
   O(t, r);
   function t(e) {
     return r.call(this, e) || this;
@@ -7802,13 +7817,13 @@ var QT = /* @__PURE__ */ function() {
       fill: null
     };
   }, t.prototype.getDefaultShape = function() {
-    return new QT();
+    return new lC();
   }, t.prototype.buildPath = function(e, i) {
-    t_(e, i, !1);
+    u_(e, i, !1);
   }, t;
 }(vt);
-yo.prototype.type = "polyline";
-var jT = {}, JT = /* @__PURE__ */ function() {
+_o.prototype.type = "polyline";
+var uC = {}, hC = /* @__PURE__ */ function() {
   function r() {
     this.x1 = 0, this.y1 = 0, this.x2 = 0, this.y2 = 0, this.percent = 1;
   }
@@ -7824,11 +7839,11 @@ var jT = {}, JT = /* @__PURE__ */ function() {
       fill: null
     };
   }, t.prototype.getDefaultShape = function() {
-    return new JT();
+    return new hC();
   }, t.prototype.buildPath = function(e, i) {
     var n, a, o, s;
     if (this.subPixelOptimize) {
-      var l = F0(jT, i, this.style);
+      var l = Z0(uC, i, this.style);
       n = l.x1, a = l.y1, o = l.x2, s = l.y2;
     } else
       n = i.x1, a = i.y1, o = i.x2, s = i.y2;
@@ -7843,23 +7858,23 @@ var jT = {}, JT = /* @__PURE__ */ function() {
   }, t;
 }(vt);
 yr.prototype.type = "line";
-var Kt = [], tC = /* @__PURE__ */ function() {
+var jt = [], fC = /* @__PURE__ */ function() {
   function r() {
     this.x1 = 0, this.y1 = 0, this.x2 = 0, this.y2 = 0, this.cpx1 = 0, this.cpy1 = 0, this.percent = 1;
   }
   return r;
 }();
-function _p(r, t, e) {
+function Cp(r, t, e) {
   var i = r.cpx2, n = r.cpy2;
   return i != null || n != null ? [
-    (e ? Sd : Rt)(r.x1, r.cpx1, r.cpx2, r.x2, t),
-    (e ? Sd : Rt)(r.y1, r.cpy1, r.cpy2, r.y2, t)
+    (e ? Dd : Rt)(r.x1, r.cpx1, r.cpx2, r.x2, t),
+    (e ? Dd : Rt)(r.y1, r.cpy1, r.cpy2, r.y2, t)
   ] : [
-    (e ? xd : Gt)(r.x1, r.cpx1, r.x2, t),
-    (e ? xd : Gt)(r.y1, r.cpy1, r.y2, t)
+    (e ? Ld : Wt)(r.x1, r.cpx1, r.x2, t),
+    (e ? Ld : Wt)(r.y1, r.cpy1, r.y2, t)
   ];
 }
-var Pl = function(r) {
+var El = function(r) {
   O(t, r);
   function t(e) {
     return r.call(this, e) || this;
@@ -7870,24 +7885,24 @@ var Pl = function(r) {
       fill: null
     };
   }, t.prototype.getDefaultShape = function() {
-    return new tC();
+    return new fC();
   }, t.prototype.buildPath = function(e, i) {
     var n = i.x1, a = i.y1, o = i.x2, s = i.y2, l = i.cpx1, u = i.cpy1, h = i.cpx2, f = i.cpy2, v = i.percent;
-    v !== 0 && (e.moveTo(n, a), h == null || f == null ? (v < 1 && (Hs(n, l, o, v, Kt), l = Kt[1], o = Kt[2], Hs(a, u, s, v, Kt), u = Kt[1], s = Kt[2]), e.quadraticCurveTo(l, u, o, s)) : (v < 1 && ($s(n, l, h, o, v, Kt), l = Kt[1], h = Kt[2], o = Kt[3], $s(a, u, f, s, v, Kt), u = Kt[1], f = Kt[2], s = Kt[3]), e.bezierCurveTo(l, u, h, f, o, s)));
+    v !== 0 && (e.moveTo(n, a), h == null || f == null ? (v < 1 && (Us(n, l, o, v, jt), l = jt[1], o = jt[2], Us(a, u, s, v, jt), u = jt[1], s = jt[2]), e.quadraticCurveTo(l, u, o, s)) : (v < 1 && (Ws(n, l, h, o, v, jt), l = jt[1], h = jt[2], o = jt[3], Ws(a, u, f, s, v, jt), u = jt[1], f = jt[2], s = jt[3]), e.bezierCurveTo(l, u, h, f, o, s)));
   }, t.prototype.pointAt = function(e) {
-    return _p(this.shape, e, !1);
+    return Cp(this.shape, e, !1);
   }, t.prototype.tangentAt = function(e) {
-    var i = _p(this.shape, e, !0);
-    return Dc(i, i);
+    var i = Cp(this.shape, e, !0);
+    return Pc(i, i);
   }, t;
 }(vt);
-Pl.prototype.type = "bezier-curve";
-var eC = /* @__PURE__ */ function() {
+El.prototype.type = "bezier-curve";
+var cC = /* @__PURE__ */ function() {
   function r() {
     this.cx = 0, this.cy = 0, this.r = 0, this.startAngle = 0, this.endAngle = Math.PI * 2, this.clockwise = !0;
   }
   return r;
-}(), Rl = function(r) {
+}(), Ol = function(r) {
   O(t, r);
   function t(e) {
     return r.call(this, e) || this;
@@ -7898,14 +7913,14 @@ var eC = /* @__PURE__ */ function() {
       fill: null
     };
   }, t.prototype.getDefaultShape = function() {
-    return new eC();
+    return new cC();
   }, t.prototype.buildPath = function(e, i) {
     var n = i.cx, a = i.cy, o = Math.max(i.r, 0), s = i.startAngle, l = i.endAngle, u = i.clockwise, h = Math.cos(s), f = Math.sin(s);
     e.moveTo(h * o + n, f * o + a), e.arc(n, a, o, s, l, !u);
   }, t;
 }(vt);
-Rl.prototype.type = "arc";
-var rC = function(r) {
+Ol.prototype.type = "arc";
+var vC = function(r) {
   O(t, r);
   function t() {
     var e = r !== null && r.apply(this, arguments) || this;
@@ -7928,7 +7943,7 @@ var rC = function(r) {
   }, t.prototype.getBoundingRect = function() {
     return this._updatePathDirty.call(this), vt.prototype.getBoundingRect.call(this);
   }, t;
-}(vt), e_ = function() {
+}(vt), h_ = function() {
   function r(t) {
     this.colorStops = t || [];
   }
@@ -7938,27 +7953,27 @@ var rC = function(r) {
       color: e
     });
   }, r;
-}(), Xc = function(r) {
+}(), Kc = function(r) {
   O(t, r);
   function t(e, i, n, a, o, s) {
     var l = r.call(this, o) || this;
     return l.x = e ?? 0, l.y = i ?? 0, l.x2 = n ?? 1, l.y2 = a ?? 0, l.type = "linear", l.global = s || !1, l;
   }
   return t;
-}(e_), iC = function(r) {
+}(h_), dC = function(r) {
   O(t, r);
   function t(e, i, n, a, o) {
     var s = r.call(this, a) || this;
     return s.x = e ?? 0.5, s.y = i ?? 0.5, s.r = n ?? 0.5, s.type = "radial", s.global = o || !1, s;
   }
   return t;
-}(e_), si = [0, 0], li = [0, 0], Ho = new it(), Go = new it(), Qs = function() {
+}(h_), li = [0, 0], ui = [0, 0], Wo = new nt(), Uo = new nt(), tl = function() {
   function r(t, e) {
     this._corners = [], this._axes = [], this._origin = [0, 0];
     for (var i = 0; i < 4; i++)
-      this._corners[i] = new it();
+      this._corners[i] = new nt();
     for (var i = 0; i < 2; i++)
-      this._axes[i] = new it();
+      this._axes[i] = new nt();
     t && this.fromBoundingRect(t, e);
   }
   return r.prototype.fromBoundingRect = function(t, e) {
@@ -7966,23 +7981,23 @@ var rC = function(r) {
     if (i[0].set(a, o), i[1].set(s, o), i[2].set(s, l), i[3].set(a, l), e)
       for (var u = 0; u < 4; u++)
         i[u].transform(e);
-    it.sub(n[0], i[1], i[0]), it.sub(n[1], i[3], i[0]), n[0].normalize(), n[1].normalize();
+    nt.sub(n[0], i[1], i[0]), nt.sub(n[1], i[3], i[0]), n[0].normalize(), n[1].normalize();
     for (var u = 0; u < 2; u++)
       this._origin[u] = n[u].dot(i[0]);
   }, r.prototype.intersect = function(t, e) {
     var i = !0, n = !e;
-    return Ho.set(1 / 0, 1 / 0), Go.set(0, 0), !this._intersectCheckOneSide(this, t, Ho, Go, n, 1) && (i = !1, n) || !this._intersectCheckOneSide(t, this, Ho, Go, n, -1) && (i = !1, n) || n || it.copy(e, i ? Ho : Go), i;
+    return Wo.set(1 / 0, 1 / 0), Uo.set(0, 0), !this._intersectCheckOneSide(this, t, Wo, Uo, n, 1) && (i = !1, n) || !this._intersectCheckOneSide(t, this, Wo, Uo, n, -1) && (i = !1, n) || n || nt.copy(e, i ? Wo : Uo), i;
   }, r.prototype._intersectCheckOneSide = function(t, e, i, n, a, o) {
     for (var s = !0, l = 0; l < 2; l++) {
       var u = this._axes[l];
-      if (this._getProjMinMaxOnAxis(l, t._corners, si), this._getProjMinMaxOnAxis(l, e._corners, li), si[1] < li[0] || si[0] > li[1]) {
+      if (this._getProjMinMaxOnAxis(l, t._corners, li), this._getProjMinMaxOnAxis(l, e._corners, ui), li[1] < ui[0] || li[0] > ui[1]) {
         if (s = !1, a)
           return s;
-        var h = Math.abs(li[0] - si[1]), f = Math.abs(si[0] - li[1]);
-        Math.min(h, f) > n.len() && (h < f ? it.scale(n, u, -h * o) : it.scale(n, u, f * o));
+        var h = Math.abs(ui[0] - li[1]), f = Math.abs(li[0] - ui[1]);
+        Math.min(h, f) > n.len() && (h < f ? nt.scale(n, u, -h * o) : nt.scale(n, u, f * o));
       } else if (i) {
-        var h = Math.abs(li[0] - si[1]), f = Math.abs(si[0] - li[1]);
-        Math.min(h, f) < i.len() && (h < f ? it.scale(i, u, h * o) : it.scale(i, u, -f * o));
+        var h = Math.abs(ui[0] - li[1]), f = Math.abs(li[0] - ui[1]);
+        Math.min(h, f) < i.len() && (h < f ? nt.scale(i, u, h * o) : nt.scale(i, u, -f * o));
       }
     }
     return s;
@@ -7993,7 +8008,7 @@ var rC = function(r) {
     }
     i[0] = s, i[1] = l;
   }, r;
-}(), nC = [], aC = function(r) {
+}(), pC = [], gC = function(r) {
   O(t, r);
   function t() {
     var e = r !== null && r.apply(this, arguments) || this;
@@ -8040,7 +8055,7 @@ var rC = function(r) {
     if (!this._rect) {
       for (var e = new ut(1 / 0, 1 / 0, -1 / 0, -1 / 0), i = 0; i < this._displayables.length; i++) {
         var n = this._displayables[i], a = n.getBoundingRect().clone();
-        n.needLocalTransform() && a.applyTransform(n.getLocalTransform(nC)), e.union(a);
+        n.needLocalTransform() && a.applyTransform(n.getLocalTransform(pC)), e.union(a);
       }
       this._rect = e;
     }
@@ -8055,8 +8070,8 @@ var rC = function(r) {
       }
     return !1;
   }, t;
-}(go), oC = _t();
-function sC(r, t, e, i, n) {
+}(mo), mC = _t();
+function yC(r, t, e, i, n) {
   var a;
   if (t && t.ecModel) {
     var o = t.ecModel.getUpdatePayload();
@@ -8075,12 +8090,12 @@ function sC(r, t, e, i, n) {
   } else
     return null;
 }
-function Zc(r, t, e, i, n, a, o) {
+function Qc(r, t, e, i, n, a, o) {
   var s = !1, l;
   X(n) ? (o = a, a = n, n = null) : Y(n) && (a = n.cb, o = n.during, s = n.isFrom, l = n.removeOpt, n = n.dataIndex);
   var u = r === "leave";
   u || t.stopAnimation("leave");
-  var h = sC(r, i, n, u ? l || {} : null, i && i.getAnimationDelayParams ? i.getAnimationDelayParams(t, n) : null);
+  var h = yC(r, i, n, u ? l || {} : null, i && i.getAnimationDelayParams ? i.getAnimationDelayParams(t, n) : null);
   if (h && h.duration > 0) {
     var f = h.duration, v = h.delay, c = h.easing, d = {
       duration: f,
@@ -8099,12 +8114,12 @@ function Zc(r, t, e, i, n, a, o) {
     t.stopAnimation(), !s && t.attr(e), o && o(1), a && a();
 }
 function zt(r, t, e, i, n, a) {
-  Zc("update", r, t, e, i, n, a);
+  Qc("update", r, t, e, i, n, a);
 }
-function ce(r, t, e, i, n, a) {
-  Zc("enter", r, t, e, i, n, a);
+function ve(r, t, e, i, n, a) {
+  Qc("enter", r, t, e, i, n, a);
 }
-function wn(r) {
+function Mn(r) {
   if (!r.__zr)
     return !0;
   for (var t = 0; t < r.animators.length; t++) {
@@ -8114,47 +8129,47 @@ function wn(r) {
   }
   return !1;
 }
-function js(r, t, e, i, n, a) {
-  wn(r) || Zc("leave", r, t, e, i, n, a);
+function el(r, t, e, i, n, a) {
+  Mn(r) || Qc("leave", r, t, e, i, n, a);
 }
-function bp(r, t, e, i) {
-  r.removeTextContent(), r.removeTextGuideLine(), js(r, {
+function Ap(r, t, e, i) {
+  r.removeTextContent(), r.removeTextGuideLine(), el(r, {
     style: {
       opacity: 0
     }
   }, t, e, i);
 }
-function Lf(r, t, e) {
+function Rf(r, t, e) {
   function i() {
     r.parent && r.parent.remove(r);
   }
   r.isGroup ? r.traverse(function(n) {
-    n.isGroup || bp(n, t, e, i);
-  }) : bp(r, t, e, i);
+    n.isGroup || Ap(n, t, e, i);
+  }) : Ap(r, t, e, i);
 }
-function r_(r) {
-  oC(r).oldStyle = r.style;
+function f_(r) {
+  mC(r).oldStyle = r.style;
 }
-var Js = Math.max, tl = Math.min, If = {};
-function lC(r) {
+var rl = Math.max, il = Math.min, kf = {};
+function _C(r) {
   return vt.extend(r);
 }
-var uC = FT;
-function hC(r, t) {
-  return uC(r, t);
+var bC = KT;
+function SC(r, t) {
+  return bC(r, t);
 }
-function We(r, t) {
-  If[r] = t;
+function Ue(r, t) {
+  kf[r] = t;
 }
-function fC(r) {
-  if (If.hasOwnProperty(r))
-    return If[r];
+function xC(r) {
+  if (kf.hasOwnProperty(r))
+    return kf[r];
 }
-function qc(r, t, e, i) {
-  var n = zT(r, t);
-  return e && (i === "center" && (e = n_(e, n.getBoundingRect())), a_(n, e)), n;
+function jc(r, t, e, i) {
+  var n = qT(r, t);
+  return e && (i === "center" && (e = v_(e, n.getBoundingRect())), d_(n, e)), n;
 }
-function i_(r, t, e) {
+function c_(r, t, e) {
   var i = new _r({
     style: {
       image: r,
@@ -8169,13 +8184,13 @@ function i_(r, t, e) {
           width: n.width,
           height: n.height
         };
-        i.setStyle(n_(t, a));
+        i.setStyle(v_(t, a));
       }
     }
   });
   return i;
 }
-function n_(r, t) {
+function v_(r, t) {
   var e = t.width / t.height, i = r.height * e, n;
   i <= r.width ? n = r.height : (i = r.width, n = i / e);
   var a = r.x + r.width / 2, o = r.y + r.height / 2;
@@ -8186,47 +8201,47 @@ function n_(r, t) {
     height: n
   };
 }
-var cC = VT;
-function a_(r, t) {
+var wC = QT;
+function d_(r, t) {
   if (r.applyTransform) {
     var e = r.getBoundingRect(), i = e.calculateTransform(t);
     r.applyTransform(i);
   }
 }
-function ro(r, t) {
-  return F0(r, r, {
+function io(r, t) {
+  return Z0(r, r, {
     lineWidth: t
   }), r;
 }
-function vC(r) {
-  return V0(r.shape, r.shape, r.style), r;
+function MC(r) {
+  return q0(r.shape, r.shape, r.style), r;
 }
-var dC = Si;
-function za(r, t) {
-  for (var e = Ic([]); r && r !== t; )
-    Sn(e, r.getLocalTransform(), e), r = r.parent;
+var TC = xi;
+function Fa(r, t) {
+  for (var e = kc([]); r && r !== t; )
+    xn(e, r.getLocalTransform(), e), r = r.parent;
   return e;
 }
-function $r(r, t, e) {
-  return t && !ie(t) && (t = xl.getLocalTransform(t)), e && (t = Sl([], t)), Ce([], r, t);
+function Hr(r, t, e) {
+  return t && !ae(t) && (t = Tl.getLocalTransform(t)), e && (t = Ml([], t)), De([], r, t);
 }
-function Kc(r, t, e) {
+function Jc(r, t, e) {
   var i = t[4] === 0 || t[5] === 0 || t[0] === 0 ? 1 : Math.abs(2 * t[4] / t[0]), n = t[4] === 0 || t[5] === 0 || t[2] === 0 ? 1 : Math.abs(2 * t[4] / t[2]), a = [r === "left" ? -i : r === "right" ? i : 0, r === "top" ? -n : r === "bottom" ? n : 0];
-  return a = $r(a, t, e), Math.abs(a[0]) > Math.abs(a[1]) ? a[0] > 0 ? "right" : "left" : a[1] > 0 ? "bottom" : "top";
+  return a = Hr(a, t, e), Math.abs(a[0]) > Math.abs(a[1]) ? a[0] > 0 ? "right" : "left" : a[1] > 0 ? "bottom" : "top";
 }
-function Sp(r) {
+function Dp(r) {
   return !r.isGroup;
 }
-function pC(r) {
+function CC(r) {
   return r.shape != null;
 }
-function o_(r, t, e) {
+function p_(r, t, e) {
   if (!r || !t)
     return;
   function i(o) {
     var s = {};
     return o.traverse(function(l) {
-      Sp(l) && l.anid && (s[l.anid] = l);
+      Dp(l) && l.anid && (s[l.anid] = l);
     }), s;
   }
   function n(o) {
@@ -8235,11 +8250,11 @@ function o_(r, t, e) {
       y: o.y,
       rotation: o.rotation
     };
-    return pC(o) && (s.shape = N({}, o.shape)), s;
+    return CC(o) && (s.shape = N({}, o.shape)), s;
   }
   var a = i(r);
   t.traverse(function(o) {
-    if (Sp(o) && o.anid) {
+    if (Dp(o) && o.anid) {
       var s = a[o.anid];
       if (s) {
         var l = n(o);
@@ -8248,16 +8263,16 @@ function o_(r, t, e) {
     }
   });
 }
-function gC(r, t) {
+function AC(r, t) {
   return W(r, function(e) {
     var i = e[0];
-    i = Js(i, t.x), i = tl(i, t.x + t.width);
+    i = rl(i, t.x), i = il(i, t.x + t.width);
     var n = e[1];
-    return n = Js(n, t.y), n = tl(n, t.y + t.height), [i, n];
+    return n = rl(n, t.y), n = il(n, t.y + t.height), [i, n];
   });
 }
-function mC(r, t) {
-  var e = Js(r.x, t.x), i = tl(r.x + r.width, t.x + t.width), n = Js(r.y, t.y), a = tl(r.y + r.height, t.y + t.height);
+function DC(r, t) {
+  var e = rl(r.x, t.x), i = il(r.x + r.width, t.x + t.width), n = rl(r.y, t.y), a = il(r.y + r.height, t.y + t.height);
   if (i >= e && a >= n)
     return {
       x: e,
@@ -8266,7 +8281,7 @@ function mC(r, t) {
       height: a - n
     };
 }
-function Qc(r, t, e) {
+function tv(r, t, e) {
   var i = N({
     rectHover: !0
   }, t), n = i.style = {
@@ -8278,33 +8293,33 @@ function Qc(r, t, e) {
     width: 2,
     height: 2
   }, r)
-    return r.indexOf("image://") === 0 ? (n.image = r.slice(8), ht(n, e), new _r(i)) : qc(r.replace("path://", ""), i, e, "center");
+    return r.indexOf("image://") === 0 ? (n.image = r.slice(8), ht(n, e), new _r(i)) : jc(r.replace("path://", ""), i, e, "center");
 }
-function yC(r, t, e, i, n) {
+function LC(r, t, e, i, n) {
   for (var a = 0, o = n[n.length - 1]; a < n.length; a++) {
     var s = n[a];
-    if (s_(r, t, e, i, s[0], s[1], o[0], o[1]))
+    if (g_(r, t, e, i, s[0], s[1], o[0], o[1]))
       return !0;
     o = s;
   }
 }
-function s_(r, t, e, i, n, a, o, s) {
-  var l = e - r, u = i - t, h = o - n, f = s - a, v = Yu(h, f, l, u);
-  if (_C(v))
+function g_(r, t, e, i, n, a, o, s) {
+  var l = e - r, u = i - t, h = o - n, f = s - a, v = Ku(h, f, l, u);
+  if (IC(v))
     return !1;
-  var c = r - n, d = t - a, p = Yu(c, d, l, u) / v;
+  var c = r - n, d = t - a, p = Ku(c, d, l, u) / v;
   if (p < 0 || p > 1)
     return !1;
-  var g = Yu(c, d, h, f) / v;
+  var g = Ku(c, d, h, f) / v;
   return !(g < 0 || g > 1);
 }
-function Yu(r, t, e, i) {
+function Ku(r, t, e, i) {
   return r * i - e * t;
 }
-function _C(r) {
+function IC(r) {
   return r <= 1e-6 && r >= -1e-6;
 }
-function kl(r) {
+function Nl(r) {
   var t = r.itemTooltipOption, e = r.componentModel, i = r.itemName, n = G(t) ? {
     formatter: t
   } : t, a = e.mainType, o = e.componentIndex, s = {
@@ -8315,7 +8330,7 @@ function kl(r) {
   s[a + "Index"] = o;
   var l = r.formatterParamsExtra;
   l && A(mt(l), function(h) {
-    Oi(s, h) || (s[h] = l[h], s.$vars.push(h));
+    Ni(s, h) || (s[h] = l[h], s.$vars.push(h));
   });
   var u = at(r.el);
   u.componentMainType = a, u.componentIndex = o, u.tooltipConfig = {
@@ -8327,83 +8342,83 @@ function kl(r) {
     }, n)
   };
 }
-function xp(r, t) {
+function Lp(r, t) {
   var e;
   r.isGroup && (e = t(r)), e || r.traverse(t);
 }
-function _o(r, t) {
+function bo(r, t) {
   if (r)
     if (B(r))
       for (var e = 0; e < r.length; e++)
-        xp(r[e], t);
+        Lp(r[e], t);
     else
-      xp(r, t);
+      Lp(r, t);
 }
-We("circle", Il);
-We("ellipse", Uc);
-We("sector", Bn);
-We("ring", Yc);
-We("polygon", mo);
-We("polyline", yo);
-We("rect", bt);
-We("line", yr);
-We("bezierCurve", Pl);
-We("arc", Rl);
-const bC = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+Ue("circle", kl);
+Ue("ellipse", Zc);
+Ue("sector", zn);
+Ue("ring", qc);
+Ue("polygon", yo);
+Ue("polyline", _o);
+Ue("rect", bt);
+Ue("line", yr);
+Ue("bezierCurve", El);
+Ue("arc", Ol);
+const PC = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
-  Arc: Rl,
-  BezierCurve: Pl,
+  Arc: Ol,
+  BezierCurve: El,
   BoundingRect: ut,
-  Circle: Il,
-  CompoundPath: rC,
-  Ellipse: Uc,
+  Circle: kl,
+  CompoundPath: vC,
+  Ellipse: Zc,
   Group: St,
   Image: _r,
-  IncrementalDisplayable: aC,
+  IncrementalDisplayable: gC,
   Line: yr,
-  LinearGradient: Xc,
-  OrientedBoundingRect: Qs,
+  LinearGradient: Kc,
+  OrientedBoundingRect: tl,
   Path: vt,
-  Point: it,
-  Polygon: mo,
-  Polyline: yo,
-  RadialGradient: iC,
+  Point: nt,
+  Polygon: yo,
+  Polyline: _o,
+  RadialGradient: dC,
   Rect: bt,
-  Ring: Yc,
-  Sector: Bn,
+  Ring: qc,
+  Sector: zn,
   Text: It,
-  applyTransform: $r,
-  clipPointsByRect: gC,
-  clipRectByRect: mC,
-  createIcon: Qc,
-  extendPath: hC,
-  extendShape: lC,
-  getShapeClass: fC,
-  getTransform: za,
-  groupTransition: o_,
-  initProps: ce,
-  isElementRemoved: wn,
-  lineLineIntersect: s_,
-  linePolygonIntersect: yC,
-  makeImage: i_,
-  makePath: qc,
-  mergePath: cC,
-  registerShape: We,
-  removeElement: js,
-  removeElementWithFadeOut: Lf,
-  resizePath: a_,
-  setTooltipConfig: kl,
-  subPixelOptimize: dC,
-  subPixelOptimizeLine: ro,
-  subPixelOptimizeRect: vC,
-  transformDirection: Kc,
-  traverseElements: _o,
+  applyTransform: Hr,
+  clipPointsByRect: AC,
+  clipRectByRect: DC,
+  createIcon: tv,
+  extendPath: SC,
+  extendShape: _C,
+  getShapeClass: xC,
+  getTransform: Fa,
+  groupTransition: p_,
+  initProps: ve,
+  isElementRemoved: Mn,
+  lineLineIntersect: g_,
+  linePolygonIntersect: LC,
+  makeImage: c_,
+  makePath: jc,
+  mergePath: wC,
+  registerShape: Ue,
+  removeElement: el,
+  removeElementWithFadeOut: Rf,
+  resizePath: d_,
+  setTooltipConfig: Nl,
+  subPixelOptimize: TC,
+  subPixelOptimizeLine: io,
+  subPixelOptimizeRect: MC,
+  transformDirection: Jc,
+  traverseElements: bo,
   updateProps: zt
 }, Symbol.toStringTag, { value: "Module" }));
-var El = {};
-function l_(r, t) {
-  for (var e = 0; e < ae.length; e++) {
-    var i = ae[e], n = t[i], a = r.ensureState(i);
+var Bl = {};
+function m_(r, t) {
+  for (var e = 0; e < se.length; e++) {
+    var i = se[e], n = t[i], a = r.ensureState(i);
     a.style = a.style || {}, a.style.text = n;
   }
   var o = r.currentStates.slice();
@@ -8411,23 +8426,23 @@ function l_(r, t) {
     text: t.normal
   }), r.useStates(o, !0);
 }
-function Pf(r, t, e) {
+function Ef(r, t, e) {
   var i = r.labelFetcher, n = r.labelDataIndex, a = r.labelDimIndex, o = t.normal, s;
   i && (s = i.getFormattedLabel(n, "normal", null, a, o && o.get("formatter"), e != null ? {
     interpolatedValue: e
   } : null)), s == null && (s = X(r.defaultText) ? r.defaultText(n, r, e) : r.defaultText);
   for (var l = {
     normal: s
-  }, u = 0; u < ae.length; u++) {
-    var h = ae[u], f = t[h];
+  }, u = 0; u < se.length; u++) {
+    var h = se[u], f = t[h];
     l[h] = j(i ? i.getFormattedLabel(n, h, null, a, f && f.get("formatter")) : null, s);
   }
   return l;
 }
-function bo(r, t, e, i) {
-  e = e || El;
-  for (var n = r instanceof It, a = !1, o = 0; o < qs.length; o++) {
-    var s = t[qs[o]];
+function So(r, t, e, i) {
+  e = e || Bl;
+  for (var n = r instanceof It, a = !1, o = 0; o < js.length; o++) {
+    var s = t[js[o]];
     if (s && s.getShallow("show")) {
       a = !0;
       break;
@@ -8436,64 +8451,64 @@ function bo(r, t, e, i) {
   var l = n ? r : r.getTextContent();
   if (a) {
     n || (l || (l = new It(), r.setTextContent(l)), r.stateProxy && (l.stateProxy = r.stateProxy));
-    var u = Pf(e, t), h = t.normal, f = !!h.getShallow("show"), v = Ve(h, i && i.normal, e, !1, !n);
-    v.text = u.normal, n || r.setTextConfig(wp(h, e, !1));
-    for (var o = 0; o < ae.length; o++) {
-      var c = ae[o], s = t[c];
+    var u = Ef(e, t), h = t.normal, f = !!h.getShallow("show"), v = $e(h, i && i.normal, e, !1, !n);
+    v.text = u.normal, n || r.setTextConfig(Ip(h, e, !1));
+    for (var o = 0; o < se.length; o++) {
+      var c = se[o], s = t[c];
       if (s) {
         var d = l.ensureState(c), p = !!j(s.getShallow("show"), f);
-        if (p !== f && (d.ignore = !p), d.style = Ve(s, i && i[c], e, !0, !n), d.style.text = u[c], !n) {
+        if (p !== f && (d.ignore = !p), d.style = $e(s, i && i[c], e, !0, !n), d.style.text = u[c], !n) {
           var g = r.ensureState(c);
-          g.textConfig = wp(s, e, !0);
+          g.textConfig = Ip(s, e, !0);
         }
       }
     }
-    l.silent = !!h.getShallow("silent"), l.style.x != null && (v.x = l.style.x), l.style.y != null && (v.y = l.style.y), l.ignore = !f, l.useStyle(v), l.dirty(), e.enableTextSetter && (Fn(l).setLabelText = function(m) {
-      var y = Pf(e, t, m);
-      l_(l, y);
+    l.silent = !!h.getShallow("silent"), l.style.x != null && (v.x = l.style.x), l.style.y != null && (v.y = l.style.y), l.ignore = !f, l.useStyle(v), l.dirty(), e.enableTextSetter && (Vn(l).setLabelText = function(m) {
+      var y = Ef(e, t, m);
+      m_(l, y);
     });
   } else l && (l.ignore = !0);
   r.dirty();
 }
-function zn(r, t) {
+function Fn(r, t) {
   t = t || "label";
   for (var e = {
     normal: r.getModel(t)
-  }, i = 0; i < ae.length; i++) {
-    var n = ae[i];
+  }, i = 0; i < se.length; i++) {
+    var n = se[i];
     e[n] = r.getModel([n, t]);
   }
   return e;
 }
-function Ve(r, t, e, i, n) {
+function $e(r, t, e, i, n) {
   var a = {};
-  return SC(a, r, e, i, n), t && N(a, t), a;
+  return RC(a, r, e, i, n), t && N(a, t), a;
 }
-function wp(r, t, e) {
+function Ip(r, t, e) {
   t = t || {};
   var i = {}, n, a = r.getShallow("rotate"), o = j(r.getShallow("distance"), e ? null : 5), s = r.getShallow("offset");
   return n = r.getShallow("position") || (e ? null : "inside"), n === "outside" && (n = t.defaultOutsidePosition || "top"), n != null && (i.position = n), s != null && (i.offset = s), a != null && (a *= Math.PI / 180, i.rotation = a), o != null && (i.distance = o), i.outsideFill = r.get("color") === "inherit" ? t.inheritColor || null : "auto", i;
 }
-function SC(r, t, e, i, n) {
-  e = e || El;
-  var a = t.ecModel, o = a && a.option.textStyle, s = xC(t), l;
+function RC(r, t, e, i, n) {
+  e = e || Bl;
+  var a = t.ecModel, o = a && a.option.textStyle, s = kC(t), l;
   if (s) {
     l = {};
     for (var u in s)
       if (s.hasOwnProperty(u)) {
         var h = t.getModel(["rich", u]);
-        Ap(l[u] = {}, h, o, e, i, n, !1, !0);
+        Ep(l[u] = {}, h, o, e, i, n, !1, !0);
       }
   }
   l && (r.rich = l);
   var f = t.get("overflow");
   f && (r.overflow = f);
   var v = t.get("minMargin");
-  v != null && (r.margin = v), Ap(r, t, o, e, i, n, !0, !1);
+  v != null && (r.margin = v), Ep(r, t, o, e, i, n, !0, !1);
 }
-function xC(r) {
+function kC(r) {
   for (var t; r && r !== r.ecModel; ) {
-    var e = (r.option || El).rich;
+    var e = (r.option || Bl).rich;
     if (e) {
       t = t || {};
       for (var i = mt(e), n = 0; n < i.length; n++) {
@@ -8505,9 +8520,9 @@ function xC(r) {
   }
   return t;
 }
-var Mp = ["fontStyle", "fontWeight", "fontSize", "fontFamily", "textShadowColor", "textShadowBlur", "textShadowOffsetX", "textShadowOffsetY"], Tp = ["align", "lineHeight", "width", "height", "tag", "verticalAlign", "ellipsis"], Cp = ["padding", "borderWidth", "borderRadius", "borderDashOffset", "backgroundColor", "borderColor", "shadowColor", "shadowBlur", "shadowOffsetX", "shadowOffsetY"];
-function Ap(r, t, e, i, n, a, o, s) {
-  e = !n && e || El;
+var Pp = ["fontStyle", "fontWeight", "fontSize", "fontFamily", "textShadowColor", "textShadowBlur", "textShadowOffsetX", "textShadowOffsetY"], Rp = ["align", "lineHeight", "width", "height", "tag", "verticalAlign", "ellipsis"], kp = ["padding", "borderWidth", "borderRadius", "borderDashOffset", "backgroundColor", "borderColor", "shadowColor", "shadowBlur", "shadowOffsetX", "shadowOffsetY"];
+function Ep(r, t, e, i, n, a, o, s) {
+  e = !n && e || Bl;
   var l = i && i.inheritColor, u = t.getShallow("color"), h = t.getShallow("textBorderColor"), f = j(t.getShallow("opacity"), e.opacity);
   (u === "inherit" || u === "auto") && (l ? u = l : u = null), (h === "inherit" || h === "auto") && (l ? h = l : h = null), a || (u = u || e.color, h = h || e.textBorderColor), u != null && (r.fill = u), h != null && (r.stroke = h);
   var v = j(t.getShallow("textBorderWidth"), e.textBorderWidth);
@@ -8516,12 +8531,12 @@ function Ap(r, t, e, i, n, a, o, s) {
   c != null && (r.lineDash = c);
   var d = j(t.getShallow("textBorderDashOffset"), e.textBorderDashOffset);
   d != null && (r.lineDashOffset = d), !n && f == null && !s && (f = i && i.defaultOpacity), f != null && (r.opacity = f), !n && !a && r.fill == null && i.inheritColor && (r.fill = i.inheritColor);
-  for (var p = 0; p < Mp.length; p++) {
-    var g = Mp[p], m = j(t.getShallow(g), e[g]);
+  for (var p = 0; p < Pp.length; p++) {
+    var g = Pp[p], m = j(t.getShallow(g), e[g]);
     m != null && (r[g] = m);
   }
-  for (var p = 0; p < Tp.length; p++) {
-    var g = Tp[p], m = t.getShallow(g);
+  for (var p = 0; p < Rp.length; p++) {
+    var g = Rp[p], m = t.getShallow(g);
     m != null && (r[g] = m);
   }
   if (r.verticalAlign == null) {
@@ -8529,15 +8544,15 @@ function Ap(r, t, e, i, n, a, o, s) {
     y != null && (r.verticalAlign = y);
   }
   if (!o || !i.disableBox) {
-    for (var p = 0; p < Cp.length; p++) {
-      var g = Cp[p], m = t.getShallow(g);
+    for (var p = 0; p < kp.length; p++) {
+      var g = kp[p], m = t.getShallow(g);
       m != null && (r[g] = m);
     }
     var _ = t.getShallow("borderType");
     _ != null && (r.borderDash = _), (r.backgroundColor === "auto" || r.backgroundColor === "inherit") && l && (r.backgroundColor = l), (r.borderColor === "auto" || r.borderColor === "inherit") && l && (r.borderColor = l);
   }
 }
-function wC(r, t) {
+function EC(r, t) {
   var e = t && t.getModel("textStyle");
   return je([
     // FIXME in node-canvas fontWeight is before fontStyle
@@ -8547,45 +8562,45 @@ function wC(r, t) {
     r.fontFamily || e && e.getShallow("fontFamily") || "sans-serif"
   ].join(" "));
 }
-var Fn = _t();
-function MC(r, t, e, i) {
+var Vn = _t();
+function OC(r, t, e, i) {
   if (r) {
-    var n = Fn(r);
+    var n = Vn(r);
     n.prevValue = n.value, n.value = e;
     var a = t.normal;
     n.valueAnimation = a.get("valueAnimation"), n.valueAnimation && (n.precision = a.get("precision"), n.defaultInterpolatedText = i, n.statesModels = t);
   }
 }
-function TC(r, t, e, i, n) {
-  var a = Fn(r);
+function NC(r, t, e, i, n) {
+  var a = Vn(r);
   if (!a.valueAnimation || a.prevValue === a.value)
     return;
   var o = a.defaultInterpolatedText, s = j(a.interpolatedValue, a.prevValue), l = a.value;
   function u(h) {
-    var f = I0(e, a.precision, s, l, h);
+    var f = F0(e, a.precision, s, l, h);
     a.interpolatedValue = h === 1 ? null : f;
-    var v = Pf({
+    var v = Ef({
       labelDataIndex: t,
       labelFetcher: n,
       defaultText: o ? o(f) : f + ""
     }, a.statesModels, f);
-    l_(r, v);
+    m_(r, v);
   }
-  r.percent = 0, (a.prevValue == null ? ce : zt)(r, {
+  r.percent = 0, (a.prevValue == null ? ve : zt)(r, {
     // percent is used to prevent animation from being aborted #15916
     percent: 1
   }, i, t, null, u);
 }
-var CC = ["textStyle", "color"], Xu = ["fontStyle", "fontWeight", "fontSize", "fontFamily", "padding", "lineHeight", "rich", "width", "height", "overflow"], Zu = new It(), AC = (
+var BC = ["textStyle", "color"], Qu = ["fontStyle", "fontWeight", "fontSize", "fontFamily", "padding", "lineHeight", "rich", "width", "height", "overflow"], ju = new It(), zC = (
   /** @class */
   function() {
     function r() {
     }
     return r.prototype.getTextColor = function(t) {
       var e = this.ecModel;
-      return this.getShallow("color") || (!t && e ? e.get(CC) : null);
+      return this.getShallow("color") || (!t && e ? e.get(BC) : null);
     }, r.prototype.getFont = function() {
-      return wC({
+      return EC({
         fontStyle: this.getShallow("fontStyle"),
         fontWeight: this.getShallow("fontWeight"),
         fontSize: this.getShallow("fontSize"),
@@ -8595,12 +8610,12 @@ var CC = ["textStyle", "color"], Xu = ["fontStyle", "fontWeight", "fontSize", "f
       for (var e = {
         text: t,
         verticalAlign: this.getShallow("verticalAlign") || this.getShallow("baseline")
-      }, i = 0; i < Xu.length; i++)
-        e[Xu[i]] = this.getShallow(Xu[i]);
-      return Zu.useStyle(e), Zu.update(), Zu.getBoundingRect();
+      }, i = 0; i < Qu.length; i++)
+        e[Qu[i]] = this.getShallow(Qu[i]);
+      return ju.useStyle(e), ju.update(), ju.getBoundingRect();
     }, r;
   }()
-), u_ = [
+), y_ = [
   ["lineWidth", "width"],
   ["stroke", "color"],
   ["opacity"],
@@ -8615,16 +8630,16 @@ var CC = ["textStyle", "color"], Xu = ["fontStyle", "fontWeight", "fontSize", "f
   ["miterLimit"]
   // Option decal is in `DecalObject` but style.decal is in `PatternObject`.
   // So do not transfer decal directly.
-], DC = ja(u_), LC = (
+], FC = Ja(y_), VC = (
   /** @class */
   function() {
     function r() {
     }
     return r.prototype.getLineStyle = function(t) {
-      return DC(this, t);
+      return FC(this, t);
     }, r;
   }()
-), h_ = [
+), __ = [
   ["fill", "color"],
   ["stroke", "borderColor"],
   ["lineWidth", "borderWidth"],
@@ -8640,13 +8655,13 @@ var CC = ["textStyle", "color"], Xu = ["fontStyle", "fontWeight", "fontSize", "f
   ["miterLimit", "borderMiterLimit"]
   // Option decal is in `DecalObject` but style.decal is in `PatternObject`.
   // So do not transfer decal directly.
-], IC = ja(h_), PC = (
+], $C = Ja(__), HC = (
   /** @class */
   function() {
     function r() {
     }
     return r.prototype.getItemStyle = function(t, e) {
-      return IC(this, t, e);
+      return $C(this, t, e);
     }, r;
   }()
 ), Tt = (
@@ -8697,17 +8712,17 @@ var CC = ["textStyle", "color"], Xu = ["fontStyle", "fontWeight", "fontSize", "f
     }, r;
   }()
 );
-zc(Tt);
-_M(Tt);
-He(Tt, LC);
-He(Tt, PC);
-He(Tt, MM);
-He(Tt, AC);
-var RC = Math.round(Math.random() * 10);
-function Ol(r) {
-  return [r || "", RC++].join("_");
+$c(Tt);
+IM(Tt);
+Ge(Tt, VC);
+Ge(Tt, HC);
+Ge(Tt, OM);
+Ge(Tt, zC);
+var GC = Math.round(Math.random() * 10);
+function zl(r) {
+  return [r || "", GC++].join("_");
 }
-function kC(r) {
+function WC(r) {
   var t = {};
   r.registerSubTypeDefaulter = function(e, i) {
     var n = tr(e);
@@ -8721,7 +8736,7 @@ function kC(r) {
     return n;
   };
 }
-function EC(r, t) {
+function UC(r, t) {
   r.topologicalTravel = function(a, o, s, l) {
     if (!a.length)
       return;
@@ -8748,9 +8763,9 @@ function EC(r, t) {
     return A(a, function(l) {
       var u = i(o, l), h = u.originalDeps = t(l), f = n(h, a);
       u.entryCount = f.length, u.entryCount === 0 && s.push(l), A(f, function(v) {
-        st(u.predecessor, v) < 0 && u.predecessor.push(v);
+        lt(u.predecessor, v) < 0 && u.predecessor.push(v);
         var c = i(o, v);
-        st(c.successor, v) < 0 && c.successor.push(l);
+        lt(c.successor, v) < 0 && c.successor.push(l);
       });
     }), {
       graph: o,
@@ -8766,14 +8781,14 @@ function EC(r, t) {
   function n(a, o) {
     var s = [];
     return A(a, function(l) {
-      st(o, l) >= 0 && s.push(l);
+      lt(o, l) >= 0 && s.push(l);
     }), s;
   }
 }
-function Vn(r, t) {
+function $n(r, t) {
   return ot(ot({}, r, !0), t, !0);
 }
-const OC = {
+const YC = {
   time: {
     month: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
     monthAbbr: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -8883,7 +8898,7 @@ const OC = {
       }
     }
   }
-}, NC = {
+}, XC = {
   time: {
     month: ["一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"],
     monthAbbr: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
@@ -8994,32 +9009,32 @@ const OC = {
     }
   }
 };
-var el = "ZH", jc = "EN", Mn = jc, Ls = {}, Jc = {}, f_ = K.domSupported ? function() {
+var nl = "ZH", ev = "EN", Tn = ev, Rs = {}, rv = {}, b_ = K.domSupported ? function() {
   var r = (
     /* eslint-disable-next-line */
-    (document.documentElement.lang || navigator.language || navigator.browserLanguage || Mn).toUpperCase()
+    (document.documentElement.lang || navigator.language || navigator.browserLanguage || Tn).toUpperCase()
   );
-  return r.indexOf(el) > -1 ? el : Mn;
-}() : Mn;
-function c_(r, t) {
-  r = r.toUpperCase(), Jc[r] = new Tt(t), Ls[r] = t;
+  return r.indexOf(nl) > -1 ? nl : Tn;
+}() : Tn;
+function S_(r, t) {
+  r = r.toUpperCase(), rv[r] = new Tt(t), Rs[r] = t;
 }
-function BC(r) {
+function ZC(r) {
   if (G(r)) {
-    var t = Ls[r.toUpperCase()] || {};
-    return r === el || r === jc ? q(t) : ot(q(t), q(Ls[Mn]), !1);
+    var t = Rs[r.toUpperCase()] || {};
+    return r === nl || r === ev ? q(t) : ot(q(t), q(Rs[Tn]), !1);
   } else
-    return ot(q(r), q(Ls[Mn]), !1);
+    return ot(q(r), q(Rs[Tn]), !1);
 }
-function zC(r) {
-  return Jc[r];
+function qC(r) {
+  return rv[r];
 }
-function FC() {
-  return Jc[Mn];
+function KC() {
+  return rv[Tn];
 }
-c_(jc, OC);
-c_(el, NC);
-var tv = 1e3, ev = tv * 60, Fa = ev * 60, Te = Fa * 24, Dp = Te * 365, Aa = {
+S_(ev, YC);
+S_(nl, XC);
+var iv = 1e3, nv = iv * 60, Va = nv * 60, Ae = Va * 24, Op = Ae * 365, Da = {
   year: "{yyyy}",
   month: "{MMM}",
   day: "{d}",
@@ -9028,19 +9043,19 @@ var tv = 1e3, ev = tv * 60, Fa = ev * 60, Te = Fa * 24, Dp = Te * 365, Aa = {
   second: "{HH}:{mm}:{ss}",
   millisecond: "{HH}:{mm}:{ss} {SSS}",
   none: "{yyyy}-{MM}-{dd} {HH}:{mm}:{ss} {SSS}"
-}, Wo = "{yyyy}-{MM}-{dd}", Lp = {
+}, Yo = "{yyyy}-{MM}-{dd}", Np = {
   year: "{yyyy}",
   month: "{yyyy}-{MM}",
-  day: Wo,
-  hour: Wo + " " + Aa.hour,
-  minute: Wo + " " + Aa.minute,
-  second: Wo + " " + Aa.second,
-  millisecond: Aa.none
-}, qu = ["year", "month", "day", "hour", "minute", "second", "millisecond"], v_ = ["year", "half-year", "quarter", "month", "week", "half-week", "day", "half-day", "quarter-day", "hour", "minute", "second", "millisecond"];
-function Tr(r, t) {
+  day: Yo,
+  hour: Yo + " " + Da.hour,
+  minute: Yo + " " + Da.minute,
+  second: Yo + " " + Da.second,
+  millisecond: Da.none
+}, Ju = ["year", "month", "day", "hour", "minute", "second", "millisecond"], x_ = ["year", "half-year", "quarter", "month", "week", "half-week", "day", "half-day", "quarter-day", "hour", "minute", "second", "millisecond"];
+function Cr(r, t) {
   return r += "", "0000".substr(0, t - r.length) + r;
 }
-function Tn(r) {
+function Cn(r) {
   switch (r) {
     case "half-year":
     case "quarter":
@@ -9055,10 +9070,10 @@ function Tn(r) {
       return r;
   }
 }
-function VC(r) {
-  return r === Tn(r);
+function QC(r) {
+  return r === Cn(r);
 }
-function $C(r) {
+function jC(r) {
   switch (r) {
     case "year":
     case "month":
@@ -9069,11 +9084,11 @@ function $C(r) {
       return "second";
   }
 }
-function Nl(r, t, e, i) {
-  var n = mr(r), a = n[rv(e)](), o = n[Cn(e)]() + 1, s = Math.floor((o - 1) / 3) + 1, l = n[Bl(e)](), u = n["get" + (e ? "UTC" : "") + "Day"](), h = n[io(e)](), f = (h - 1) % 12 + 1, v = n[zl(e)](), c = n[Fl(e)](), d = n[Vl(e)](), p = h >= 12 ? "pm" : "am", g = p.toUpperCase(), m = i instanceof Tt ? i : zC(i || f_) || FC(), y = m.getModel("time"), _ = y.get("month"), b = y.get("monthAbbr"), x = y.get("dayOfWeek"), S = y.get("dayOfWeekAbbr");
-  return (t || "").replace(/{a}/g, p + "").replace(/{A}/g, g + "").replace(/{yyyy}/g, a + "").replace(/{yy}/g, Tr(a % 100 + "", 2)).replace(/{Q}/g, s + "").replace(/{MMMM}/g, _[o - 1]).replace(/{MMM}/g, b[o - 1]).replace(/{MM}/g, Tr(o, 2)).replace(/{M}/g, o + "").replace(/{dd}/g, Tr(l, 2)).replace(/{d}/g, l + "").replace(/{eeee}/g, x[u]).replace(/{ee}/g, S[u]).replace(/{e}/g, u + "").replace(/{HH}/g, Tr(h, 2)).replace(/{H}/g, h + "").replace(/{hh}/g, Tr(f + "", 2)).replace(/{h}/g, f + "").replace(/{mm}/g, Tr(v, 2)).replace(/{m}/g, v + "").replace(/{ss}/g, Tr(c, 2)).replace(/{s}/g, c + "").replace(/{SSS}/g, Tr(d, 3)).replace(/{S}/g, d + "");
+function Fl(r, t, e, i) {
+  var n = mr(r), a = n[av(e)](), o = n[An(e)]() + 1, s = Math.floor((o - 1) / 3) + 1, l = n[Vl(e)](), u = n["get" + (e ? "UTC" : "") + "Day"](), h = n[no(e)](), f = (h - 1) % 12 + 1, v = n[$l(e)](), c = n[Hl(e)](), d = n[Gl(e)](), p = h >= 12 ? "pm" : "am", g = p.toUpperCase(), m = i instanceof Tt ? i : qC(i || b_) || KC(), y = m.getModel("time"), _ = y.get("month"), b = y.get("monthAbbr"), x = y.get("dayOfWeek"), S = y.get("dayOfWeekAbbr");
+  return (t || "").replace(/{a}/g, p + "").replace(/{A}/g, g + "").replace(/{yyyy}/g, a + "").replace(/{yy}/g, Cr(a % 100 + "", 2)).replace(/{Q}/g, s + "").replace(/{MMMM}/g, _[o - 1]).replace(/{MMM}/g, b[o - 1]).replace(/{MM}/g, Cr(o, 2)).replace(/{M}/g, o + "").replace(/{dd}/g, Cr(l, 2)).replace(/{d}/g, l + "").replace(/{eeee}/g, x[u]).replace(/{ee}/g, S[u]).replace(/{e}/g, u + "").replace(/{HH}/g, Cr(h, 2)).replace(/{H}/g, h + "").replace(/{hh}/g, Cr(f + "", 2)).replace(/{h}/g, f + "").replace(/{mm}/g, Cr(v, 2)).replace(/{m}/g, v + "").replace(/{ss}/g, Cr(c, 2)).replace(/{s}/g, c + "").replace(/{SSS}/g, Cr(d, 3)).replace(/{S}/g, d + "");
 }
-function HC(r, t, e, i, n) {
+function JC(r, t, e, i, n) {
   var a = null;
   if (G(e))
     a = e;
@@ -9082,15 +9097,15 @@ function HC(r, t, e, i, n) {
       level: r.level
     });
   else {
-    var o = N({}, Aa);
+    var o = N({}, Da);
     if (r.level > 0)
-      for (var s = 0; s < qu.length; ++s)
-        o[qu[s]] = "{primary|" + o[qu[s]] + "}";
-    var l = e ? e.inherit === !1 ? e : ht(e, o) : o, u = d_(r.value, n);
+      for (var s = 0; s < Ju.length; ++s)
+        o[Ju[s]] = "{primary|" + o[Ju[s]] + "}";
+    var l = e ? e.inherit === !1 ? e : ht(e, o) : o, u = w_(r.value, n);
     if (l[u])
       a = l[u];
     else if (l.inherit) {
-      for (var h = v_.indexOf(u), s = h - 1; s >= 0; --s)
+      for (var h = x_.indexOf(u), s = h - 1; s >= 0; --s)
         if (l[u]) {
           a = l[u];
           break;
@@ -9102,92 +9117,92 @@ function HC(r, t, e, i, n) {
       f = Math.min(f, a.length - 1), a = a[f];
     }
   }
-  return Nl(new Date(r.value), a, n, i);
+  return Fl(new Date(r.value), a, n, i);
 }
-function d_(r, t) {
-  var e = mr(r), i = e[Cn(t)]() + 1, n = e[Bl(t)](), a = e[io(t)](), o = e[zl(t)](), s = e[Fl(t)](), l = e[Vl(t)](), u = l === 0, h = u && s === 0, f = h && o === 0, v = f && a === 0, c = v && n === 1, d = c && i === 1;
+function w_(r, t) {
+  var e = mr(r), i = e[An(t)]() + 1, n = e[Vl(t)](), a = e[no(t)](), o = e[$l(t)](), s = e[Hl(t)](), l = e[Gl(t)](), u = l === 0, h = u && s === 0, f = h && o === 0, v = f && a === 0, c = v && n === 1, d = c && i === 1;
   return d ? "year" : c ? "month" : v ? "day" : f ? "hour" : h ? "minute" : u ? "second" : "millisecond";
 }
-function Ip(r, t, e) {
+function Bp(r, t, e) {
   var i = yt(r) ? mr(r) : r;
-  switch (t = t || d_(r, e), t) {
+  switch (t = t || w_(r, e), t) {
     case "year":
-      return i[rv(e)]();
+      return i[av(e)]();
     case "half-year":
-      return i[Cn(e)]() >= 6 ? 1 : 0;
+      return i[An(e)]() >= 6 ? 1 : 0;
     case "quarter":
-      return Math.floor((i[Cn(e)]() + 1) / 4);
+      return Math.floor((i[An(e)]() + 1) / 4);
     case "month":
-      return i[Cn(e)]();
+      return i[An(e)]();
     case "day":
-      return i[Bl(e)]();
-    case "half-day":
-      return i[io(e)]() / 24;
-    case "hour":
-      return i[io(e)]();
-    case "minute":
-      return i[zl(e)]();
-    case "second":
-      return i[Fl(e)]();
-    case "millisecond":
       return i[Vl(e)]();
+    case "half-day":
+      return i[no(e)]() / 24;
+    case "hour":
+      return i[no(e)]();
+    case "minute":
+      return i[$l(e)]();
+    case "second":
+      return i[Hl(e)]();
+    case "millisecond":
+      return i[Gl(e)]();
   }
 }
-function rv(r) {
+function av(r) {
   return r ? "getUTCFullYear" : "getFullYear";
 }
-function Cn(r) {
+function An(r) {
   return r ? "getUTCMonth" : "getMonth";
 }
-function Bl(r) {
+function Vl(r) {
   return r ? "getUTCDate" : "getDate";
 }
-function io(r) {
+function no(r) {
   return r ? "getUTCHours" : "getHours";
 }
-function zl(r) {
+function $l(r) {
   return r ? "getUTCMinutes" : "getMinutes";
 }
-function Fl(r) {
+function Hl(r) {
   return r ? "getUTCSeconds" : "getSeconds";
 }
-function Vl(r) {
+function Gl(r) {
   return r ? "getUTCMilliseconds" : "getMilliseconds";
 }
-function GC(r) {
+function tA(r) {
   return r ? "setUTCFullYear" : "setFullYear";
 }
-function p_(r) {
+function M_(r) {
   return r ? "setUTCMonth" : "setMonth";
 }
-function g_(r) {
+function T_(r) {
   return r ? "setUTCDate" : "setDate";
 }
-function m_(r) {
+function C_(r) {
   return r ? "setUTCHours" : "setHours";
 }
-function y_(r) {
+function A_(r) {
   return r ? "setUTCMinutes" : "setMinutes";
 }
-function __(r) {
+function D_(r) {
   return r ? "setUTCSeconds" : "setSeconds";
 }
-function b_(r) {
+function L_(r) {
   return r ? "setUTCMilliseconds" : "setMilliseconds";
 }
-function S_(r) {
-  if (!Qw(r))
+function I_(r) {
+  if (!lM(r))
     return G(r) ? r : "-";
   var t = (r + "").split(".");
   return t[0].replace(/(\d{1,3})(?=(?:\d{3})+(?!\d))/g, "$1,") + (t.length > 1 ? "." + t[1] : "");
 }
-function x_(r, t) {
+function P_(r, t) {
   return r = (r || "").toLowerCase().replace(/-(.)/g, function(e, i) {
     return i.toUpperCase();
   }), t && r && (r = r.charAt(0).toUpperCase() + r.slice(1)), r;
 }
-var So = Qy;
-function Rf(r, t, e) {
+var xo = o0;
+function Of(r, t, e) {
   var i = "{yyyy}-{MM}-{dd} {HH}:{mm}:{ss}";
   function n(h) {
     return h && je(h) ? h : "-";
@@ -9201,33 +9216,33 @@ function Rf(r, t, e) {
     if (isNaN(+l)) {
       if (s)
         return "-";
-    } else return Nl(l, i, e);
+    } else return Fl(l, i, e);
   }
   if (t === "ordinal")
-    return tf(r) ? n(r) : yt(r) && a(r) ? r + "" : "-";
-  var u = Xs(r);
-  return a(u) ? S_(u) : tf(r) ? n(r) : typeof r == "boolean" ? r + "" : "-";
+    return nf(r) ? n(r) : yt(r) && a(r) ? r + "" : "-";
+  var u = Ks(r);
+  return a(u) ? I_(u) : nf(r) ? n(r) : typeof r == "boolean" ? r + "" : "-";
 }
-var Pp = ["a", "b", "c", "d", "e", "f", "g"], Ku = function(r, t) {
+var zp = ["a", "b", "c", "d", "e", "f", "g"], th = function(r, t) {
   return "{" + r + (t ?? "") + "}";
 };
-function w_(r, t, e) {
+function R_(r, t, e) {
   B(t) || (t = [t]);
   var i = t.length;
   if (!i)
     return "";
   for (var n = t[0].$vars || [], a = 0; a < n.length; a++) {
-    var o = Pp[a];
-    r = r.replace(Ku(o), Ku(o, 0));
+    var o = zp[a];
+    r = r.replace(th(o), th(o, 0));
   }
   for (var s = 0; s < i; s++)
     for (var l = 0; l < n.length; l++) {
       var u = t[s][n[l]];
-      r = r.replace(Ku(Pp[l], s), e ? jt(u) : u);
+      r = r.replace(th(zp[l], s), e ? te(u) : u);
     }
   return r;
 }
-function WC(r, t) {
+function eA(r, t) {
   var e = G(r) ? {
     color: r,
     extraCssText: t
@@ -9237,7 +9252,7 @@ function WC(r, t) {
   if (!i)
     return "";
   if (a === "html")
-    return n === "subItem" ? '<span style="display:inline-block;vertical-align:middle;margin-right:8px;margin-left:3px;border-radius:4px;width:4px;height:4px;background-color:' + jt(i) + ";" + (t || "") + '"></span>' : '<span style="display:inline-block;margin-right:4px;border-radius:10px;width:10px;height:10px;background-color:' + jt(i) + ";" + (t || "") + '"></span>';
+    return n === "subItem" ? '<span style="display:inline-block;vertical-align:middle;margin-right:8px;margin-left:3px;border-radius:4px;width:4px;height:4px;background-color:' + te(i) + ";" + (t || "") + '"></span>' : '<span style="display:inline-block;margin-right:4px;border-radius:10px;width:10px;height:10px;background-color:' + te(i) + ";" + (t || "") + '"></span>';
   var o = e.markerId || "markerX";
   return {
     renderMode: a,
@@ -9255,11 +9270,11 @@ function WC(r, t) {
     }
   };
 }
-function Bi(r, t) {
+function zi(r, t) {
   return t = t || "transparent", G(r) ? r : Y(r) && r.colorStops && (r.colorStops[0] || {}).color || t;
 }
-var Is = A, UC = ["left", "right", "top", "bottom", "width", "height"], Uo = [["width", "left", "right"], ["height", "top", "bottom"]];
-function iv(r, t, e, i, n) {
+var ks = A, rA = ["left", "right", "top", "bottom", "width", "height"], Xo = [["width", "left", "right"], ["height", "top", "bottom"]];
+function ov(r, t, e, i, n) {
   var a = 0, o = 0;
   i == null && (i = 1 / 0), n == null && (n = 1 / 0);
   var s = 0;
@@ -9275,11 +9290,11 @@ function iv(r, t, e, i, n) {
     l.newline || (l.x = a, l.y = o, l.markRedraw(), r === "horizontal" ? a = c + e : o = d + e);
   });
 }
-var An = iv;
-pt(iv, "vertical");
-pt(iv, "horizontal");
-function zi(r, t, e) {
-  e = So(e || 0);
+var Dn = ov;
+pt(ov, "vertical");
+pt(ov, "horizontal");
+function Fi(r, t, e) {
+  e = xo(e || 0);
   var i = t.width, n = t.height, a = wt(r.left, i), o = wt(r.top, n), s = wt(r.right, i), l = wt(r.bottom, n), u = wt(r.width, i), h = wt(r.height, n), f = e[2] + e[0], v = e[1] + e[3], c = r.aspect;
   switch (isNaN(u) && (u = i - s - v - a), isNaN(h) && (h = n - l - f - o), c != null && (isNaN(u) && isNaN(h) && (c > i / n ? u = i * 0.8 : h = n * 0.8), isNaN(u) && (u = c * h), isNaN(h) && (h = u / c)), isNaN(a) && (a = i - s - u - v), isNaN(o) && (o = n - l - h - f), r.left || r.right) {
     case "center":
@@ -9302,35 +9317,35 @@ function zi(r, t, e) {
   var d = new ut(a + e[3], o + e[0], u, h);
   return d.margin = e, d;
 }
-function YC(r, t, e, i, n, a) {
+function iA(r, t, e, i, n, a) {
   a = a || r, a.x = r.x, a.y = r.y;
   var o;
   if (o = r.getBoundingRect(), r.needLocalTransform()) {
     var s = r.getLocalTransform();
     o = o.clone(), o.applyTransform(s);
   }
-  var l = zi(ht({
+  var l = Fi(ht({
     width: o.width,
     height: o.height
   }, t), e, i), u = l.x - o.x, h = l.y - o.y;
   return a.x += u, a.y += h, a === r && r.markRedraw(), !0;
 }
-function no(r) {
+function ao(r) {
   var t = r.layoutMode || r.constructor.layoutMode;
   return Y(t) ? t : t ? {
     type: t
   } : null;
 }
-function Pn(r, t, e) {
+function Rn(r, t, e) {
   var i = e && e.ignoreSize;
   !B(i) && (i = [i, i]);
-  var n = o(Uo[0], 0), a = o(Uo[1], 1);
-  u(Uo[0], r, n), u(Uo[1], r, a);
+  var n = o(Xo[0], 0), a = o(Xo[1], 1);
+  u(Xo[0], r, n), u(Xo[1], r, a);
   function o(h, f) {
     var v = {}, c = 0, d = {}, p = 0, g = 2;
-    if (Is(h, function(_) {
+    if (ks(h, function(_) {
       d[_] = r[_];
-    }), Is(h, function(_) {
+    }), ks(h, function(_) {
       s(t, _) && (v[_] = d[_] = t[_]), l(v, _) && c++, l(d, _) && p++;
     }), i[f])
       return l(t, h[1]) ? d[h[2]] = null : l(t, h[2]) && (d[h[1]] = null), d;
@@ -9354,42 +9369,42 @@ function Pn(r, t, e) {
     return h[f] != null && h[f] !== "auto";
   }
   function u(h, f, v) {
-    Is(h, function(c) {
+    ks(h, function(c) {
       f[c] = v[c];
     });
   }
 }
-function xo(r) {
-  return XC({}, r);
+function wo(r) {
+  return nA({}, r);
 }
-function XC(r, t) {
-  return t && r && Is(UC, function(e) {
+function nA(r, t) {
+  return t && r && ks(rA, function(e) {
     t.hasOwnProperty(e) && (r[e] = t[e]);
   }), r;
 }
-var ZC = _t(), ct = (
+var aA = _t(), ct = (
   /** @class */
   function(r) {
     O(t, r);
     function t(e, i, n) {
       var a = r.call(this, e, i, n) || this;
-      return a.uid = Ol("ec_cpt_model"), a;
+      return a.uid = zl("ec_cpt_model"), a;
     }
     return t.prototype.init = function(e, i, n) {
       this.mergeDefaultAndTheme(e, n);
     }, t.prototype.mergeDefaultAndTheme = function(e, i) {
-      var n = no(this), a = n ? xo(e) : {}, o = i.getTheme();
-      ot(e, o.get(this.mainType)), ot(e, this.getDefaultOption()), n && Pn(e, a, n);
+      var n = ao(this), a = n ? wo(e) : {}, o = i.getTheme();
+      ot(e, o.get(this.mainType)), ot(e, this.getDefaultOption()), n && Rn(e, a, n);
     }, t.prototype.mergeOption = function(e, i) {
       ot(this.option, e, !0);
-      var n = no(this);
-      n && Pn(this.option, e, n);
+      var n = ao(this);
+      n && Rn(this.option, e, n);
     }, t.prototype.optionUpdated = function(e, i) {
     }, t.prototype.getDefaultOption = function() {
       var e = this.constructor;
-      if (!gM(e))
+      if (!AM(e))
         return e.defaultOption;
-      var i = ZC(this);
+      var i = aA(this);
       if (!i.defaultOption) {
         for (var n = [], a = e; a; ) {
           var o = a.prototype.defaultOption;
@@ -9402,7 +9417,7 @@ var ZC = _t(), ct = (
       return i.defaultOption;
     }, t.prototype.getReferringComponents = function(e, i) {
       var n = e + "Index", a = e + "Id";
-      return po(this.ecModel, e, {
+      return go(this.ecModel, e, {
         index: this.get(n, !0),
         id: this.get(a, !0)
       }, i);
@@ -9426,22 +9441,22 @@ var ZC = _t(), ct = (
     }(), t;
   }(Tt)
 );
-R0(ct, Tt);
-Ml(ct);
-kC(ct);
-EC(ct, qC);
-function qC(r) {
+$0(ct, Tt);
+Al(ct);
+WC(ct);
+UC(ct, oA);
+function oA(r) {
   var t = [];
   return A(ct.getClassesByMainType(r), function(e) {
     t = t.concat(e.dependencies || e.prototype.dependencies || []);
   }), t = W(t, function(e) {
     return tr(e).main;
-  }), r !== "dataset" && st(t, "dataset") <= 0 && t.unshift("dataset"), t;
+  }), r !== "dataset" && lt(t, "dataset") <= 0 && t.unshift("dataset"), t;
 }
-var M_ = "";
-typeof navigator < "u" && (M_ = navigator.platform || "");
-var ji = "rgba(0, 0, 0, 0.2)";
-const KC = {
+var k_ = "";
+typeof navigator < "u" && (k_ = navigator.platform || "");
+var Ji = "rgba(0, 0, 0, 0.2)";
+const sA = {
   darkMode: "auto",
   // backgroundColor: 'rgba(0,0,0,0)',
   colorBy: "series",
@@ -9450,33 +9465,33 @@ const KC = {
   aria: {
     decal: {
       decals: [{
-        color: ji,
+        color: Ji,
         dashArrayX: [1, 0],
         dashArrayY: [2, 5],
         symbolSize: 1,
         rotation: Math.PI / 6
       }, {
-        color: ji,
+        color: Ji,
         symbol: "circle",
         dashArrayX: [[8, 8], [0, 8, 8, 0]],
         dashArrayY: [6, 0],
         symbolSize: 0.8
       }, {
-        color: ji,
+        color: Ji,
         dashArrayX: [1, 0],
         dashArrayY: [4, 3],
         rotation: -Math.PI / 4
       }, {
-        color: ji,
+        color: Ji,
         dashArrayX: [[6, 6], [0, 6, 6, 0]],
         dashArrayY: [6, 0]
       }, {
-        color: ji,
+        color: Ji,
         dashArrayX: [[1, 0], [1, 6]],
         dashArrayY: [1, 0, 6, 0],
         rotation: Math.PI / 4
       }, {
-        color: ji,
+        color: Ji,
         symbol: "triangle",
         dashArrayX: [[9, 9], [0, 9, 9, 0]],
         dashArrayY: [7, 2],
@@ -9490,7 +9505,7 @@ const KC = {
     // color: '#000',
     // decoration: 'none',
     // PENDING
-    fontFamily: M_.match(/^Win/) ? "Microsoft YaHei" : "sans-serif",
+    fontFamily: k_.match(/^Win/) ? "Microsoft YaHei" : "sans-serif",
     // fontFamily: 'Arial, Verdana, sans-serif',
     fontSize: 12,
     fontStyle: "normal",
@@ -9522,20 +9537,20 @@ const KC = {
   // See: module:echarts/scale/Time
   useUTC: !1
 };
-var T_ = Q(["tooltip", "label", "itemName", "itemId", "itemGroupId", "itemChildGroupId", "seriesName"]), Ie = "original", oe = "arrayRows", nr = "objectRows", Sr = "keyedColumns", Hr = "typedArray", C_ = "unknown", dr = "column", $n = "row", le = {
+var E_ = Q(["tooltip", "label", "itemName", "itemId", "itemGroupId", "itemChildGroupId", "seriesName"]), Re = "original", le = "arrayRows", nr = "objectRows", Sr = "keyedColumns", Gr = "typedArray", O_ = "unknown", dr = "column", Hn = "row", ue = {
   Must: 1,
   Might: 2,
   Not: 3
   // Other cases
-}, A_ = _t();
-function QC(r) {
-  A_(r).datasetMap = Q();
+}, N_ = _t();
+function lA(r) {
+  N_(r).datasetMap = Q();
 }
-function jC(r, t, e) {
-  var i = {}, n = D_(t);
+function uA(r, t, e) {
+  var i = {}, n = B_(t);
   if (!n || !r)
     return i;
-  var a = [], o = [], s = t.ecModel, l = A_(s).datasetMap, u = n.uid + "_" + e.seriesLayoutBy, h, f;
+  var a = [], o = [], s = t.ecModel, l = N_(s).datasetMap, u = n.uid + "_" + e.seriesLayoutBy, h, f;
   r = r.slice(), A(r, function(p, g) {
     var m = Y(p) ? p : r[g] = {
       name: p
@@ -9568,37 +9583,37 @@ function jC(r, t, e) {
   }
   return a.length && (i.itemName = a), o.length && (i.seriesName = o), i;
 }
-function D_(r) {
+function B_(r) {
   var t = r.get("data", !0);
   if (!t)
-    return po(r.ecModel, "dataset", {
+    return go(r.ecModel, "dataset", {
       index: r.get("datasetIndex", !0),
       id: r.get("datasetId", !0)
-    }, re).models[0];
+    }, ne).models[0];
 }
-function JC(r) {
-  return !r.get("transform", !0) && !r.get("fromTransformResult", !0) ? [] : po(r.ecModel, "dataset", {
+function hA(r) {
+  return !r.get("transform", !0) && !r.get("fromTransformResult", !0) ? [] : go(r.ecModel, "dataset", {
     index: r.get("fromDatasetIndex", !0),
     id: r.get("fromDatasetId", !0)
-  }, re).models;
+  }, ne).models;
 }
-function L_(r, t) {
-  return tA(r.data, r.sourceFormat, r.seriesLayoutBy, r.dimensionsDefine, r.startIndex, t);
+function z_(r, t) {
+  return fA(r.data, r.sourceFormat, r.seriesLayoutBy, r.dimensionsDefine, r.startIndex, t);
 }
-function tA(r, t, e, i, n, a) {
+function fA(r, t, e, i, n, a) {
   var o, s = 5;
-  if (ne(r))
-    return le.Not;
+  if (oe(r))
+    return ue.Not;
   var l, u;
   if (i) {
     var h = i[a];
     Y(h) ? (l = h.name, u = h.type) : G(h) && (l = h);
   }
   if (u != null)
-    return u === "ordinal" ? le.Must : le.Not;
-  if (t === oe) {
+    return u === "ordinal" ? ue.Must : ue.Not;
+  if (t === le) {
     var f = r;
-    if (e === $n) {
+    if (e === Hn) {
       for (var v = f[a], c = 0; c < (v || []).length && c < s; c++)
         if ((o = b(v[n + c])) != null)
           return o;
@@ -9611,7 +9626,7 @@ function tA(r, t, e, i, n, a) {
   } else if (t === nr) {
     var p = r;
     if (!l)
-      return le.Not;
+      return ue.Not;
     for (var c = 0; c < p.length && c < s; c++) {
       var g = p[c];
       if (g && (o = b(g[l])) != null)
@@ -9620,74 +9635,74 @@ function tA(r, t, e, i, n, a) {
   } else if (t === Sr) {
     var m = r;
     if (!l)
-      return le.Not;
+      return ue.Not;
     var v = m[l];
-    if (!v || ne(v))
-      return le.Not;
+    if (!v || oe(v))
+      return ue.Not;
     for (var c = 0; c < v.length && c < s; c++)
       if ((o = b(v[c])) != null)
         return o;
-  } else if (t === Ie)
+  } else if (t === Re)
     for (var y = r, c = 0; c < y.length && c < s; c++) {
-      var g = y[c], _ = vo(g);
+      var g = y[c], _ = po(g);
       if (!B(_))
-        return le.Not;
+        return ue.Not;
       if ((o = b(_[a])) != null)
         return o;
     }
   function b(x) {
     var S = G(x);
     if (x != null && Number.isFinite(Number(x)) && x !== "")
-      return S ? le.Might : le.Not;
+      return S ? ue.Might : ue.Not;
     if (S && x !== "-")
-      return le.Must;
+      return ue.Must;
   }
-  return le.Not;
+  return ue.Not;
 }
-var eA = Q();
-function rA(r, t, e) {
-  var i = eA.get(t);
+var cA = Q();
+function vA(r, t, e) {
+  var i = cA.get(t);
   if (!i)
     return e;
   var n = i(r);
   return n ? e.concat(n) : e;
 }
-var Rp = _t();
+var Fp = _t();
 _t();
-var nv = (
+var sv = (
   /** @class */
   function() {
     function r() {
     }
     return r.prototype.getColorFromPalette = function(t, e, i) {
       var n = Bt(this.get("color", !0)), a = this.get("colorLayer", !0);
-      return nA(this, Rp, n, a, t, e, i);
+      return pA(this, Fp, n, a, t, e, i);
     }, r.prototype.clearColorPalette = function() {
-      aA(this, Rp);
+      gA(this, Fp);
     }, r;
   }()
 );
-function iA(r, t) {
+function dA(r, t) {
   for (var e = r.length, i = 0; i < e; i++)
     if (r[i].length > t)
       return r[i];
   return r[e - 1];
 }
-function nA(r, t, e, i, n, a, o) {
+function pA(r, t, e, i, n, a, o) {
   a = a || r;
   var s = t(a), l = s.paletteIdx || 0, u = s.paletteNameMap = s.paletteNameMap || {};
   if (u.hasOwnProperty(n))
     return u[n];
-  var h = o == null || !i ? e : iA(i, o);
+  var h = o == null || !i ? e : dA(i, o);
   if (h = h || e, !(!h || !h.length)) {
     var f = h[l];
     return n && (u[n] = f), s.paletteIdx = (l + 1) % h.length, f;
   }
 }
-function aA(r, t) {
+function gA(r, t) {
   t(r).paletteIdx = 0, t(r).paletteNameMap = {};
 }
-var Yo, ia, kp, Ep = "\0_ec_inner", oA = 1, av = (
+var Zo, na, Vp, $p = "\0_ec_inner", mA = 1, lv = (
   /** @class */
   function(r) {
     O(t, r);
@@ -9697,15 +9712,15 @@ var Yo, ia, kp, Ep = "\0_ec_inner", oA = 1, av = (
     return t.prototype.init = function(e, i, n, a, o, s) {
       a = a || {}, this.option = null, this._theme = new Tt(a), this._locale = new Tt(o), this._optionManager = s;
     }, t.prototype.setOption = function(e, i, n) {
-      var a = Bp(i);
+      var a = Wp(i);
       this._optionManager.setOption(e, n, a), this._resetOption(null, a);
     }, t.prototype.resetOption = function(e, i) {
-      return this._resetOption(e, Bp(i));
+      return this._resetOption(e, Wp(i));
     }, t.prototype._resetOption = function(e, i) {
       var n = !1, a = this._optionManager;
       if (!e || e === "recreate") {
         var o = a.mountOption(e === "recreate");
-        !this.option || e === "recreate" ? kp(this, o) : (this.restoreData(), this._mergeOption(o, i)), n = !0;
+        !this.option || e === "recreate" ? Vp(this, o) : (this.restoreData(), this._mergeOption(o, i)), n = !0;
       }
       if ((e === "timeline" || e === "media") && this.restoreData(), !e || e === "recreate" || e === "timeline") {
         var s = a.getTimelineOption(this);
@@ -9722,17 +9737,17 @@ var Yo, ia, kp, Ep = "\0_ec_inner", oA = 1, av = (
       this._mergeOption(e, null);
     }, t.prototype._mergeOption = function(e, i) {
       var n = this.option, a = this._componentsMap, o = this._componentsCount, s = [], l = Q(), u = i && i.replaceMergeMainTypeMap;
-      QC(this), A(e, function(f, v) {
+      lA(this), A(e, function(f, v) {
         f != null && (ct.hasClass(v) ? v && (s.push(v), l.set(v, !0)) : n[v] = n[v] == null ? q(f) : ot(n[v], f, !0));
       }), u && u.each(function(f, v) {
         ct.hasClass(v) && !l.get(v) && (s.push(v), l.set(v, !0));
       }), ct.topologicalTravel(s, ct.getAllClassMainTypes(), h, this);
       function h(f) {
-        var v = rA(this, f, Bt(e[f])), c = a.get(f), d = (
+        var v = vA(this, f, Bt(e[f])), c = a.get(f), d = (
           // `!oldCmptList` means init. See the comment in `mappingToExists`
           c ? u && u.get(f) ? "replaceMerge" : "normalMerge" : "replaceAll"
-        ), p = tM(c, v, d);
-        sM(p, f, ct), n[f] = null, a.set(f, null), o.set(f, 0);
+        ), p = fM(c, v, d);
+        yM(p, f, ct), n[f] = null, a.set(f, null), o.set(f, 0);
         var g = [], m = [], y = 0, _;
         A(p, function(b, x) {
           var S = b.existing, w = b.newOption;
@@ -9762,18 +9777,18 @@ var Yo, ia, kp, Ep = "\0_ec_inner", oA = 1, av = (
             }
           }
           S ? (g.push(S.option), m.push(S), y++) : (g.push(void 0), m.push(void 0));
-        }, this), n[f] = g, a.set(f, m), o.set(f, y), f === "series" && Yo(this);
+        }, this), n[f] = g, a.set(f, m), o.set(f, y), f === "series" && Zo(this);
       }
-      this._seriesIndices || Yo(this);
+      this._seriesIndices || Zo(this);
     }, t.prototype.getOption = function() {
       var e = q(this.option);
       return A(e, function(i, n) {
         if (ct.hasClass(n)) {
           for (var a = Bt(i), o = a.length, s = !1, l = o - 1; l >= 0; l--)
-            a[l] && !Qa(a[l]) ? s = !0 : (a[l] = null, !s && o--);
+            a[l] && !ja(a[l]) ? s = !0 : (a[l] = null, !s && o--);
           a.length = o, e[n] = a;
         }
-      }), delete e[Ep], e;
+      }), delete e[$p], e;
     }, t.prototype.getTheme = function() {
       return this._theme;
     }, t.prototype.getLocaleModel = function() {
@@ -9804,14 +9819,14 @@ var Yo, ia, kp, Ep = "\0_ec_inner", oA = 1, av = (
       var l;
       return n != null ? (l = [], A(Bt(n), function(u) {
         s[u] && l.push(s[u]);
-      })) : a != null ? l = Op("id", a, s) : o != null ? l = Op("name", o, s) : l = Mt(s, function(u) {
+      })) : a != null ? l = Hp("id", a, s) : o != null ? l = Hp("name", o, s) : l = Mt(s, function(u) {
         return !!u;
-      }), Np(l, e);
+      }), Gp(l, e);
     }, t.prototype.findComponents = function(e) {
       var i = e.query, n = e.mainType, a = s(i), o = a ? this.queryComponents(a) : Mt(this._componentsMap.get(n), function(u) {
         return !!u;
       });
-      return l(Np(o, e));
+      return l(Gp(o, e));
       function s(u) {
         var h = n + "Index", f = n + "Id", v = n + "Name";
         return u && (u[h] != null || u[f] != null || u[v] != null) ? {
@@ -9841,7 +9856,7 @@ var Yo, ia, kp, Ep = "\0_ec_inner", oA = 1, av = (
           h && i.call(n, h, h.componentIndex);
         }
     }, t.prototype.getSeriesByName = function(e) {
-      var i = Fe(e, null);
+      var i = Ve(e, null);
       return Mt(this._componentsMap.get("series"), function(n) {
         return !!n && i != null && n.name === i;
       });
@@ -9858,7 +9873,7 @@ var Yo, ia, kp, Ep = "\0_ec_inner", oA = 1, av = (
     }, t.prototype.getSeriesCount = function() {
       return this._componentsCount.get("series");
     }, t.prototype.eachSeries = function(e, i) {
-      ia(this), A(this._seriesIndices, function(n) {
+      na(this), A(this._seriesIndices, function(n) {
         var a = this._componentsMap.get("series")[n];
         e.call(i, a, n);
       }, this);
@@ -9867,86 +9882,86 @@ var Yo, ia, kp, Ep = "\0_ec_inner", oA = 1, av = (
         n && e.call(i, n, n.componentIndex);
       });
     }, t.prototype.eachSeriesByType = function(e, i, n) {
-      ia(this), A(this._seriesIndices, function(a) {
+      na(this), A(this._seriesIndices, function(a) {
         var o = this._componentsMap.get("series")[a];
         o.subType === e && i.call(n, o, a);
       }, this);
     }, t.prototype.eachRawSeriesByType = function(e, i, n) {
       return A(this.getSeriesByType(e), i, n);
     }, t.prototype.isSeriesFiltered = function(e) {
-      return ia(this), this._seriesIndicesMap.get(e.componentIndex) == null;
+      return na(this), this._seriesIndicesMap.get(e.componentIndex) == null;
     }, t.prototype.getCurrentSeriesIndices = function() {
       return (this._seriesIndices || []).slice();
     }, t.prototype.filterSeries = function(e, i) {
-      ia(this);
+      na(this);
       var n = [];
       A(this._seriesIndices, function(a) {
         var o = this._componentsMap.get("series")[a];
         e.call(i, o, a) && n.push(a);
       }, this), this._seriesIndices = n, this._seriesIndicesMap = Q(n);
     }, t.prototype.restoreData = function(e) {
-      Yo(this);
+      Zo(this);
       var i = this._componentsMap, n = [];
       i.each(function(a, o) {
         ct.hasClass(o) && n.push(o);
       }), ct.topologicalTravel(n, ct.getAllClassMainTypes(), function(a) {
         A(i.get(a), function(o) {
-          o && (a !== "series" || !sA(o, e)) && o.restoreData();
+          o && (a !== "series" || !yA(o, e)) && o.restoreData();
         });
       });
     }, t.internalField = function() {
-      Yo = function(e) {
+      Zo = function(e) {
         var i = e._seriesIndices = [];
         A(e._componentsMap.get("series"), function(n) {
           n && i.push(n.componentIndex);
         }), e._seriesIndicesMap = Q(i);
-      }, ia = function(e) {
-      }, kp = function(e, i) {
-        e.option = {}, e.option[Ep] = oA, e._componentsMap = Q({
+      }, na = function(e) {
+      }, Vp = function(e, i) {
+        e.option = {}, e.option[$p] = mA, e._componentsMap = Q({
           series: []
         }), e._componentsCount = Q();
         var n = i.aria;
-        Y(n) && n.enabled == null && (n.enabled = !0), lA(i, e._theme.option), ot(i, KC, !1), e._mergeOption(i, null);
+        Y(n) && n.enabled == null && (n.enabled = !0), _A(i, e._theme.option), ot(i, sA, !1), e._mergeOption(i, null);
       };
     }(), t;
   }(Tt)
 );
-function sA(r, t) {
+function yA(r, t) {
   if (t) {
     var e = t.seriesIndex, i = t.seriesId, n = t.seriesName;
     return e != null && r.componentIndex !== e || i != null && r.id !== i || n != null && r.name !== n;
   }
 }
-function lA(r, t) {
+function _A(r, t) {
   var e = r.color && !r.colorLayer;
   A(t, function(i, n) {
     n === "colorLayer" && e || ct.hasClass(n) || (typeof i == "object" ? r[n] = r[n] ? ot(r[n], i, !1) : q(i) : r[n] == null && (r[n] = i));
   });
 }
-function Op(r, t, e) {
+function Hp(r, t, e) {
   if (B(t)) {
     var i = Q();
     return A(t, function(a) {
       if (a != null) {
-        var o = Fe(a, null);
+        var o = Ve(a, null);
         o != null && i.set(a, !0);
       }
     }), Mt(e, function(a) {
       return a && i.get(a[r]);
     });
   } else {
-    var n = Fe(t, null);
+    var n = Ve(t, null);
     return Mt(e, function(a) {
       return a && n != null && a[r] === n;
     });
   }
 }
-function Np(r, t) {
+function Gp(r, t) {
   return t.hasOwnProperty("subType") ? Mt(r, function(e) {
     return e && e.subType === t.subType;
   }) : r;
 }
-function Bp(r) {
+function Wp(r) {
   var t = Q();
   return r && A(Bt(r.replaceMerge), function(e) {
     t.set(e, !0);
@@ -9954,8 +9969,8 @@ function Bp(r) {
     replaceMergeMainTypeMap: t
   };
 }
-He(av, nv);
-var uA = [
+Ge(lv, sv);
+var bA = [
   "getDom",
   "getZr",
   "getWidth",
@@ -9974,17 +9989,17 @@ var uA = [
   // 'getViewOfSeriesModel',
   "getId",
   "updateLabelLayout"
-], I_ = (
+], F_ = (
   /** @class */
   /* @__PURE__ */ function() {
     function r(t) {
-      A(uA, function(e) {
+      A(bA, function(e) {
         this[e] = U(t[e], t);
       }, this);
     }
     return r;
   }()
-), Qu = {}, ov = (
+), eh = {}, uv = (
   /** @class */
   function() {
     function r() {
@@ -9992,7 +10007,7 @@ var uA = [
     }
     return r.prototype.create = function(t, e) {
       var i = [];
-      A(Qu, function(n, a) {
+      A(eh, function(n, a) {
         var o = n.create(t, e);
         i = i.concat(o || []);
       }), this._coordinateSystems = i;
@@ -10003,12 +10018,12 @@ var uA = [
     }, r.prototype.getCoordinateSystems = function() {
       return this._coordinateSystems.slice();
     }, r.register = function(t, e) {
-      Qu[t] = e;
+      eh[t] = e;
     }, r.get = function(t) {
-      return Qu[t];
+      return eh[t];
     }, r;
   }()
-), hA = /^(min|max)?(.+)$/, fA = (
+), SA = /^(min|max)?(.+)$/, xA = (
   /** @class */
   function() {
     function r(t) {
@@ -10016,11 +10031,11 @@ var uA = [
     }
     return r.prototype.setOption = function(t, e, i) {
       t && (A(Bt(t.series), function(o) {
-        o && o.data && ne(o.data) && ef(o.data);
+        o && o.data && oe(o.data) && af(o.data);
       }), A(Bt(t.dataset), function(o) {
-        o && o.source && ne(o.source) && ef(o.source);
+        o && o.source && oe(o.source) && af(o.source);
       })), t = q(t);
-      var n = this._optionBackup, a = cA(t, e, !n);
+      var n = this._optionBackup, a = wA(t, e, !n);
       this._newBaseOption = a.baseOption, n ? (a.timelineOptions.length && (n.timelineOptions = a.timelineOptions), a.mediaList.length && (n.mediaList = a.mediaList), a.mediaDefault && (n.mediaDefault = a.mediaDefault)) : this._optionBackup = a;
     }, r.prototype.mountOption = function(t) {
       var e = this._optionBackup;
@@ -10040,14 +10055,14 @@ var uA = [
       if (!n.length && !a)
         return s;
       for (var l = 0, u = n.length; l < u; l++)
-        vA(n[l].query, e, i) && o.push(l);
-      return !o.length && a && (o = [-1]), o.length && !pA(o, this._currentMediaIndices) && (s = W(o, function(h) {
+        MA(n[l].query, e, i) && o.push(l);
+      return !o.length && a && (o = [-1]), o.length && !CA(o, this._currentMediaIndices) && (s = W(o, function(h) {
         return q(h === -1 ? a.option : n[h].option);
       })), this._currentMediaIndices = o, s;
     }, r;
   }()
 );
-function cA(r, t, e) {
+function wA(r, t, e) {
   var i = [], n, a, o = r.baseOption, s = r.timeline, l = r.options, u = r.media, h = !!r.media, f = !!(l || s || o && o.timeline);
   o ? (a = o, a.timeline || (a.timeline = s)) : ((f || h) && (r.options = r.media = null), a = r), h && B(u) && A(u, function(c) {
     c && c.option && (c.query ? i.push(c) : n || (n = c));
@@ -10068,7 +10083,7 @@ function cA(r, t, e) {
     mediaList: i
   };
 }
-function vA(r, t, e) {
+function MA(r, t, e) {
   var i = {
     width: t,
     height: e,
@@ -10076,194 +10091,194 @@ function vA(r, t, e) {
     // lower case for convenience.
   }, n = !0;
   return A(r, function(a, o) {
-    var s = o.match(hA);
+    var s = o.match(SA);
     if (!(!s || !s[1] || !s[2])) {
       var l = s[1], u = s[2].toLowerCase();
-      dA(i[u], a, l) || (n = !1);
+      TA(i[u], a, l) || (n = !1);
     }
   }), n;
 }
-function dA(r, t, e) {
+function TA(r, t, e) {
   return e === "min" ? r >= t : e === "max" ? r <= t : r === t;
 }
-function pA(r, t) {
+function CA(r, t) {
   return r.join(",") === t.join(",");
 }
-var Re = A, ao = Y, zp = ["areaStyle", "lineStyle", "nodeStyle", "linkStyle", "chordStyle", "label", "labelLine"];
-function ju(r) {
+var ke = A, oo = Y, Up = ["areaStyle", "lineStyle", "nodeStyle", "linkStyle", "chordStyle", "label", "labelLine"];
+function rh(r) {
   var t = r && r.itemStyle;
   if (t)
-    for (var e = 0, i = zp.length; e < i; e++) {
-      var n = zp[e], a = t.normal, o = t.emphasis;
+    for (var e = 0, i = Up.length; e < i; e++) {
+      var n = Up[e], a = t.normal, o = t.emphasis;
       a && a[n] && (r[n] = r[n] || {}, r[n].normal ? ot(r[n].normal, a[n]) : r[n].normal = a[n], a[n] = null), o && o[n] && (r[n] = r[n] || {}, r[n].emphasis ? ot(r[n].emphasis, o[n]) : r[n].emphasis = o[n], o[n] = null);
     }
 }
-function Wt(r, t, e) {
+function Ut(r, t, e) {
   if (r && r[t] && (r[t].normal || r[t].emphasis)) {
     var i = r[t].normal, n = r[t].emphasis;
     i && (e ? (r[t].normal = r[t].emphasis = null, ht(r[t], i)) : r[t] = i), n && (r.emphasis = r.emphasis || {}, r.emphasis[t] = n, n.focus && (r.emphasis.focus = n.focus), n.blurScope && (r.emphasis.blurScope = n.blurScope));
   }
 }
-function Da(r) {
-  Wt(r, "itemStyle"), Wt(r, "lineStyle"), Wt(r, "areaStyle"), Wt(r, "label"), Wt(r, "labelLine"), Wt(r, "upperLabel"), Wt(r, "edgeLabel");
+function La(r) {
+  Ut(r, "itemStyle"), Ut(r, "lineStyle"), Ut(r, "areaStyle"), Ut(r, "label"), Ut(r, "labelLine"), Ut(r, "upperLabel"), Ut(r, "edgeLabel");
 }
-function At(r, t) {
-  var e = ao(r) && r[t], i = ao(e) && e.textStyle;
+function Ct(r, t) {
+  var e = oo(r) && r[t], i = oo(e) && e.textStyle;
   if (i)
-    for (var n = 0, a = Hd.length; n < a; n++) {
-      var o = Hd[n];
+    for (var n = 0, a = qd.length; n < a; n++) {
+      var o = qd[n];
       i.hasOwnProperty(o) && (e[o] = i[o]);
     }
 }
-function be(r) {
-  r && (Da(r), At(r, "label"), r.emphasis && At(r.emphasis, "label"));
+function xe(r) {
+  r && (La(r), Ct(r, "label"), r.emphasis && Ct(r.emphasis, "label"));
 }
-function gA(r) {
-  if (ao(r)) {
-    ju(r), Da(r), At(r, "label"), At(r, "upperLabel"), At(r, "edgeLabel"), r.emphasis && (At(r.emphasis, "label"), At(r.emphasis, "upperLabel"), At(r.emphasis, "edgeLabel"));
+function AA(r) {
+  if (oo(r)) {
+    rh(r), La(r), Ct(r, "label"), Ct(r, "upperLabel"), Ct(r, "edgeLabel"), r.emphasis && (Ct(r.emphasis, "label"), Ct(r.emphasis, "upperLabel"), Ct(r.emphasis, "edgeLabel"));
     var t = r.markPoint;
-    t && (ju(t), be(t));
+    t && (rh(t), xe(t));
     var e = r.markLine;
-    e && (ju(e), be(e));
+    e && (rh(e), xe(e));
     var i = r.markArea;
-    i && be(i);
+    i && xe(i);
     var n = r.data;
     if (r.type === "graph") {
       n = n || r.nodes;
       var a = r.links || r.edges;
-      if (a && !ne(a))
+      if (a && !oe(a))
         for (var o = 0; o < a.length; o++)
-          be(a[o]);
+          xe(a[o]);
       A(r.categories, function(u) {
-        Da(u);
+        La(u);
       });
     }
-    if (n && !ne(n))
+    if (n && !oe(n))
       for (var o = 0; o < n.length; o++)
-        be(n[o]);
+        xe(n[o]);
     if (t = r.markPoint, t && t.data)
       for (var s = t.data, o = 0; o < s.length; o++)
-        be(s[o]);
+        xe(s[o]);
     if (e = r.markLine, e && e.data)
       for (var l = e.data, o = 0; o < l.length; o++)
-        B(l[o]) ? (be(l[o][0]), be(l[o][1])) : be(l[o]);
-    r.type === "gauge" ? (At(r, "axisLabel"), At(r, "title"), At(r, "detail")) : r.type === "treemap" ? (Wt(r.breadcrumb, "itemStyle"), A(r.levels, function(u) {
-      Da(u);
-    })) : r.type === "tree" && Da(r.leaves);
+        B(l[o]) ? (xe(l[o][0]), xe(l[o][1])) : xe(l[o]);
+    r.type === "gauge" ? (Ct(r, "axisLabel"), Ct(r, "title"), Ct(r, "detail")) : r.type === "treemap" ? (Ut(r.breadcrumb, "itemStyle"), A(r.levels, function(u) {
+      La(u);
+    })) : r.type === "tree" && La(r.leaves);
   }
 }
 function sr(r) {
   return B(r) ? r : r ? [r] : [];
 }
-function Fp(r) {
+function Yp(r) {
   return (B(r) ? r[0] : r) || {};
 }
-function mA(r, t) {
-  Re(sr(r.series), function(i) {
-    ao(i) && gA(i);
+function DA(r, t) {
+  ke(sr(r.series), function(i) {
+    oo(i) && AA(i);
   });
   var e = ["xAxis", "yAxis", "radiusAxis", "angleAxis", "singleAxis", "parallelAxis", "radar"];
-  t && e.push("valueAxis", "categoryAxis", "logAxis", "timeAxis"), Re(e, function(i) {
-    Re(sr(r[i]), function(n) {
-      n && (At(n, "axisLabel"), At(n.axisPointer, "label"));
+  t && e.push("valueAxis", "categoryAxis", "logAxis", "timeAxis"), ke(e, function(i) {
+    ke(sr(r[i]), function(n) {
+      n && (Ct(n, "axisLabel"), Ct(n.axisPointer, "label"));
     });
-  }), Re(sr(r.parallel), function(i) {
+  }), ke(sr(r.parallel), function(i) {
     var n = i && i.parallelAxisDefault;
-    At(n, "axisLabel"), At(n && n.axisPointer, "label");
-  }), Re(sr(r.calendar), function(i) {
-    Wt(i, "itemStyle"), At(i, "dayLabel"), At(i, "monthLabel"), At(i, "yearLabel");
-  }), Re(sr(r.radar), function(i) {
-    At(i, "name"), i.name && i.axisName == null && (i.axisName = i.name, delete i.name), i.nameGap != null && i.axisNameGap == null && (i.axisNameGap = i.nameGap, delete i.nameGap);
-  }), Re(sr(r.geo), function(i) {
-    ao(i) && (be(i), Re(sr(i.regions), function(n) {
-      be(n);
+    Ct(n, "axisLabel"), Ct(n && n.axisPointer, "label");
+  }), ke(sr(r.calendar), function(i) {
+    Ut(i, "itemStyle"), Ct(i, "dayLabel"), Ct(i, "monthLabel"), Ct(i, "yearLabel");
+  }), ke(sr(r.radar), function(i) {
+    Ct(i, "name"), i.name && i.axisName == null && (i.axisName = i.name, delete i.name), i.nameGap != null && i.axisNameGap == null && (i.axisNameGap = i.nameGap, delete i.nameGap);
+  }), ke(sr(r.geo), function(i) {
+    oo(i) && (xe(i), ke(sr(i.regions), function(n) {
+      xe(n);
     }));
-  }), Re(sr(r.timeline), function(i) {
-    be(i), Wt(i, "label"), Wt(i, "itemStyle"), Wt(i, "controlStyle", !0);
+  }), ke(sr(r.timeline), function(i) {
+    xe(i), Ut(i, "label"), Ut(i, "itemStyle"), Ut(i, "controlStyle", !0);
     var n = i.data;
     B(n) && A(n, function(a) {
-      Y(a) && (Wt(a, "label"), Wt(a, "itemStyle"));
+      Y(a) && (Ut(a, "label"), Ut(a, "itemStyle"));
     });
-  }), Re(sr(r.toolbox), function(i) {
-    Wt(i, "iconStyle"), Re(i.feature, function(n) {
-      Wt(n, "iconStyle");
+  }), ke(sr(r.toolbox), function(i) {
+    Ut(i, "iconStyle"), ke(i.feature, function(n) {
+      Ut(n, "iconStyle");
     });
-  }), At(Fp(r.axisPointer), "label"), At(Fp(r.tooltip).axisPointer, "label");
+  }), Ct(Yp(r.axisPointer), "label"), Ct(Yp(r.tooltip).axisPointer, "label");
 }
-function yA(r, t) {
+function LA(r, t) {
   for (var e = t.split(","), i = r, n = 0; n < e.length && (i = i && i[e[n]], i != null); n++)
     ;
   return i;
 }
-function _A(r, t, e, i) {
+function IA(r, t, e, i) {
   for (var n = t.split(","), a = r, o, s = 0; s < n.length - 1; s++)
     o = n[s], a[o] == null && (a[o] = {}), a = a[o];
   a[n[s]] == null && (a[n[s]] = e);
 }
-function Vp(r) {
-  r && A(bA, function(t) {
+function Xp(r) {
+  r && A(PA, function(t) {
     t[0] in r && !(t[1] in r) && (r[t[1]] = r[t[0]]);
   });
 }
-var bA = [["x", "left"], ["y", "top"], ["x2", "right"], ["y2", "bottom"]], SA = ["grid", "geo", "parallel", "legend", "toolbox", "title", "visualMap", "dataZoom", "timeline"], Ju = [["borderRadius", "barBorderRadius"], ["borderColor", "barBorderColor"], ["borderWidth", "barBorderWidth"]];
-function na(r) {
+var PA = [["x", "left"], ["y", "top"], ["x2", "right"], ["y2", "bottom"]], RA = ["grid", "geo", "parallel", "legend", "toolbox", "title", "visualMap", "dataZoom", "timeline"], ih = [["borderRadius", "barBorderRadius"], ["borderColor", "barBorderColor"], ["borderWidth", "barBorderWidth"]];
+function aa(r) {
   var t = r && r.itemStyle;
   if (t)
-    for (var e = 0; e < Ju.length; e++) {
-      var i = Ju[e][1], n = Ju[e][0];
+    for (var e = 0; e < ih.length; e++) {
+      var i = ih[e][1], n = ih[e][0];
       t[i] != null && (t[n] = t[i]);
     }
 }
-function $p(r) {
+function Zp(r) {
   r && r.alignTo === "edge" && r.margin != null && r.edgeDistance == null && (r.edgeDistance = r.margin);
 }
-function Hp(r) {
+function qp(r) {
   r && r.downplay && !r.blur && (r.blur = r.downplay);
 }
-function xA(r) {
+function kA(r) {
   r && r.focusNodeAdjacency != null && (r.emphasis = r.emphasis || {}, r.emphasis.focus == null && (r.emphasis.focus = "adjacency"));
 }
-function P_(r, t) {
+function V_(r, t) {
   if (r)
     for (var e = 0; e < r.length; e++)
-      t(r[e]), r[e] && P_(r[e].children, t);
+      t(r[e]), r[e] && V_(r[e].children, t);
 }
-function R_(r, t) {
-  mA(r, t), r.series = Bt(r.series), A(r.series, function(e) {
+function $_(r, t) {
+  DA(r, t), r.series = Bt(r.series), A(r.series, function(e) {
     if (Y(e)) {
       var i = e.type;
       if (i === "line")
         e.clipOverflow != null && (e.clip = e.clipOverflow);
       else if (i === "pie" || i === "gauge") {
-        e.clockWise != null && (e.clockwise = e.clockWise), $p(e.label);
+        e.clockWise != null && (e.clockwise = e.clockWise), Zp(e.label);
         var n = e.data;
-        if (n && !ne(n))
+        if (n && !oe(n))
           for (var a = 0; a < n.length; a++)
-            $p(n[a]);
+            Zp(n[a]);
         e.hoverOffset != null && (e.emphasis = e.emphasis || {}, (e.emphasis.scaleSize = null) && (e.emphasis.scaleSize = e.hoverOffset));
       } else if (i === "gauge") {
-        var o = yA(e, "pointer.color");
-        o != null && _A(e, "itemStyle.color", o);
+        var o = LA(e, "pointer.color");
+        o != null && IA(e, "itemStyle.color", o);
       } else if (i === "bar") {
-        na(e), na(e.backgroundStyle), na(e.emphasis);
+        aa(e), aa(e.backgroundStyle), aa(e.emphasis);
         var n = e.data;
-        if (n && !ne(n))
+        if (n && !oe(n))
           for (var a = 0; a < n.length; a++)
-            typeof n[a] == "object" && (na(n[a]), na(n[a] && n[a].emphasis));
+            typeof n[a] == "object" && (aa(n[a]), aa(n[a] && n[a].emphasis));
       } else if (i === "sunburst") {
         var s = e.highlightPolicy;
-        s && (e.emphasis = e.emphasis || {}, e.emphasis.focus || (e.emphasis.focus = s)), Hp(e), P_(e.data, Hp);
-      } else i === "graph" || i === "sankey" ? xA(e) : i === "map" && (e.mapType && !e.map && (e.map = e.mapType), e.mapLocation && ht(e, e.mapLocation));
-      e.hoverAnimation != null && (e.emphasis = e.emphasis || {}, e.emphasis && e.emphasis.scale == null && (e.emphasis.scale = e.hoverAnimation)), Vp(e);
+        s && (e.emphasis = e.emphasis || {}, e.emphasis.focus || (e.emphasis.focus = s)), qp(e), V_(e.data, qp);
+      } else i === "graph" || i === "sankey" ? kA(e) : i === "map" && (e.mapType && !e.map && (e.map = e.mapType), e.mapLocation && ht(e, e.mapLocation));
+      e.hoverAnimation != null && (e.emphasis = e.emphasis || {}, e.emphasis && e.emphasis.scale == null && (e.emphasis.scale = e.hoverAnimation)), Xp(e);
     }
-  }), r.dataRange && (r.visualMap = r.dataRange), A(SA, function(e) {
+  }), r.dataRange && (r.visualMap = r.dataRange), A(RA, function(e) {
     var i = r[e];
     i && (B(i) || (i = [i]), A(i, function(n) {
-      Vp(n);
+      Xp(n);
     }));
   });
 }
-function wA(r) {
+function EA(r) {
   var t = Q();
   r.eachSeries(function(e) {
     var i = e.get("stack");
@@ -10283,9 +10298,9 @@ function wA(r) {
         return;
       n.length && a.setCalculationInfo("stackedOnSeries", n[n.length - 1].seriesModel), n.push(o);
     }
-  }), t.each(MA);
+  }), t.each(OA);
 }
-function MA(r) {
+function OA(r) {
   A(r, function(t, e) {
     var i = [], n = [NaN, NaN], a = [t.stackResultDimension, t.stackedOverDimension], o = t.data, s = t.isStackedByIndex, l = t.seriesModel.get("stackStrategy") || "samesign";
     o.modify(a, function(u, h, f) {
@@ -10299,7 +10314,7 @@ function MA(r) {
         if (s || (d = m.data.rawIndexOf(m.stackedByDimension, c)), d >= 0) {
           var y = m.data.getByRawIndex(m.stackResultDimension, d);
           if (l === "all" || l === "positive" && y > 0 || l === "negative" && y < 0 || l === "samesign" && v >= 0 && y > 0 || l === "samesign" && v <= 0 && y < 0) {
-            v = Zw(v, y), p = y;
+            v = aM(v, y), p = y;
             break;
           }
         }
@@ -10308,27 +10323,27 @@ function MA(r) {
     });
   });
 }
-var $l = (
+var Wl = (
   /** @class */
   /* @__PURE__ */ function() {
     function r(t) {
-      this.data = t.data || (t.sourceFormat === Sr ? {} : []), this.sourceFormat = t.sourceFormat || C_, this.seriesLayoutBy = t.seriesLayoutBy || dr, this.startIndex = t.startIndex || 0, this.dimensionsDetectedCount = t.dimensionsDetectedCount, this.metaRawOption = t.metaRawOption;
+      this.data = t.data || (t.sourceFormat === Sr ? {} : []), this.sourceFormat = t.sourceFormat || O_, this.seriesLayoutBy = t.seriesLayoutBy || dr, this.startIndex = t.startIndex || 0, this.dimensionsDetectedCount = t.dimensionsDetectedCount, this.metaRawOption = t.metaRawOption;
       var e = this.dimensionsDefine = t.dimensionsDefine;
       if (e)
         for (var i = 0; i < e.length; i++) {
           var n = e[i];
-          n.type == null && L_(this, i) === le.Must && (n.type = "ordinal");
+          n.type == null && z_(this, i) === ue.Must && (n.type = "ordinal");
         }
     }
     return r;
   }()
 );
-function sv(r) {
-  return r instanceof $l;
+function hv(r) {
+  return r instanceof Wl;
 }
-function kf(r, t, e) {
-  e = e || E_(r);
-  var i = t.seriesLayoutBy, n = CA(r, e, i, t.sourceHeader, t.dimensions), a = new $l({
+function Nf(r, t, e) {
+  e = e || G_(r);
+  var i = t.seriesLayoutBy, n = BA(r, e, i, t.sourceHeader, t.dimensions), a = new Wl({
     data: r,
     sourceFormat: e,
     seriesLayoutBy: i,
@@ -10339,14 +10354,14 @@ function kf(r, t, e) {
   });
   return a;
 }
-function k_(r) {
-  return new $l({
+function H_(r) {
+  return new Wl({
     data: r,
-    sourceFormat: ne(r) ? Hr : Ie
+    sourceFormat: oe(r) ? Gr : Re
   });
 }
-function TA(r) {
-  return new $l({
+function NA(r) {
+  return new Wl({
     data: r.data,
     sourceFormat: r.sourceFormat,
     seriesLayoutBy: r.seriesLayoutBy,
@@ -10355,17 +10370,17 @@ function TA(r) {
     dimensionsDetectedCount: r.dimensionsDetectedCount
   });
 }
-function E_(r) {
-  var t = C_;
-  if (ne(r))
-    t = Hr;
+function G_(r) {
+  var t = O_;
+  if (oe(r))
+    t = Gr;
   else if (B(r)) {
-    r.length === 0 && (t = oe);
+    r.length === 0 && (t = le);
     for (var e = 0, i = r.length; e < i; e++) {
       var n = r[e];
       if (n != null) {
-        if (B(n) || ne(n)) {
-          t = oe;
+        if (B(n) || oe(n)) {
+          t = le;
           break;
         } else if (Y(n)) {
           t = nr;
@@ -10375,51 +10390,51 @@ function E_(r) {
     }
   } else if (Y(r)) {
     for (var a in r)
-      if (Oi(r, a) && ie(r[a])) {
+      if (Ni(r, a) && ae(r[a])) {
         t = Sr;
         break;
       }
   }
   return t;
 }
-function CA(r, t, e, i, n) {
+function BA(r, t, e, i, n) {
   var a, o;
   if (!r)
     return {
-      dimensionsDefine: Gp(n),
+      dimensionsDefine: Kp(n),
       startIndex: o,
       dimensionsDetectedCount: a
     };
-  if (t === oe) {
+  if (t === le) {
     var s = r;
-    i === "auto" || i == null ? Wp(function(u) {
+    i === "auto" || i == null ? Qp(function(u) {
       u != null && u !== "-" && (G(u) ? o == null && (o = 1) : o = 0);
-    }, e, s, 10) : o = yt(i) ? i : i ? 1 : 0, !n && o === 1 && (n = [], Wp(function(u, h) {
+    }, e, s, 10) : o = yt(i) ? i : i ? 1 : 0, !n && o === 1 && (n = [], Qp(function(u, h) {
       n[h] = u != null ? u + "" : "";
-    }, e, s, 1 / 0)), a = n ? n.length : e === $n ? s.length : s[0] ? s[0].length : null;
+    }, e, s, 1 / 0)), a = n ? n.length : e === Hn ? s.length : s[0] ? s[0].length : null;
   } else if (t === nr)
-    n || (n = AA(r));
+    n || (n = zA(r));
   else if (t === Sr)
     n || (n = [], A(r, function(u, h) {
       n.push(h);
     }));
-  else if (t === Ie) {
-    var l = vo(r[0]);
+  else if (t === Re) {
+    var l = po(r[0]);
     a = B(l) && l.length || 1;
   }
   return {
     startIndex: o,
-    dimensionsDefine: Gp(n),
+    dimensionsDefine: Kp(n),
     dimensionsDetectedCount: a
   };
 }
-function AA(r) {
+function zA(r) {
   for (var t = 0, e; t < r.length && !(e = r[t++]); )
     ;
   if (e)
     return mt(e);
 }
-function Gp(r) {
+function Kp(r) {
   if (r) {
     var t = Q();
     return W(r, function(e, i) {
@@ -10441,26 +10456,26 @@ function Gp(r) {
     });
   }
 }
-function Wp(r, t, e, i) {
-  if (t === $n)
+function Qp(r, t, e, i) {
+  if (t === Hn)
     for (var n = 0; n < e.length && n < i; n++)
       r(e[n] ? e[n][0] : null, n);
   else
     for (var a = e[0] || [], n = 0; n < a.length && n < i; n++)
       r(a[n], n);
 }
-function O_(r) {
+function W_(r) {
   var t = r.sourceFormat;
   return t === nr || t === Sr;
 }
-var ui, hi, fi, Up, Yp, N_ = (
+var hi, fi, ci, jp, Jp, U_ = (
   /** @class */
   function() {
     function r(t, e) {
-      var i = sv(t) ? t : k_(t);
+      var i = hv(t) ? t : H_(t);
       this._source = i;
       var n = this._data = i.data;
-      i.sourceFormat === Hr && (this._offset = 0, this._dimSize = e, this._data = n), Yp(this, n, i);
+      i.sourceFormat === Gr && (this._offset = 0, this._dimSize = e, this._data = n), Jp(this, n, i);
     }
     return r.prototype.getSource = function() {
       return this._source;
@@ -10474,14 +10489,14 @@ var ui, hi, fi, Up, Yp, N_ = (
       t.pure = !1, t.persistent = !0;
     }(), r.internalField = function() {
       var t;
-      Yp = function(o, s, l) {
-        var u = l.sourceFormat, h = l.seriesLayoutBy, f = l.startIndex, v = l.dimensionsDefine, c = Up[lv(u, h)];
-        if (N(o, c), u === Hr)
+      Jp = function(o, s, l) {
+        var u = l.sourceFormat, h = l.seriesLayoutBy, f = l.startIndex, v = l.dimensionsDefine, c = jp[fv(u, h)];
+        if (N(o, c), u === Gr)
           o.getItem = e, o.count = n, o.fillStorage = i;
         else {
-          var d = B_(u, h);
+          var d = Y_(u, h);
           o.getItem = U(d, null, s, f, v);
-          var p = z_(u, h);
+          var p = X_(u, h);
           o.count = U(p, null, s, f, v);
         }
       };
@@ -10501,10 +10516,10 @@ var ui, hi, fi, Up, Yp, N_ = (
       }, n = function() {
         return this._data ? this._data.length / this._dimSize : 0;
       };
-      Up = (t = {}, t[oe + "_" + dr] = {
+      jp = (t = {}, t[le + "_" + dr] = {
         pure: !0,
         appendData: a
-      }, t[oe + "_" + $n] = {
+      }, t[le + "_" + Hn] = {
         pure: !0,
         appendData: function() {
           throw new Error('Do not support appendData when set seriesLayoutBy: "row".');
@@ -10521,9 +10536,9 @@ var ui, hi, fi, Up, Yp, N_ = (
               h.push(l[f]);
           });
         }
-      }, t[Ie] = {
+      }, t[Re] = {
         appendData: a
-      }, t[Hr] = {
+      }, t[Gr] = {
         persistent: !1,
         pure: !0,
         appendData: function(o) {
@@ -10540,74 +10555,74 @@ var ui, hi, fi, Up, Yp, N_ = (
       }
     }(), r;
   }()
-), Xp = function(r, t, e, i) {
+), tg = function(r, t, e, i) {
   return r[i];
-}, DA = (ui = {}, ui[oe + "_" + dr] = function(r, t, e, i) {
+}, FA = (hi = {}, hi[le + "_" + dr] = function(r, t, e, i) {
   return r[i + t];
-}, ui[oe + "_" + $n] = function(r, t, e, i, n) {
+}, hi[le + "_" + Hn] = function(r, t, e, i, n) {
   i += t;
   for (var a = n || [], o = r, s = 0; s < o.length; s++) {
     var l = o[s];
     a[s] = l ? l[i] : null;
   }
   return a;
-}, ui[nr] = Xp, ui[Sr] = function(r, t, e, i, n) {
+}, hi[nr] = tg, hi[Sr] = function(r, t, e, i, n) {
   for (var a = n || [], o = 0; o < e.length; o++) {
     var s = e[o].name, l = r[s];
     a[o] = l ? l[i] : null;
   }
   return a;
-}, ui[Ie] = Xp, ui);
-function B_(r, t) {
-  var e = DA[lv(r, t)];
+}, hi[Re] = tg, hi);
+function Y_(r, t) {
+  var e = FA[fv(r, t)];
   return e;
 }
-var Zp = function(r, t, e) {
+var eg = function(r, t, e) {
   return r.length;
-}, LA = (hi = {}, hi[oe + "_" + dr] = function(r, t, e) {
+}, VA = (fi = {}, fi[le + "_" + dr] = function(r, t, e) {
   return Math.max(0, r.length - t);
-}, hi[oe + "_" + $n] = function(r, t, e) {
+}, fi[le + "_" + Hn] = function(r, t, e) {
   var i = r[0];
   return i ? Math.max(0, i.length - t) : 0;
-}, hi[nr] = Zp, hi[Sr] = function(r, t, e) {
+}, fi[nr] = eg, fi[Sr] = function(r, t, e) {
   var i = e[0].name, n = r[i];
   return n ? n.length : 0;
-}, hi[Ie] = Zp, hi);
-function z_(r, t) {
-  var e = LA[lv(r, t)];
+}, fi[Re] = eg, fi);
+function X_(r, t) {
+  var e = VA[fv(r, t)];
   return e;
 }
-var th = function(r, t, e) {
+var nh = function(r, t, e) {
   return r[t];
-}, IA = (fi = {}, fi[oe] = th, fi[nr] = function(r, t, e) {
+}, $A = (ci = {}, ci[le] = nh, ci[nr] = function(r, t, e) {
   return r[e];
-}, fi[Sr] = th, fi[Ie] = function(r, t, e) {
-  var i = vo(r);
+}, ci[Sr] = nh, ci[Re] = function(r, t, e) {
+  var i = po(r);
   return i instanceof Array ? i[t] : i;
-}, fi[Hr] = th, fi);
-function F_(r) {
-  var t = IA[r];
+}, ci[Gr] = nh, ci);
+function Z_(r) {
+  var t = $A[r];
   return t;
 }
-function lv(r, t) {
-  return r === oe ? r + "_" + t : r;
+function fv(r, t) {
+  return r === le ? r + "_" + t : r;
 }
-function Rn(r, t, e) {
+function kn(r, t, e) {
   if (r) {
     var i = r.getRawDataItem(t);
     if (i != null) {
       var n = r.getStore(), a = n.getSource().sourceFormat;
       if (e != null) {
         var o = r.getDimensionIndex(e), s = n.getDimensionProperty(o);
-        return F_(a)(i, o, s);
+        return Z_(a)(i, o, s);
       } else {
         var l = i;
-        return a === Ie && (l = vo(i)), l;
+        return a === Re && (l = po(i)), l;
       }
     }
   }
 }
-var PA = /\{@(.+?)\}/g, uv = (
+var HA = /\{@(.+?)\}/g, cv = (
   /** @class */
   function() {
     function r() {
@@ -10644,11 +10659,11 @@ var PA = /\{@(.+?)\}/g, uv = (
       if (X(a))
         return l.status = e, l.dimensionIndex = n, a(l);
       if (G(a)) {
-        var h = w_(a, l);
-        return h.replace(PA, function(f, v) {
+        var h = R_(a, l);
+        return h.replace(HA, function(f, v) {
           var c = v.length, d = v;
           d.charAt(0) === "[" && d.charAt(c - 1) === "]" && (d = +d.slice(1, c - 1));
-          var p = Rn(s, t, d);
+          var p = kn(s, t, d);
           if (o && B(o.interpolatedValue)) {
             var g = s.getDimensionIndex(d);
             g >= 0 && (p = o.interpolatedValue[g]);
@@ -10657,12 +10672,12 @@ var PA = /\{@(.+?)\}/g, uv = (
         });
       }
     }, r.prototype.getRawValue = function(t, e) {
-      return Rn(this.getData(e), t);
+      return kn(this.getData(e), t);
     }, r.prototype.formatTooltip = function(t, e, i) {
     }, r;
   }()
 );
-function qp(r) {
+function rg(r) {
   var t, e;
   return Y(r) ? r.type && (e = r) : t = r, {
     text: t,
@@ -10670,10 +10685,10 @@ function qp(r) {
     frag: e
   };
 }
-function Va(r) {
-  return new RA(r);
+function $a(r) {
+  return new GA(r);
 }
-var RA = (
+var GA = (
   /** @class */
   function() {
     function r(t) {
@@ -10715,11 +10730,11 @@ var RA = (
     }, r.prototype.dirty = function() {
       this._dirty = !0, this._onDirty && this._onDirty(this.context);
     }, r.prototype._doProgress = function(t, e, i, n, a) {
-      Kp.reset(e, i, n, a), this._callingProgress = t, this._callingProgress({
+      ig.reset(e, i, n, a), this._callingProgress = t, this._callingProgress({
         start: e,
         end: i,
         count: i - e,
-        next: Kp.next
+        next: ig.next
       }, this.context);
     }, r.prototype._doReset = function(t) {
       this._dueIndex = this._outputDueEnd = this._dueEnd = 0, this._settedOutputEnd = null;
@@ -10741,7 +10756,7 @@ var RA = (
       this._outputDueEnd = this._settedOutputEnd = t;
     }, r;
   }()
-), Kp = /* @__PURE__ */ function() {
+), ig = /* @__PURE__ */ function() {
   var r, t, e, i, n, a = {
     reset: function(l, u, h, f) {
       t = l, r = u, e = h, i = f, n = Math.ceil(i / e), a.next = e > 1 && i > 0 ? s : o;
@@ -10756,7 +10771,7 @@ var RA = (
     return t++, u;
   }
 }();
-function Dn(r, t) {
+function Ln(r, t) {
   var e = t && t.type;
   return e === "ordinal" ? r : (e === "time" && !yt(r) && r != null && r !== "-" && (r = +mr(r)), r == null || r === "" ? NaN : Number(r));
 }
@@ -10771,7 +10786,7 @@ Q({
     return G(r) ? je(r) : r;
   }
 });
-var kA = (
+var WA = (
   /** @class */
   function() {
     function r(t, e) {
@@ -10779,7 +10794,7 @@ var kA = (
       this._resultLT = i ? 1 : -1, e == null && (e = i ? "min" : "max"), this._incomparable = e === "min" ? -1 / 0 : 1 / 0;
     }
     return r.prototype.evaluate = function(t, e) {
-      var i = yt(t) ? t : Xs(t), n = yt(e) ? e : Xs(e), a = isNaN(i), o = isNaN(n);
+      var i = yt(t) ? t : Ks(t), n = yt(e) ? e : Ks(e), a = isNaN(i), o = isNaN(n);
       if (a && (i = this._incomparable), o && (n = this._incomparable), a && o) {
         var s = G(t), l = G(e);
         s && (i = l ? t : 0), l && (n = s ? e : 0);
@@ -10787,7 +10802,7 @@ var kA = (
       return i < n ? this._resultLT : i > n ? -this._resultLT : 0;
     }, r;
   }()
-), EA = (
+), UA = (
   /** @class */
   function() {
     function r() {
@@ -10803,13 +10818,13 @@ var kA = (
     }, r.prototype.retrieveValue = function(t, e) {
     }, r.prototype.retrieveValueFromItem = function(t, e) {
     }, r.prototype.convertValue = function(t, e) {
-      return Dn(t, e);
+      return Ln(t, e);
     }, r;
   }()
 );
-function OA(r, t) {
-  var e = new EA(), i = r.data, n = e.sourceFormat = r.sourceFormat, a = r.startIndex, o = "";
-  r.seriesLayoutBy !== dr && Jt(o);
+function YA(r, t) {
+  var e = new UA(), i = r.data, n = e.sourceFormat = r.sourceFormat, a = r.startIndex, o = "";
+  r.seriesLayoutBy !== dr && ee(o);
   var s = [], l = {}, u = r.dimensionsDefine;
   if (u)
     A(u, function(p, g) {
@@ -10820,7 +10835,7 @@ function OA(r, t) {
       };
       if (s.push(y), m != null) {
         var _ = "";
-        Oi(l, m) && Jt(_), l[m] = y;
+        Ni(l, m) && ee(_), l[m] = y;
       }
     });
   else
@@ -10828,13 +10843,13 @@ function OA(r, t) {
       s.push({
         index: h
       });
-  var f = B_(n, dr);
+  var f = Y_(n, dr);
   t.__isBuiltIn && (e.getRawDataItem = function(p) {
     return f(i, a, s, p);
-  }, e.getRawData = U(NA, null, r)), e.cloneRawData = U(BA, null, r);
-  var v = z_(n, dr);
+  }, e.getRawData = U(XA, null, r)), e.cloneRawData = U(ZA, null, r);
+  var v = X_(n, dr);
   e.count = U(v, null, i, a, s);
-  var c = F_(n);
+  var c = Z_(n);
   e.retrieveValue = function(p, g) {
     var m = f(i, a, s, p);
     return d(m, g);
@@ -10846,23 +10861,23 @@ function OA(r, t) {
         return c(p, g, m.name);
     }
   };
-  return e.getDimensionInfo = U(zA, null, s, l), e.cloneAllDimensionInfo = U(FA, null, s), e;
+  return e.getDimensionInfo = U(qA, null, s, l), e.cloneAllDimensionInfo = U(KA, null, s), e;
 }
-function NA(r) {
+function XA(r) {
   var t = r.sourceFormat;
-  if (!hv(t)) {
+  if (!vv(t)) {
     var e = "";
-    Jt(e);
+    ee(e);
   }
   return r.data;
 }
-function BA(r) {
+function ZA(r) {
   var t = r.sourceFormat, e = r.data;
-  if (!hv(t)) {
+  if (!vv(t)) {
     var i = "";
-    Jt(i);
+    ee(i);
   }
-  if (t === oe) {
+  if (t === le) {
     for (var n = [], a = 0, o = e.length; a < o; a++)
       n.push(e[a].slice());
     return n;
@@ -10872,43 +10887,43 @@ function BA(r) {
     return n;
   }
 }
-function zA(r, t, e) {
+function qA(r, t, e) {
   if (e != null) {
-    if (yt(e) || !isNaN(e) && !Oi(t, e))
+    if (yt(e) || !isNaN(e) && !Ni(t, e))
       return r[e];
-    if (Oi(t, e))
+    if (Ni(t, e))
       return t[e];
   }
 }
-function FA(r) {
+function KA(r) {
   return q(r);
 }
-var V_ = Q();
-function VA(r) {
+var q_ = Q();
+function QA(r) {
   r = q(r);
   var t = r.type, e = "";
-  t || Jt(e);
+  t || ee(e);
   var i = t.split(":");
-  i.length !== 2 && Jt(e);
+  i.length !== 2 && ee(e);
   var n = !1;
-  i[0] === "echarts" && (t = i[1], n = !0), r.__isBuiltIn = n, V_.set(t, r);
+  i[0] === "echarts" && (t = i[1], n = !0), r.__isBuiltIn = n, q_.set(t, r);
 }
-function $A(r, t, e) {
+function jA(r, t, e) {
   var i = Bt(r), n = i.length, a = "";
-  n || Jt(a);
+  n || ee(a);
   for (var o = 0, s = n; o < s; o++) {
     var l = i[o];
-    t = HA(l, t), o !== s - 1 && (t.length = Math.max(t.length, 1));
+    t = JA(l, t), o !== s - 1 && (t.length = Math.max(t.length, 1));
   }
   return t;
 }
-function HA(r, t, e, i) {
+function JA(r, t, e, i) {
   var n = "";
-  t.length || Jt(n), Y(r) || Jt(n);
-  var a = r.type, o = V_.get(a);
-  o || Jt(n);
+  t.length || ee(n), Y(r) || ee(n);
+  var a = r.type, o = q_.get(a);
+  o || ee(n);
   var s = W(t, function(u) {
-    return OA(u, o);
+    return YA(u, o);
   }), l = Bt(o.transform({
     upstream: s[0],
     upstreamList: s,
@@ -10916,9 +10931,9 @@ function HA(r, t, e, i) {
   }));
   return W(l, function(u, h) {
     var f = "";
-    Y(u) || Jt(f), u.data || Jt(f);
-    var v = E_(u.data);
-    hv(v) || Jt(f);
+    Y(u) || ee(f), u.data || ee(f);
+    var v = G_(u.data);
+    vv(v) || ee(f);
     var c, d = t[0];
     if (d && h === 0 && !u.dimensions) {
       var p = d.startIndex;
@@ -10933,32 +10948,32 @@ function HA(r, t, e, i) {
         sourceHeader: 0,
         dimensions: u.dimensions
       };
-    return kf(u.data, c, null);
+    return Nf(u.data, c, null);
   });
 }
-function hv(r) {
-  return r === oe || r === nr;
+function vv(r) {
+  return r === le || r === nr;
 }
-var Hl = "undefined", GA = typeof Uint32Array === Hl ? Array : Uint32Array, WA = typeof Uint16Array === Hl ? Array : Uint16Array, $_ = typeof Int32Array === Hl ? Array : Int32Array, Qp = typeof Float64Array === Hl ? Array : Float64Array, H_ = {
-  float: Qp,
-  int: $_,
+var Ul = "undefined", tD = typeof Uint32Array === Ul ? Array : Uint32Array, eD = typeof Uint16Array === Ul ? Array : Uint16Array, K_ = typeof Int32Array === Ul ? Array : Int32Array, ng = typeof Float64Array === Ul ? Array : Float64Array, Q_ = {
+  float: ng,
+  int: K_,
   // Ordinal data type can be string or int
   ordinal: Array,
   number: Array,
-  time: Qp
-}, eh;
-function Ji(r) {
-  return r > 65535 ? GA : WA;
+  time: ng
+}, ah;
+function tn(r) {
+  return r > 65535 ? tD : eD;
 }
-function tn() {
+function en() {
   return [1 / 0, -1 / 0];
 }
-function UA(r) {
+function rD(r) {
   var t = r.constructor;
   return t === Array ? r.slice() : new t(r);
 }
-function jp(r, t, e, i, n) {
-  var a = H_[e || "float"];
+function ag(r, t, e, i, n) {
+  var a = Q_[e || "float"];
   if (n) {
     var o = r[t], s = o && o.length;
     if (s !== i) {
@@ -10969,7 +10984,7 @@ function jp(r, t, e, i, n) {
   } else
     r[t] = new a(i);
 }
-var Ef = (
+var Bf = (
   /** @class */
   function() {
     function r() {
@@ -10977,8 +10992,8 @@ var Ef = (
     }
     return r.prototype.initData = function(t, e, i) {
       this._provider = t, this._chunks = [], this._indices = null, this.getRawIndex = this._getRawIdxIdentity;
-      var n = t.getSource(), a = this.defaultDimValueGetter = eh[n.sourceFormat];
-      this._dimValueGetter = i || a, this._rawExtent = [], O_(n), this._dimensions = W(e, function(o) {
+      var n = t.getSource(), a = this.defaultDimValueGetter = ah[n.sourceFormat];
+      this._dimValueGetter = i || a, this._rawExtent = [], W_(n), this._dimensions = W(e, function(o) {
         return {
           // Only pick these two props. Not leak other properties like orderMeta.
           type: o.type,
@@ -10998,10 +11013,10 @@ var Ef = (
         a = n.length;
       return n[a] = {
         type: e
-      }, i.set(t, a), this._chunks[a] = new H_[e || "float"](this._rawCount), this._rawExtent[a] = tn(), a;
+      }, i.set(t, a), this._chunks[a] = new Q_[e || "float"](this._rawCount), this._rawExtent[a] = en(), a;
     }, r.prototype.collectOrdinalMeta = function(t, e) {
       var i = this._chunks[t], n = this._dimensions[t], a = this._rawExtent, o = n.ordinalOffset || 0, s = i.length;
-      o === 0 && (a[t] = tn());
+      o === 0 && (a[t] = en());
       for (var l = a[t], u = o; u < s; u++) {
         var h = i[u] = e.parseAndCollect(i[u]);
         isNaN(h) || (l[0] = Math.min(h, l[0]), l[1] = Math.max(h, l[1]));
@@ -11021,11 +11036,11 @@ var Ef = (
     }, r.prototype.appendValues = function(t, e) {
       for (var i = this._chunks, n = this._dimensions, a = n.length, o = this._rawExtent, s = this.count(), l = s + Math.max(t.length, e || 0), u = 0; u < a; u++) {
         var h = n[u];
-        jp(i, u, h.type, l, !0);
+        ag(i, u, h.type, l, !0);
       }
       for (var f = [], v = s; v < l; v++)
         for (var c = v - s, d = 0; d < a; d++) {
-          var h = n[d], p = eh.arrayRows.call(this, t[c] || f, h.property, c, d);
+          var h = n[d], p = ah.arrayRows.call(this, t[c] || f, h.property, c, d);
           i[d][v] = p;
           var g = o[d];
           p < g[0] && (g[0] = p), p > g[1] && (g[1] = p);
@@ -11039,7 +11054,7 @@ var Ef = (
         return y.property;
       }), h = 0; h < s; h++) {
         var f = o[h];
-        l[h] || (l[h] = tn()), jp(a, h, f.type, e, i);
+        l[h] || (l[h] = en()), ag(a, h, f.type, e, i);
       }
       if (n.fillStorage)
         n.fillStorage(t, e, a, l);
@@ -11133,7 +11148,7 @@ var Ef = (
         } else
           t = new i(e.buffer, 0, n);
       } else {
-        var i = Ji(this._rawCount);
+        var i = tn(this._rawCount);
         t = new i(this.count());
         for (var a = 0; a < t.length; a++)
           t[a] = a;
@@ -11142,7 +11157,7 @@ var Ef = (
     }, r.prototype.filter = function(t, e) {
       if (!this._count)
         return this;
-      for (var i = this.clone(), n = i.count(), a = Ji(i._rawCount), o = new a(n), s = [], l = t.length, u = 0, h = t[0], f = i._chunks, v = 0; v < n; v++) {
+      for (var i = this.clone(), n = i.count(), a = tn(i._rawCount), o = new a(n), s = [], l = t.length, u = 0, h = t[0], f = i._chunks, v = 0; v < n; v++) {
         var c = void 0, d = i.getRawIndex(v);
         if (l === 0)
           c = e(v);
@@ -11164,7 +11179,7 @@ var Ef = (
       var n = mt(t), a = n.length;
       if (!a)
         return this;
-      var o = e.count(), s = Ji(e._rawCount), l = new s(o), u = 0, h = n[0], f = t[h][0], v = t[h][1], c = e._chunks, d = !1;
+      var o = e.count(), s = tn(e._rawCount), l = new s(o), u = 0, h = n[0], f = t[h][0], v = t[h][1], c = e._chunks, d = !1;
       if (!e._indices) {
         var p = 0;
         if (a === 1) {
@@ -11203,7 +11218,7 @@ var Ef = (
       this._updateDims(this, t, e);
     }, r.prototype._updateDims = function(t, e, i) {
       for (var n = t._chunks, a = [], o = e.length, s = t.count(), l = [], u = t._rawExtent, h = 0; h < e.length; h++)
-        u[e[h]] = tn();
+        u[e[h]] = en();
       for (var f = 0; f < s; f++) {
         for (var v = t.getRawIndex(f), c = 0; c < o; c++)
           l[c] = n[e[c]][v];
@@ -11218,7 +11233,7 @@ var Ef = (
         }
       }
     }, r.prototype.lttbDownSample = function(t, e) {
-      var i = this.clone([t], !0), n = i._chunks, a = n[t], o = this.count(), s = 0, l = Math.floor(1 / e), u = this.getRawIndex(0), h, f, v, c = new (Ji(this._rawCount))(Math.min((Math.ceil(o / l) + 2) * 2, o));
+      var i = this.clone([t], !0), n = i._chunks, a = n[t], o = this.count(), s = 0, l = Math.floor(1 / e), u = this.getRawIndex(0), h, f, v, c = new (tn(this._rawCount))(Math.min((Math.ceil(o / l) + 2) * 2, o));
       c[s++] = u;
       for (var d = 1; d < o - 1; d += l) {
         for (var p = Math.min(d + l, o - 1), g = Math.min(d + l * 2, o), m = (g + p) / 2, y = 0, _ = p; _ < g; _++) {
@@ -11240,7 +11255,7 @@ var Ef = (
       }
       return c[s++] = this.getRawIndex(o - 1), i._count = s, i._indices = c, i.getRawIndex = this._getRawIdx, i;
     }, r.prototype.minmaxDownSample = function(t, e) {
-      for (var i = this.clone([t], !0), n = i._chunks, a = Math.floor(1 / e), o = n[t], s = this.count(), l = new (Ji(this._rawCount))(Math.ceil(s / a) * 2), u = 0, h = 0; h < s; h += a) {
+      for (var i = this.clone([t], !0), n = i._chunks, a = Math.floor(1 / e), o = n[t], s = this.count(), l = new (tn(this._rawCount))(Math.ceil(s / a) * 2), u = 0, h = 0; h < s; h += a) {
         var f = h, v = o[this.getRawIndex(f)], c = h, d = o[this.getRawIndex(c)], p = a;
         h + a > s && (p = s - h);
         for (var g = 0; g < p; g++) {
@@ -11252,7 +11267,7 @@ var Ef = (
       }
       return i._count = u, i._indices = l, i._updateGetRawIdx(), i;
     }, r.prototype.downSample = function(t, e, i, n) {
-      for (var a = this.clone([t], !0), o = a._chunks, s = [], l = Math.floor(1 / e), u = o[t], h = this.count(), f = a._rawExtent[t] = tn(), v = new (Ji(this._rawCount))(Math.ceil(h / l)), c = 0, d = 0; d < h; d += l) {
+      for (var a = this.clone([t], !0), o = a._chunks, s = [], l = Math.floor(1 / e), u = o[t], h = this.count(), f = a._rawExtent[t] = en(), v = new (tn(this._rawCount))(Math.ceil(h / l)), c = 0, d = 0; d < h; d += l) {
         l > h - d && (l = h - d, s.length = l);
         for (var p = 0; p < l; p++) {
           var g = this.getRawIndex(d + p);
@@ -11283,7 +11298,7 @@ var Ef = (
           }
         }
     }, r.prototype.getDataExtent = function(t) {
-      var e = this._chunks[t], i = tn();
+      var e = this._chunks[t], i = en();
       if (!e)
         return i;
       var n = this.count(), a = !this._indices, o;
@@ -11305,12 +11320,12 @@ var Ef = (
         i.push(n[a][e]);
       return i;
     }, r.prototype.clone = function(t, e) {
-      var i = new r(), n = this._chunks, a = t && On(t, function(s, l) {
+      var i = new r(), n = this._chunks, a = t && Nn(t, function(s, l) {
         return s[l] = !0, s;
       }, {});
       if (a)
         for (var o = 0; o < n.length; o++)
-          i._chunks[o] = a[o] ? UA(n[o]) : n[o];
+          i._chunks[o] = a[o] ? rD(n[o]) : n[o];
       else
         i._chunks = n;
       return this._copyCommonProps(i), e || (i._indices = this._cloneIndices()), i._updateGetRawIdx(), i;
@@ -11337,17 +11352,17 @@ var Ef = (
       this.getRawIndex = this._indices ? this._getRawIdx : this._getRawIdxIdentity;
     }, r.internalField = function() {
       function t(e, i, n, a) {
-        return Dn(e[a], this._dimensions[a]);
+        return Ln(e[a], this._dimensions[a]);
       }
-      eh = {
+      ah = {
         arrayRows: t,
         objectRows: function(e, i, n, a) {
-          return Dn(e[i], this._dimensions[a]);
+          return Ln(e[i], this._dimensions[a]);
         },
         keyedColumns: t,
         original: function(e, i, n, a) {
           var o = e && (e.value == null ? e : e.value);
-          return Dn(o instanceof Array ? o[a] : o, this._dimensions[a]);
+          return Ln(o instanceof Array ? o[a] : o, this._dimensions[a]);
         },
         typedArray: function(e, i, n, a) {
           return e[a];
@@ -11355,7 +11370,7 @@ var Ef = (
       };
     }(), r;
   }()
-), YA = (
+), iD = (
   /** @class */
   function() {
     function r(t) {
@@ -11372,15 +11387,15 @@ var Ef = (
     }, r.prototype._createSource = function() {
       this._setLocalSource([], []);
       var t = this._sourceHost, e = this._getUpstreamSourceManagers(), i = !!e.length, n, a;
-      if (Xo(t)) {
+      if (qo(t)) {
         var o = t, s = void 0, l = void 0, u = void 0;
         if (i) {
           var h = e[0];
           h.prepareSource(), u = h.getSource(), s = u.data, l = u.sourceFormat, a = [h._getVersionSign()];
         } else
-          s = o.get("data", !0), l = ne(s) ? Hr : Ie, a = [];
+          s = o.get("data", !0), l = oe(s) ? Gr : Re, a = [];
         var f = this._getSourceMetaRawOption() || {}, v = u && u.metaRawOption || {}, c = j(f.seriesLayoutBy, v.seriesLayoutBy) || null, d = j(f.sourceHeader, v.sourceHeader), p = j(f.dimensions, v.dimensions), g = c !== v.seriesLayoutBy || !!d != !!v.sourceHeader || p;
-        n = g ? [kf(s, {
+        n = g ? [Nf(s, {
           seriesLayoutBy: c,
           sourceHeader: d,
           dimensions: p
@@ -11392,7 +11407,7 @@ var Ef = (
           n = y.sourceList, a = y.upstreamSignList;
         } else {
           var _ = m.get("source", !0);
-          n = [kf(_, this._getSourceMetaRawOption(), null)], a = [];
+          n = [Nf(_, this._getSourceMetaRawOption(), null)], a = [];
         }
       }
       this._setLocalSource(n, a);
@@ -11400,16 +11415,16 @@ var Ef = (
       var e = this._sourceHost, i = e.get("transform", !0), n = e.get("fromTransformResult", !0);
       if (n != null) {
         var a = "";
-        t.length !== 1 && Jp(a);
+        t.length !== 1 && og(a);
       }
       var o, s = [], l = [];
       return A(t, function(u) {
         u.prepareSource();
         var h = u.getSource(n || 0), f = "";
-        n != null && !h && Jp(f), s.push(h), l.push(u._getVersionSign());
-      }), i ? o = $A(i, s, {
+        n != null && !h && og(f), s.push(h), l.push(u._getVersionSign());
+      }), i ? o = jA(i, s, {
         datasetIndex: e.componentIndex
-      }) : n != null && (o = [TA(s[0])]), {
+      }) : n != null && (o = [NA(s[0])]), {
         sourceList: o,
         upstreamSignList: l
       };
@@ -11442,21 +11457,21 @@ var Ef = (
       var s = o[i];
       if (!s) {
         var l = this._getUpstreamSourceManagers()[0];
-        Xo(this._sourceHost) && l ? s = l._innerGetDataStore(t, e, i) : (s = new Ef(), s.initData(new N_(e, t.length), t)), o[i] = s;
+        qo(this._sourceHost) && l ? s = l._innerGetDataStore(t, e, i) : (s = new Bf(), s.initData(new U_(e, t.length), t)), o[i] = s;
       }
       return s;
     }, r.prototype._getUpstreamSourceManagers = function() {
       var t = this._sourceHost;
-      if (Xo(t)) {
-        var e = D_(t);
+      if (qo(t)) {
+        var e = B_(t);
         return e ? [e.getSourceManager()] : [];
       } else
-        return W(JC(t), function(i) {
+        return W(hA(t), function(i) {
           return i.getSourceManager();
         });
     }, r.prototype._getSourceMetaRawOption = function() {
       var t = this._sourceHost, e, i, n;
-      if (Xo(t))
+      if (qo(t))
         e = t.get("seriesLayoutBy", !0), i = t.get("sourceHeader", !0), n = t.get("dimensions", !0);
       else if (!this._getUpstreamSourceManagers().length) {
         var a = t;
@@ -11470,24 +11485,24 @@ var Ef = (
     }, r;
   }()
 );
-function Xo(r) {
+function qo(r) {
   return r.mainType === "series";
 }
-function Jp(r) {
+function og(r) {
   throw new Error(r);
 }
-var XA = "line-height:1";
-function G_(r) {
+var nD = "line-height:1";
+function j_(r) {
   var t = r.lineHeight;
-  return t == null ? XA : "line-height:" + jt(t + "") + "px";
+  return t == null ? nD : "line-height:" + te(t + "") + "px";
 }
-function W_(r, t) {
+function J_(r, t) {
   var e = r.color || "#6e7079", i = r.fontSize || 12, n = r.fontWeight || "400", a = r.color || "#464646", o = r.fontSize || 14, s = r.fontWeight || "900";
   return t === "html" ? {
     // eslint-disable-next-line max-len
-    nameStyle: "font-size:" + jt(i + "") + "px;color:" + jt(e) + ";font-weight:" + jt(n + ""),
+    nameStyle: "font-size:" + te(i + "") + "px;color:" + te(e) + ";font-weight:" + te(n + ""),
     // eslint-disable-next-line max-len
-    valueStyle: "font-size:" + jt(o + "") + "px;color:" + jt(a) + ";font-weight:" + jt(s + "")
+    valueStyle: "font-size:" + te(o + "") + "px;color:" + te(a) + ";font-weight:" + te(s + "")
   } : {
     nameStyle: {
       fontSize: i,
@@ -11501,35 +11516,35 @@ function W_(r, t) {
     }
   };
 }
-var ZA = [0, 10, 20, 30], qA = ["", `
+var aD = [0, 10, 20, 30], oD = ["", `
 `, `
 
 `, `
 
 
 `];
-function Fi(r, t) {
+function Vi(r, t) {
   return t.type = r, t;
 }
-function Of(r) {
+function zf(r) {
   return r.type === "section";
 }
-function U_(r) {
-  return Of(r) ? KA : QA;
+function t1(r) {
+  return zf(r) ? sD : lD;
 }
-function Y_(r) {
-  if (Of(r)) {
+function e1(r) {
+  if (zf(r)) {
     var t = 0, e = r.blocks.length, i = e > 1 || e > 0 && !r.noHeader;
     return A(r.blocks, function(n) {
-      var a = Y_(n);
+      var a = e1(n);
       a >= t && (t = a + +(i && // 0 always can not be readable gap level.
-      (!a || Of(n) && !n.noHeader)));
+      (!a || zf(n) && !n.noHeader)));
     }), t;
   }
   return 0;
 }
-function KA(r, t, e, i) {
-  var n = t.noHeader, a = jA(Y_(t)), o = [], s = t.blocks || [];
+function sD(r, t, e, i) {
+  var n = t.noHeader, a = uD(e1(t)), o = [], s = t.blocks || [];
   er(!s || B(s)), s = s || [];
   var l = r.orderMode;
   if (t.sortBlocks && l) {
@@ -11538,15 +11553,15 @@ function KA(r, t, e, i) {
       valueAsc: "asc",
       valueDesc: "desc"
     };
-    if (Oi(u, l)) {
-      var h = new kA(u[l], null);
+    if (Ni(u, l)) {
+      var h = new WA(u[l], null);
       s.sort(function(p, g) {
         return h.evaluate(p.sortParam, g.sortParam);
       });
     } else l === "seriesDesc" && s.reverse();
   }
   A(s, function(p, g) {
-    var m = t.valueFormatter, y = U_(p)(
+    var m = t.valueFormatter, y = t1(p)(
       // Inherit valueFormatter
       m ? N(N({}, r), {
         valueFormatter: m
@@ -11557,26 +11572,26 @@ function KA(r, t, e, i) {
     );
     y != null && o.push(y);
   });
-  var f = r.renderMode === "richText" ? o.join(a.richText) : Nf(i, o.join(""), n ? e : a.html);
+  var f = r.renderMode === "richText" ? o.join(a.richText) : Ff(i, o.join(""), n ? e : a.html);
   if (n)
     return f;
-  var v = Rf(t.header, "ordinal", r.useUTC), c = W_(i, r.renderMode).nameStyle, d = G_(i);
-  return r.renderMode === "richText" ? X_(r, v, c) + a.richText + f : Nf(i, '<div style="' + c + ";" + d + ';">' + jt(v) + "</div>" + f, e);
+  var v = Of(t.header, "ordinal", r.useUTC), c = J_(i, r.renderMode).nameStyle, d = j_(i);
+  return r.renderMode === "richText" ? r1(r, v, c) + a.richText + f : Ff(i, '<div style="' + c + ";" + d + ';">' + te(v) + "</div>" + f, e);
 }
-function QA(r, t, e, i) {
+function lD(r, t, e, i) {
   var n = r.renderMode, a = t.noName, o = t.noValue, s = !t.markerType, l = t.name, u = r.useUTC, h = t.valueFormatter || r.valueFormatter || function(b) {
     return b = B(b) ? b : [b], W(b, function(x, S) {
-      return Rf(x, B(c) ? c[S] : c, u);
+      return Of(x, B(c) ? c[S] : c, u);
     });
   };
   if (!(a && o)) {
-    var f = s ? "" : r.markupStyleCreator.makeTooltipMarker(t.markerType, t.markerColor || "#333", n), v = a ? "" : Rf(l, "ordinal", u), c = t.valueType, d = o ? [] : h(t.value, t.dataIndex), p = !s || !a, g = !s && a, m = W_(i, n), y = m.nameStyle, _ = m.valueStyle;
-    return n === "richText" ? (s ? "" : f) + (a ? "" : X_(r, v, y)) + (o ? "" : eD(r, d, p, g, _)) : Nf(i, (s ? "" : f) + (a ? "" : JA(v, !s, y)) + (o ? "" : tD(d, p, g, _)), e);
+    var f = s ? "" : r.markupStyleCreator.makeTooltipMarker(t.markerType, t.markerColor || "#333", n), v = a ? "" : Of(l, "ordinal", u), c = t.valueType, d = o ? [] : h(t.value, t.dataIndex), p = !s || !a, g = !s && a, m = J_(i, n), y = m.nameStyle, _ = m.valueStyle;
+    return n === "richText" ? (s ? "" : f) + (a ? "" : r1(r, v, y)) + (o ? "" : cD(r, d, p, g, _)) : Ff(i, (s ? "" : f) + (a ? "" : hD(v, !s, y)) + (o ? "" : fD(d, p, g, _)), e);
   }
 }
-function tg(r, t, e, i, n, a) {
+function sg(r, t, e, i, n, a) {
   if (r) {
-    var o = U_(r), s = {
+    var o = t1(r), s = {
       useUTC: n,
       renderMode: e,
       orderMode: i,
@@ -11586,54 +11601,54 @@ function tg(r, t, e, i, n, a) {
     return o(s, r, 0, a);
   }
 }
-function jA(r) {
+function uD(r) {
   return {
-    html: ZA[r],
-    richText: qA[r]
+    html: aD[r],
+    richText: oD[r]
   };
 }
-function Nf(r, t, e) {
-  var i = '<div style="clear:both"></div>', n = "margin: " + e + "px 0 0", a = G_(r);
+function Ff(r, t, e) {
+  var i = '<div style="clear:both"></div>', n = "margin: " + e + "px 0 0", a = j_(r);
   return '<div style="' + n + ";" + a + ';">' + t + i + "</div>";
 }
-function JA(r, t, e) {
+function hD(r, t, e) {
   var i = t ? "margin-left:2px" : "";
-  return '<span style="' + e + ";" + i + '">' + jt(r) + "</span>";
+  return '<span style="' + e + ";" + i + '">' + te(r) + "</span>";
 }
-function tD(r, t, e, i) {
+function fD(r, t, e, i) {
   var n = e ? "10px" : "20px", a = t ? "float:right;margin-left:" + n : "";
   return r = B(r) ? r : [r], '<span style="' + a + ";" + i + '">' + W(r, function(o) {
-    return jt(o);
+    return te(o);
   }).join("&nbsp;&nbsp;") + "</span>";
 }
-function X_(r, t, e) {
+function r1(r, t, e) {
   return r.markupStyleCreator.wrapRichTextStyle(t, e);
 }
-function eD(r, t, e, i, n) {
+function cD(r, t, e, i, n) {
   var a = [n], o = i ? 10 : 20;
   return e && a.push({
     padding: [0, 0, 0, o],
     align: "right"
   }), r.markupStyleCreator.wrapRichTextStyle(B(t) ? t.join("  ") : t, a);
 }
-function rD(r, t) {
+function vD(r, t) {
   var e = r.getData().getItemVisual(t, "style"), i = e[r.visualDrawType];
-  return Bi(i);
+  return zi(i);
 }
-function Z_(r, t) {
+function i1(r, t) {
   var e = r.get("padding");
   return e ?? (t === "richText" ? [8, 10] : 10);
 }
-var rh = (
+var oh = (
   /** @class */
   function() {
     function r() {
-      this.richTextStyles = {}, this._nextStyleNameId = T0();
+      this.richTextStyles = {}, this._nextStyleNameId = E0();
     }
     return r.prototype._generateStyleName = function() {
       return "__EC_aUTo_" + this._nextStyleNameId++;
     }, r.prototype.makeTooltipMarker = function(t, e, i) {
-      var n = i === "richText" ? this._generateStyleName() : null, a = WC({
+      var n = i === "richText" ? this._generateStyleName() : null, a = eA({
         color: e,
         type: t,
         renderMode: i,
@@ -11650,24 +11665,24 @@ var rh = (
     }, r;
   }()
 );
-function iD(r) {
-  var t = r.series, e = r.dataIndex, i = r.multipleSeries, n = t.getData(), a = n.mapDimensionsAll("defaultedTooltip"), o = a.length, s = t.getRawValue(e), l = B(s), u = rD(t, e), h, f, v, c;
+function dD(r) {
+  var t = r.series, e = r.dataIndex, i = r.multipleSeries, n = t.getData(), a = n.mapDimensionsAll("defaultedTooltip"), o = a.length, s = t.getRawValue(e), l = B(s), u = vD(t, e), h, f, v, c;
   if (o > 1 || l && !o) {
-    var d = nD(s, t, e, a, u);
+    var d = pD(s, t, e, a, u);
     h = d.inlineValues, f = d.inlineValueTypes, v = d.blocks, c = d.inlineValues[0];
   } else if (o) {
     var p = n.getDimensionInfo(a[0]);
-    c = h = Rn(n, e, a[0]), f = p.type;
+    c = h = kn(n, e, a[0]), f = p.type;
   } else
     c = h = l ? s[0] : s;
-  var g = Nc(t), m = g && t.name || "", y = n.getName(e), _ = i ? m : y;
-  return Fi("section", {
+  var g = Fc(t), m = g && t.name || "", y = n.getName(e), _ = i ? m : y;
+  return Vi("section", {
     header: m,
     // When series name is not specified, do not show a header line with only '-'.
     // This case always happens in tooltip.trigger: 'item'.
     noHeader: i || !g,
     sortParam: c,
-    blocks: [Fi("nameValue", {
+    blocks: [Vi("nameValue", {
       markerType: "item",
       markerColor: u,
       // Do not mix display seriesName and itemName in one tooltip,
@@ -11682,17 +11697,17 @@ function iD(r) {
     })].concat(v || [])
   });
 }
-function nD(r, t, e, i, n) {
-  var a = t.getData(), o = On(r, function(f, v, c) {
+function pD(r, t, e, i, n) {
+  var a = t.getData(), o = Nn(r, function(f, v, c) {
     var d = a.getDimensionInfo(c);
     return f = f || d && d.tooltip !== !1 && d.displayName != null;
   }, !1), s = [], l = [], u = [];
   i.length ? A(i, function(f) {
-    h(Rn(a, e, f), f);
+    h(kn(a, e, f), f);
   }) : A(r, h);
   function h(f, v) {
     var c = a.getDimensionInfo(v);
-    !c || c.otherDims.tooltip === !1 || (o ? u.push(Fi("nameValue", {
+    !c || c.otherDims.tooltip === !1 || (o ? u.push(Vi("nameValue", {
       markerType: "subItem",
       markerColor: n,
       name: c.displayName,
@@ -11706,11 +11721,11 @@ function nD(r, t, e, i, n) {
     blocks: u
   };
 }
-var Cr = _t();
-function Zo(r, t) {
+var Ar = _t();
+function Ko(r, t) {
   return r.getName(t) || r.getId(t);
 }
-var aD = "__universalTransitionEnabled", ir = (
+var gD = "__universalTransitionEnabled", ir = (
   /** @class */
   function(r) {
     O(t, r);
@@ -11719,64 +11734,64 @@ var aD = "__universalTransitionEnabled", ir = (
       return e._selectedDataIndicesMap = {}, e;
     }
     return t.prototype.init = function(e, i, n) {
-      this.seriesIndex = this.componentIndex, this.dataTask = Va({
-        count: sD,
-        reset: lD
+      this.seriesIndex = this.componentIndex, this.dataTask = $a({
+        count: yD,
+        reset: _D
       }), this.dataTask.context = {
         model: this
       }, this.mergeDefaultAndTheme(e, n);
-      var a = Cr(this).sourceManager = new YA(this);
+      var a = Ar(this).sourceManager = new iD(this);
       a.prepareSource();
       var o = this.getInitialData(e, n);
-      rg(o, this), this.dataTask.context.data = o, Cr(this).dataBeforeProcessed = o, eg(this), this._initSelectedMapFromData(o);
+      ug(o, this), this.dataTask.context.data = o, Ar(this).dataBeforeProcessed = o, lg(this), this._initSelectedMapFromData(o);
     }, t.prototype.mergeDefaultAndTheme = function(e, i) {
-      var n = no(this), a = n ? xo(e) : {}, o = this.subType;
-      ct.hasClass(o) && (o += "Series"), ot(e, i.getTheme().get(this.subType)), ot(e, this.getDefaultOption()), _f(e, "label", ["show"]), this.fillDataTextStyle(e.data), n && Pn(e, a, n);
+      var n = ao(this), a = n ? wo(e) : {}, o = this.subType;
+      ct.hasClass(o) && (o += "Series"), ot(e, i.getTheme().get(this.subType)), ot(e, this.getDefaultOption()), xf(e, "label", ["show"]), this.fillDataTextStyle(e.data), n && Rn(e, a, n);
     }, t.prototype.mergeOption = function(e, i) {
       e = ot(this.option, e, !0), this.fillDataTextStyle(e.data);
-      var n = no(this);
-      n && Pn(this.option, e, n);
-      var a = Cr(this).sourceManager;
+      var n = ao(this);
+      n && Rn(this.option, e, n);
+      var a = Ar(this).sourceManager;
       a.dirty(), a.prepareSource();
       var o = this.getInitialData(e, i);
-      rg(o, this), this.dataTask.dirty(), this.dataTask.context.data = o, Cr(this).dataBeforeProcessed = o, eg(this), this._initSelectedMapFromData(o);
+      ug(o, this), this.dataTask.dirty(), this.dataTask.context.data = o, Ar(this).dataBeforeProcessed = o, lg(this), this._initSelectedMapFromData(o);
     }, t.prototype.fillDataTextStyle = function(e) {
-      if (e && !ne(e))
+      if (e && !oe(e))
         for (var i = ["show"], n = 0; n < e.length; n++)
-          e[n] && e[n].label && _f(e[n], "label", i);
+          e[n] && e[n].label && xf(e[n], "label", i);
     }, t.prototype.getInitialData = function(e, i) {
     }, t.prototype.appendData = function(e) {
       var i = this.getRawData();
       i.appendData(e.data);
     }, t.prototype.getData = function(e) {
-      var i = Bf(this);
+      var i = Vf(this);
       if (i) {
         var n = i.context.data;
         return e == null || !n.getLinkedData ? n : n.getLinkedData(e);
       } else
-        return Cr(this).data;
+        return Ar(this).data;
     }, t.prototype.getAllData = function() {
       var e = this.getData();
       return e && e.getLinkedDataAll ? e.getLinkedDataAll() : [{
         data: e
       }];
     }, t.prototype.setData = function(e) {
-      var i = Bf(this);
+      var i = Vf(this);
       if (i) {
         var n = i.context;
         n.outputData = e, i !== this.dataTask && (n.data = e);
       }
-      Cr(this).data = e;
+      Ar(this).data = e;
     }, t.prototype.getEncode = function() {
       var e = this.get("encode", !0);
       if (e)
         return Q(e);
     }, t.prototype.getSourceManager = function() {
-      return Cr(this).sourceManager;
+      return Ar(this).sourceManager;
     }, t.prototype.getSource = function() {
       return this.getSourceManager().getSource();
     }, t.prototype.getRawData = function() {
-      return Cr(this).dataBeforeProcessed;
+      return Ar(this).dataBeforeProcessed;
     }, t.prototype.getColorBy = function() {
       var e = this.get("colorBy");
       return e || "series";
@@ -11786,7 +11801,7 @@ var aD = "__universalTransitionEnabled", ir = (
       var e = this.coordinateSystem;
       return e && e.getBaseAxis && e.getBaseAxis();
     }, t.prototype.formatTooltip = function(e, i, n) {
-      return iD({
+      return dD({
         series: this,
         dataIndex: e,
         multipleSeries: i
@@ -11800,7 +11815,7 @@ var aD = "__universalTransitionEnabled", ir = (
     }, t.prototype.restoreData = function() {
       this.dataTask.dirty();
     }, t.prototype.getColorFromPalette = function(e, i, n) {
-      var a = this.ecModel, o = nv.prototype.getColorFromPalette.call(this, e, i, n);
+      var a = this.ecModel, o = sv.prototype.getColorFromPalette.call(this, e, i, n);
       return o || (o = a.getColorFromPalette(e, i, n)), o;
     }, t.prototype.coordDimToDataDim = function(e) {
       return this.getRawData().mapDimensionsAll(e);
@@ -11819,7 +11834,7 @@ var aD = "__universalTransitionEnabled", ir = (
           return;
         }
         for (var s = 0; s < e.length; s++) {
-          var l = e[s], u = Zo(o, l);
+          var l = e[s], u = Ko(o, l);
           n[u] = !1, this._selectedDataIndicesMap[u] = -1;
         }
       }
@@ -11839,9 +11854,9 @@ var aD = "__universalTransitionEnabled", ir = (
       if (!n)
         return !1;
       var a = this.getData(i);
-      return (n === "all" || n[Zo(a, e)]) && !a.getItemModel(e).get(["select", "disabled"]);
+      return (n === "all" || n[Ko(a, e)]) && !a.getItemModel(e).get(["select", "disabled"]);
     }, t.prototype.isUniversalTransitionEnabled = function() {
-      if (this[aD])
+      if (this[gD])
         return !0;
       var e = this.option.universalTransition;
       return e ? e === !0 ? !0 : e && e.enabled : !1;
@@ -11853,11 +11868,11 @@ var aD = "__universalTransitionEnabled", ir = (
         else if (s === "multiple") {
           Y(o.selectedMap) || (o.selectedMap = {});
           for (var u = o.selectedMap, h = 0; h < l; h++) {
-            var f = i[h], v = Zo(e, f);
+            var f = i[h], v = Ko(e, f);
             u[v] = !0, this._selectedDataIndicesMap[v] = e.getRawIndex(f);
           }
         } else if (s === "single" || s === !0) {
-          var c = i[l - 1], v = Zo(e, c);
+          var c = i[l - 1], v = Ko(e, c);
           o.selectedMap = (n = {}, n[v] = !0, n), this._selectedDataIndicesMap = (a = {}, a[v] = e.getRawIndex(c), a);
         }
       }
@@ -11877,40 +11892,40 @@ var aD = "__universalTransitionEnabled", ir = (
     }(), t;
   }(ct)
 );
-He(ir, uv);
-He(ir, nv);
-R0(ir, ct);
-function eg(r) {
+Ge(ir, cv);
+Ge(ir, sv);
+$0(ir, ct);
+function lg(r) {
   var t = r.name;
-  Nc(r) || (r.name = oD(r) || t);
+  Fc(r) || (r.name = mD(r) || t);
 }
-function oD(r) {
+function mD(r) {
   var t = r.getRawData(), e = t.mapDimensionsAll("seriesName"), i = [];
   return A(e, function(n) {
     var a = t.getDimensionInfo(n);
     a.displayName && i.push(a.displayName);
   }), i.join(" ");
 }
-function sD(r) {
+function yD(r) {
   return r.model.getRawData().count();
 }
-function lD(r) {
+function _D(r) {
   var t = r.model;
-  return t.setData(t.getRawData().cloneShallow()), uD;
+  return t.setData(t.getRawData().cloneShallow()), bD;
 }
-function uD(r, t) {
+function bD(r, t) {
   t.outputData && r.end > t.outputData.count() && t.model.getRawData().cloneShallow(t.outputData);
 }
-function rg(r, t) {
-  A(Rx(r.CHANGABLE_METHODS, r.DOWNSAMPLE_METHODS), function(e) {
-    r.wrapMethod(e, pt(hD, t));
+function ug(r, t) {
+  A(Gx(r.CHANGABLE_METHODS, r.DOWNSAMPLE_METHODS), function(e) {
+    r.wrapMethod(e, pt(SD, t));
   });
 }
-function hD(r, t) {
-  var e = Bf(r);
+function SD(r, t) {
+  var e = Vf(r);
   return e && e.setOutputEnd((t || this).count()), t;
 }
-function Bf(r) {
+function Vf(r) {
   var t = (r.ecModel || {}).scheduler, e = t && t.getPipeline(r.uid);
   if (e) {
     var i = e.currentTask;
@@ -11921,11 +11936,11 @@ function Bf(r) {
     return i;
   }
 }
-var ve = (
+var de = (
   /** @class */
   function() {
     function r() {
-      this.group = new St(), this.uid = Ol("viewComponent");
+      this.group = new St(), this.uid = zl("viewComponent");
     }
     return r.prototype.init = function(t, e) {
     }, r.prototype.render = function(t, e, i, n) {
@@ -11940,22 +11955,22 @@ var ve = (
     }, r;
   }()
 );
-zc(ve);
-Ml(ve);
-function fv() {
+$c(de);
+Al(de);
+function dv() {
   var r = _t();
   return function(t) {
     var e = r(t), i = t.pipelineContext, n = !!e.large, a = !!e.progressiveRender, o = e.large = !!(i && i.large), s = e.progressiveRender = !!(i && i.progressiveRender);
     return (n !== o || a !== s) && "reset";
   };
 }
-var q_ = _t(), fD = fv(), $e = (
+var n1 = _t(), xD = dv(), He = (
   /** @class */
   function() {
     function r() {
-      this.group = new St(), this.uid = Ol("viewChart"), this.renderTask = Va({
-        plan: cD,
-        reset: vD
+      this.group = new St(), this.uid = zl("viewChart"), this.renderTask = $a({
+        plan: wD,
+        reset: MD
       }), this.renderTask.context = {
         view: this
       };
@@ -11964,10 +11979,10 @@ var q_ = _t(), fD = fv(), $e = (
     }, r.prototype.render = function(t, e, i, n) {
     }, r.prototype.highlight = function(t, e, i, n) {
       var a = t.getData(n && n.dataType);
-      a && ng(a, n, "emphasis");
+      a && fg(a, n, "emphasis");
     }, r.prototype.downplay = function(t, e, i, n) {
       var a = t.getData(n && n.dataType);
-      a && ng(a, n, "normal");
+      a && fg(a, n, "normal");
     }, r.prototype.remove = function(t, e) {
       this.group.removeAll();
     }, r.prototype.dispose = function(t, e) {
@@ -11978,36 +11993,36 @@ var q_ = _t(), fD = fv(), $e = (
     }, r.prototype.updateVisual = function(t, e, i, n) {
       this.render(t, e, i, n);
     }, r.prototype.eachRendered = function(t) {
-      _o(this.group, t);
+      bo(this.group, t);
     }, r.markUpdateMethod = function(t, e) {
-      q_(t).updateMethod = e;
+      n1(t).updateMethod = e;
     }, r.protoInitialize = function() {
       var t = r.prototype;
       t.type = "chart";
     }(), r;
   }()
 );
-function ig(r, t, e) {
-  r && Cf(r) && (t === "emphasis" ? Ja : to)(r, e);
+function hg(r, t, e) {
+  r && Lf(r) && (t === "emphasis" ? to : eo)(r, e);
 }
-function ng(r, t, e) {
-  var i = Ni(r, t), n = t && t.highlightKey != null ? IT(t.highlightKey) : null;
+function fg(r, t, e) {
+  var i = Bi(r, t), n = t && t.highlightKey != null ? $T(t.highlightKey) : null;
   i != null ? A(Bt(i), function(a) {
-    ig(r.getItemGraphicEl(a), e, n);
+    hg(r.getItemGraphicEl(a), e, n);
   }) : r.eachItemGraphicEl(function(a) {
-    ig(a, e, n);
+    hg(a, e, n);
   });
 }
-zc($e);
-Ml($e);
-function cD(r) {
-  return fD(r.model);
+$c(He);
+Al(He);
+function wD(r) {
+  return xD(r.model);
 }
-function vD(r) {
-  var t = r.model, e = r.ecModel, i = r.api, n = r.payload, a = t.pipelineContext.progressiveRender, o = r.view, s = n && q_(n).updateMethod, l = a ? "incrementalPrepareRender" : s && o[s] ? s : "render";
-  return l !== "render" && o[l](t, e, i, n), dD[l];
+function MD(r) {
+  var t = r.model, e = r.ecModel, i = r.api, n = r.payload, a = t.pipelineContext.progressiveRender, o = r.view, s = n && n1(n).updateMethod, l = a ? "incrementalPrepareRender" : s && o[s] ? s : "render";
+  return l !== "render" && o[l](t, e, i, n), TD[l];
 }
-var dD = {
+var TD = {
   incrementalPrepareRender: {
     progress: function(r, t) {
       t.view.incrementalRender(r, t.model, t.ecModel, t.api, t.payload);
@@ -12023,8 +12038,8 @@ var dD = {
       t.view.render(t.model, t.ecModel, t.api, t.payload);
     }
   }
-}, rl = "\0__throttleOriginMethod", ag = "\0__throttleRate", og = "\0__throttleType";
-function cv(r, t, e) {
+}, al = "\0__throttleOriginMethod", cg = "\0__throttleRate", vg = "\0__throttleType";
+function pv(r, t, e) {
   var i, n = 0, a = 0, o = null, s, l, u, h;
   t = t || 0;
   function f() {
@@ -12043,44 +12058,44 @@ function cv(r, t, e) {
     h = c;
   }, v;
 }
-function Gl(r, t, e, i) {
+function Yl(r, t, e, i) {
   var n = r[t];
   if (n) {
-    var a = n[rl] || n, o = n[og], s = n[ag];
+    var a = n[al] || n, o = n[vg], s = n[cg];
     if (s !== e || o !== i) {
       if (e == null || !i)
         return r[t] = a;
-      n = r[t] = cv(a, e, i === "debounce"), n[rl] = a, n[og] = i, n[ag] = e;
+      n = r[t] = pv(a, e, i === "debounce"), n[al] = a, n[vg] = i, n[cg] = e;
     }
     return n;
   }
 }
-function il(r, t) {
+function ol(r, t) {
   var e = r[t];
-  e && e[rl] && (e.clear && e.clear(), r[t] = e[rl]);
+  e && e[al] && (e.clear && e.clear(), r[t] = e[al]);
 }
-var sg = _t(), lg = {
-  itemStyle: ja(h_, !0),
-  lineStyle: ja(u_, !0)
-}, pD = {
+var dg = _t(), pg = {
+  itemStyle: Ja(__, !0),
+  lineStyle: Ja(y_, !0)
+}, CD = {
   lineStyle: "stroke",
   itemStyle: "fill"
 };
-function K_(r, t) {
-  var e = r.visualStyleMapper || lg[t];
-  return e || (console.warn("Unknown style type '" + t + "'."), lg.itemStyle);
+function a1(r, t) {
+  var e = r.visualStyleMapper || pg[t];
+  return e || (console.warn("Unknown style type '" + t + "'."), pg.itemStyle);
 }
-function Q_(r, t) {
-  var e = r.visualDrawType || pD[t];
+function o1(r, t) {
+  var e = r.visualDrawType || CD[t];
   return e || (console.warn("Unknown style type '" + t + "'."), "fill");
 }
-var gD = {
+var AD = {
   createOnAllSeries: !0,
   performRawSeries: !0,
   reset: function(r, t) {
-    var e = r.getData(), i = r.visualStyleAccessPath || "itemStyle", n = r.getModel(i), a = K_(r, i), o = a(n), s = n.getShallow("decal");
+    var e = r.getData(), i = r.visualStyleAccessPath || "itemStyle", n = r.getModel(i), a = a1(r, i), o = a(n), s = n.getShallow("decal");
     s && (e.setVisual("decal", s), s.dirty = !0);
-    var l = Q_(r, i), u = o[l], h = X(u) ? u : null, f = o.fill === "auto" || o.stroke === "auto";
+    var l = o1(r, i), u = o[l], h = X(u) ? u : null, f = o.fill === "auto" || o.stroke === "auto";
     if (!o[l] || h || f) {
       var v = r.getColorFromPalette(
         // TODO series count changed.
@@ -12098,25 +12113,25 @@ var gD = {
         }
       };
   }
-}, aa = new Tt(), mD = {
+}, oa = new Tt(), DD = {
   createOnAllSeries: !0,
   performRawSeries: !0,
   reset: function(r, t) {
     if (!(r.ignoreStyleOnData || t.isSeriesFiltered(r))) {
-      var e = r.getData(), i = r.visualStyleAccessPath || "itemStyle", n = K_(r, i), a = e.getVisual("drawType");
+      var e = r.getData(), i = r.visualStyleAccessPath || "itemStyle", n = a1(r, i), a = e.getVisual("drawType");
       return {
         dataEach: e.hasItemOption ? function(o, s) {
           var l = o.getRawDataItem(s);
           if (l && l[i]) {
-            aa.option = l[i];
-            var u = n(aa), h = o.ensureUniqueItemVisual(s, "style");
-            N(h, u), aa.option.decal && (o.setItemVisual(s, "decal", aa.option.decal), aa.option.decal.dirty = !0), a in u && o.setItemVisual(s, "colorFromPalette", !1);
+            oa.option = l[i];
+            var u = n(oa), h = o.ensureUniqueItemVisual(s, "style");
+            N(h, u), oa.option.decal && (o.setItemVisual(s, "decal", oa.option.decal), oa.option.decal.dirty = !0), a in u && o.setItemVisual(s, "colorFromPalette", !1);
           }
         } : null
       };
     }
   }
-}, yD = {
+}, LD = {
   performRawSeries: !0,
   overallReset: function(r) {
     var t = Q();
@@ -12124,11 +12139,11 @@ var gD = {
       var i = e.getColorBy();
       if (!e.isColorBySeries()) {
         var n = e.type + "-" + i, a = t.get(n);
-        a || (a = {}, t.set(n, a)), sg(e).scope = a;
+        a || (a = {}, t.set(n, a)), dg(e).scope = a;
       }
     }), r.eachSeries(function(e) {
       if (!(e.isColorBySeries() || r.isSeriesFiltered(e))) {
-        var i = e.getRawData(), n = {}, a = e.getData(), o = sg(e).scope, s = e.visualStyleAccessPath || "itemStyle", l = Q_(e, s);
+        var i = e.getRawData(), n = {}, a = e.getData(), o = dg(e).scope, s = e.visualStyleAccessPath || "itemStyle", l = o1(e, s);
         a.each(function(u) {
           var h = a.getRawIndex(u);
           n[h] = u;
@@ -12142,8 +12157,8 @@ var gD = {
       }
     });
   }
-}, qo = Math.PI;
-function _D(r, t) {
+}, Qo = Math.PI;
+function ID(r, t) {
   t = t || {}, ht(t, {
     text: "loading",
     textColor: "#000",
@@ -12191,10 +12206,10 @@ function _D(r, t) {
   });
   e.add(a);
   var o;
-  return t.showSpinner && (o = new Rl({
+  return t.showSpinner && (o = new Ol({
     shape: {
-      startAngle: -qo / 2,
-      endAngle: -qo / 2 + 0.1,
+      startAngle: -Qo / 2,
+      endAngle: -Qo / 2 + 0.1,
       r: t.spinnerRadius
     },
     style: {
@@ -12205,9 +12220,9 @@ function _D(r, t) {
     zlevel: t.zlevel,
     z: 10001
   }), o.animateShape(!0).when(1e3, {
-    endAngle: qo * 3 / 2
+    endAngle: Qo * 3 / 2
   }).start("circularInOut"), o.animateShape(!0).when(1e3, {
-    startAngle: qo * 3 / 2
+    startAngle: Qo * 3 / 2
   }).delay(300).start("circularInOut"), e.add(o)), e.resize = function() {
     var s = n.getBoundingRect().width, l = t.showSpinner ? t.spinnerRadius : 0, u = (r.getWidth() - l * 2 - (t.showSpinner && s ? 10 : 0) - s) / 2 - (t.showSpinner && s ? 0 : 5 + s / 2) + (t.showSpinner ? 0 : s / 2) + (s ? 0 : l), h = r.getHeight() / 2;
     t.showSpinner && o.setShape({
@@ -12226,7 +12241,7 @@ function _D(r, t) {
     });
   }, e.resize(), e;
 }
-var j_ = (
+var s1 = (
   /** @class */
   function() {
     function r(t, e, i, n) {
@@ -12333,10 +12348,10 @@ var j_ = (
       var a = this, o = e.seriesTaskMap, s = e.seriesTaskMap = Q(), l = t.seriesType, u = t.getTargetSeries;
       t.createOnAllSeries ? i.eachRawSeries(h) : l ? i.eachRawSeriesByType(l, h) : u && u(i, n).each(h);
       function h(f) {
-        var v = f.uid, c = s.set(v, o && o.get(v) || Va({
-          plan: MD,
-          reset: TD,
-          count: AD
+        var v = f.uid, c = s.set(v, o && o.get(v) || $a({
+          plan: OD,
+          reset: ND,
+          count: zD
         }));
         c.context = {
           model: f,
@@ -12350,8 +12365,8 @@ var j_ = (
         }, a._pipe(f, c);
       }
     }, r.prototype._createOverallStageTask = function(t, e, i, n) {
-      var a = this, o = e.overallTask = e.overallTask || Va({
-        reset: bD
+      var a = this, o = e.overallTask = e.overallTask || $a({
+        reset: PD
       });
       o.context = {
         ecModel: i,
@@ -12364,9 +12379,9 @@ var j_ = (
       function d(p) {
         var g = p.uid, m = l.set(g, s && s.get(g) || // When the result of `getTargetSeries` changed, the overallTask
         // should be set as dirty and re-performed.
-        (v = !0, Va({
-          reset: SD,
-          onDirty: wD
+        (v = !0, $a({
+          reset: RD,
+          onDirty: ED
         })));
         m.context = {
           model: p,
@@ -12382,35 +12397,35 @@ var j_ = (
     }, r.wrapStageHandler = function(t, e) {
       return X(t) && (t = {
         overallReset: t,
-        seriesType: DD(t)
-      }), t.uid = Ol("stageHandler"), e && (t.visualType = e), t;
+        seriesType: FD(t)
+      }), t.uid = zl("stageHandler"), e && (t.visualType = e), t;
     }, r;
   }()
 );
-function bD(r) {
+function PD(r) {
   r.overallReset(r.ecModel, r.api, r.payload);
 }
-function SD(r) {
-  return r.overallProgress && xD;
+function RD(r) {
+  return r.overallProgress && kD;
 }
-function xD() {
+function kD() {
   this.agent.dirty(), this.getDownstream().dirty();
 }
-function wD() {
+function ED() {
   this.agent && this.agent.dirty();
 }
-function MD(r) {
+function OD(r) {
   return r.plan ? r.plan(r.model, r.ecModel, r.api, r.payload) : null;
 }
-function TD(r) {
+function ND(r) {
   r.useClearVisual && r.data.clearAllVisual();
   var t = r.resetDefines = Bt(r.reset(r.model, r.ecModel, r.api, r.payload));
   return t.length > 1 ? W(t, function(e, i) {
-    return J_(i);
-  }) : CD;
+    return l1(i);
+  }) : BD;
 }
-var CD = J_(0);
-function J_(r) {
+var BD = l1(0);
+function l1(r) {
   return function(t, e) {
     var i = e.data, n = e.resetDefines[r];
     if (n && n.dataEach)
@@ -12419,40 +12434,40 @@ function J_(r) {
     else n && n.progress && n.progress(t, i);
   };
 }
-function AD(r) {
+function zD(r) {
   return r.data.count();
 }
-function DD(r) {
-  nl = null;
+function FD(r) {
+  sl = null;
   try {
-    r(oo, t1);
+    r(so, u1);
   } catch {
   }
-  return nl;
+  return sl;
 }
-var oo = {}, t1 = {}, nl;
-e1(oo, av);
-e1(t1, I_);
-oo.eachSeriesByType = oo.eachRawSeriesByType = function(r) {
-  nl = r;
+var so = {}, u1 = {}, sl;
+h1(so, lv);
+h1(u1, F_);
+so.eachSeriesByType = so.eachRawSeriesByType = function(r) {
+  sl = r;
 };
-oo.eachComponent = function(r) {
-  r.mainType === "series" && r.subType && (nl = r.subType);
+so.eachComponent = function(r) {
+  r.mainType === "series" && r.subType && (sl = r.subType);
 };
-function e1(r, t) {
+function h1(r, t) {
   for (var e in t.prototype)
-    r[e] = Ut;
+    r[e] = Yt;
 }
-var ug = ["#37A2DA", "#32C5E9", "#67E0E3", "#9FE6B8", "#FFDB5C", "#ff9f7f", "#fb7293", "#E062AE", "#E690D1", "#e7bcf3", "#9d96f5", "#8378EA", "#96BFFF"];
-const LD = {
-  color: ug,
-  colorLayer: [["#37A2DA", "#ffd85c", "#fd7b5f"], ["#37A2DA", "#67E0E3", "#FFDB5C", "#ff9f7f", "#E062AE", "#9d96f5"], ["#37A2DA", "#32C5E9", "#9FE6B8", "#FFDB5C", "#ff9f7f", "#fb7293", "#e7bcf3", "#8378EA", "#96BFFF"], ug]
+var gg = ["#37A2DA", "#32C5E9", "#67E0E3", "#9FE6B8", "#FFDB5C", "#ff9f7f", "#fb7293", "#E062AE", "#E690D1", "#e7bcf3", "#9d96f5", "#8378EA", "#96BFFF"];
+const VD = {
+  color: gg,
+  colorLayer: [["#37A2DA", "#ffd85c", "#fd7b5f"], ["#37A2DA", "#67E0E3", "#FFDB5C", "#ff9f7f", "#E062AE", "#9d96f5"], ["#37A2DA", "#32C5E9", "#9FE6B8", "#FFDB5C", "#ff9f7f", "#fb7293", "#e7bcf3", "#8378EA", "#96BFFF"], gg]
 };
-var Ht = "#B9B8CE", hg = "#100C2A", Ko = function() {
+var Gt = "#B9B8CE", mg = "#100C2A", jo = function() {
   return {
     axisLine: {
       lineStyle: {
-        color: Ht
+        color: Gt
       }
     },
     splitLine: {
@@ -12471,10 +12486,10 @@ var Ht = "#B9B8CE", hg = "#100C2A", Ko = function() {
       }
     }
   };
-}, fg = ["#4992ff", "#7cffb2", "#fddd60", "#ff6e76", "#58d9f9", "#05c091", "#ff8a45", "#8d48e3", "#dd79ff"], r1 = {
+}, yg = ["#4992ff", "#7cffb2", "#fddd60", "#ff6e76", "#58d9f9", "#05c091", "#ff8a45", "#8d48e3", "#dd79ff"], f1 = {
   darkMode: !0,
-  color: fg,
-  backgroundColor: hg,
+  color: yg,
+  backgroundColor: mg,
   axisPointer: {
     lineStyle: {
       color: "#817f91"
@@ -12489,14 +12504,14 @@ var Ht = "#B9B8CE", hg = "#100C2A", Ko = function() {
   },
   legend: {
     textStyle: {
-      color: Ht
+      color: Gt
     },
     pageTextStyle: {
-      color: Ht
+      color: Gt
     }
   },
   textStyle: {
-    color: Ht
+    color: Gt
   },
   title: {
     textStyle: {
@@ -12508,13 +12523,13 @@ var Ht = "#B9B8CE", hg = "#100C2A", Ko = function() {
   },
   toolbox: {
     iconStyle: {
-      borderColor: Ht
+      borderColor: Gt
     }
   },
   dataZoom: {
     borderColor: "#71708A",
     textStyle: {
-      color: Ht
+      color: Gt
     },
     brushStyle: {
       color: "rgba(135,163,206,0.3)"
@@ -12558,48 +12573,48 @@ var Ht = "#B9B8CE", hg = "#100C2A", Ko = function() {
   },
   visualMap: {
     textStyle: {
-      color: Ht
+      color: Gt
     }
   },
   timeline: {
     lineStyle: {
-      color: Ht
+      color: Gt
     },
     label: {
-      color: Ht
+      color: Gt
     },
     controlStyle: {
-      color: Ht,
-      borderColor: Ht
+      color: Gt,
+      borderColor: Gt
     }
   },
   calendar: {
     itemStyle: {
-      color: hg
+      color: mg
     },
     dayLabel: {
-      color: Ht
+      color: Gt
     },
     monthLabel: {
-      color: Ht
+      color: Gt
     },
     yearLabel: {
-      color: Ht
+      color: Gt
     }
   },
-  timeAxis: Ko(),
-  logAxis: Ko(),
-  valueAxis: Ko(),
-  categoryAxis: Ko(),
+  timeAxis: jo(),
+  logAxis: jo(),
+  valueAxis: jo(),
+  categoryAxis: jo(),
   line: {
     symbol: "circle"
   },
   graph: {
-    color: fg
+    color: yg
   },
   gauge: {
     title: {
-      color: Ht
+      color: Gt
     },
     axisLine: {
       lineStyle: {
@@ -12607,7 +12622,7 @@ var Ht = "#B9B8CE", hg = "#100C2A", Ko = function() {
       }
     },
     axisLabel: {
-      color: Ht
+      color: Gt
     },
     detail: {
       color: "#EEF1FA"
@@ -12624,8 +12639,8 @@ var Ht = "#B9B8CE", hg = "#100C2A", Ko = function() {
     }
   }
 };
-r1.categoryAxis.splitLine.show = !1;
-var ID = (
+f1.categoryAxis.splitLine.show = !1;
+var $D = (
   /** @class */
   function() {
     function r() {
@@ -12673,7 +12688,7 @@ var ID = (
       this.eventInfo = null;
     }, r;
   }()
-), zf = ["symbol", "symbolSize", "symbolRotate", "symbolOffset"], cg = zf.concat(["symbolKeepAspect"]), PD = {
+), $f = ["symbol", "symbolSize", "symbolRotate", "symbolOffset"], _g = $f.concat(["symbolKeepAspect"]), HD = {
   createOnAllSeries: !0,
   // For legend.
   performRawSeries: !0,
@@ -12681,8 +12696,8 @@ var ID = (
     var e = r.getData();
     if (r.legendIcon && e.setVisual("legendIcon", r.legendIcon), !r.hasSymbolVisual)
       return;
-    for (var i = {}, n = {}, a = !1, o = 0; o < zf.length; o++) {
-      var s = zf[o], l = r.get(s);
+    for (var i = {}, n = {}, a = !1, o = 0; o < $f.length; o++) {
+      var s = $f[o], l = r.get(s);
       X(l) ? (a = !0, n[s] = l) : i[s] = l;
     }
     if (i.symbol = i.symbol || r.defaultSymbol, e.setVisual(N({
@@ -12701,7 +12716,7 @@ var ID = (
       dataEach: a ? h : null
     };
   }
-}, RD = {
+}, GD = {
   createOnAllSeries: !0,
   // For legend.
   performRawSeries: !0,
@@ -12710,8 +12725,8 @@ var ID = (
       return;
     var e = r.getData();
     function i(n, a) {
-      for (var o = n.getItemModel(a), s = 0; s < cg.length; s++) {
-        var l = cg[s], u = o.getShallow(l, !0);
+      for (var o = n.getItemModel(a), s = 0; s < _g.length; s++) {
+        var l = _g[s], u = o.getShallow(l, !0);
         u != null && n.setItemVisual(a, l, u);
       }
     }
@@ -12720,7 +12735,7 @@ var ID = (
     };
   }
 };
-function i1(r, t, e) {
+function c1(r, t, e) {
   switch (e) {
     case "color":
       var i = r.getItemVisual(t, "style");
@@ -12733,7 +12748,7 @@ function i1(r, t, e) {
       return r.getItemVisual(t, e);
   }
 }
-function Wl(r, t) {
+function Xl(r, t) {
   switch (t) {
     case "color":
       var e = r.getVisual("style");
@@ -12746,7 +12761,7 @@ function Wl(r, t) {
       return r.getVisual(t);
   }
 }
-function kD(r, t, e, i) {
+function WD(r, t, e, i) {
   switch (e) {
     case "color":
       var n = r.ensureUniqueItemVisual(t, "style");
@@ -12762,7 +12777,7 @@ function kD(r, t, e, i) {
       break;
   }
 }
-function en(r, t, e, i, n) {
+function rn(r, t, e, i, n) {
   var a = r + t;
   e.isSilent(a) || i.eachComponent({
     mainType: "series",
@@ -12770,7 +12785,7 @@ function en(r, t, e, i, n) {
   }, function(o) {
     for (var s = o.seriesIndex, l = o.option.selectedMap, u = n.selected, h = 0; h < u.length; h++)
       if (u[h].seriesIndex === s) {
-        var f = o.getData(), v = Ni(f, n.fromActionPayload);
+        var f = o.getData(), v = Bi(f, n.fromActionPayload);
         e.trigger(a, {
           type: a,
           seriesId: o.id,
@@ -12780,26 +12795,26 @@ function en(r, t, e, i, n) {
       }
   });
 }
-function ED(r, t, e) {
+function UD(r, t, e) {
   r.on("selectchanged", function(i) {
     var n = e.getModel();
-    i.isFromClick ? (en("map", "selectchanged", t, n, i), en("pie", "selectchanged", t, n, i)) : i.fromAction === "select" ? (en("map", "selected", t, n, i), en("pie", "selected", t, n, i)) : i.fromAction === "unselect" && (en("map", "unselected", t, n, i), en("pie", "unselected", t, n, i));
+    i.isFromClick ? (rn("map", "selectchanged", t, n, i), rn("pie", "selectchanged", t, n, i)) : i.fromAction === "select" ? (rn("map", "selected", t, n, i), rn("pie", "selected", t, n, i)) : i.fromAction === "unselect" && (rn("map", "unselected", t, n, i), rn("pie", "unselected", t, n, i));
   });
 }
-function gn(r, t, e) {
+function mn(r, t, e) {
   for (var i; r && !(t(r) && (i = r, e)); )
     r = r.__hostTarget || r.parent;
   return i;
 }
-var OD = Math.round(Math.random() * 9), ND = typeof Object.defineProperty == "function", BD = function() {
+var YD = Math.round(Math.random() * 9), XD = typeof Object.defineProperty == "function", ZD = function() {
   function r() {
-    this._id = "__ec_inner_" + OD++;
+    this._id = "__ec_inner_" + YD++;
   }
   return r.prototype.get = function(t) {
     return this._guard(t)[this._id];
   }, r.prototype.set = function(t, e) {
     var i = this._guard(t);
-    return ND ? Object.defineProperty(i, this._id, {
+    return XD ? Object.defineProperty(i, this._id, {
       value: e,
       enumerable: !1,
       configurable: !0
@@ -12813,7 +12828,7 @@ var OD = Math.round(Math.random() * 9), ND = typeof Object.defineProperty == "fu
       throw TypeError("Value of WeakMap is not a non-null object.");
     return t;
   }, r;
-}(), zD = vt.extend({
+}(), qD = vt.extend({
   type: "triangle",
   shape: {
     cx: 0,
@@ -12825,7 +12840,7 @@ var OD = Math.round(Math.random() * 9), ND = typeof Object.defineProperty == "fu
     var e = t.cx, i = t.cy, n = t.width / 2, a = t.height / 2;
     r.moveTo(e, i - a), r.lineTo(e + n, i + a), r.lineTo(e - n, i + a), r.closePath();
   }
-}), FD = vt.extend({
+}), KD = vt.extend({
   type: "diamond",
   shape: {
     cx: 0,
@@ -12837,7 +12852,7 @@ var OD = Math.round(Math.random() * 9), ND = typeof Object.defineProperty == "fu
     var e = t.cx, i = t.cy, n = t.width / 2, a = t.height / 2;
     r.moveTo(e, i - a), r.lineTo(e + n, i), r.lineTo(e, i + a), r.lineTo(e - n, i), r.closePath();
   }
-}), VD = vt.extend({
+}), QD = vt.extend({
   type: "pin",
   shape: {
     // x, y on the cusp
@@ -12850,7 +12865,7 @@ var OD = Math.round(Math.random() * 9), ND = typeof Object.defineProperty == "fu
     var e = t.x, i = t.y, n = t.width / 5 * 3, a = Math.max(n, t.height), o = n / 2, s = o * o / (a - o), l = i - a + o + s, u = Math.asin(s / o), h = Math.cos(u) * o, f = Math.sin(u), v = Math.cos(u), c = o * 0.6, d = o * 0.7;
     r.moveTo(e - h, l + s), r.arc(e, l, o, Math.PI - u, Math.PI * 2 + u), r.bezierCurveTo(e + h - f * c, l + s + v * c, e, i - d, e, i), r.bezierCurveTo(e, i - d, e - h + f * c, l + s + v * c, e - h, l + s), r.closePath();
   }
-}), $D = vt.extend({
+}), jD = vt.extend({
   type: "arrow",
   shape: {
     x: 0,
@@ -12862,17 +12877,17 @@ var OD = Math.round(Math.random() * 9), ND = typeof Object.defineProperty == "fu
     var e = t.height, i = t.width, n = t.x, a = t.y, o = i / 3 * 2;
     r.moveTo(n, a), r.lineTo(n + o, a + e), r.lineTo(n, a + e / 4 * 3), r.lineTo(n - o, a + e), r.lineTo(n, a), r.closePath();
   }
-}), HD = {
+}), JD = {
   line: yr,
   rect: bt,
   roundRect: bt,
   square: bt,
-  circle: Il,
-  diamond: FD,
-  pin: VD,
-  arrow: $D,
-  triangle: zD
-}, GD = {
+  circle: kl,
+  diamond: KD,
+  pin: QD,
+  arrow: jD,
+  triangle: qD
+}, tL = {
   line: function(r, t, e, i, n) {
     n.x1 = r, n.y1 = t + i / 2, n.x2 = r + e, n.y2 = t + i / 2;
   },
@@ -12901,11 +12916,11 @@ var OD = Math.round(Math.random() * 9), ND = typeof Object.defineProperty == "fu
   triangle: function(r, t, e, i, n) {
     n.cx = r + e / 2, n.cy = t + i / 2, n.width = e, n.height = i;
   }
-}, al = {};
-A(HD, function(r, t) {
-  al[t] = new r();
+}, ll = {};
+A(JD, function(r, t) {
+  ll[t] = new r();
 });
-var WD = vt.extend({
+var eL = vt.extend({
   type: "symbol",
   shape: {
     symbolType: "",
@@ -12915,28 +12930,28 @@ var WD = vt.extend({
     height: 0
   },
   calculateTextPosition: function(r, t, e) {
-    var i = Us(r, t, e), n = this.shape;
+    var i = Zs(r, t, e), n = this.shape;
     return n && n.symbolType === "pin" && t.position === "inside" && (i.y = e.y + e.height * 0.4), i;
   },
   buildPath: function(r, t, e) {
     var i = t.symbolType;
     if (i !== "none") {
-      var n = al[i];
-      n || (i = "rect", n = al[i]), GD[i](t.x, t.y, t.width, t.height, n.shape), n.buildPath(r, n.shape, e);
+      var n = ll[i];
+      n || (i = "rect", n = ll[i]), tL[i](t.x, t.y, t.width, t.height, n.shape), n.buildPath(r, n.shape, e);
     }
   }
 });
-function UD(r, t) {
+function rL(r, t) {
   if (this.type !== "image") {
     var e = this.style;
     this.__isEmptyBrush ? (e.stroke = r, e.fill = t || "#fff", e.lineWidth = 2) : this.shape.symbolType === "line" ? e.stroke = r : e.fill = r, this.markRedraw();
   }
 }
-function De(r, t, e, i, n, a, o) {
+function Ie(r, t, e, i, n, a, o) {
   var s = r.indexOf("empty") === 0;
   s && (r = r.substr(5, 1).toLowerCase() + r.substr(6));
   var l;
-  return r.indexOf("image://") === 0 ? l = i_(r.slice(8), new ut(t, e, i, n), o ? "center" : "cover") : r.indexOf("path://") === 0 ? l = qc(r.slice(7), {}, new ut(t, e, i, n), o ? "center" : "cover") : l = new WD({
+  return r.indexOf("image://") === 0 ? l = c_(r.slice(8), new ut(t, e, i, n), o ? "center" : "cover") : r.indexOf("path://") === 0 ? l = jc(r.slice(7), {}, new ut(t, e, i, n), o ? "center" : "cover") : l = new eL({
     shape: {
       symbolType: r,
       x: t,
@@ -12944,36 +12959,36 @@ function De(r, t, e, i, n, a, o) {
       width: i,
       height: n
     }
-  }), l.__isEmptyBrush = s, l.setColor = UD, a && l.setColor(a), l;
+  }), l.__isEmptyBrush = s, l.setColor = rL, a && l.setColor(a), l;
 }
-function vv(r) {
+function gv(r) {
   return B(r) || (r = [+r, +r]), [r[0] || 0, r[1] || 0];
 }
-function Ul(r, t) {
+function Zl(r, t) {
   if (r != null)
     return B(r) || (r = [r, r]), [wt(r[0], t[0]) || 0, wt(j(r[1], r[0]), t[1]) || 0];
 }
-function xi(r) {
+function wi(r) {
   return isFinite(r);
 }
-function YD(r, t, e) {
+function iL(r, t, e) {
   var i = t.x == null ? 0 : t.x, n = t.x2 == null ? 1 : t.x2, a = t.y == null ? 0 : t.y, o = t.y2 == null ? 0 : t.y2;
-  t.global || (i = i * e.width + e.x, n = n * e.width + e.x, a = a * e.height + e.y, o = o * e.height + e.y), i = xi(i) ? i : 0, n = xi(n) ? n : 1, a = xi(a) ? a : 0, o = xi(o) ? o : 0;
+  t.global || (i = i * e.width + e.x, n = n * e.width + e.x, a = a * e.height + e.y, o = o * e.height + e.y), i = wi(i) ? i : 0, n = wi(n) ? n : 1, a = wi(a) ? a : 0, o = wi(o) ? o : 0;
   var s = r.createLinearGradient(i, a, n, o);
   return s;
 }
-function XD(r, t, e) {
+function nL(r, t, e) {
   var i = e.width, n = e.height, a = Math.min(i, n), o = t.x == null ? 0.5 : t.x, s = t.y == null ? 0.5 : t.y, l = t.r == null ? 0.5 : t.r;
-  t.global || (o = o * i + e.x, s = s * n + e.y, l = l * a), o = xi(o) ? o : 0.5, s = xi(s) ? s : 0.5, l = l >= 0 && xi(l) ? l : 0.5;
+  t.global || (o = o * i + e.x, s = s * n + e.y, l = l * a), o = wi(o) ? o : 0.5, s = wi(s) ? s : 0.5, l = l >= 0 && wi(l) ? l : 0.5;
   var u = r.createRadialGradient(o, s, 0, o, s, l);
   return u;
 }
-function Ff(r, t, e) {
-  for (var i = t.type === "radial" ? XD(r, t, e) : YD(r, t, e), n = t.colorStops, a = 0; a < n.length; a++)
+function Hf(r, t, e) {
+  for (var i = t.type === "radial" ? nL(r, t, e) : iL(r, t, e), n = t.colorStops, a = 0; a < n.length; a++)
     i.addColorStop(n[a].offset, n[a].color);
   return i;
 }
-function ZD(r, t) {
+function aL(r, t) {
   if (r === t || !r && !t)
     return !1;
   if (!r || !t || r.length !== t.length)
@@ -12983,21 +12998,21 @@ function ZD(r, t) {
       return !0;
   return !1;
 }
-function Qo(r) {
+function Jo(r) {
   return parseInt(r, 10);
 }
-function jo(r, t, e) {
+function ts(r, t, e) {
   var i = ["width", "height"][t], n = ["clientWidth", "clientHeight"][t], a = ["paddingLeft", "paddingTop"][t], o = ["paddingRight", "paddingBottom"][t];
   if (e[i] != null && e[i] !== "auto")
     return parseFloat(e[i]);
   var s = document.defaultView.getComputedStyle(r);
-  return (r[n] || Qo(s[i]) || Qo(r.style[i])) - (Qo(s[a]) || 0) - (Qo(s[o]) || 0) | 0;
+  return (r[n] || Jo(s[i]) || Jo(r.style[i])) - (Jo(s[a]) || 0) - (Jo(s[o]) || 0) | 0;
 }
-function qD(r, t) {
+function oL(r, t) {
   return !r || r === "solid" || !(t > 0) ? null : r === "dashed" ? [4 * t, 2 * t] : r === "dotted" ? [t] : yt(r) ? [r] : B(r) ? r : null;
 }
-function n1(r) {
-  var t = r.style, e = t.lineDash && t.lineWidth > 0 && qD(t.lineDash, t.lineWidth), i = t.lineDashOffset;
+function v1(r) {
+  var t = r.style, e = t.lineDash && t.lineWidth > 0 && oL(t.lineDash, t.lineWidth), i = t.lineDashOffset;
   if (e) {
     var n = t.strokeNoScale && r.getLineScale ? r.getLineScale() : 1;
     n && n !== 1 && (e = W(e, function(a) {
@@ -13006,61 +13021,61 @@ function n1(r) {
   }
   return [e, i];
 }
-var KD = new Wr(!0);
-function ol(r) {
+var sL = new Ur(!0);
+function ul(r) {
   var t = r.stroke;
   return !(t == null || t === "none" || !(r.lineWidth > 0));
 }
-function vg(r) {
+function bg(r) {
   return typeof r == "string" && r !== "none";
 }
-function sl(r) {
+function hl(r) {
   var t = r.fill;
   return t != null && t !== "none";
 }
-function dg(r, t) {
+function Sg(r, t) {
   if (t.fillOpacity != null && t.fillOpacity !== 1) {
     var e = r.globalAlpha;
     r.globalAlpha = t.fillOpacity * t.opacity, r.fill(), r.globalAlpha = e;
   } else
     r.fill();
 }
-function pg(r, t) {
+function xg(r, t) {
   if (t.strokeOpacity != null && t.strokeOpacity !== 1) {
     var e = r.globalAlpha;
     r.globalAlpha = t.strokeOpacity * t.opacity, r.stroke(), r.globalAlpha = e;
   } else
     r.stroke();
 }
-function Vf(r, t, e) {
-  var i = k0(t.image, t.__image, e);
-  if (Tl(i)) {
+function Gf(r, t, e) {
+  var i = H0(t.image, t.__image, e);
+  if (Dl(i)) {
     var n = r.createPattern(i, t.repeat || "repeat");
     if (typeof DOMMatrix == "function" && n && n.setTransform) {
       var a = new DOMMatrix();
-      a.translateSelf(t.x || 0, t.y || 0), a.rotateSelf(0, 0, (t.rotation || 0) * kx), a.scaleSelf(t.scaleX || 1, t.scaleY || 1), n.setTransform(a);
+      a.translateSelf(t.x || 0, t.y || 0), a.rotateSelf(0, 0, (t.rotation || 0) * Wx), a.scaleSelf(t.scaleX || 1, t.scaleY || 1), n.setTransform(a);
     }
     return n;
   }
 }
-function QD(r, t, e, i) {
-  var n, a = ol(e), o = sl(e), s = e.strokePercent, l = s < 1, u = !t.path;
+function lL(r, t, e, i) {
+  var n, a = ul(e), o = hl(e), s = e.strokePercent, l = s < 1, u = !t.path;
   (!t.silent || l) && u && t.createPathProxy();
-  var h = t.path || KD, f = t.__dirty;
+  var h = t.path || sL, f = t.__dirty;
   if (!i) {
     var v = e.fill, c = e.stroke, d = o && !!v.colorStops, p = a && !!c.colorStops, g = o && !!v.image, m = a && !!c.image, y = void 0, _ = void 0, b = void 0, x = void 0, S = void 0;
-    (d || p) && (S = t.getBoundingRect()), d && (y = f ? Ff(r, v, S) : t.__canvasFillGradient, t.__canvasFillGradient = y), p && (_ = f ? Ff(r, c, S) : t.__canvasStrokeGradient, t.__canvasStrokeGradient = _), g && (b = f || !t.__canvasFillPattern ? Vf(r, v, t) : t.__canvasFillPattern, t.__canvasFillPattern = b), m && (x = f || !t.__canvasStrokePattern ? Vf(r, c, t) : t.__canvasStrokePattern, t.__canvasStrokePattern = b), d ? r.fillStyle = y : g && (b ? r.fillStyle = b : o = !1), p ? r.strokeStyle = _ : m && (x ? r.strokeStyle = x : a = !1);
+    (d || p) && (S = t.getBoundingRect()), d && (y = f ? Hf(r, v, S) : t.__canvasFillGradient, t.__canvasFillGradient = y), p && (_ = f ? Hf(r, c, S) : t.__canvasStrokeGradient, t.__canvasStrokeGradient = _), g && (b = f || !t.__canvasFillPattern ? Gf(r, v, t) : t.__canvasFillPattern, t.__canvasFillPattern = b), m && (x = f || !t.__canvasStrokePattern ? Gf(r, c, t) : t.__canvasStrokePattern, t.__canvasStrokePattern = b), d ? r.fillStyle = y : g && (b ? r.fillStyle = b : o = !1), p ? r.strokeStyle = _ : m && (x ? r.strokeStyle = x : a = !1);
   }
   var w = t.getGlobalScale();
   h.setScale(w[0], w[1], t.segmentIgnoreThreshold);
   var T, C;
-  r.setLineDash && e.lineDash && (n = n1(t), T = n[0], C = n[1]);
+  r.setLineDash && e.lineDash && (n = v1(t), T = n[0], C = n[1]);
   var D = !0;
-  (u || f & un) && (h.setDPR(r.dpr), l ? h.setContext(null) : (h.setContext(r), D = !1), h.reset(), t.buildPath(h, t.shape, i), h.toStatic(), t.pathUpdated()), D && h.rebuildPath(r, l ? s : 1), T && (r.setLineDash(T), r.lineDashOffset = C), i || (e.strokeFirst ? (a && pg(r, e), o && dg(r, e)) : (o && dg(r, e), a && pg(r, e))), T && r.setLineDash([]);
+  (u || f & hn) && (h.setDPR(r.dpr), l ? h.setContext(null) : (h.setContext(r), D = !1), h.reset(), t.buildPath(h, t.shape, i), h.toStatic(), t.pathUpdated()), D && h.rebuildPath(r, l ? s : 1), T && (r.setLineDash(T), r.lineDashOffset = C), i || (e.strokeFirst ? (a && xg(r, e), o && Sg(r, e)) : (o && Sg(r, e), a && xg(r, e))), T && r.setLineDash([]);
 }
-function jD(r, t, e) {
-  var i = t.__image = k0(e.image, t.__image, t, t.onload);
-  if (!(!i || !Tl(i))) {
+function uL(r, t, e) {
+  var i = t.__image = H0(e.image, t.__image, t, t.onload);
+  if (!(!i || !Dl(i))) {
     var n = e.x || 0, a = e.y || 0, o = t.getWidth(), s = t.getHeight(), l = i.width / i.height;
     if (o == null && s != null ? o = s * l : s == null && o != null ? s = o / l : o == null && s == null && (o = i.width, s = i.height), e.sWidth && e.sHeight) {
       var u = e.sx || 0, h = e.sy || 0;
@@ -13072,101 +13087,101 @@ function jD(r, t, e) {
       r.drawImage(i, n, a, o, s);
   }
 }
-function JD(r, t, e) {
+function hL(r, t, e) {
   var i, n = e.text;
   if (n != null && (n += ""), n) {
-    r.font = e.font || ki, r.textAlign = e.textAlign, r.textBaseline = e.textBaseline;
+    r.font = e.font || Ei, r.textAlign = e.textAlign, r.textBaseline = e.textBaseline;
     var a = void 0, o = void 0;
-    r.setLineDash && e.lineDash && (i = n1(t), a = i[0], o = i[1]), a && (r.setLineDash(a), r.lineDashOffset = o), e.strokeFirst ? (ol(e) && r.strokeText(n, e.x, e.y), sl(e) && r.fillText(n, e.x, e.y)) : (sl(e) && r.fillText(n, e.x, e.y), ol(e) && r.strokeText(n, e.x, e.y)), a && r.setLineDash([]);
+    r.setLineDash && e.lineDash && (i = v1(t), a = i[0], o = i[1]), a && (r.setLineDash(a), r.lineDashOffset = o), e.strokeFirst ? (ul(e) && r.strokeText(n, e.x, e.y), hl(e) && r.fillText(n, e.x, e.y)) : (hl(e) && r.fillText(n, e.x, e.y), ul(e) && r.strokeText(n, e.x, e.y)), a && r.setLineDash([]);
   }
 }
-var gg = ["shadowBlur", "shadowOffsetX", "shadowOffsetY"], mg = [
+var wg = ["shadowBlur", "shadowOffsetX", "shadowOffsetY"], Mg = [
   ["lineCap", "butt"],
   ["lineJoin", "miter"],
   ["miterLimit", 10]
 ];
-function a1(r, t, e, i, n) {
+function d1(r, t, e, i, n) {
   var a = !1;
   if (!i && (e = e || {}, t === e))
     return !1;
   if (i || t.opacity !== e.opacity) {
-    ee(r, n), a = !0;
+    ie(r, n), a = !0;
     var o = Math.max(Math.min(t.opacity, 1), 0);
-    r.globalAlpha = isNaN(o) ? Di.opacity : o;
+    r.globalAlpha = isNaN(o) ? Li.opacity : o;
   }
-  (i || t.blend !== e.blend) && (a || (ee(r, n), a = !0), r.globalCompositeOperation = t.blend || Di.blend);
-  for (var s = 0; s < gg.length; s++) {
-    var l = gg[s];
-    (i || t[l] !== e[l]) && (a || (ee(r, n), a = !0), r[l] = r.dpr * (t[l] || 0));
+  (i || t.blend !== e.blend) && (a || (ie(r, n), a = !0), r.globalCompositeOperation = t.blend || Li.blend);
+  for (var s = 0; s < wg.length; s++) {
+    var l = wg[s];
+    (i || t[l] !== e[l]) && (a || (ie(r, n), a = !0), r[l] = r.dpr * (t[l] || 0));
   }
-  return (i || t.shadowColor !== e.shadowColor) && (a || (ee(r, n), a = !0), r.shadowColor = t.shadowColor || Di.shadowColor), a;
+  return (i || t.shadowColor !== e.shadowColor) && (a || (ie(r, n), a = !0), r.shadowColor = t.shadowColor || Li.shadowColor), a;
 }
-function yg(r, t, e, i, n) {
-  var a = so(t, n.inHover), o = i ? null : e && so(e, n.inHover) || {};
+function Tg(r, t, e, i, n) {
+  var a = lo(t, n.inHover), o = i ? null : e && lo(e, n.inHover) || {};
   if (a === o)
     return !1;
-  var s = a1(r, a, o, i, n);
-  if ((i || a.fill !== o.fill) && (s || (ee(r, n), s = !0), vg(a.fill) && (r.fillStyle = a.fill)), (i || a.stroke !== o.stroke) && (s || (ee(r, n), s = !0), vg(a.stroke) && (r.strokeStyle = a.stroke)), (i || a.opacity !== o.opacity) && (s || (ee(r, n), s = !0), r.globalAlpha = a.opacity == null ? 1 : a.opacity), t.hasStroke()) {
+  var s = d1(r, a, o, i, n);
+  if ((i || a.fill !== o.fill) && (s || (ie(r, n), s = !0), bg(a.fill) && (r.fillStyle = a.fill)), (i || a.stroke !== o.stroke) && (s || (ie(r, n), s = !0), bg(a.stroke) && (r.strokeStyle = a.stroke)), (i || a.opacity !== o.opacity) && (s || (ie(r, n), s = !0), r.globalAlpha = a.opacity == null ? 1 : a.opacity), t.hasStroke()) {
     var l = a.lineWidth, u = l / (a.strokeNoScale && t.getLineScale ? t.getLineScale() : 1);
-    r.lineWidth !== u && (s || (ee(r, n), s = !0), r.lineWidth = u);
+    r.lineWidth !== u && (s || (ie(r, n), s = !0), r.lineWidth = u);
   }
-  for (var h = 0; h < mg.length; h++) {
-    var f = mg[h], v = f[0];
-    (i || a[v] !== o[v]) && (s || (ee(r, n), s = !0), r[v] = a[v] || f[1]);
+  for (var h = 0; h < Mg.length; h++) {
+    var f = Mg[h], v = f[0];
+    (i || a[v] !== o[v]) && (s || (ie(r, n), s = !0), r[v] = a[v] || f[1]);
   }
   return s;
 }
-function tL(r, t, e, i, n) {
-  return a1(r, so(t, n.inHover), e && so(e, n.inHover), i, n);
+function fL(r, t, e, i, n) {
+  return d1(r, lo(t, n.inHover), e && lo(e, n.inHover), i, n);
 }
-function o1(r, t) {
+function p1(r, t) {
   var e = t.transform, i = r.dpr || 1;
   e ? r.setTransform(i * e[0], i * e[1], i * e[2], i * e[3], i * e[4], i * e[5]) : r.setTransform(i, 0, 0, i, 0, 0);
 }
-function eL(r, t, e) {
+function cL(r, t, e) {
   for (var i = !1, n = 0; n < r.length; n++) {
     var a = r[n];
-    i = i || a.isZeroArea(), o1(t, a), t.beginPath(), a.buildPath(t, a.shape), t.clip();
+    i = i || a.isZeroArea(), p1(t, a), t.beginPath(), a.buildPath(t, a.shape), t.clip();
   }
   e.allClipped = i;
 }
-function rL(r, t) {
+function vL(r, t) {
   return r && t ? r[0] !== t[0] || r[1] !== t[1] || r[2] !== t[2] || r[3] !== t[3] || r[4] !== t[4] || r[5] !== t[5] : !(!r && !t);
 }
-var _g = 1, bg = 2, Sg = 3, xg = 4;
-function iL(r) {
-  var t = sl(r), e = ol(r);
+var Cg = 1, Ag = 2, Dg = 3, Lg = 4;
+function dL(r) {
+  var t = hl(r), e = ul(r);
   return !(r.lineDash || !(+t ^ +e) || t && typeof r.fill != "string" || e && typeof r.stroke != "string" || r.strokePercent < 1 || r.strokeOpacity < 1 || r.fillOpacity < 1);
 }
-function ee(r, t) {
+function ie(r, t) {
   t.batchFill && r.fill(), t.batchStroke && r.stroke(), t.batchFill = "", t.batchStroke = "";
 }
-function so(r, t) {
+function lo(r, t) {
   return t && r.__hoverStyle || r.style;
 }
-function s1(r, t) {
-  wi(r, t, { inHover: !1, viewWidth: 0, viewHeight: 0 }, !0);
+function g1(r, t) {
+  Mi(r, t, { inHover: !1, viewWidth: 0, viewHeight: 0 }, !0);
 }
-function wi(r, t, e, i) {
+function Mi(r, t, e, i) {
   var n = t.transform;
   if (!t.shouldBePainted(e.viewWidth, e.viewHeight, !1, !1)) {
-    t.__dirty &= ~he, t.__isRendered = !1;
+    t.__dirty &= ~fe, t.__isRendered = !1;
     return;
   }
   var a = t.__clipPaths, o = e.prevElClipPaths, s = !1, l = !1;
-  if ((!o || ZD(a, o)) && (o && o.length && (ee(r, e), r.restore(), l = s = !0, e.prevElClipPaths = null, e.allClipped = !1, e.prevEl = null), a && a.length && (ee(r, e), r.save(), eL(a, r, e), s = !0), e.prevElClipPaths = a), e.allClipped) {
+  if ((!o || aL(a, o)) && (o && o.length && (ie(r, e), r.restore(), l = s = !0, e.prevElClipPaths = null, e.allClipped = !1, e.prevEl = null), a && a.length && (ie(r, e), r.save(), cL(a, r, e), s = !0), e.prevElClipPaths = a), e.allClipped) {
     t.__isRendered = !1;
     return;
   }
   t.beforeBrush && t.beforeBrush(), t.innerBeforeBrush();
   var u = e.prevEl;
   u || (l = s = !0);
-  var h = t instanceof vt && t.autoBatch && iL(t.style);
-  s || rL(n, u.transform) ? (ee(r, e), o1(r, t)) : h || ee(r, e);
-  var f = so(t, e.inHover);
-  t instanceof vt ? (e.lastDrawType !== _g && (l = !0, e.lastDrawType = _g), yg(r, t, u, l, e), (!h || !e.batchFill && !e.batchStroke) && r.beginPath(), QD(r, t, f, h), h && (e.batchFill = f.fill || "", e.batchStroke = f.stroke || "")) : t instanceof Zs ? (e.lastDrawType !== Sg && (l = !0, e.lastDrawType = Sg), yg(r, t, u, l, e), JD(r, t, f)) : t instanceof _r ? (e.lastDrawType !== bg && (l = !0, e.lastDrawType = bg), tL(r, t, u, l, e), jD(r, t, f)) : t.getTemporalDisplayables && (e.lastDrawType !== xg && (l = !0, e.lastDrawType = xg), nL(r, t, e)), h && i && ee(r, e), t.innerAfterBrush(), t.afterBrush && t.afterBrush(), e.prevEl = t, t.__dirty = 0, t.__isRendered = !0;
+  var h = t instanceof vt && t.autoBatch && dL(t.style);
+  s || vL(n, u.transform) ? (ie(r, e), p1(r, t)) : h || ie(r, e);
+  var f = lo(t, e.inHover);
+  t instanceof vt ? (e.lastDrawType !== Cg && (l = !0, e.lastDrawType = Cg), Tg(r, t, u, l, e), (!h || !e.batchFill && !e.batchStroke) && r.beginPath(), lL(r, t, f, h), h && (e.batchFill = f.fill || "", e.batchStroke = f.stroke || "")) : t instanceof Qs ? (e.lastDrawType !== Dg && (l = !0, e.lastDrawType = Dg), Tg(r, t, u, l, e), hL(r, t, f)) : t instanceof _r ? (e.lastDrawType !== Ag && (l = !0, e.lastDrawType = Ag), fL(r, t, u, l, e), uL(r, t, f)) : t.getTemporalDisplayables && (e.lastDrawType !== Lg && (l = !0, e.lastDrawType = Lg), pL(r, t, e)), h && i && ie(r, e), t.innerAfterBrush(), t.afterBrush && t.afterBrush(), e.prevEl = t, t.__dirty = 0, t.__isRendered = !0;
 }
-function nL(r, t, e) {
+function pL(r, t, e) {
   var i = t.getDisplayables(), n = t.getTemporalDisplayables();
   r.save();
   var a = {
@@ -13179,21 +13194,21 @@ function nL(r, t, e) {
   }, o, s;
   for (o = t.getCursor(), s = i.length; o < s; o++) {
     var l = i[o];
-    l.beforeBrush && l.beforeBrush(), l.innerBeforeBrush(), wi(r, l, a, o === s - 1), l.innerAfterBrush(), l.afterBrush && l.afterBrush(), a.prevEl = l;
+    l.beforeBrush && l.beforeBrush(), l.innerBeforeBrush(), Mi(r, l, a, o === s - 1), l.innerAfterBrush(), l.afterBrush && l.afterBrush(), a.prevEl = l;
   }
   for (var u = 0, h = n.length; u < h; u++) {
     var l = n[u];
-    l.beforeBrush && l.beforeBrush(), l.innerBeforeBrush(), wi(r, l, a, u === h - 1), l.innerAfterBrush(), l.afterBrush && l.afterBrush(), a.prevEl = l;
+    l.beforeBrush && l.beforeBrush(), l.innerBeforeBrush(), Mi(r, l, a, u === h - 1), l.innerAfterBrush(), l.afterBrush && l.afterBrush(), a.prevEl = l;
   }
   t.clearTemporalDisplayables(), t.notClear = !0, r.restore();
 }
-var ih = new BD(), wg = new co(100), Mg = ["symbol", "symbolSize", "symbolKeepAspect", "color", "backgroundColor", "dashArrayX", "dashArrayY", "maxTileWidth", "maxTileHeight"];
-function $f(r, t) {
+var sh = new ZD(), Ig = new vo(100), Pg = ["symbol", "symbolSize", "symbolKeepAspect", "color", "backgroundColor", "dashArrayX", "dashArrayY", "maxTileWidth", "maxTileHeight"];
+function Wf(r, t) {
   if (r === "none")
     return null;
   var e = t.getDevicePixelRatio(), i = t.getZr(), n = i.painter.type === "svg";
-  r.dirty && ih.delete(r);
-  var a = ih.get(r);
+  r.dirty && sh.delete(r);
+  var a = sh.get(r);
   if (a)
     return a;
   var o = ht(r, {
@@ -13212,10 +13227,10 @@ function $f(r, t) {
   var s = {
     repeat: "repeat"
   };
-  return l(s), s.rotation = o.rotation, s.scaleX = s.scaleY = n ? 1 : 1 / e, ih.set(r, s), r.dirty = !1, s;
+  return l(s), s.rotation = o.rotation, s.scaleX = s.scaleY = n ? 1 : 1 / e, sh.set(r, s), r.dirty = !1, s;
   function l(u) {
-    for (var h = [e], f = !0, v = 0; v < Mg.length; ++v) {
-      var c = o[Mg[v]];
+    for (var h = [e], f = !0, v = 0; v < Pg.length; ++v) {
+      var c = o[Pg[v]];
       if (c != null && !B(c) && !G(c) && !yt(c) && typeof c != "boolean") {
         f = !1;
         break;
@@ -13225,21 +13240,21 @@ function $f(r, t) {
     var d;
     if (f) {
       d = h.join(",") + (n ? "-svg" : "");
-      var p = wg.get(d);
+      var p = Ig.get(d);
       p && (n ? u.svgElement = p : u.image = p);
     }
-    var g = u1(o.dashArrayX), m = aL(o.dashArrayY), y = l1(o.symbol), _ = oL(g), b = h1(m), x = !n && En.createCanvas(), S = n && {
+    var g = y1(o.dashArrayX), m = gL(o.dashArrayY), y = m1(o.symbol), _ = mL(g), b = _1(m), x = !n && On.createCanvas(), S = n && {
       tag: "g",
       attrs: {},
       key: "dcl",
       children: []
     }, w = C(), T;
-    x && (x.width = w.width * e, x.height = w.height * e, T = x.getContext("2d")), D(), f && wg.put(d, x || S), u.image = x, u.svgElement = S, u.svgWidth = w.width, u.svgHeight = w.height;
+    x && (x.width = w.width * e, x.height = w.height * e, T = x.getContext("2d")), D(), f && Ig.put(d, x || S), u.image = x, u.svgElement = S, u.svgWidth = w.width, u.svgHeight = w.height;
     function C() {
       for (var M = 1, I = 0, P = _.length; I < P; ++I)
-        M = Vd(M, _[I]);
+        M = Xd(M, _[I]);
       for (var R = 1, I = 0, P = y.length; I < P; ++I)
-        R = Vd(R, y[I].length);
+        R = Xd(R, y[I].length);
       M *= R;
       var L = b * _.length * y.length;
       return {
@@ -13255,33 +13270,33 @@ function $f(r, t) {
         return;
       for (var P = -b, R = 0, L = 0, k = 0; P < w.height; ) {
         if (R % 2 === 0) {
-          for (var z = L / 2 % y.length, E = 0, F = 0, H = 0; E < w.width * 2; ) {
-            for (var $ = 0, I = 0; I < g[k].length; ++I)
-              $ += g[k][I];
-            if ($ <= 0)
+          for (var z = L / 2 % y.length, E = 0, F = 0, $ = 0; E < w.width * 2; ) {
+            for (var H = 0, I = 0; I < g[k].length; ++I)
+              H += g[k][I];
+            if (H <= 0)
               break;
             if (F % 2 === 0) {
-              var V = (1 - o.symbolSize) * 0.5, lt = E + g[k][F] * V, ft = P + m[R] * V, gt = g[k][F] * o.symbolSize, Ft = m[R] * o.symbolSize, de = H / 2 % y[z].length;
-              se(lt, ft, gt, Ft, y[z][de]);
+              var V = (1 - o.symbolSize) * 0.5, st = E + g[k][F] * V, ft = P + m[R] * V, gt = g[k][F] * o.symbolSize, Ft = m[R] * o.symbolSize, pe = $ / 2 % y[z].length;
+              Qt(st, ft, gt, Ft, y[z][pe]);
             }
-            E += g[k][F], ++H, ++F, F === g[k].length && (F = 0);
+            E += g[k][F], ++$, ++F, F === g[k].length && (F = 0);
           }
           ++k, k === g.length && (k = 0);
         }
         P += m[R], ++L, ++R, R === m.length && (R = 0);
       }
-      function se(Ot, nt, Z, et, xr) {
-        var Lt = n ? 1 : e, Wn = De(xr, Ot * Lt, nt * Lt, Z * Lt, et * Lt, o.color, o.symbolKeepAspect);
+      function Qt(Et, et, Z, rt, xr) {
+        var Dt = n ? 1 : e, Un = Ie(xr, Et * Dt, et * Dt, Z * Dt, rt * Dt, o.color, o.symbolKeepAspect);
         if (n) {
-          var Un = i.painter.renderOneToVNode(Wn);
-          Un && S.children.push(Un);
+          var Yn = i.painter.renderOneToVNode(Un);
+          Yn && S.children.push(Yn);
         } else
-          s1(T, Wn);
+          g1(T, Un);
       }
     }
   }
 }
-function l1(r) {
+function m1(r) {
   if (!r || r.length === 0)
     return [["rect"]];
   if (G(r))
@@ -13292,12 +13307,12 @@ function l1(r) {
       break;
     }
   if (t)
-    return l1([r]);
+    return m1([r]);
   for (var i = [], e = 0; e < r.length; ++e)
     G(r[e]) ? i.push([r[e]]) : i.push(r[e]);
   return i;
 }
-function u1(r) {
+function y1(r) {
   if (!r || r.length === 0)
     return [[0, 0]];
   if (yt(r)) {
@@ -13310,7 +13325,7 @@ function u1(r) {
       break;
     }
   if (e)
-    return u1([r]);
+    return y1([r]);
   for (var n = [], i = 0; i < r.length; ++i)
     if (yt(r[i])) {
       var t = Math.ceil(r[i]);
@@ -13323,7 +13338,7 @@ function u1(r) {
     }
   return n;
 }
-function aL(r) {
+function gL(r) {
   if (!r || typeof r == "object" && r.length === 0)
     return [0, 0];
   if (yt(r)) {
@@ -13335,17 +13350,17 @@ function aL(r) {
   });
   return r.length % 2 ? e.concat(e) : e;
 }
-function oL(r) {
+function mL(r) {
   return W(r, function(t) {
-    return h1(t);
+    return _1(t);
   });
 }
-function h1(r) {
+function _1(r) {
   for (var t = 0, e = 0; e < r.length; ++e)
     t += r[e];
   return r.length % 2 === 1 ? t * 2 : t;
 }
-function sL(r, t) {
+function yL(r, t) {
   r.eachRawSeries(function(e) {
     if (!r.isSeriesFiltered(e)) {
       var i = e.getData();
@@ -13353,44 +13368,44 @@ function sL(r, t) {
         var s = i.getItemVisual(o, "decal");
         if (s) {
           var l = i.ensureUniqueItemVisual(o, "style");
-          l.decal = $f(s, t);
+          l.decal = Wf(s, t);
         }
       });
       var n = i.getVisual("decal");
       if (n) {
         var a = i.getVisual("style");
-        a.decal = $f(n, t);
+        a.decal = Wf(n, t);
       }
     }
   });
 }
-var Ne = new Ge(), f1 = {};
-function lL(r, t) {
-  f1[r] = t;
+var Be = new We(), b1 = {};
+function _L(r, t) {
+  b1[r] = t;
 }
-function uL(r) {
-  return f1[r];
+function bL(r) {
+  return b1[r];
 }
-var hL = 1, fL = 800, cL = 900, vL = 1e3, dL = 2e3, pL = 5e3, c1 = 1e3, gL = 1100, dv = 2e3, v1 = 3e3, mL = 4e3, Yl = 4500, yL = 4600, _L = 5e3, bL = 6e3, d1 = 7e3, SL = {
+var SL = 1, xL = 800, wL = 900, ML = 1e3, TL = 2e3, CL = 5e3, S1 = 1e3, AL = 1100, mv = 2e3, x1 = 3e3, DL = 4e3, ql = 4500, LL = 4600, IL = 5e3, PL = 6e3, w1 = 7e3, RL = {
   PROCESSOR: {
-    FILTER: vL,
-    SERIES_FILTER: fL,
-    STATISTIC: pL
+    FILTER: ML,
+    SERIES_FILTER: xL,
+    STATISTIC: CL
   },
   VISUAL: {
-    LAYOUT: c1,
-    PROGRESSIVE_LAYOUT: gL,
-    GLOBAL: dv,
-    CHART: v1,
-    POST_CHART_LAYOUT: yL,
-    COMPONENT: mL,
-    BRUSH: _L,
-    CHART_ITEM: Yl,
-    ARIA: bL,
-    DECAL: d1
+    LAYOUT: S1,
+    PROGRESSIVE_LAYOUT: AL,
+    GLOBAL: mv,
+    CHART: x1,
+    POST_CHART_LAYOUT: LL,
+    COMPONENT: DL,
+    BRUSH: IL,
+    CHART_ITEM: ql,
+    ARIA: PL,
+    DECAL: w1
   }
-}, $t = "__flagInMainProcess", Qt = "__pendingUpdate", nh = "__needsUpdateStatus", Tg = /^[a-zA-Z0-9_]+$/, ah = "__connectUpdateStatus", Cg = 0, xL = 1, wL = 2;
-function p1(r) {
+}, Ht = "__flagInMainProcess", Jt = "__pendingUpdate", lh = "__needsUpdateStatus", Rg = /^[a-zA-Z0-9_]+$/, uh = "__connectUpdateStatus", kg = 0, kL = 1, EL = 2;
+function M1(r) {
   return function() {
     for (var t = [], e = 0; e < arguments.length; e++)
       t[e] = arguments[e];
@@ -13398,20 +13413,20 @@ function p1(r) {
       this.id;
       return;
     }
-    return m1(this, r, t);
+    return C1(this, r, t);
   };
 }
-function g1(r) {
+function T1(r) {
   return function() {
     for (var t = [], e = 0; e < arguments.length; e++)
       t[e] = arguments[e];
-    return m1(this, r, t);
+    return C1(this, r, t);
   };
 }
-function m1(r, t, e) {
-  return e[0] = e[0] && e[0].toLowerCase(), Ge.prototype[t].apply(r, e);
+function C1(r, t, e) {
+  return e[0] = e[0] && e[0].toLowerCase(), We.prototype[t].apply(r, e);
 }
-var y1 = (
+var A1 = (
   /** @class */
   function(r) {
     O(t, r);
@@ -13419,20 +13434,20 @@ var y1 = (
       return r !== null && r.apply(this, arguments) || this;
     }
     return t;
-  }(Ge)
-), _1 = y1.prototype;
-_1.on = g1("on");
-_1.off = g1("off");
-var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 = (
+  }(We)
+), D1 = A1.prototype;
+D1.on = T1("on");
+D1.off = T1("off");
+var nn, hh, es, Dr, fh, ch, vh, sa, la, Eg, Og, dh, Ng, rs, Bg, L1, me, zg, I1 = (
   /** @class */
   function(r) {
     O(t, r);
     function t(e, i, n) {
-      var a = r.call(this, new ID()) || this;
-      a._chartsViews = [], a._chartsMap = {}, a._componentsViews = [], a._componentsMap = {}, a._pendingActions = [], n = n || {}, G(i) && (i = x1[i]), a._dom = e;
+      var a = r.call(this, new $D()) || this;
+      a._chartsViews = [], a._chartsMap = {}, a._componentsViews = [], a._componentsMap = {}, a._pendingActions = [], n = n || {}, G(i) && (i = P1[i]), a._dom = e;
       var o = "canvas", s = "auto", l = !1;
       n.ssr;
-      var u = a._zr = Bd(e, {
+      var u = a._zr = Wd(e, {
         renderer: n.renderer || o,
         devicePixelRatio: n.devicePixelRatio,
         width: n.width,
@@ -13442,32 +13457,32 @@ var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 =
         useCoarsePointer: j(n.useCoarsePointer, s),
         pointerSize: n.pointerSize
       });
-      a._ssr = n.ssr, a._throttledZrFlush = cv(U(u.flush, u), 17), i = q(i), i && R_(i, !0), a._theme = i, a._locale = BC(n.locale || f_), a._coordSysMgr = new ov();
-      var h = a._api = Ig(a);
+      a._ssr = n.ssr, a._throttledZrFlush = pv(U(u.flush, u), 17), i = q(i), i && $_(i, !0), a._theme = i, a._locale = ZC(n.locale || b_), a._coordSysMgr = new uv();
+      var h = a._api = Bg(a);
       function f(v, c) {
         return v.__prio - c.__prio;
       }
-      return Ss(ul, f), Ss(Hf, f), a._scheduler = new j_(a, h, Hf, ul), a._messageCenter = new y1(), a._initEvents(), a.resize = U(a.resize, a), u.animation.on("frame", a._onframe, a), Ag(u, a), Dg(u, a), ef(a), a;
+      return Ms(cl, f), Ms(Uf, f), a._scheduler = new s1(a, h, Uf, cl), a._messageCenter = new A1(), a._initEvents(), a.resize = U(a.resize, a), u.animation.on("frame", a._onframe, a), Eg(u, a), Og(u, a), af(a), a;
     }
     return t.prototype._onframe = function() {
       if (!this._disposed) {
-        Pg(this);
+        zg(this);
         var e = this._scheduler;
-        if (this[Qt]) {
-          var i = this[Qt].silent;
-          this[$t] = !0;
+        if (this[Jt]) {
+          var i = this[Jt].silent;
+          this[Ht] = !0;
           try {
-            rn(this), Ar.update.call(this, null, this[Qt].updateParams);
+            nn(this), Dr.update.call(this, null, this[Jt].updateParams);
           } catch (l) {
-            throw this[$t] = !1, this[Qt] = null, l;
+            throw this[Ht] = !1, this[Jt] = null, l;
           }
-          this._zr.flush(), this[$t] = !1, this[Qt] = null, oa.call(this, i), sa.call(this, i);
+          this._zr.flush(), this[Ht] = !1, this[Jt] = null, sa.call(this, i), la.call(this, i);
         } else if (e.unfinished) {
-          var n = hL, a = this._model, o = this._api;
+          var n = SL, a = this._model, o = this._api;
           e.unfinished = !1;
           do {
             var s = +/* @__PURE__ */ new Date();
-            e.performSeriesTasks(a), e.performDataProcessorTasks(a), lh(this, a), e.performVisualTasks(a), ts(this, this._model, o, "remain", {}), n -= +/* @__PURE__ */ new Date() - s;
+            e.performSeriesTasks(a), e.performDataProcessorTasks(a), ch(this, a), e.performVisualTasks(a), rs(this, this._model, o, "remain", {}), n -= +/* @__PURE__ */ new Date() - s;
           } while (n > 0 && e.unfinished);
           e.unfinished || this._zr.flush();
         }
@@ -13481,35 +13496,35 @@ var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 =
     }, t.prototype.isSSR = function() {
       return this._ssr;
     }, t.prototype.setOption = function(e, i, n) {
-      if (!this[$t]) {
+      if (!this[Ht]) {
         if (this._disposed) {
           this.id;
           return;
         }
         var a, o, s;
-        if (Y(i) && (n = i.lazyUpdate, a = i.silent, o = i.replaceMerge, s = i.transition, i = i.notMerge), this[$t] = !0, !this._model || i) {
-          var l = new fA(this._api), u = this._theme, h = this._model = new av();
+        if (Y(i) && (n = i.lazyUpdate, a = i.silent, o = i.replaceMerge, s = i.transition, i = i.notMerge), this[Ht] = !0, !this._model || i) {
+          var l = new xA(this._api), u = this._theme, h = this._model = new lv();
           h.scheduler = this._scheduler, h.ssr = this._ssr, h.init(null, null, null, u, this._locale, l);
         }
         this._model.setOption(e, {
           replaceMerge: o
-        }, Gf);
+        }, Yf);
         var f = {
           seriesTransition: s,
           optionChanged: !0
         };
         if (n)
-          this[Qt] = {
+          this[Jt] = {
             silent: a,
             updateParams: f
-          }, this[$t] = !1, this.getZr().wakeUp();
+          }, this[Ht] = !1, this.getZr().wakeUp();
         else {
           try {
-            rn(this), Ar.update.call(this, null, f);
+            nn(this), Dr.update.call(this, null, f);
           } catch (v) {
-            throw this[Qt] = null, this[$t] = !1, v;
+            throw this[Jt] = null, this[Ht] = !1, v;
           }
-          this._ssr || this._zr.flush(), this[Qt] = null, this[$t] = !1, oa.call(this, a), sa.call(this, a);
+          this._ssr || this._zr.flush(), this[Jt] = null, this[Ht] = !1, sa.call(this, a), la.call(this, a);
         }
       }
     }, t.prototype.setTheme = function() {
@@ -13570,9 +13585,9 @@ var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 =
         return;
       }
       var i = e.type === "svg", n = this.group, a = Math.min, o = Math.max, s = 1 / 0;
-      if (Rg[n]) {
+      if (Fg[n]) {
         var l = s, u = s, h = -s, f = -s, v = [], c = e && e.pixelRatio || this.getDevicePixelRatio();
-        A(Ha, function(_, b) {
+        A(Ga, function(_, b) {
           if (_.group === n) {
             var x = i ? _.getZr().painter.getSvgDom().innerHTML : _.renderToCanvas(q(e)), S = _.getDom().getBoundingClientRect();
             l = a(S.left, l), u = a(S.top, u), h = o(S.right, h), f = o(S.bottom, f), v.push({
@@ -13582,7 +13597,7 @@ var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 =
             });
           }
         }), l *= c, u *= c, h *= c, f *= c;
-        var d = h - l, p = f - u, g = En.createCanvas(), m = Bd(g, {
+        var d = h - l, p = f - u, g = On.createCanvas(), m = Wd(g, {
           renderer: i ? "svg" : "canvas"
         });
         if (m.resize({
@@ -13618,15 +13633,15 @@ var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 =
       } else
         return this.getDataURL(e);
     }, t.prototype.convertToPixel = function(e, i) {
-      return sh(this, "convertToPixel", e, i);
+      return fh(this, "convertToPixel", e, i);
     }, t.prototype.convertFromPixel = function(e, i) {
-      return sh(this, "convertFromPixel", e, i);
+      return fh(this, "convertFromPixel", e, i);
     }, t.prototype.containPixel = function(e, i) {
       if (this._disposed) {
         this.id;
         return;
       }
-      var n = this._model, a, o = Iu(n, e);
+      var n = this._model, a, o = Eu(n, e);
       return A(o, function(s, l) {
         l.indexOf("Models") >= 0 && A(s, function(u) {
           var h = u.coordinateSystem;
@@ -13639,20 +13654,20 @@ var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 =
         }, this);
       }, this), !!a;
     }, t.prototype.getVisual = function(e, i) {
-      var n = this._model, a = Iu(n, e, {
+      var n = this._model, a = Eu(n, e, {
         defaultMainType: "series"
       }), o = a.seriesModel, s = o.getData(), l = a.hasOwnProperty("dataIndexInside") ? a.dataIndexInside : a.hasOwnProperty("dataIndex") ? s.indexOfRawIndex(a.dataIndex) : null;
-      return l != null ? i1(s, l, i) : Wl(s, i);
+      return l != null ? c1(s, l, i) : Xl(s, i);
     }, t.prototype.getViewOfComponentModel = function(e) {
       return this._componentsMap[e.__viewId];
     }, t.prototype.getViewOfSeriesModel = function(e) {
       return this._chartsMap[e.__viewId];
     }, t.prototype._initEvents = function() {
       var e = this;
-      A(ML, function(i) {
+      A(OL, function(i) {
         var n = function(a) {
           var o = e.getModel(), s = a.target, l, u = i === "globalout";
-          if (u ? l = {} : s && gn(s, function(d) {
+          if (u ? l = {} : s && mn(s, function(d) {
             var p = at(d);
             if (p && p.dataIndex != null) {
               var g = p.dataModel || o.getSeriesByIndex(p.seriesIndex);
@@ -13672,7 +13687,7 @@ var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 =
           }
         };
         n.zrEventfulCallAtLast = !0, e._zr.on(i, n, e);
-      }), A($a, function(i, n) {
+      }), A(Ha, function(i, n) {
         e._messageCenter.on(n, function(a) {
           this.trigger(n, a);
         }, e);
@@ -13680,7 +13695,7 @@ var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 =
         e._messageCenter.on(i, function(n) {
           this.trigger(i, n);
         }, e);
-      }), ED(this._messageCenter, this, this._api);
+      }), UD(this._messageCenter, this, this._api);
     }, t.prototype.isDisposed = function() {
       return this._disposed;
     }, t.prototype.clear = function() {
@@ -13698,15 +13713,15 @@ var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 =
       }
       this._disposed = !0;
       var e = this.getDom();
-      e && L0(this.getDom(), gv, "");
+      e && z0(this.getDom(), _v, "");
       var i = this, n = i._api, a = i._model;
       A(i._componentsViews, function(o) {
         o.dispose(a, n);
       }), A(i._chartsViews, function(o) {
         o.dispose(a, n);
-      }), i._zr.dispose(), i._dom = i._model = i._chartsMap = i._componentsMap = i._chartsViews = i._componentsViews = i._scheduler = i._api = i._zr = i._throttledZrFlush = i._theme = i._coordSysMgr = i._messageCenter = null, delete Ha[i.id];
+      }), i._zr.dispose(), i._dom = i._model = i._chartsMap = i._componentsMap = i._chartsViews = i._componentsViews = i._scheduler = i._api = i._zr = i._throttledZrFlush = i._theme = i._coordSysMgr = i._messageCenter = null, delete Ga[i.id];
     }, t.prototype.resize = function(e) {
-      if (!this[$t]) {
+      if (!this[Ht]) {
         if (this._disposed) {
           this.id;
           return;
@@ -13715,9 +13730,9 @@ var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 =
         var i = this._model;
         if (this._loadingFX && this._loadingFX.resize(), !!i) {
           var n = i.resetOption("media"), a = e && e.silent;
-          this[Qt] && (a == null && (a = this[Qt].silent), n = !0, this[Qt] = null), this[$t] = !0;
+          this[Jt] && (a == null && (a = this[Jt].silent), n = !0, this[Jt] = null), this[Ht] = !0;
           try {
-            n && rn(this), Ar.update.call(this, {
+            n && nn(this), Dr.update.call(this, {
               type: "resize",
               animation: N({
                 // Disable animation
@@ -13725,9 +13740,9 @@ var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 =
               }, e && e.animation)
             });
           } catch (o) {
-            throw this[$t] = !1, o;
+            throw this[Ht] = !1, o;
           }
-          this[$t] = !1, oa.call(this, a), sa.call(this, a);
+          this[Ht] = !1, sa.call(this, a), la.call(this, a);
         }
       }
     }, t.prototype.showLoading = function(e, i) {
@@ -13735,8 +13750,8 @@ var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 =
         this.id;
         return;
       }
-      if (Y(e) && (i = e, e = ""), e = e || "default", this.hideLoading(), !!Wf[e]) {
-        var n = Wf[e](this._api, i), a = this._zr;
+      if (Y(e) && (i = e, e = ""), e = e || "default", this.hideLoading(), !!Xf[e]) {
+        var n = Xf[e](this._api, i), a = this._zr;
         this._loadingFX = n, a.add(n);
       }
     }, t.prototype.hideLoading = function() {
@@ -13747,7 +13762,7 @@ var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 =
       this._loadingFX && this._zr.remove(this._loadingFX), this._loadingFX = null;
     }, t.prototype.makeActionFromEvent = function(e) {
       var i = N({}, e);
-      return i.type = $a[e.type], i;
+      return i.type = Ha[e.type], i;
     }, t.prototype.dispatchAction = function(e, i) {
       if (this._disposed) {
         this.id;
@@ -13755,18 +13770,18 @@ var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 =
       }
       if (Y(i) || (i = {
         silent: !!i
-      }), !!ll[e.type] && this._model) {
-        if (this[$t]) {
+      }), !!fl[e.type] && this._model) {
+        if (this[Ht]) {
           this._pendingActions.push(e);
           return;
         }
         var n = i.silent;
-        uh.call(this, e, n);
+        vh.call(this, e, n);
         var a = i.flush;
-        a ? this._zr.flush() : a !== !1 && K.browser.weChat && this._throttledZrFlush(), oa.call(this, n), sa.call(this, n);
+        a ? this._zr.flush() : a !== !1 && K.browser.weChat && this._throttledZrFlush(), sa.call(this, n), la.call(this, n);
       }
     }, t.prototype.updateLabelLayout = function() {
-      Ne.trigger("series:layoutlabels", this._model, this._api, {
+      Be.trigger("series:layoutlabels", this._model, this._api, {
         // Not adding series labels.
         // TODO
         updatedSeries: []
@@ -13779,10 +13794,10 @@ var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 =
       var i = e.seriesIndex, n = this.getModel(), a = n.getSeriesByIndex(i);
       a.appendData(e), this._scheduler.unfinished = !0, this.getZr().wakeUp();
     }, t.internalField = function() {
-      rn = function(f) {
+      nn = function(f) {
         var v = f._scheduler;
-        v.restorePipelines(f._model), v.prepareStageTasks(), oh(f, !0), oh(f, !1), v.plan();
-      }, oh = function(f, v) {
+        v.restorePipelines(f._model), v.prepareStageTasks(), hh(f, !0), hh(f, !1), v.plan();
+      }, hh = function(f, v) {
         for (var c = f._model, d = f._scheduler, p = v ? f._componentsViews : f._chartsViews, g = v ? f._componentsMap : f._chartsMap, m = f._zr, y = f._api, _ = 0; _ < p.length; _++)
           p[_].__alive = !1;
         v ? c.eachComponent(function(S, w) {
@@ -13793,13 +13808,13 @@ var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 =
           S.__requireNewView = !1;
           var T = "_ec_" + S.id + "_" + S.type, C = !w && g[T];
           if (!C) {
-            var D = tr(S.type), M = v ? ve.getClass(D.main, D.sub) : (
+            var D = tr(S.type), M = v ? de.getClass(D.main, D.sub) : (
               // FIXME:TS
               // (ChartView as ChartViewConstructor).getClass('series', classType.sub)
               // For backward compat, still support a chart type declared as only subType
               // like "liquidfill", but recommend "series.liquidfill"
               // But need a base class to make a type series.
-              $e.getClass(D.sub)
+              He.getClass(D.sub)
             );
             C = new M(), C.init(c, y), g[T] = C, p.push(C), m.add(C.group);
           }
@@ -13812,7 +13827,7 @@ var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 =
           var x = p[_];
           x.__alive ? _++ : (!v && x.renderTask.dispose(), m.remove(x.group), x.dispose(c, y), p.splice(_, 1), g[x.__id] === x && delete g[x.__id], x.__id = x.group.__ecComponentInfo = null);
         }
-      }, Jo = function(f, v, c, d, p) {
+      }, es = function(f, v, c, d, p) {
         var g = f._model;
         if (g.setUpdatePayload(c), !d) {
           A([].concat(f._componentsViews).concat(f._chartsViews), x);
@@ -13827,21 +13842,21 @@ var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 =
         p && (y.subType = p);
         var _ = c.excludeSeriesId, b;
         _ != null && (b = Q(), A(Bt(_), function(S) {
-          var w = Fe(S, null);
+          var w = Ve(S, null);
           w != null && b.set(w, !0);
         })), g && g.eachComponent(y, function(S) {
           var w = b && b.get(S.id) != null;
           if (!w)
-            if (vp(c))
+            if (bp(c))
               if (S instanceof ir)
-                c.type === Li && !c.notBlur && !S.get(["emphasis", "disabled"]) && xT(S, c, f._api);
+                c.type === Ii && !c.notBlur && !S.get(["emphasis", "disabled"]) && kT(S, c, f._api);
               else {
-                var T = Gc(S.mainType, S.componentIndex, c.name, f._api), C = T.focusSelf, D = T.dispatchers;
-                c.type === Li && C && !c.notBlur && Mf(S.mainType, S.componentIndex, f._api), D && A(D, function(M) {
-                  c.type === Li ? Ja(M) : to(M);
+                var T = Yc(S.mainType, S.componentIndex, c.name, f._api), C = T.focusSelf, D = T.dispatchers;
+                c.type === Ii && C && !c.notBlur && Af(S.mainType, S.componentIndex, f._api), D && A(D, function(M) {
+                  c.type === Ii ? to(M) : eo(M);
                 });
               }
-            else Af(c) && S instanceof ir && (TT(S, c, f._api), fp(S), pe(f));
+            else If(c) && S instanceof ir && (NT(S, c, f._api), yp(S), me(f));
         }, f), g && g.eachComponent(y, function(S) {
           var w = b && b.get(S.id) != null;
           w || x(f[d === "series" ? "_chartsMap" : "_componentsMap"][S.__viewId]);
@@ -13849,9 +13864,9 @@ var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 =
         function x(S) {
           S && S.__alive && S[v] && S[v](S.__model, g, f._api, c);
         }
-      }, Ar = {
+      }, Dr = {
         prepareAndUpdate: function(f) {
-          rn(this), Ar.update.call(this, f, {
+          nn(this), Dr.update.call(this, f, {
             // Needs to mark option changed if newOption is given.
             // It's from MagicType.
             // TODO If use a separate flag optionChanged in payload?
@@ -13861,9 +13876,9 @@ var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 =
         update: function(f, v) {
           var c = this._model, d = this._api, p = this._zr, g = this._coordSysMgr, m = this._scheduler;
           if (c) {
-            c.setUpdatePayload(f), m.restoreData(c, f), m.performSeriesTasks(c), g.create(c, d), m.performDataProcessorTasks(c, f), lh(this, c), g.update(c, d), e(c), m.performVisualTasks(c, f), hh(this, c, d, f, v);
+            c.setUpdatePayload(f), m.restoreData(c, f), m.performSeriesTasks(c), g.create(c, d), m.performDataProcessorTasks(c, f), ch(this, c), g.update(c, d), e(c), m.performVisualTasks(c, f), dh(this, c, d, f, v);
             var y = c.get("backgroundColor") || "transparent", _ = c.get("darkMode");
-            p.setBackgroundColor(y), _ != null && _ !== "auto" && p.setDarkMode(_), Ne.trigger("afterupdate", c, d);
+            p.setBackgroundColor(y), _ != null && _ !== "auto" && p.setDarkMode(_), Be.trigger("afterupdate", c, d);
           }
         },
         updateTransform: function(f) {
@@ -13893,20 +13908,20 @@ var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 =
             }), e(c), this._scheduler.performVisualTasks(c, f, {
               setDirty: !0,
               dirtyMap: g
-            }), ts(this, c, d, f, {}, g), Ne.trigger("afterupdate", c, d);
+            }), rs(this, c, d, f, {}, g), Be.trigger("afterupdate", c, d);
           }
         },
         updateView: function(f) {
           var v = this._model;
-          v && (v.setUpdatePayload(f), $e.markUpdateMethod(f, "updateView"), e(v), this._scheduler.performVisualTasks(v, f, {
+          v && (v.setUpdatePayload(f), He.markUpdateMethod(f, "updateView"), e(v), this._scheduler.performVisualTasks(v, f, {
             setDirty: !0
-          }), hh(this, v, this._api, f, {}), Ne.trigger("afterupdate", v, this._api));
+          }), dh(this, v, this._api, f, {}), Be.trigger("afterupdate", v, this._api));
         },
         updateVisual: function(f) {
           var v = this, c = this._model;
           c && (c.setUpdatePayload(f), c.eachSeries(function(d) {
             d.getData().clearAllVisual();
-          }), $e.markUpdateMethod(f, "updateVisual"), e(c), this._scheduler.performVisualTasks(c, f, {
+          }), He.markUpdateMethod(f, "updateVisual"), e(c), this._scheduler.performVisualTasks(c, f, {
             visualType: "visual",
             setDirty: !0
           }), c.eachComponent(function(d, p) {
@@ -13917,56 +13932,56 @@ var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 =
           }), c.eachSeries(function(d) {
             var p = v._chartsMap[d.__viewId];
             p.updateVisual(d, c, v._api, f);
-          }), Ne.trigger("afterupdate", c, this._api));
+          }), Be.trigger("afterupdate", c, this._api));
         },
         updateLayout: function(f) {
-          Ar.update.call(this, f);
+          Dr.update.call(this, f);
         }
-      }, sh = function(f, v, c, d) {
+      }, fh = function(f, v, c, d) {
         if (f._disposed) {
           f.id;
           return;
         }
-        for (var p = f._model, g = f._coordSysMgr.getCoordinateSystems(), m, y = Iu(p, c), _ = 0; _ < g.length; _++) {
+        for (var p = f._model, g = f._coordSysMgr.getCoordinateSystems(), m, y = Eu(p, c), _ = 0; _ < g.length; _++) {
           var b = g[_];
           if (b[v] && (m = b[v](p, y, d)) != null)
             return m;
         }
-      }, lh = function(f, v) {
+      }, ch = function(f, v) {
         var c = f._chartsMap, d = f._scheduler;
         v.eachSeries(function(p) {
           d.updateStreamModes(p, c[p.__viewId]);
         });
-      }, uh = function(f, v) {
-        var c = this, d = this.getModel(), p = f.type, g = f.escapeConnect, m = ll[p], y = m.actionInfo, _ = (y.update || "update").split(":"), b = _.pop(), x = _[0] != null && tr(_[0]);
-        this[$t] = !0;
+      }, vh = function(f, v) {
+        var c = this, d = this.getModel(), p = f.type, g = f.escapeConnect, m = fl[p], y = m.actionInfo, _ = (y.update || "update").split(":"), b = _.pop(), x = _[0] != null && tr(_[0]);
+        this[Ht] = !0;
         var S = [f], w = !1;
         f.batch && (w = !0, S = W(f.batch, function(R) {
           return R = ht(N({}, R), f), R.batch = null, R;
         }));
-        var T = [], C, D = Af(f), M = vp(f);
-        if (M && q0(this._api), A(S, function(R) {
+        var T = [], C, D = If(f), M = bp(f);
+        if (M && n_(this._api), A(S, function(R) {
           if (C = m.action(R, c._model, c._api), C = C || N({}, R), C.type = y.event || C.type, T.push(C), M) {
-            var L = Bc(f), k = L.queryOptionMap, z = L.mainTypeSpecified, E = z ? k.keys()[0] : "series";
-            Jo(c, b, R, E), pe(c);
-          } else D ? (Jo(c, b, R, "series"), pe(c)) : x && Jo(c, b, R, x.main, x.sub);
+            var L = Vc(f), k = L.queryOptionMap, z = L.mainTypeSpecified, E = z ? k.keys()[0] : "series";
+            es(c, b, R, E), me(c);
+          } else D ? (es(c, b, R, "series"), me(c)) : x && es(c, b, R, x.main, x.sub);
         }), b !== "none" && !M && !D && !x)
           try {
-            this[Qt] ? (rn(this), Ar.update.call(this, f), this[Qt] = null) : Ar[b].call(this, f);
+            this[Jt] ? (nn(this), Dr.update.call(this, f), this[Jt] = null) : Dr[b].call(this, f);
           } catch (R) {
-            throw this[$t] = !1, R;
+            throw this[Ht] = !1, R;
           }
         if (w ? C = {
           type: y.event || p,
           escapeConnect: g,
           batch: T
-        } : C = T[0], this[$t] = !1, !v) {
+        } : C = T[0], this[Ht] = !1, !v) {
           var I = this._messageCenter;
           if (I.trigger(C.type, C), D) {
             var P = {
               type: "selectchanged",
               escapeConnect: g,
-              selected: CT(d),
+              selected: BT(d),
               isFromClick: f.isFromClick || !1,
               fromAction: f.type,
               fromActionPayload: f
@@ -13974,29 +13989,29 @@ var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 =
             I.trigger(P.type, P);
           }
         }
-      }, oa = function(f) {
+      }, sa = function(f) {
         for (var v = this._pendingActions; v.length; ) {
           var c = v.shift();
-          uh.call(this, c, f);
+          vh.call(this, c, f);
         }
-      }, sa = function(f) {
+      }, la = function(f) {
         !f && this.trigger("updated");
-      }, Ag = function(f, v) {
+      }, Eg = function(f, v) {
         f.on("rendered", function(c) {
           v.trigger("rendered", c), // Although zr is dirty if initial animation is not finished
           // and this checking is called on frame, we also check
           // animation finished for robustness.
-          f.animation.isFinished() && !v[Qt] && !v._scheduler.unfinished && !v._pendingActions.length && v.trigger("finished");
+          f.animation.isFinished() && !v[Jt] && !v._scheduler.unfinished && !v._pendingActions.length && v.trigger("finished");
         });
-      }, Dg = function(f, v) {
+      }, Og = function(f, v) {
         f.on("mouseover", function(c) {
-          var d = c.target, p = gn(d, Cf);
-          p && (wT(p, c, v._api), pe(v));
+          var d = c.target, p = mn(d, Lf);
+          p && (ET(p, c, v._api), me(v));
         }).on("mouseout", function(c) {
-          var d = c.target, p = gn(d, Cf);
-          p && (MT(p, c, v._api), pe(v));
+          var d = c.target, p = mn(d, Lf);
+          p && (OT(p, c, v._api), me(v));
         }).on("click", function(c) {
-          var d = c.target, p = gn(d, function(y) {
+          var d = c.target, p = mn(d, function(y) {
             return at(y).dataIndex != null;
           }, !0);
           if (p) {
@@ -14029,7 +14044,7 @@ var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 =
           });
         }), d) {
           var p = v.concat(c), g, m;
-          Ss(p, function(y, _) {
+          Ms(p, function(y, _) {
             return y.zlevel === _.zlevel ? y.z - _.z : y.zlevel - _.zlevel;
           }), A(p, function(y) {
             var _ = f.getComponent(y.type, y.idx), b = y.zlevel, x = y.key;
@@ -14037,45 +14052,45 @@ var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 =
           });
         }
       }
-      hh = function(f, v, c, d, p) {
-        i(v), Lg(f, v, c, d, p), A(f._chartsViews, function(g) {
+      dh = function(f, v, c, d, p) {
+        i(v), Ng(f, v, c, d, p), A(f._chartsViews, function(g) {
           g.__alive = !1;
-        }), ts(f, v, c, d, p), A(f._chartsViews, function(g) {
+        }), rs(f, v, c, d, p), A(f._chartsViews, function(g) {
           g.__alive || g.remove(v, c);
         });
-      }, Lg = function(f, v, c, d, p, g) {
+      }, Ng = function(f, v, c, d, p, g) {
         A(g || f._componentsViews, function(m) {
           var y = m.__model;
           u(y, m), m.render(y, v, c, d), s(y, m), h(y, m);
         });
-      }, ts = function(f, v, c, d, p, g) {
+      }, rs = function(f, v, c, d, p, g) {
         var m = f._scheduler;
         p = N(p || {}, {
           updatedSeries: v.getSeries()
-        }), Ne.trigger("series:beforeupdate", v, c, p);
+        }), Be.trigger("series:beforeupdate", v, c, p);
         var y = !1;
         v.eachSeries(function(_) {
           var b = f._chartsMap[_.__viewId];
           b.__alive = !0;
           var x = b.renderTask;
-          m.updatePayload(x, d), u(_, b), g && g.get(_.uid) && x.dirty(), x.perform(m.getPerformArgs(x)) && (y = !0), b.group.silent = !!_.get("silent"), o(_, b), fp(_);
-        }), m.unfinished = y || m.unfinished, Ne.trigger("series:layoutlabels", v, c, p), Ne.trigger("series:transition", v, c, p), v.eachSeries(function(_) {
+          m.updatePayload(x, d), u(_, b), g && g.get(_.uid) && x.dirty(), x.perform(m.getPerformArgs(x)) && (y = !0), b.group.silent = !!_.get("silent"), o(_, b), yp(_);
+        }), m.unfinished = y || m.unfinished, Be.trigger("series:layoutlabels", v, c, p), Be.trigger("series:transition", v, c, p), v.eachSeries(function(_) {
           var b = f._chartsMap[_.__viewId];
           s(_, b), h(_, b);
-        }), a(f, v), Ne.trigger("series:afterupdate", v, c, p);
-      }, pe = function(f) {
-        f[nh] = !0, f.getZr().wakeUp();
-      }, Pg = function(f) {
-        f[nh] && (f.getZr().storage.traverse(function(v) {
-          wn(v) || n(v);
-        }), f[nh] = !1);
+        }), a(f, v), Be.trigger("series:afterupdate", v, c, p);
+      }, me = function(f) {
+        f[lh] = !0, f.getZr().wakeUp();
+      }, zg = function(f) {
+        f[lh] && (f.getZr().storage.traverse(function(v) {
+          Mn(v) || n(v);
+        }), f[lh] = !1);
       };
       function n(f) {
         for (var v = [], c = f.currentStates, d = 0; d < c.length; d++) {
           var p = c[d];
           p === "emphasis" || p === "blur" || p === "select" || v.push(p);
         }
-        f.selected && f.states.select && v.push("select"), f.hoverState === Dl && f.states.emphasis ? v.push("emphasis") : f.hoverState === Al && f.states.blur && v.push("blur"), f.useStates(v);
+        f.selected && f.states.select && v.push("select"), f.hoverState === Pl && f.states.emphasis ? v.push("emphasis") : f.hoverState === Il && f.states.blur && v.push("blur"), f.useStates(v);
       }
       function a(f, v) {
         var c = f._zr, d = c.storage, p = 0;
@@ -14119,7 +14134,7 @@ var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 =
       }
       function u(f, v) {
         v.eachRendered(function(c) {
-          if (!wn(c)) {
+          if (!Mn(c)) {
             var d = c.getTextContent(), p = c.getTextGuideLine();
             c.stateTransition && (c.stateTransition = null), d && d.stateTransition && (d.stateTransition = null), p && p.stateTransition && (p.stateTransition = null), c.hasState() ? (c.prevStates = c.currentStates, c.clearStates()) : c.prevStates && (c.prevStates = null);
           }
@@ -14134,9 +14149,9 @@ var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 =
         } : null;
         v.eachRendered(function(m) {
           if (m.states && m.states.emphasis) {
-            if (wn(m))
+            if (Mn(m))
               return;
-            if (m instanceof vt && PT(m), m.__dirty) {
+            if (m instanceof vt && HT(m), m.__dirty) {
               var y = m.prevStates;
               y && m.useStates(y);
             }
@@ -14149,7 +14164,7 @@ var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 =
           }
         });
       }
-      Ig = function(f) {
+      Bg = function(f) {
         return new /** @class */
         (function(v) {
           O(c, v);
@@ -14166,17 +14181,17 @@ var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 =
               d = d.parent;
             }
           }, c.prototype.enterEmphasis = function(d, p) {
-            Ja(d, p), pe(f);
+            to(d, p), me(f);
           }, c.prototype.leaveEmphasis = function(d, p) {
-            to(d, p), pe(f);
+            eo(d, p), me(f);
           }, c.prototype.enterBlur = function(d) {
-            U0(d), pe(f);
+            t_(d), me(f);
           }, c.prototype.leaveBlur = function(d) {
-            Hc(d), pe(f);
+            Uc(d), me(f);
           }, c.prototype.enterSelect = function(d) {
-            Y0(d), pe(f);
+            e_(d), me(f);
           }, c.prototype.leaveSelect = function(d) {
-            X0(d), pe(f);
+            r_(d), me(f);
           }, c.prototype.getModel = function() {
             return f.getModel();
           }, c.prototype.getViewOfComponentModel = function(d) {
@@ -14184,35 +14199,35 @@ var rn, oh, Jo, Ar, sh, lh, uh, oa, sa, Ag, Dg, hh, Lg, ts, Ig, b1, pe, Pg, S1 =
           }, c.prototype.getViewOfSeriesModel = function(d) {
             return f.getViewOfSeriesModel(d);
           }, c;
-        }(I_))(f);
-      }, b1 = function(f) {
+        }(F_))(f);
+      }, L1 = function(f) {
         function v(c, d) {
           for (var p = 0; p < c.length; p++) {
             var g = c[p];
-            g[ah] = d;
+            g[uh] = d;
           }
         }
-        A($a, function(c, d) {
+        A(Ha, function(c, d) {
           f._messageCenter.on(d, function(p) {
-            if (Rg[f.group] && f[ah] !== Cg) {
+            if (Fg[f.group] && f[uh] !== kg) {
               if (p && p.escapeConnect)
                 return;
               var g = f.makeActionFromEvent(p), m = [];
-              A(Ha, function(y) {
+              A(Ga, function(y) {
                 y !== f && y.group === f.group && m.push(y);
-              }), v(m, Cg), A(m, function(y) {
-                y[ah] !== xL && y.dispatchAction(g);
-              }), v(m, wL);
+              }), v(m, kg), A(m, function(y) {
+                y[uh] !== kL && y.dispatchAction(g);
+              }), v(m, EL);
             }
           });
         });
       };
     }(), t;
-  }(Ge)
-), pv = S1.prototype;
-pv.on = p1("on");
-pv.off = p1("off");
-pv.one = function(r, t, e) {
+  }(We)
+), yv = I1.prototype;
+yv.on = M1("on");
+yv.off = M1("off");
+yv.one = function(r, t, e) {
   var i = this;
   function n() {
     for (var a = [], o = 0; o < arguments.length; o++)
@@ -14221,121 +14236,121 @@ pv.one = function(r, t, e) {
   }
   this.on.call(this, r, n, e);
 };
-var ML = ["click", "dblclick", "mouseover", "mouseout", "mousemove", "mousedown", "mouseup", "globalout", "contextmenu"];
-var ll = {}, $a = {}, Hf = [], Gf = [], ul = [], x1 = {}, Wf = {}, Ha = {}, Rg = {}, TL = +/* @__PURE__ */ new Date() - 0, gv = "_echarts_instance_";
-function CL(r, t, e) {
+var OL = ["click", "dblclick", "mouseover", "mouseout", "mousemove", "mousedown", "mouseup", "globalout", "contextmenu"];
+var fl = {}, Ha = {}, Uf = [], Yf = [], cl = [], P1 = {}, Xf = {}, Ga = {}, Fg = {}, NL = +/* @__PURE__ */ new Date() - 0, _v = "_echarts_instance_";
+function BL(r, t, e) {
   var i = !(e && e.ssr);
   if (i) {
-    var n = AL(r);
+    var n = zL(r);
     if (n)
       return n;
   }
-  var a = new S1(r, t, e);
-  return a.id = "ec_" + TL++, Ha[a.id] = a, i && L0(r, gv, a.id), b1(a), Ne.trigger("afterinit", a), a;
+  var a = new I1(r, t, e);
+  return a.id = "ec_" + NL++, Ga[a.id] = a, i && z0(r, _v, a.id), L1(a), Be.trigger("afterinit", a), a;
 }
-function AL(r) {
-  return Ha[cM(r, gv)];
+function zL(r) {
+  return Ga[wM(r, _v)];
 }
-function w1(r, t) {
-  x1[r] = t;
+function R1(r, t) {
+  P1[r] = t;
 }
-function M1(r) {
-  st(Gf, r) < 0 && Gf.push(r);
+function k1(r) {
+  lt(Yf, r) < 0 && Yf.push(r);
 }
-function T1(r, t) {
-  yv(Hf, r, t, dL);
+function E1(r, t) {
+  Sv(Uf, r, t, TL);
 }
-function DL(r) {
-  mv("afterinit", r);
+function FL(r) {
+  bv("afterinit", r);
 }
-function LL(r) {
-  mv("afterupdate", r);
+function VL(r) {
+  bv("afterupdate", r);
 }
-function mv(r, t) {
-  Ne.on(r, t);
+function bv(r, t) {
+  Be.on(r, t);
 }
-function Hi(r, t, e) {
+function Gi(r, t, e) {
   X(t) && (e = t, t = "");
   var i = Y(r) ? r.type : [r, r = {
     event: t
   }][0];
-  r.event = (r.event || i).toLowerCase(), t = r.event, !$a[t] && (er(Tg.test(i) && Tg.test(t)), ll[i] || (ll[i] = {
+  r.event = (r.event || i).toLowerCase(), t = r.event, !Ha[t] && (er(Rg.test(i) && Rg.test(t)), fl[i] || (fl[i] = {
     action: e,
     actionInfo: r
-  }), $a[t] = i);
+  }), Ha[t] = i);
 }
-function IL(r, t) {
-  ov.register(r, t);
+function $L(r, t) {
+  uv.register(r, t);
 }
-function PL(r, t) {
-  yv(ul, r, t, c1, "layout");
+function HL(r, t) {
+  Sv(cl, r, t, S1, "layout");
 }
-function Gi(r, t) {
-  yv(ul, r, t, v1, "visual");
+function Wi(r, t) {
+  Sv(cl, r, t, x1, "visual");
 }
-var kg = [];
-function yv(r, t, e, i, n) {
-  if ((X(t) || Y(t)) && (e = t, t = i), !(st(kg, e) >= 0)) {
-    kg.push(e);
-    var a = j_.wrapStageHandler(e, n);
+var Vg = [];
+function Sv(r, t, e, i, n) {
+  if ((X(t) || Y(t)) && (e = t, t = i), !(lt(Vg, e) >= 0)) {
+    Vg.push(e);
+    var a = s1.wrapStageHandler(e, n);
     a.__prio = t, a.__raw = e, r.push(a);
   }
 }
-function C1(r, t) {
-  Wf[r] = t;
+function O1(r, t) {
+  Xf[r] = t;
 }
-function RL(r, t, e) {
-  var i = uL("registerMap");
+function GL(r, t, e) {
+  var i = bL("registerMap");
   i && i(r, t, e);
 }
-var kL = VA;
-Gi(dv, gD);
-Gi(Yl, mD);
-Gi(Yl, yD);
-Gi(dv, PD);
-Gi(Yl, RD);
-Gi(d1, sL);
-M1(R_);
-T1(cL, wA);
-C1("default", _D);
-Hi({
-  type: Li,
-  event: Li,
-  update: Li
-}, Ut);
-Hi({
-  type: As,
-  event: As,
-  update: As
-}, Ut);
-Hi({
-  type: Oa,
-  event: Oa,
-  update: Oa
-}, Ut);
-Hi({
-  type: Ds,
-  event: Ds,
-  update: Ds
-}, Ut);
-Hi({
+var WL = QA;
+Wi(mv, AD);
+Wi(ql, DD);
+Wi(ql, LD);
+Wi(mv, HD);
+Wi(ql, GD);
+Wi(w1, yL);
+k1($_);
+E1(wL, EA);
+O1("default", ID);
+Gi({
+  type: Ii,
+  event: Ii,
+  update: Ii
+}, Yt);
+Gi({
+  type: Is,
+  event: Is,
+  update: Is
+}, Yt);
+Gi({
   type: Na,
   event: Na,
   update: Na
-}, Ut);
-w1("light", LD);
-w1("dark", r1);
-function la(r) {
+}, Yt);
+Gi({
+  type: Ps,
+  event: Ps,
+  update: Ps
+}, Yt);
+Gi({
+  type: Ba,
+  event: Ba,
+  update: Ba
+}, Yt);
+R1("light", VD);
+R1("dark", f1);
+function ua(r) {
   return r == null ? 0 : r.length || 1;
 }
-function Eg(r) {
+function $g(r) {
   return r;
 }
-var EL = (
+var UL = (
   /** @class */
   function() {
     function r(t, e, i, n, a, o) {
-      this._old = t, this._new = e, this._oldKeyGetter = i || Eg, this._newKeyGetter = n || Eg, this.context = a, this._diffModeMultiple = o === "multiple";
+      this._old = t, this._new = e, this._oldKeyGetter = i || $g, this._newKeyGetter = n || $g, this.context = a, this._diffModeMultiple = o === "multiple";
     }
     return r.prototype.add = function(t) {
       return this._add = t, this;
@@ -14355,7 +14370,7 @@ var EL = (
       var t = this._old, e = this._new, i = {}, n = new Array(t.length), a = new Array(e.length);
       this._initIndexMap(t, null, n, "_oldKeyGetter"), this._initIndexMap(e, i, a, "_newKeyGetter");
       for (var o = 0; o < t.length; o++) {
-        var s = n[o], l = i[s], u = la(l);
+        var s = n[o], l = i[s], u = ua(l);
         if (u > 1) {
           var h = l.shift();
           l.length === 1 && (i[s] = l[0]), this._update && this._update(h, o);
@@ -14366,7 +14381,7 @@ var EL = (
       var t = this._old, e = this._new, i = {}, n = {}, a = [], o = [];
       this._initIndexMap(t, i, a, "_oldKeyGetter"), this._initIndexMap(e, n, o, "_newKeyGetter");
       for (var s = 0; s < a.length; s++) {
-        var l = a[s], u = i[l], h = n[l], f = la(u), v = la(h);
+        var l = a[s], u = i[l], h = n[l], f = ua(u), v = ua(h);
         if (f > 1 && v === 1)
           this._updateManyToOne && this._updateManyToOne(h, u), n[l] = null;
         else if (f === 1 && v > 1)
@@ -14384,7 +14399,7 @@ var EL = (
       this._performRestAdd(o, n);
     }, r.prototype._performRestAdd = function(t, e) {
       for (var i = 0; i < t.length; i++) {
-        var n = t[i], a = e[n], o = la(a);
+        var n = t[i], a = e[n], o = ua(a);
         if (o > 1)
           for (var s = 0; s < o; s++)
             this._add && this._add(a[s]);
@@ -14395,13 +14410,13 @@ var EL = (
       for (var a = this._diffModeMultiple, o = 0; o < t.length; o++) {
         var s = "_ec_" + this[n](t[o], o);
         if (a || (i[o] = s), !!e) {
-          var l = e[s], u = la(l);
+          var l = e[s], u = ua(l);
           u === 0 ? (e[s] = o, a && i.push(s)) : u === 1 ? e[s] = [l, o] : l.push(o);
         }
       }
     }, r;
   }()
-), OL = (
+), YL = (
   /** @class */
   function() {
     function r(t, e) {
@@ -14418,16 +14433,16 @@ var EL = (
     }, r;
   }()
 );
-function NL(r, t) {
+function XL(r, t) {
   var e = {}, i = e.encode = {}, n = Q(), a = [], o = [], s = {};
   A(r.dimensions, function(v) {
     var c = r.getDimensionInfo(v), d = c.coordDim;
     if (d) {
       var p = c.coordDimIndex;
-      fh(i, d)[p] = v, c.isExtraCoord || (n.set(d, 1), zL(c.type) && (a[0] = v), fh(s, d)[p] = r.getDimensionIndex(c.name)), c.defaultTooltip && o.push(v);
+      ph(i, d)[p] = v, c.isExtraCoord || (n.set(d, 1), qL(c.type) && (a[0] = v), ph(s, d)[p] = r.getDimensionIndex(c.name)), c.defaultTooltip && o.push(v);
     }
-    T_.each(function(g, m) {
-      var y = fh(i, m), _ = c.otherDims[m];
+    E_.each(function(g, m) {
+      var y = ph(i, m), _ = c.otherDims[m];
       _ != null && _ !== !1 && (y[_] = c.name);
     });
   });
@@ -14441,18 +14456,18 @@ function NL(r, t) {
   var h = i.label;
   h && h.length && (a = h.slice());
   var f = i.tooltip;
-  return f && f.length ? o = f.slice() : o.length || (o = a.slice()), i.defaultedLabel = a, i.defaultedTooltip = o, e.userOutput = new OL(s, t), e;
+  return f && f.length ? o = f.slice() : o.length || (o = a.slice()), i.defaultedLabel = a, i.defaultedTooltip = o, e.userOutput = new YL(s, t), e;
 }
-function fh(r, t) {
+function ph(r, t) {
   return r.hasOwnProperty(t) || (r[t] = []), r[t];
 }
-function BL(r) {
+function ZL(r) {
   return r === "category" ? "ordinal" : r === "time" ? "time" : "float";
 }
-function zL(r) {
+function qL(r) {
   return !(r === "ordinal" || r === "time");
 }
-var Ps = (
+var Es = (
   /** @class */
   /* @__PURE__ */ function() {
     function r(t) {
@@ -14460,13 +14475,13 @@ var Ps = (
     }
     return r;
   }()
-), FL = _t(), VL = {
+), KL = _t(), QL = {
   float: "f",
   int: "i",
   ordinal: "o",
   number: "n",
   time: "t"
-}, A1 = (
+}, N1 = (
   /** @class */
   function() {
     function r(t) {
@@ -14475,7 +14490,7 @@ var Ps = (
     return r.prototype.isDimensionOmitted = function() {
       return this._dimOmitted;
     }, r.prototype._updateDimOmitted = function(t) {
-      this._dimOmitted = t, t && (this._dimNameMap || (this._dimNameMap = I1(this.source)));
+      this._dimOmitted = t, t && (this._dimNameMap || (this._dimNameMap = F1(this.source)));
     }, r.prototype.getSourceDimensionIndex = function(t) {
       return j(this._dimNameMap.get(t), -1);
     }, r.prototype.getSourceDimension = function(t) {
@@ -14483,7 +14498,7 @@ var Ps = (
       if (e)
         return e[t];
     }, r.prototype.makeStoreSchema = function() {
-      for (var t = this._fullDimCount, e = O_(this.source), i = !P1(t), n = "", a = [], o = 0, s = 0; o < t; o++) {
+      for (var t = this._fullDimCount, e = W_(this.source), i = !V1(t), n = "", a = [], o = 0, s = 0; o < t; o++) {
         var l = void 0, u = void 0, h = void 0, f = this.dimensions[s];
         if (f && f.storeDimIndex === o)
           l = e ? f.name : null, u = f.type, h = f.ordinalMeta, s++;
@@ -14495,7 +14510,7 @@ var Ps = (
           property: l,
           type: u,
           ordinalMeta: h
-        }), e && l != null && (!f || !f.isCalculationCoord) && (n += i ? l.replace(/\`/g, "`1").replace(/\$/g, "`2") : l), n += "$", n += VL[u] || "f", h && (n += h.uid), n += "$";
+        }), e && l != null && (!f || !f.isCalculationCoord) && (n += i ? l.replace(/\`/g, "`1").replace(/\$/g, "`2") : l), n += "$", n += QL[u] || "f", h && (n += h.uid), n += "$";
       }
       var c = this.source, d = [c.seriesLayoutBy, c.startIndex, n].join("$$");
       return {
@@ -14519,34 +14534,34 @@ var Ps = (
     }, r;
   }()
 );
-function D1(r) {
-  return r instanceof A1;
+function B1(r) {
+  return r instanceof N1;
 }
-function L1(r) {
+function z1(r) {
   for (var t = Q(), e = 0; e < (r || []).length; e++) {
     var i = r[e], n = Y(i) ? i.name : i;
     n != null && t.get(n) == null && t.set(n, e);
   }
   return t;
 }
-function I1(r) {
-  var t = FL(r);
-  return t.dimNameMap || (t.dimNameMap = L1(r.dimensionsDefine));
+function F1(r) {
+  var t = KL(r);
+  return t.dimNameMap || (t.dimNameMap = z1(r.dimensionsDefine));
 }
-function P1(r) {
+function V1(r) {
   return r > 30;
 }
-var ua = Y, Dr = W, $L = typeof Int32Array > "u" ? Array : Int32Array, HL = "e\0\0", Og = -1, GL = ["hasItemOption", "_nameList", "_idList", "_invertedIndicesMap", "_dimSummary", "userOutput", "_rawData", "_dimValueGetter", "_nameDimIdx", "_idDimIdx", "_nameRepeatCount"], WL = ["_approximateExtent"], Ng, es, ha, fa, ch, ca, vh, Ga = (
+var ha = Y, Lr = W, jL = typeof Int32Array > "u" ? Array : Int32Array, JL = "e\0\0", Hg = -1, t2 = ["hasItemOption", "_nameList", "_idList", "_invertedIndicesMap", "_dimSummary", "userOutput", "_rawData", "_dimValueGetter", "_nameDimIdx", "_idDimIdx", "_nameRepeatCount"], e2 = ["_approximateExtent"], Gg, is, fa, ca, gh, va, mh, Wa = (
   /** @class */
   function() {
     function r(t, e) {
       this.type = "list", this._dimOmitted = !1, this._nameList = [], this._idList = [], this._visual = {}, this._layout = {}, this._itemVisuals = [], this._itemLayouts = [], this._graphicEls = [], this._approximateExtent = {}, this._calculationInfo = {}, this.hasItemOption = !1, this.TRANSFERABLE_METHODS = ["cloneShallow", "downSample", "minmaxDownSample", "lttbDownSample", "map"], this.CHANGABLE_METHODS = ["filterSelf", "selectRange"], this.DOWNSAMPLE_METHODS = ["downSample", "minmaxDownSample", "lttbDownSample"];
       var i, n = !1;
-      D1(t) ? (i = t.dimensions, this._dimOmitted = t.isDimensionOmitted(), this._schema = t) : (n = !0, i = t), i = i || ["x", "y"];
+      B1(t) ? (i = t.dimensions, this._dimOmitted = t.isDimensionOmitted(), this._schema = t) : (n = !0, i = t), i = i || ["x", "y"];
       for (var a = {}, o = [], s = {}, l = !1, u = {}, h = 0; h < i.length; h++) {
-        var f = i[h], v = G(f) ? new Ps({
+        var f = i[h], v = G(f) ? new Es({
           name: f
-        }) : f instanceof Ps ? f : new Ps(f), c = v.name;
+        }) : f instanceof Es ? f : new Es(f), c = v.name;
         v.type = v.type || "float", v.coordDim || (v.coordDim = c, v.coordDimIndex = 0);
         var d = v.otherDims = v.otherDims || {};
         o.push(c), a[c] = v, u[c] != null && (l = !0), v.createInvertedIndices && (s[c] = []), d.itemName === 0 && (this._nameDimIdx = h), d.itemId === 0 && (this._idDimIdx = h), n && (v.storeDimIndex = h);
@@ -14608,10 +14623,10 @@ var ua = Y, Dr = W, $L = typeof Int32Array > "u" ? Array : Int32Array, HL = "e\0
       return this._store;
     }, r.prototype.initData = function(t, e, i) {
       var n = this, a;
-      if (t instanceof Ef && (a = t), !a) {
-        var o = this.dimensions, s = sv(t) || ie(t) ? new N_(t, o.length) : t;
-        a = new Ef();
-        var l = Dr(o, function(u) {
+      if (t instanceof Bf && (a = t), !a) {
+        var o = this.dimensions, s = hv(t) || ae(t) ? new U_(t, o.length) : t;
+        a = new Bf();
+        var l = Lr(o, function(u) {
           return {
             type: n._dimInfos[u].type,
             property: u
@@ -14619,7 +14634,7 @@ var ua = Y, Dr = W, $L = typeof Int32Array > "u" ? Array : Int32Array, HL = "e\0
         });
         a.initData(s, l, i);
       }
-      this._store = a, this._nameList = (e || []).slice(), this._idList = [], this._nameRepeatCount = {}, this._doInit(0, a.count()), this._dimSummary = NL(this, this._schema), this.userOutput = this._dimSummary.userOutput;
+      this._store = a, this._nameList = (e || []).slice(), this._idList = [], this._nameRepeatCount = {}, this._doInit(0, a.count()), this._dimSummary = XL(this, this._schema), this.userOutput = this._dimSummary.userOutput;
     }, r.prototype.appendData = function(t) {
       var e = this._store.appendData(t);
       this._doInit(e[0], e[1]);
@@ -14628,7 +14643,7 @@ var ua = Y, Dr = W, $L = typeof Int32Array > "u" ? Array : Int32Array, HL = "e\0
       if (this._updateOrdinalMeta(), e)
         for (var s = n; s < a; s++) {
           var l = s - n;
-          this._nameList[s] = e[l], o && vh(this, s);
+          this._nameList[s] = e[l], o && mh(this, s);
         }
     }, r.prototype._updateOrdinalMeta = function() {
       for (var t = this._store, e = this.dimensions, i = 0; i < e.length; i++) {
@@ -14637,26 +14652,26 @@ var ua = Y, Dr = W, $L = typeof Int32Array > "u" ? Array : Int32Array, HL = "e\0
       }
     }, r.prototype._shouldMakeIdFromName = function() {
       var t = this._store.getProvider();
-      return this._idDimIdx == null && t.getSource().sourceFormat !== Hr && !t.fillStorage;
+      return this._idDimIdx == null && t.getSource().sourceFormat !== Gr && !t.fillStorage;
     }, r.prototype._doInit = function(t, e) {
       if (!(t >= e)) {
         var i = this._store, n = i.getProvider();
         this._updateOrdinalMeta();
-        var a = this._nameList, o = this._idList, s = n.getSource().sourceFormat, l = s === Ie;
+        var a = this._nameList, o = this._idList, s = n.getSource().sourceFormat, l = s === Re;
         if (l && !n.pure)
           for (var u = [], h = t; h < e; h++) {
             var f = n.getItem(h, u);
-            if (!this.hasItemOption && Jw(f) && (this.hasItemOption = !0), f) {
+            if (!this.hasItemOption && hM(f) && (this.hasItemOption = !0), f) {
               var v = f.name;
-              a[h] == null && v != null && (a[h] = Fe(v, null));
+              a[h] == null && v != null && (a[h] = Ve(v, null));
               var c = f.id;
-              o[h] == null && c != null && (o[h] = Fe(c, null));
+              o[h] == null && c != null && (o[h] = Ve(c, null));
             }
           }
         if (this._shouldMakeIdFromName())
           for (var h = t; h < e; h++)
-            vh(this, h);
-        Ng(this);
+            mh(this, h);
+        Gg(this);
       }
     }, r.prototype.getApproximateExtent = function(t) {
       return this._approximateExtent[t] || this._store.getDataExtent(this._getStoreDimIndex(t));
@@ -14665,15 +14680,15 @@ var ua = Y, Dr = W, $L = typeof Int32Array > "u" ? Array : Int32Array, HL = "e\0
     }, r.prototype.getCalculationInfo = function(t) {
       return this._calculationInfo[t];
     }, r.prototype.setCalculationInfo = function(t, e) {
-      ua(t) ? N(this._calculationInfo, t) : this._calculationInfo[t] = e;
+      ha(t) ? N(this._calculationInfo, t) : this._calculationInfo[t] = e;
     }, r.prototype.getName = function(t) {
       var e = this.getRawIndex(t), i = this._nameList[e];
-      return i == null && this._nameDimIdx != null && (i = ha(this, this._nameDimIdx, e)), i == null && (i = ""), i;
+      return i == null && this._nameDimIdx != null && (i = fa(this, this._nameDimIdx, e)), i == null && (i = ""), i;
     }, r.prototype._getCategory = function(t, e) {
       var i = this._store.get(t, e), n = this._store.getOrdinalMeta(t);
       return n ? n.categories[i] : i;
     }, r.prototype.getId = function(t) {
-      return es(this, this.getRawIndex(t));
+      return is(this, this.getRawIndex(t));
     }, r.prototype.count = function() {
       return this._store.count();
     }, r.prototype.get = function(t, e) {
@@ -14694,7 +14709,7 @@ var ua = Y, Dr = W, $L = typeof Int32Array > "u" ? Array : Int32Array, HL = "e\0
       return this._store.getMedian(this._getStoreDimIndex(t));
     }, r.prototype.getValues = function(t, e) {
       var i = this, n = this._store;
-      return B(t) ? n.getValues(Dr(t, function(a) {
+      return B(t) ? n.getValues(Lr(t, function(a) {
         return i._getStoreDimIndex(a);
       }), e) : n.getValues(t);
     }, r.prototype.hasValue = function(t) {
@@ -14713,16 +14728,16 @@ var ua = Y, Dr = W, $L = typeof Int32Array > "u" ? Array : Int32Array, HL = "e\0
       return this._store.indexOfRawIndex(t);
     }, r.prototype.rawIndexOf = function(t, e) {
       var i = t && this._invertedIndicesMap[t], n = i && i[e];
-      return n == null || isNaN(n) ? Og : n;
+      return n == null || isNaN(n) ? Hg : n;
     }, r.prototype.indicesOfNearest = function(t, e, i) {
       return this._store.indicesOfNearest(this._getStoreDimIndex(t), e, i);
     }, r.prototype.each = function(t, e, i) {
       X(t) && (i = e, e = t, t = []);
-      var n = i || this, a = Dr(fa(t), this._getStoreDimIndex, this);
+      var n = i || this, a = Lr(ca(t), this._getStoreDimIndex, this);
       this._store.each(a, n ? U(e, n) : e);
     }, r.prototype.filterSelf = function(t, e, i) {
       X(t) && (i = e, e = t, t = []);
-      var n = i || this, a = Dr(fa(t), this._getStoreDimIndex, this);
+      var n = i || this, a = Lr(ca(t), this._getStoreDimIndex, this);
       return this._store = this._store.filter(a, n ? U(e, n) : e), this;
     }, r.prototype.selectRange = function(t) {
       var e = this, i = {}, n = mt(t);
@@ -14737,19 +14752,19 @@ var ua = Y, Dr = W, $L = typeof Int32Array > "u" ? Array : Int32Array, HL = "e\0
         n.push(e && e.apply(this, arguments));
       }, i), n;
     }, r.prototype.map = function(t, e, i, n) {
-      var a = i || n || this, o = Dr(fa(t), this._getStoreDimIndex, this), s = ca(this);
+      var a = i || n || this, o = Lr(ca(t), this._getStoreDimIndex, this), s = va(this);
       return s._store = this._store.map(o, a ? U(e, a) : e), s;
     }, r.prototype.modify = function(t, e, i, n) {
-      var a = i || n || this, o = Dr(fa(t), this._getStoreDimIndex, this);
+      var a = i || n || this, o = Lr(ca(t), this._getStoreDimIndex, this);
       this._store.modify(o, a ? U(e, a) : e);
     }, r.prototype.downSample = function(t, e, i, n) {
-      var a = ca(this);
+      var a = va(this);
       return a._store = this._store.downSample(this._getStoreDimIndex(t), e, i, n), a;
     }, r.prototype.minmaxDownSample = function(t, e) {
-      var i = ca(this);
+      var i = va(this);
       return i._store = this._store.minmaxDownSample(this._getStoreDimIndex(t), e), i;
     }, r.prototype.lttbDownSample = function(t, e) {
-      var i = ca(this);
+      var i = va(this);
       return i._store = this._store.lttbDownSample(this._getStoreDimIndex(t), e), i;
     }, r.prototype.getRawDataItem = function(t) {
       return this._store.getRawDataItem(t);
@@ -14758,16 +14773,16 @@ var ua = Y, Dr = W, $L = typeof Int32Array > "u" ? Array : Int32Array, HL = "e\0
       return new Tt(i, e, e && e.ecModel);
     }, r.prototype.diff = function(t) {
       var e = this;
-      return new EL(t ? t.getStore().getIndices() : [], this.getStore().getIndices(), function(i) {
-        return es(t, i);
+      return new UL(t ? t.getStore().getIndices() : [], this.getStore().getIndices(), function(i) {
+        return is(t, i);
       }, function(i) {
-        return es(e, i);
+        return is(e, i);
       });
     }, r.prototype.getVisual = function(t) {
       var e = this._visual;
       return e && e[t];
     }, r.prototype.setVisual = function(t, e) {
-      this._visual = this._visual || {}, ua(t) ? N(this._visual, t) : this._visual[t] = e;
+      this._visual = this._visual || {}, ha(t) ? N(this._visual, t) : this._visual[t] = e;
     }, r.prototype.getItemVisual = function(t, e) {
       var i = this._itemVisuals[t], n = i && i[e];
       return n ?? this.getVisual(e);
@@ -14777,14 +14792,14 @@ var ua = Y, Dr = W, $L = typeof Int32Array > "u" ? Array : Int32Array, HL = "e\0
       var i = this._itemVisuals, n = i[t];
       n || (n = i[t] = {});
       var a = n[e];
-      return a == null && (a = this.getVisual(e), B(a) ? a = a.slice() : ua(a) && (a = N({}, a)), n[e] = a), a;
+      return a == null && (a = this.getVisual(e), B(a) ? a = a.slice() : ha(a) && (a = N({}, a)), n[e] = a), a;
     }, r.prototype.setItemVisual = function(t, e, i) {
       var n = this._itemVisuals[t] || {};
-      this._itemVisuals[t] = n, ua(e) ? N(n, e) : n[e] = i;
+      this._itemVisuals[t] = n, ha(e) ? N(n, e) : n[e] = i;
     }, r.prototype.clearAllVisual = function() {
       this._visual = {}, this._itemVisuals = [];
     }, r.prototype.setLayout = function(t, e) {
-      ua(t) ? N(this._layout, t) : this._layout[t] = e;
+      ha(t) ? N(this._layout, t) : this._layout[t] = e;
     }, r.prototype.getLayout = function(t) {
       return this._layout[t];
     }, r.prototype.getItemLayout = function(t) {
@@ -14795,7 +14810,7 @@ var ua = Y, Dr = W, $L = typeof Int32Array > "u" ? Array : Int32Array, HL = "e\0
       this._itemLayouts.length = 0;
     }, r.prototype.setItemGraphicEl = function(t, e) {
       var i = this.hostModel && this.hostModel.seriesIndex;
-      cT(i, this.dataType, t, e), this._graphicEls[t] = e;
+      wT(i, this.dataType, t, e), this._graphicEls[t] = e;
     }, r.prototype.getItemGraphicEl = function(t) {
       return this._graphicEls[t];
     }, r.prototype.eachItemGraphicEl = function(t, e) {
@@ -14803,45 +14818,45 @@ var ua = Y, Dr = W, $L = typeof Int32Array > "u" ? Array : Int32Array, HL = "e\0
         i && t && t.call(e, i, n);
       });
     }, r.prototype.cloneShallow = function(t) {
-      return t || (t = new r(this._schema ? this._schema : Dr(this.dimensions, this._getDimInfo, this), this.hostModel)), ch(t, this), t._store = this._store, t;
+      return t || (t = new r(this._schema ? this._schema : Lr(this.dimensions, this._getDimInfo, this), this.hostModel)), gh(t, this), t._store = this._store, t;
     }, r.prototype.wrapMethod = function(t, e) {
       var i = this[t];
       X(i) && (this.__wrappedMethods = this.__wrappedMethods || [], this.__wrappedMethods.push(t), this[t] = function() {
         var n = i.apply(this, arguments);
-        return e.apply(this, [n].concat(Ac(arguments)));
+        return e.apply(this, [n].concat(Ic(arguments)));
       });
     }, r.internalField = function() {
-      Ng = function(t) {
+      Gg = function(t) {
         var e = t._invertedIndicesMap;
         A(e, function(i, n) {
           var a = t._dimInfos[n], o = a.ordinalMeta, s = t._store;
           if (o) {
-            i = e[n] = new $L(o.categories.length);
+            i = e[n] = new jL(o.categories.length);
             for (var l = 0; l < i.length; l++)
-              i[l] = Og;
+              i[l] = Hg;
             for (var l = 0; l < s.count(); l++)
               i[s.get(a.storeDimIndex, l)] = l;
           }
         });
-      }, ha = function(t, e, i) {
-        return Fe(t._getCategory(e, i), null);
-      }, es = function(t, e) {
+      }, fa = function(t, e, i) {
+        return Ve(t._getCategory(e, i), null);
+      }, is = function(t, e) {
         var i = t._idList[e];
-        return i == null && t._idDimIdx != null && (i = ha(t, t._idDimIdx, e)), i == null && (i = HL + e), i;
-      }, fa = function(t) {
-        return B(t) || (t = t != null ? [t] : []), t;
+        return i == null && t._idDimIdx != null && (i = fa(t, t._idDimIdx, e)), i == null && (i = JL + e), i;
       }, ca = function(t) {
-        var e = new r(t._schema ? t._schema : Dr(t.dimensions, t._getDimInfo, t), t.hostModel);
-        return ch(e, t), e;
-      }, ch = function(t, e) {
-        A(GL.concat(e.__wrappedMethods || []), function(i) {
+        return B(t) || (t = t != null ? [t] : []), t;
+      }, va = function(t) {
+        var e = new r(t._schema ? t._schema : Lr(t.dimensions, t._getDimInfo, t), t.hostModel);
+        return gh(e, t), e;
+      }, gh = function(t, e) {
+        A(t2.concat(e.__wrappedMethods || []), function(i) {
           e.hasOwnProperty(i) && (t[i] = e[i]);
-        }), t.__wrappedMethods = e.__wrappedMethods, A(WL, function(i) {
+        }), t.__wrappedMethods = e.__wrappedMethods, A(e2, function(i) {
           t[i] = q(e[i]);
         }), t._calculationInfo = N({}, e._calculationInfo);
-      }, vh = function(t, e) {
+      }, mh = function(t, e) {
         var i = t._nameList, n = t._idList, a = t._nameDimIdx, o = t._idDimIdx, s = i[e], l = n[e];
-        if (s == null && a != null && (i[e] = s = ha(t, a, e)), l == null && o != null && (n[e] = l = ha(t, o, e)), l == null && s != null) {
+        if (s == null && a != null && (i[e] = s = fa(t, a, e)), l == null && o != null && (n[e] = l = fa(t, o, e)), l == null && s != null) {
           var u = t._nameRepeatCount, h = u[s] = (u[s] || 0) + 1;
           l = s, h > 1 && (l += "__ec__" + h), n[e] = l;
         }
@@ -14849,18 +14864,18 @@ var ua = Y, Dr = W, $L = typeof Int32Array > "u" ? Array : Int32Array, HL = "e\0
     }(), r;
   }()
 );
-function UL(r, t) {
-  sv(r) || (r = k_(r)), t = t || {};
-  var e = t.coordDimensions || [], i = t.dimensionsDefine || r.dimensionsDefine || [], n = Q(), a = [], o = XL(r, e, i, t.dimensionsCount), s = t.canOmitUnusedDimensions && P1(o), l = i === r.dimensionsDefine, u = l ? I1(r) : L1(i), h = t.encodeDefine;
+function r2(r, t) {
+  hv(r) || (r = H_(r)), t = t || {};
+  var e = t.coordDimensions || [], i = t.dimensionsDefine || r.dimensionsDefine || [], n = Q(), a = [], o = n2(r, e, i, t.dimensionsCount), s = t.canOmitUnusedDimensions && V1(o), l = i === r.dimensionsDefine, u = l ? F1(r) : z1(i), h = t.encodeDefine;
   !h && t.encodeDefaulter && (h = t.encodeDefaulter(r, o));
-  for (var f = Q(h), v = new $_(o), c = 0; c < v.length; c++)
+  for (var f = Q(h), v = new K_(o), c = 0; c < v.length; c++)
     v[c] = -1;
   function d(C) {
     var D = v[C];
     if (D < 0) {
       var M = i[C], I = Y(M) ? M : {
         name: M
-      }, P = new Ps(), R = I.name;
+      }, P = new Es(), R = I.name;
       R != null && u.get(R) != null && (P.name = P.displayName = R), I.type != null && (P.type = I.type), I.displayName != null && (P.displayName = I.displayName);
       var L = a.length;
       return v[C] = L, P.storeDimIndex = C, a.push(P), P;
@@ -14903,17 +14918,17 @@ function UL(r, t) {
       A(L, function(z, E) {
         var F = d(z);
         if (l && P.type != null && (F.type = P.type), g(ht(F, P), D, E), F.name == null && M) {
-          var H = M[E];
-          !Y(H) && (H = {
-            name: H
-          }), F.name = F.displayName = H.name, F.defaultTooltip = H.defaultTooltip;
+          var $ = M[E];
+          !Y($) && ($ = {
+            name: $
+          }), F.name = F.displayName = $.name, F.defaultTooltip = $.defaultTooltip;
         }
         I && ht(F.otherDims, I);
       });
     }
   });
   function g(C, D, M) {
-    T_.get(D) != null ? C.otherDims[D] = M : (C.coordDim = D, C.coordDimIndex = M, n.set(D, !0));
+    E_.get(D) != null ? C.otherDims[D] = M : (C.coordDim = D, C.coordDimIndex = M, n.set(D, !0));
   }
   var m = t.generateCoord, y = t.generateCoordCount, _ = y != null;
   y = m ? y || 1 : 0;
@@ -14930,29 +14945,29 @@ function UL(r, t) {
   else
     for (var S = 0; S < o; S++) {
       var w = d(S), T = w.coordDim;
-      T == null && (w.coordDim = ZL(b, n, _), w.coordDimIndex = 0, (!m || y <= 0) && (w.isExtraCoord = !0), y--), x(w), w.type == null && (L_(r, S) === le.Must || w.isExtraCoord && (w.otherDims.itemName != null || w.otherDims.seriesName != null)) && (w.type = "ordinal");
+      T == null && (w.coordDim = a2(b, n, _), w.coordDimIndex = 0, (!m || y <= 0) && (w.isExtraCoord = !0), y--), x(w), w.type == null && (z_(r, S) === ue.Must || w.isExtraCoord && (w.otherDims.itemName != null || w.otherDims.seriesName != null)) && (w.type = "ordinal");
     }
-  return YL(a), new A1({
+  return i2(a), new N1({
     source: r,
     dimensions: a,
     fullDimensionCount: o,
     dimensionOmitted: s
   });
 }
-function YL(r) {
+function i2(r) {
   for (var t = Q(), e = 0; e < r.length; e++) {
     var i = r[e], n = i.name, a = t.get(n) || 0;
     a > 0 && (i.name = n + (a - 1)), a++, t.set(n, a);
   }
 }
-function XL(r, t, e, i) {
+function n2(r, t, e, i) {
   var n = Math.max(r.dimensionsDetectedCount || 1, t.length, e.length, i || 0);
   return A(t, function(a) {
     var o;
     Y(a) && (o = a.dimsDef) && (n = Math.max(n, o.length));
   }), n;
 }
-function ZL(r, t, e) {
+function a2(r, t, e) {
   if (e || t.hasKey(r)) {
     for (var i = 0; t.hasKey(r + i); )
       i++;
@@ -14960,7 +14975,7 @@ function ZL(r, t, e) {
   }
   return t.set(r, !0), r;
 }
-var qL = (
+var o2 = (
   /** @class */
   /* @__PURE__ */ function() {
     function r(t) {
@@ -14969,23 +14984,23 @@ var qL = (
     return r;
   }()
 );
-function KL(r) {
-  var t = r.get("coordinateSystem"), e = new qL(t), i = QL[t];
+function s2(r) {
+  var t = r.get("coordinateSystem"), e = new o2(t), i = l2[t];
   if (i)
     return i(r, e, e.axisMap, e.categoryAxisMap), e;
 }
-var QL = {
+var l2 = {
   cartesian2d: function(r, t, e, i) {
-    var n = r.getReferringComponents("xAxis", re).models[0], a = r.getReferringComponents("yAxis", re).models[0];
-    t.coordSysDims = ["x", "y"], e.set("x", n), e.set("y", a), nn(n) && (i.set("x", n), t.firstCategoryDimIndex = 0), nn(a) && (i.set("y", a), t.firstCategoryDimIndex == null && (t.firstCategoryDimIndex = 1));
+    var n = r.getReferringComponents("xAxis", ne).models[0], a = r.getReferringComponents("yAxis", ne).models[0];
+    t.coordSysDims = ["x", "y"], e.set("x", n), e.set("y", a), an(n) && (i.set("x", n), t.firstCategoryDimIndex = 0), an(a) && (i.set("y", a), t.firstCategoryDimIndex == null && (t.firstCategoryDimIndex = 1));
   },
   singleAxis: function(r, t, e, i) {
-    var n = r.getReferringComponents("singleAxis", re).models[0];
-    t.coordSysDims = ["single"], e.set("single", n), nn(n) && (i.set("single", n), t.firstCategoryDimIndex = 0);
+    var n = r.getReferringComponents("singleAxis", ne).models[0];
+    t.coordSysDims = ["single"], e.set("single", n), an(n) && (i.set("single", n), t.firstCategoryDimIndex = 0);
   },
   polar: function(r, t, e, i) {
-    var n = r.getReferringComponents("polar", re).models[0], a = n.findAxisModel("radiusAxis"), o = n.findAxisModel("angleAxis");
-    t.coordSysDims = ["radius", "angle"], e.set("radius", a), e.set("angle", o), nn(a) && (i.set("radius", a), t.firstCategoryDimIndex = 0), nn(o) && (i.set("angle", o), t.firstCategoryDimIndex == null && (t.firstCategoryDimIndex = 1));
+    var n = r.getReferringComponents("polar", ne).models[0], a = n.findAxisModel("radiusAxis"), o = n.findAxisModel("angleAxis");
+    t.coordSysDims = ["radius", "angle"], e.set("radius", a), e.set("angle", o), an(a) && (i.set("radius", a), t.firstCategoryDimIndex = 0), an(o) && (i.set("angle", o), t.firstCategoryDimIndex == null && (t.firstCategoryDimIndex = 1));
   },
   geo: function(r, t, e, i) {
     t.coordSysDims = ["lng", "lat"];
@@ -14994,17 +15009,17 @@ var QL = {
     var n = r.ecModel, a = n.getComponent("parallel", r.get("parallelIndex")), o = t.coordSysDims = a.dimensions.slice();
     A(a.parallelAxisIndex, function(s, l) {
       var u = n.getComponent("parallelAxis", s), h = o[l];
-      e.set(h, u), nn(u) && (i.set(h, u), t.firstCategoryDimIndex == null && (t.firstCategoryDimIndex = l));
+      e.set(h, u), an(u) && (i.set(h, u), t.firstCategoryDimIndex == null && (t.firstCategoryDimIndex = l));
     });
   }
 };
-function nn(r) {
+function an(r) {
   return r.get("type") === "category";
 }
-function jL(r, t, e) {
+function u2(r, t, e) {
   e = e || {};
   var i = e.byIndex, n = e.stackedCoordDimension, a, o, s;
-  JL(t) ? a = t : (o = t.schema, a = o.dimensions, s = t.store);
+  h2(t) ? a = t : (o = t.schema, a = o.dimensions, s = t.store);
   var l = !!(r && r.get("stack")), u, h, f, v;
   if (A(a, function(y, _) {
     G(y) && (a[_] = y = {
@@ -15045,51 +15060,51 @@ function jL(r, t, e) {
     stackResultDimension: f
   };
 }
-function JL(r) {
-  return !D1(r.schema);
+function h2(r) {
+  return !B1(r.schema);
 }
-function Vi(r, t) {
+function $i(r, t) {
   return !!t && t === r.getCalculationInfo("stackedDimension");
 }
-function R1(r, t) {
-  return Vi(r, t) ? r.getCalculationInfo("stackResultDimension") : t;
+function $1(r, t) {
+  return $i(r, t) ? r.getCalculationInfo("stackResultDimension") : t;
 }
-function t2(r, t) {
-  var e = r.get("coordinateSystem"), i = ov.get(e), n;
+function f2(r, t) {
+  var e = r.get("coordinateSystem"), i = uv.get(e), n;
   return t && t.coordSysDims && (n = W(t.coordSysDims, function(a) {
     var o = {
       name: a
     }, s = t.axisMap.get(a);
     if (s) {
       var l = s.get("type");
-      o.type = BL(l);
+      o.type = ZL(l);
     }
     return o;
   })), n || (n = i && (i.getDimensionsInfo ? i.getDimensionsInfo() : i.dimensions.slice()) || ["x", "y"]), n;
 }
-function e2(r, t, e) {
+function c2(r, t, e) {
   var i, n;
   return e && A(r, function(a, o) {
     var s = a.coordDim, l = e.categoryAxisMap.get(s);
     l && (i == null && (i = o), a.ordinalMeta = l.getOrdinalMeta(), t && (a.createInvertedIndices = !0)), a.otherDims.itemName != null && (n = !0);
   }), !n && i != null && (r[i].otherDims.itemName = 0), i;
 }
-function _v(r, t, e) {
+function xv(r, t, e) {
   e = e || {};
   var i = t.getSourceManager(), n, a = !1;
-  n = i.getSource(), a = n.sourceFormat === Ie;
-  var o = KL(t), s = t2(t, o), l = e.useEncodeDefaulter, u = X(l) ? l : l ? pt(jC, s, t) : null, h = {
+  n = i.getSource(), a = n.sourceFormat === Re;
+  var o = s2(t), s = f2(t, o), l = e.useEncodeDefaulter, u = X(l) ? l : l ? pt(uA, s, t) : null, h = {
     coordDimensions: s,
     generateCoord: e.generateCoord,
     encodeDefine: t.getEncode(),
     encodeDefaulter: u,
     canOmitUnusedDimensions: !a
-  }, f = UL(n, h), v = e2(f.dimensions, e.createInvertedIndices, o), c = a ? null : i.getSharedDataStore(f), d = jL(t, {
+  }, f = r2(n, h), v = c2(f.dimensions, e.createInvertedIndices, o), c = a ? null : i.getSharedDataStore(f), d = u2(t, {
     schema: f,
     store: c
-  }), p = new Ga(f, t);
+  }), p = new Wa(f, t);
   p.setCalculationInfo(d);
-  var g = v != null && r2(n) ? function(m, y, _, b) {
+  var g = v != null && v2(n) ? function(m, y, _, b) {
     return b === v ? _ : this.defaultDimValueGetter(m, y, _, b);
   } : null;
   return p.hasItemOption = !1, p.initData(
@@ -15099,13 +15114,13 @@ function _v(r, t, e) {
     g
   ), p;
 }
-function r2(r) {
-  if (r.sourceFormat === Ie) {
-    var t = i2(r.data || []);
-    return !B(vo(t));
+function v2(r) {
+  if (r.sourceFormat === Re) {
+    var t = d2(r.data || []);
+    return !B(po(t));
   }
 }
-function i2(r) {
+function d2(r) {
   for (var t = 0; t < r.length && r[t] == null; )
     t++;
   return r[t];
@@ -15137,15 +15152,15 @@ var ar = (
     }, r;
   }()
 );
-Ml(ar);
-var n2 = 0, Uf = (
+Al(ar);
+var p2 = 0, Zf = (
   /** @class */
   function() {
     function r(t) {
-      this.categories = t.categories || [], this._needCollect = t.needCollect, this._deduplication = t.deduplication, this.uid = ++n2;
+      this.categories = t.categories || [], this._needCollect = t.needCollect, this._deduplication = t.deduplication, this.uid = ++p2;
     }
     return r.createByAxisModel = function(t) {
-      var e = t.option, i = e.data, n = i && W(i, a2);
+      var e = t.option, i = e.data, n = i && W(i, g2);
       return new r({
         categories: n,
         needCollect: !n,
@@ -15167,41 +15182,41 @@ var n2 = 0, Uf = (
     }, r;
   }()
 );
-function a2(r) {
+function g2(r) {
   return Y(r) && r.value != null ? r.value : r + "";
 }
-function Yf(r) {
+function qf(r) {
   return r.type === "interval" || r.type === "log";
 }
-function o2(r, t, e, i) {
-  var n = {}, a = r[1] - r[0], o = n.interval = M0(a / t);
+function m2(r, t, e, i) {
+  var n = {}, a = r[1] - r[0], o = n.interval = k0(a / t);
   e != null && o < e && (o = n.interval = e), i != null && o > i && (o = n.interval = i);
-  var s = n.intervalPrecision = k1(o), l = n.niceTickExtent = [Dt(Math.ceil(r[0] / o) * o, s), Dt(Math.floor(r[1] / o) * o, s)];
-  return s2(l, r), n;
+  var s = n.intervalPrecision = H1(o), l = n.niceTickExtent = [At(Math.ceil(r[0] / o) * o, s), At(Math.floor(r[1] / o) * o, s)];
+  return y2(l, r), n;
 }
-function dh(r) {
-  var t = Math.pow(10, Oc(r)), e = r / t;
-  return e ? e === 2 ? e = 3 : e === 3 ? e = 5 : e *= 2 : e = 1, Dt(e * t);
+function yh(r) {
+  var t = Math.pow(10, zc(r)), e = r / t;
+  return e ? e === 2 ? e = 3 : e === 3 ? e = 5 : e *= 2 : e = 1, At(e * t);
 }
-function k1(r) {
+function H1(r) {
   return Je(r) + 2;
 }
-function Bg(r, t, e) {
+function Wg(r, t, e) {
   r[t] = Math.max(Math.min(r[t], e[1]), e[0]);
 }
-function s2(r, t) {
-  !isFinite(r[0]) && (r[0] = t[0]), !isFinite(r[1]) && (r[1] = t[1]), Bg(r, 0, t), Bg(r, 1, t), r[0] > r[1] && (r[0] = r[1]);
+function y2(r, t) {
+  !isFinite(r[0]) && (r[0] = t[0]), !isFinite(r[1]) && (r[1] = t[1]), Wg(r, 0, t), Wg(r, 1, t), r[0] > r[1] && (r[0] = r[1]);
 }
-function Xl(r, t) {
+function Kl(r, t) {
   return r >= t[0] && r <= t[1];
 }
-function Zl(r, t) {
+function Ql(r, t) {
   return t[1] === t[0] ? 0.5 : (r - t[0]) / (t[1] - t[0]);
 }
-function ql(r, t) {
+function jl(r, t) {
   return r * (t[1] - t[0]) + t[0];
 }
-var bv = (
+var wv = (
   /** @class */
   function(r) {
     O(t, r);
@@ -15209,7 +15224,7 @@ var bv = (
       var i = r.call(this, e) || this;
       i.type = "ordinal";
       var n = i.getSetting("ordinalMeta");
-      return n || (n = new Uf({})), B(n) && (n = new Uf({
+      return n || (n = new Zf({})), B(n) && (n = new Zf({
         categories: W(n, function(a) {
           return Y(a) ? a.value : a;
         })
@@ -15218,11 +15233,11 @@ var bv = (
     return t.prototype.parse = function(e) {
       return e == null ? NaN : G(e) ? this._ordinalMeta.getOrdinal(e) : Math.round(e);
     }, t.prototype.contain = function(e) {
-      return e = this.parse(e), Xl(e, this._extent) && this._ordinalMeta.categories[e] != null;
+      return e = this.parse(e), Kl(e, this._extent) && this._ordinalMeta.categories[e] != null;
     }, t.prototype.normalize = function(e) {
-      return e = this._getTickNumber(this.parse(e)), Zl(e, this._extent);
+      return e = this._getTickNumber(this.parse(e)), Ql(e, this._extent);
     }, t.prototype.scale = function(e) {
-      return e = Math.round(ql(e, this._extent)), this.getRawOrdinalNumber(e);
+      return e = Math.round(jl(e, this._extent)), this.getRawOrdinalNumber(e);
     }, t.prototype.getTicks = function() {
       for (var e = [], i = this._extent, n = i[0]; n <= i[1]; )
         e.push({
@@ -15268,8 +15283,8 @@ var bv = (
     }, t.type = "ordinal", t;
   }(ar)
 );
-ar.registerClass(bv);
-var ci = Dt, Hn = (
+ar.registerClass(wv);
+var vi = At, Gn = (
   /** @class */
   function(r) {
     O(t, r);
@@ -15280,11 +15295,11 @@ var ci = Dt, Hn = (
     return t.prototype.parse = function(e) {
       return e;
     }, t.prototype.contain = function(e) {
-      return Xl(e, this._extent);
+      return Kl(e, this._extent);
     }, t.prototype.normalize = function(e) {
-      return Zl(e, this._extent);
+      return Ql(e, this._extent);
     }, t.prototype.scale = function(e) {
-      return ql(e, this._extent);
+      return jl(e, this._extent);
     }, t.prototype.setExtent = function(e, i) {
       var n = this._extent;
       isNaN(e) || (n[0] = parseFloat(e)), isNaN(i) || (n[1] = parseFloat(i));
@@ -15294,32 +15309,32 @@ var ci = Dt, Hn = (
     }, t.prototype.getInterval = function() {
       return this._interval;
     }, t.prototype.setInterval = function(e) {
-      this._interval = e, this._niceExtent = this._extent.slice(), this._intervalPrecision = k1(e);
+      this._interval = e, this._niceExtent = this._extent.slice(), this._intervalPrecision = H1(e);
     }, t.prototype.getTicks = function(e) {
       var i = this._interval, n = this._extent, a = this._niceExtent, o = this._intervalPrecision, s = [];
       if (!i)
         return s;
       var l = 1e4;
       n[0] < a[0] && (e ? s.push({
-        value: ci(a[0] - i, o)
+        value: vi(a[0] - i, o)
       }) : s.push({
         value: n[0]
       }));
       for (var u = a[0]; u <= a[1] && (s.push({
         value: u
-      }), u = ci(u + i, o), u !== s[s.length - 1].value); )
+      }), u = vi(u + i, o), u !== s[s.length - 1].value); )
         if (s.length > l)
           return [];
       var h = s.length ? s[s.length - 1].value : a[1];
       return n[1] > h && (e ? s.push({
-        value: ci(h + i, o)
+        value: vi(h + i, o)
       }) : s.push({
         value: n[1]
       })), s;
     }, t.prototype.getMinorTicks = function(e) {
       for (var i = this.getTicks(!0), n = [], a = this.getExtent(), o = 1; o < i.length; o++) {
         for (var s = i[o], l = i[o - 1], u = 0, h = [], f = s.value - l.value, v = f / e; u < e - 1; ) {
-          var c = ci(l.value + (u + 1) * v);
+          var c = vi(l.value + (u + 1) * v);
           c > a[0] && c < a[1] && h.push(c), u++;
         }
         n.push(h);
@@ -15330,14 +15345,14 @@ var ci = Dt, Hn = (
         return "";
       var n = i && i.precision;
       n == null ? n = Je(e.value) || 0 : n === "auto" && (n = this._intervalPrecision);
-      var a = ci(e.value, n, !0);
-      return S_(a);
+      var a = vi(e.value, n, !0);
+      return I_(a);
     }, t.prototype.calcNiceTicks = function(e, i, n) {
       e = e || 5;
       var a = this._extent, o = a[1] - a[0];
       if (isFinite(o)) {
         o < 0 && (o = -o, a.reverse());
-        var s = o2(a, e, i, n);
+        var s = m2(a, e, i, n);
         this._intervalPrecision = s.intervalPrecision, this._interval = s.interval, this._niceExtent = s.niceTickExtent;
       }
     }, t.prototype.calcNiceExtent = function(e) {
@@ -15351,31 +15366,31 @@ var ci = Dt, Hn = (
       var a = i[1] - i[0];
       isFinite(a) || (i[0] = 0, i[1] = 1), this.calcNiceTicks(e.splitNumber, e.minInterval, e.maxInterval);
       var o = this._interval;
-      e.fixMin || (i[0] = ci(Math.floor(i[0] / o) * o)), e.fixMax || (i[1] = ci(Math.ceil(i[1] / o) * o));
+      e.fixMin || (i[0] = vi(Math.floor(i[0] / o) * o)), e.fixMax || (i[1] = vi(Math.ceil(i[1] / o) * o));
     }, t.prototype.setNiceExtent = function(e, i) {
       this._niceExtent = [e, i];
     }, t.type = "interval", t;
   }(ar)
 );
-ar.registerClass(Hn);
-var E1 = typeof Float32Array < "u", l2 = E1 ? Float32Array : Array;
+ar.registerClass(Gn);
+var G1 = typeof Float32Array < "u", _2 = G1 ? Float32Array : Array;
 function fr(r) {
-  return B(r) ? E1 ? new Float32Array(r) : r : new l2(r);
+  return B(r) ? G1 ? new Float32Array(r) : r : new _2(r);
 }
-var u2 = "__ec_stack_";
-function O1(r) {
-  return r.get("stack") || u2 + r.seriesIndex;
+var b2 = "__ec_stack_";
+function W1(r) {
+  return r.get("stack") || b2 + r.seriesIndex;
 }
-function Sv(r) {
+function Mv(r) {
   return r.dim + r.index;
 }
-function N1(r, t) {
+function U1(r, t) {
   var e = [];
   return t.eachSeriesByType(r, function(i) {
-    z1(i) && e.push(i);
+    X1(i) && e.push(i);
   }), e;
 }
-function h2(r) {
+function S2(r) {
   var t = {};
   A(r, function(l) {
     var u = l.coordinateSystem, h = u.getBaseAxis();
@@ -15402,8 +15417,8 @@ function h2(r) {
     }
   return e;
 }
-function B1(r) {
-  var t = h2(r), e = [];
+function Y1(r) {
+  var t = S2(r), e = [];
   return A(r, function(i) {
     var n = i.coordinateSystem, a = n.getBaseAxis(), o = a.getExtent(), s;
     if (a.type === "category")
@@ -15418,7 +15433,7 @@ function B1(r) {
     var d = wt(i.get("barWidth"), s), p = wt(i.get("barMaxWidth"), s), g = wt(
       // barMinWidth by default is 0.5 / 1 in cartesian. Because in value axis,
       // the auto-calculated bar width might be less than 0.5 / 1.
-      i.get("barMinWidth") || (F1(i) ? 0.5 : 1),
+      i.get("barMinWidth") || (Z1(i) ? 0.5 : 1),
       s
     ), m = i.get("barGap"), y = i.get("barCategoryGap");
     e.push({
@@ -15428,12 +15443,12 @@ function B1(r) {
       barMinWidth: g,
       barGap: m,
       barCategoryGap: y,
-      axisKey: Sv(a),
-      stackId: O1(i)
+      axisKey: Mv(a),
+      stackId: W1(i)
     });
-  }), f2(e);
+  }), x2(e);
 }
-function f2(r) {
+function x2(r) {
   var t = {};
   A(r, function(i, n) {
     var a = i.axisKey, o = i.bandWidth, s = t[a] || {
@@ -15494,16 +15509,16 @@ function f2(r) {
     });
   }), e;
 }
-function c2(r, t, e) {
+function w2(r, t, e) {
   if (r && t) {
-    var i = r[Sv(t)];
+    var i = r[Mv(t)];
     return i;
   }
 }
-function v2(r, t) {
-  var e = N1(r, t), i = B1(e);
+function M2(r, t) {
+  var e = U1(r, t), i = Y1(e);
   A(e, function(n) {
-    var a = n.getData(), o = n.coordinateSystem, s = o.getBaseAxis(), l = O1(n), u = i[Sv(s)][l], h = u.offset, f = u.width;
+    var a = n.getData(), o = n.coordinateSystem, s = o.getBaseAxis(), l = W1(n), u = i[Mv(s)][l], h = u.offset, f = u.width;
     a.setLayout({
       bandWidth: u.bandWidth,
       offset: h,
@@ -15511,39 +15526,39 @@ function v2(r, t) {
     });
   });
 }
-function d2(r) {
+function T2(r) {
   return {
     seriesType: r,
-    plan: fv(),
+    plan: dv(),
     reset: function(t) {
-      if (z1(t)) {
-        var e = t.getData(), i = t.coordinateSystem, n = i.getBaseAxis(), a = i.getOtherAxis(n), o = e.getDimensionIndex(e.mapDimension(a.dim)), s = e.getDimensionIndex(e.mapDimension(n.dim)), l = t.get("showBackground", !0), u = e.mapDimension(a.dim), h = e.getCalculationInfo("stackResultDimension"), f = Vi(e, u) && !!e.getCalculationInfo("stackedOnSeries"), v = a.isHorizontal(), c = p2(n, a), d = F1(t), p = t.get("barMinHeight") || 0, g = h && e.getDimensionIndex(h), m = e.getLayout("size"), y = e.getLayout("offset");
+      if (X1(t)) {
+        var e = t.getData(), i = t.coordinateSystem, n = i.getBaseAxis(), a = i.getOtherAxis(n), o = e.getDimensionIndex(e.mapDimension(a.dim)), s = e.getDimensionIndex(e.mapDimension(n.dim)), l = t.get("showBackground", !0), u = e.mapDimension(a.dim), h = e.getCalculationInfo("stackResultDimension"), f = $i(e, u) && !!e.getCalculationInfo("stackedOnSeries"), v = a.isHorizontal(), c = C2(n, a), d = Z1(t), p = t.get("barMinHeight") || 0, g = h && e.getDimensionIndex(h), m = e.getLayout("size"), y = e.getLayout("offset");
         return {
           progress: function(_, b) {
             for (var x = _.count, S = d && fr(x * 3), w = d && l && fr(x * 3), T = d && fr(x), C = i.master.getRect(), D = v ? C.width : C.height, M, I = b.getStore(), P = 0; (M = _.next()) != null; ) {
               var R = I.get(f ? g : o, M), L = I.get(s, M), k = c, z = void 0;
               f && (z = +R - I.get(o, M));
-              var E = void 0, F = void 0, H = void 0, $ = void 0;
+              var E = void 0, F = void 0, $ = void 0, H = void 0;
               if (v) {
                 var V = i.dataToPoint([R, L]);
                 if (f) {
-                  var lt = i.dataToPoint([z, L]);
-                  k = lt[0];
+                  var st = i.dataToPoint([z, L]);
+                  k = st[0];
                 }
-                E = k, F = V[1] + y, H = V[0] - k, $ = m, Math.abs(H) < p && (H = (H < 0 ? -1 : 1) * p);
+                E = k, F = V[1] + y, $ = V[0] - k, H = m, Math.abs($) < p && ($ = ($ < 0 ? -1 : 1) * p);
               } else {
                 var V = i.dataToPoint([L, R]);
                 if (f) {
-                  var lt = i.dataToPoint([L, z]);
-                  k = lt[1];
+                  var st = i.dataToPoint([L, z]);
+                  k = st[1];
                 }
-                E = V[0] + y, F = k, H = m, $ = V[1] - k, Math.abs($) < p && ($ = ($ <= 0 ? -1 : 1) * p);
+                E = V[0] + y, F = k, $ = m, H = V[1] - k, Math.abs(H) < p && (H = (H <= 0 ? -1 : 1) * p);
               }
-              d ? (S[P] = E, S[P + 1] = F, S[P + 2] = v ? H : $, w && (w[P] = v ? C.x : E, w[P + 1] = v ? F : C.y, w[P + 2] = D), T[M] = M) : b.setItemLayout(M, {
+              d ? (S[P] = E, S[P + 1] = F, S[P + 2] = v ? $ : H, w && (w[P] = v ? C.x : E, w[P + 1] = v ? F : C.y, w[P + 2] = D), T[M] = M) : b.setItemLayout(M, {
                 x: E,
                 y: F,
-                width: H,
-                height: $
+                width: $,
+                height: H
               }), P += 3;
             }
             d && b.setLayout({
@@ -15558,23 +15573,23 @@ function d2(r) {
     }
   };
 }
-function z1(r) {
+function X1(r) {
   return r.coordinateSystem && r.coordinateSystem.type === "cartesian2d";
 }
-function F1(r) {
+function Z1(r) {
   return r.pipelineContext && r.pipelineContext.large;
 }
-function p2(r, t) {
+function C2(r, t) {
   var e = t.model.get("startValue");
   return e || (e = 0), t.toGlobalCoord(t.dataToCoord(t.type === "log" ? e > 0 ? e : 1 : e));
 }
-var g2 = function(r, t, e, i) {
+var A2 = function(r, t, e, i) {
   for (; e < i; ) {
     var n = e + i >>> 1;
     r[n][1] < t ? e = n + 1 : i = n;
   }
   return e;
-}, V1 = (
+}, q1 = (
   /** @class */
   function(r) {
     O(t, r);
@@ -15584,10 +15599,10 @@ var g2 = function(r, t, e, i) {
     }
     return t.prototype.getLabel = function(e) {
       var i = this.getSetting("useUTC");
-      return Nl(e.value, Lp[$C(Tn(this._minLevelUnit))] || Lp.second, i, this.getSetting("locale"));
+      return Fl(e.value, Np[jC(Cn(this._minLevelUnit))] || Np.second, i, this.getSetting("locale"));
     }, t.prototype.getFormattedLabel = function(e, i, n) {
       var a = this.getSetting("useUTC"), o = this.getSetting("locale");
-      return HC(e, i, n, o, a);
+      return JC(e, i, n, o, a);
     }, t.prototype.getTicks = function() {
       var e = this._interval, i = this._extent, n = [];
       if (!e)
@@ -15596,53 +15611,53 @@ var g2 = function(r, t, e, i) {
         value: i[0],
         level: 0
       });
-      var a = this.getSetting("useUTC"), o = w2(this._minLevelUnit, this._approxInterval, a, i);
+      var a = this.getSetting("useUTC"), o = E2(this._minLevelUnit, this._approxInterval, a, i);
       return n = n.concat(o), n.push({
         value: i[1],
         level: 0
       }), n;
     }, t.prototype.calcNiceExtent = function(e) {
       var i = this._extent;
-      if (i[0] === i[1] && (i[0] -= Te, i[1] += Te), i[1] === -1 / 0 && i[0] === 1 / 0) {
+      if (i[0] === i[1] && (i[0] -= Ae, i[1] += Ae), i[1] === -1 / 0 && i[0] === 1 / 0) {
         var n = /* @__PURE__ */ new Date();
-        i[1] = +new Date(n.getFullYear(), n.getMonth(), n.getDate()), i[0] = i[1] - Te;
+        i[1] = +new Date(n.getFullYear(), n.getMonth(), n.getDate()), i[0] = i[1] - Ae;
       }
       this.calcNiceTicks(e.splitNumber, e.minInterval, e.maxInterval);
     }, t.prototype.calcNiceTicks = function(e, i, n) {
       e = e || 10;
       var a = this._extent, o = a[1] - a[0];
       this._approxInterval = o / e, i != null && this._approxInterval < i && (this._approxInterval = i), n != null && this._approxInterval > n && (this._approxInterval = n);
-      var s = rs.length, l = Math.min(g2(rs, this._approxInterval, 0, s), s - 1);
-      this._interval = rs[l][1], this._minLevelUnit = rs[Math.max(l - 1, 0)][0];
+      var s = ns.length, l = Math.min(A2(ns, this._approxInterval, 0, s), s - 1);
+      this._interval = ns[l][1], this._minLevelUnit = ns[Math.max(l - 1, 0)][0];
     }, t.prototype.parse = function(e) {
       return yt(e) ? e : +mr(e);
     }, t.prototype.contain = function(e) {
-      return Xl(this.parse(e), this._extent);
+      return Kl(this.parse(e), this._extent);
     }, t.prototype.normalize = function(e) {
-      return Zl(this.parse(e), this._extent);
+      return Ql(this.parse(e), this._extent);
     }, t.prototype.scale = function(e) {
-      return ql(e, this._extent);
+      return jl(e, this._extent);
     }, t.type = "time", t;
-  }(Hn)
-), rs = [
+  }(Gn)
+), ns = [
   // Format                           interval
-  ["second", tv],
-  ["minute", ev],
-  ["hour", Fa],
-  ["quarter-day", Fa * 6],
-  ["half-day", Fa * 12],
-  ["day", Te * 1.2],
-  ["half-week", Te * 3.5],
-  ["week", Te * 7],
-  ["month", Te * 31],
-  ["quarter", Te * 95],
-  ["half-year", Dp / 2],
-  ["year", Dp]
+  ["second", iv],
+  ["minute", nv],
+  ["hour", Va],
+  ["quarter-day", Va * 6],
+  ["half-day", Va * 12],
+  ["day", Ae * 1.2],
+  ["half-week", Ae * 3.5],
+  ["week", Ae * 7],
+  ["month", Ae * 31],
+  ["quarter", Ae * 95],
+  ["half-year", Op / 2],
+  ["year", Op]
   // 1Y
 ];
-function m2(r, t, e, i) {
+function D2(r, t, e, i) {
   var n = mr(t), a = mr(e), o = function(d) {
-    return Ip(n, d, i) === Ip(a, d, i);
+    return Bp(n, d, i) === Bp(a, d, i);
   }, s = function() {
     return o("year");
   }, l = function() {
@@ -15675,41 +15690,41 @@ function m2(r, t, e, i) {
       return c();
   }
 }
-function y2(r, t) {
-  return r /= Te, r > 16 ? 16 : r > 7.5 ? 7 : r > 3.5 ? 4 : r > 1.5 ? 2 : 1;
+function L2(r, t) {
+  return r /= Ae, r > 16 ? 16 : r > 7.5 ? 7 : r > 3.5 ? 4 : r > 1.5 ? 2 : 1;
 }
-function _2(r) {
-  var t = 30 * Te;
+function I2(r) {
+  var t = 30 * Ae;
   return r /= t, r > 6 ? 6 : r > 3 ? 3 : r > 2 ? 2 : 1;
 }
-function b2(r) {
-  return r /= Fa, r > 12 ? 12 : r > 6 ? 6 : r > 3.5 ? 4 : r > 2 ? 2 : 1;
+function P2(r) {
+  return r /= Va, r > 12 ? 12 : r > 6 ? 6 : r > 3.5 ? 4 : r > 2 ? 2 : 1;
 }
-function zg(r, t) {
-  return r /= t ? ev : tv, r > 30 ? 30 : r > 20 ? 20 : r > 15 ? 15 : r > 10 ? 10 : r > 5 ? 5 : r > 2 ? 2 : 1;
+function Ug(r, t) {
+  return r /= t ? nv : iv, r > 30 ? 30 : r > 20 ? 20 : r > 15 ? 15 : r > 10 ? 10 : r > 5 ? 5 : r > 2 ? 2 : 1;
 }
-function S2(r) {
-  return M0(r);
+function R2(r) {
+  return k0(r);
 }
-function x2(r, t, e) {
+function k2(r, t, e) {
   var i = new Date(r);
-  switch (Tn(t)) {
+  switch (Cn(t)) {
     case "year":
     case "month":
-      i[p_(e)](0);
+      i[M_(e)](0);
     case "day":
-      i[g_(e)](1);
+      i[T_(e)](1);
     case "hour":
-      i[m_(e)](0);
+      i[C_(e)](0);
     case "minute":
-      i[y_(e)](0);
+      i[A_(e)](0);
     case "second":
-      i[__(e)](0), i[b_(e)](0);
+      i[D_(e)](0), i[L_(e)](0);
   }
   return i.getTime();
 }
-function w2(r, t, e, i) {
-  var n = 1e4, a = v_, o = 0;
+function E2(r, t, e, i) {
+  var n = 1e4, a = x_, o = 0;
   function s(D, M, I, P, R, L, k) {
     for (var z = new Date(M), E = M, F = z[P](); E < I && E <= i[1]; )
       k.push({
@@ -15722,48 +15737,48 @@ function w2(r, t, e, i) {
   }
   function l(D, M, I) {
     var P = [], R = !M.length;
-    if (!m2(Tn(D), i[0], i[1], e)) {
+    if (!D2(Cn(D), i[0], i[1], e)) {
       R && (M = [{
         // TODO Optimize. Not include so may ticks.
-        value: x2(new Date(i[0]), D, e)
+        value: k2(new Date(i[0]), D, e)
       }, {
         value: i[1]
       }]);
       for (var L = 0; L < M.length - 1; L++) {
         var k = M[L].value, z = M[L + 1].value;
         if (k !== z) {
-          var E = void 0, F = void 0, H = void 0, $ = !1;
+          var E = void 0, F = void 0, $ = void 0, H = !1;
           switch (D) {
             case "year":
-              E = Math.max(1, Math.round(t / Te / 365)), F = rv(e), H = GC(e);
+              E = Math.max(1, Math.round(t / Ae / 365)), F = av(e), $ = tA(e);
               break;
             case "half-year":
             case "quarter":
             case "month":
-              E = _2(t), F = Cn(e), H = p_(e);
+              E = I2(t), F = An(e), $ = M_(e);
               break;
             case "week":
             // PENDING If week is added. Ignore day.
             case "half-week":
             case "day":
-              E = y2(t), F = Bl(e), H = g_(e), $ = !0;
+              E = L2(t), F = Vl(e), $ = T_(e), H = !0;
               break;
             case "half-day":
             case "quarter-day":
             case "hour":
-              E = b2(t), F = io(e), H = m_(e);
+              E = P2(t), F = no(e), $ = C_(e);
               break;
             case "minute":
-              E = zg(t, !0), F = zl(e), H = y_(e);
+              E = Ug(t, !0), F = $l(e), $ = A_(e);
               break;
             case "second":
-              E = zg(t, !1), F = Fl(e), H = __(e);
+              E = Ug(t, !1), F = Hl(e), $ = D_(e);
               break;
             case "millisecond":
-              E = S2(t), F = Vl(e), H = b_(e);
+              E = R2(t), F = Gl(e), $ = L_(e);
               break;
           }
-          s(E, k, z, F, H, $, P), D === "year" && I.length > 1 && L === 0 && I.unshift({
+          s(E, k, z, F, $, H, P), D === "year" && I.length > 1 && L === 0 && I.unshift({
             value: I[0].value - E
           });
         }
@@ -15774,10 +15789,10 @@ function w2(r, t, e, i) {
     }
   }
   for (var u = [], h = [], f = 0, v = 0, c = 0; c < a.length && o++ < n; ++c) {
-    var d = Tn(a[c]);
-    if (VC(a[c])) {
+    var d = Cn(a[c]);
+    if (QC(a[c])) {
       l(a[c], u[u.length - 1] || [], h);
-      var p = a[c + 1] ? Tn(a[c + 1]) : null;
+      var p = a[c + 1] ? Cn(a[c + 1]) : null;
       if (d !== p) {
         if (h.length) {
           v = f, h.sort(function(D, M) {
@@ -15814,67 +15829,67 @@ function w2(r, t, e, i) {
     (c === 0 || x[c].value !== x[c - 1].value) && C.push(x[c]);
   return C;
 }
-ar.registerClass(V1);
-var Fg = ar.prototype, Wa = Hn.prototype, M2 = Dt, T2 = Math.floor, C2 = Math.ceil, is = Math.pow, ke = Math.log, xv = (
+ar.registerClass(q1);
+var Yg = ar.prototype, Ua = Gn.prototype, O2 = At, N2 = Math.floor, B2 = Math.ceil, as = Math.pow, Ee = Math.log, Tv = (
   /** @class */
   function(r) {
     O(t, r);
     function t() {
       var e = r !== null && r.apply(this, arguments) || this;
-      return e.type = "log", e.base = 10, e._originalScale = new Hn(), e._interval = 0, e;
+      return e.type = "log", e.base = 10, e._originalScale = new Gn(), e._interval = 0, e;
     }
     return t.prototype.getTicks = function(e) {
-      var i = this._originalScale, n = this._extent, a = i.getExtent(), o = Wa.getTicks.call(this, e);
+      var i = this._originalScale, n = this._extent, a = i.getExtent(), o = Ua.getTicks.call(this, e);
       return W(o, function(s) {
-        var l = s.value, u = Dt(is(this.base, l));
-        return u = l === n[0] && this._fixMin ? ns(u, a[0]) : u, u = l === n[1] && this._fixMax ? ns(u, a[1]) : u, {
+        var l = s.value, u = At(as(this.base, l));
+        return u = l === n[0] && this._fixMin ? os(u, a[0]) : u, u = l === n[1] && this._fixMax ? os(u, a[1]) : u, {
           value: u
         };
       }, this);
     }, t.prototype.setExtent = function(e, i) {
-      var n = ke(this.base);
-      e = ke(Math.max(0, e)) / n, i = ke(Math.max(0, i)) / n, Wa.setExtent.call(this, e, i);
+      var n = Ee(this.base);
+      e = Ee(Math.max(0, e)) / n, i = Ee(Math.max(0, i)) / n, Ua.setExtent.call(this, e, i);
     }, t.prototype.getExtent = function() {
-      var e = this.base, i = Fg.getExtent.call(this);
-      i[0] = is(e, i[0]), i[1] = is(e, i[1]);
+      var e = this.base, i = Yg.getExtent.call(this);
+      i[0] = as(e, i[0]), i[1] = as(e, i[1]);
       var n = this._originalScale, a = n.getExtent();
-      return this._fixMin && (i[0] = ns(i[0], a[0])), this._fixMax && (i[1] = ns(i[1], a[1])), i;
+      return this._fixMin && (i[0] = os(i[0], a[0])), this._fixMax && (i[1] = os(i[1], a[1])), i;
     }, t.prototype.unionExtent = function(e) {
       this._originalScale.unionExtent(e);
       var i = this.base;
-      e[0] = ke(e[0]) / ke(i), e[1] = ke(e[1]) / ke(i), Fg.unionExtent.call(this, e);
+      e[0] = Ee(e[0]) / Ee(i), e[1] = Ee(e[1]) / Ee(i), Yg.unionExtent.call(this, e);
     }, t.prototype.unionExtentFromData = function(e, i) {
       this.unionExtent(e.getApproximateExtent(i));
     }, t.prototype.calcNiceTicks = function(e) {
       e = e || 10;
       var i = this._extent, n = i[1] - i[0];
       if (!(n === 1 / 0 || n <= 0)) {
-        var a = Kw(n), o = e / n * a;
+        var a = sM(n), o = e / n * a;
         for (o <= 0.5 && (a *= 10); !isNaN(a) && Math.abs(a) < 1 && Math.abs(a) > 0; )
           a *= 10;
-        var s = [Dt(C2(i[0] / a) * a), Dt(T2(i[1] / a) * a)];
+        var s = [At(B2(i[0] / a) * a), At(N2(i[1] / a) * a)];
         this._interval = a, this._niceExtent = s;
       }
     }, t.prototype.calcNiceExtent = function(e) {
-      Wa.calcNiceExtent.call(this, e), this._fixMin = e.fixMin, this._fixMax = e.fixMax;
+      Ua.calcNiceExtent.call(this, e), this._fixMin = e.fixMin, this._fixMax = e.fixMax;
     }, t.prototype.parse = function(e) {
       return e;
     }, t.prototype.contain = function(e) {
-      return e = ke(e) / ke(this.base), Xl(e, this._extent);
+      return e = Ee(e) / Ee(this.base), Kl(e, this._extent);
     }, t.prototype.normalize = function(e) {
-      return e = ke(e) / ke(this.base), Zl(e, this._extent);
+      return e = Ee(e) / Ee(this.base), Ql(e, this._extent);
     }, t.prototype.scale = function(e) {
-      return e = ql(e, this._extent), is(this.base, e);
+      return e = jl(e, this._extent), as(this.base, e);
     }, t.type = "log", t;
   }(ar)
-), $1 = xv.prototype;
-$1.getMinorTicks = Wa.getMinorTicks;
-$1.getLabel = Wa.getLabel;
-function ns(r, t) {
-  return M2(r, Je(t));
+), K1 = Tv.prototype;
+K1.getMinorTicks = Ua.getMinorTicks;
+K1.getLabel = Ua.getLabel;
+function os(r, t) {
+  return O2(r, Je(t));
 }
-ar.registerClass(xv);
-var A2 = (
+ar.registerClass(Tv);
+var z2 = (
   /** @class */
   function() {
     function r(t, e, i) {
@@ -15887,15 +15902,15 @@ var A2 = (
       var a = e.get("min", !0);
       a == null && (a = e.get("startValue", !0));
       var o = this._modelMinRaw = a;
-      X(o) ? this._modelMinNum = as(t, o({
+      X(o) ? this._modelMinNum = ss(t, o({
         min: i[0],
         max: i[1]
-      })) : o !== "dataMin" && (this._modelMinNum = as(t, o));
+      })) : o !== "dataMin" && (this._modelMinNum = ss(t, o));
       var s = this._modelMaxRaw = e.get("max", !0);
-      if (X(s) ? this._modelMaxNum = as(t, s({
+      if (X(s) ? this._modelMaxNum = ss(t, s({
         min: i[0],
         max: i[1]
-      })) : s !== "dataMax" && (this._modelMaxNum = as(t, s)), n)
+      })) : s !== "dataMax" && (this._modelMaxNum = ss(t, s)), n)
         this._axisDataLen = e.getCategories().length;
       else {
         var l = e.get("boundaryGap"), u = B(l) ? l : [l || 0, l || 0];
@@ -15904,7 +15919,7 @@ var A2 = (
     }, r.prototype.calculate = function() {
       var t = this._isOrdinal, e = this._dataMin, i = this._dataMax, n = this._axisDataLen, a = this._boundaryGapInner, o = t ? null : i - e || Math.abs(e), s = this._modelMinRaw === "dataMin" ? e : this._modelMinNum, l = this._modelMaxRaw === "dataMax" ? i : this._modelMaxNum, u = s != null, h = l != null;
       s == null && (s = t ? n ? 0 : NaN : e - a[0] * o), l == null && (l = t ? n ? n - 1 : NaN : i + a[1] * o), (s == null || !isFinite(s)) && (s = NaN), (l == null || !isFinite(l)) && (l = NaN);
-      var f = Bs(s) || Bs(l) || t && !n;
+      var f = Vs(s) || Vs(l) || t && !n;
       this._needCrossZero && (s > 0 && l > 0 && !u && (s = 0), s < 0 && l < 0 && !h && (l = 0));
       var v = this._determinedMin, c = this._determinedMax;
       return v != null && (s = v, u = !0), c != null && (l = c, h = !0), {
@@ -15915,38 +15930,38 @@ var A2 = (
         isBlank: f
       };
     }, r.prototype.modifyDataMinMax = function(t, e) {
-      this[L2[t]] = e;
+      this[V2[t]] = e;
     }, r.prototype.setDeterminedMinMax = function(t, e) {
-      var i = D2[t];
+      var i = F2[t];
       this[i] = e;
     }, r.prototype.freeze = function() {
       this.frozen = !0;
     }, r;
   }()
-), D2 = {
+), F2 = {
   min: "_determinedMin",
   max: "_determinedMax"
-}, L2 = {
+}, V2 = {
   min: "_dataMin",
   max: "_dataMax"
 };
-function H1(r, t, e) {
+function Q1(r, t, e) {
   var i = r.rawExtentInfo;
-  return i || (i = new A2(r, t, e), r.rawExtentInfo = i, i);
+  return i || (i = new z2(r, t, e), r.rawExtentInfo = i, i);
 }
-function as(r, t) {
-  return t == null ? null : Bs(t) ? NaN : r.parse(t);
+function ss(r, t) {
+  return t == null ? null : Vs(t) ? NaN : r.parse(t);
 }
-function G1(r, t) {
-  var e = r.type, i = H1(r, t, r.getExtent()).calculate();
+function j1(r, t) {
+  var e = r.type, i = Q1(r, t, r.getExtent()).calculate();
   r.setBlank(i.isBlank);
   var n = i.min, a = i.max, o = t.ecModel;
   if (o && e === "time") {
-    var s = N1("bar", o), l = !1;
+    var s = U1("bar", o), l = !1;
     if (A(s, function(f) {
       l = l || f.getBaseAxis() === t.axis;
     }), l) {
-      var u = B1(s), h = I2(n, a, t, u);
+      var u = Y1(s), h = $2(n, a, t, u);
       n = h.min, a = h.max;
     }
   }
@@ -15958,8 +15973,8 @@ function G1(r, t) {
     fixMax: i.maxFixed
   };
 }
-function I2(r, t, e, i) {
-  var n = e.axis.getExtent(), a = Math.abs(n[1] - n[0]), o = c2(i, e.axis);
+function $2(r, t, e, i) {
+  var n = e.axis.getExtent(), a = Math.abs(n[1] - n[0]), o = w2(i, e.axis);
   if (o === void 0)
     return {
       min: r,
@@ -15979,9 +15994,9 @@ function I2(r, t, e, i) {
     max: t
   };
 }
-function Vg(r, t) {
-  var e = t, i = G1(r, e), n = i.extent, a = e.get("splitNumber");
-  r instanceof xv && (r.base = e.get("logBase"));
+function Xg(r, t) {
+  var e = t, i = j1(r, e), n = i.extent, a = e.get("splitNumber");
+  r instanceof Tv && (r.base = e.get("logBase"));
   var o = r.type, s = e.get("interval"), l = o === "interval" || o === "time";
   r.setExtent(n[0], n[1]), r.calcNiceExtent({
     splitNumber: a,
@@ -15991,29 +16006,29 @@ function Vg(r, t) {
     maxInterval: l ? e.get("maxInterval") : null
   }), s != null && r.setInterval && r.setInterval(s);
 }
-function P2(r, t) {
+function H2(r, t) {
   if (t = t || r.get("type"), t)
     switch (t) {
       // Buildin scale
       case "category":
-        return new bv({
+        return new wv({
           ordinalMeta: r.getOrdinalMeta ? r.getOrdinalMeta() : r.getCategories(),
           extent: [1 / 0, -1 / 0]
         });
       case "time":
-        return new V1({
+        return new q1({
           locale: r.ecModel.getLocaleModel(),
           useUTC: r.ecModel.get("useUTC")
         });
       default:
-        return new (ar.getClass(t) || Hn)();
+        return new (ar.getClass(t) || Gn)();
     }
 }
-function R2(r) {
+function G2(r) {
   var t = r.scale.getExtent(), e = t[0], i = t[1];
   return !(e > 0 && i > 0 || e < 0 && i < 0);
 }
-function Gn(r) {
+function Wn(r) {
   var t = r.getLabelModel().get("formatter"), e = r.type === "category" ? r.scale.getExtent()[0] : null;
   return r.scale.type === "time" ? /* @__PURE__ */ function(i) {
     return function(n, a) {
@@ -16026,7 +16041,7 @@ function Gn(r) {
     };
   }(t) : X(t) ? /* @__PURE__ */ function(i) {
     return function(n, a) {
-      return e != null && (a = n.value - e), i(wv(r, n), a, n.level != null ? {
+      return e != null && (a = n.value - e), i(Cv(r, n), a, n.level != null ? {
         level: n.level
       } : null);
     };
@@ -16034,49 +16049,49 @@ function Gn(r) {
     return r.scale.getLabel(i);
   };
 }
-function wv(r, t) {
+function Cv(r, t) {
   return r.type === "category" ? r.scale.getLabel(t) : t.value;
 }
-function k2(r) {
+function W2(r) {
   var t = r.model, e = r.scale;
   if (!(!t.get(["axisLabel", "show"]) || e.isBlank())) {
     var i, n, a = e.getExtent();
-    e instanceof bv ? n = e.count() : (i = e.getTicks(), n = i.length);
-    var o = r.getLabelModel(), s = Gn(r), l, u = 1;
+    e instanceof wv ? n = e.count() : (i = e.getTicks(), n = i.length);
+    var o = r.getLabelModel(), s = Wn(r), l, u = 1;
     n > 40 && (u = Math.ceil(n / 40));
     for (var h = 0; h < n; h += u) {
       var f = i ? i[h] : {
         value: a[0] + h
-      }, v = s(f, h), c = o.getTextRect(v), d = E2(c, o.get("rotate") || 0);
+      }, v = s(f, h), c = o.getTextRect(v), d = U2(c, o.get("rotate") || 0);
       l ? l.union(d) : l = d;
     }
     return l;
   }
 }
-function E2(r, t) {
+function U2(r, t) {
   var e = t * Math.PI / 180, i = r.width, n = r.height, a = i * Math.abs(Math.cos(e)) + Math.abs(n * Math.sin(e)), o = i * Math.abs(Math.sin(e)) + Math.abs(n * Math.cos(e)), s = new ut(r.x, r.y, a, o);
   return s;
 }
-function Mv(r) {
+function Av(r) {
   var t = r.get("interval");
   return t ?? "auto";
 }
-function W1(r) {
-  return r.type === "category" && Mv(r.getLabelModel()) === 0;
+function J1(r) {
+  return r.type === "category" && Av(r.getLabelModel()) === 0;
 }
-function U1(r, t) {
+function tb(r, t) {
   var e = {};
   return A(r.mapDimensionsAll(t), function(i) {
-    e[R1(r, i)] = !0;
+    e[$1(r, i)] = !0;
   }), mt(e);
 }
-function O2(r, t, e) {
-  t && A(U1(t, e), function(i) {
+function Y2(r, t, e) {
+  t && A(tb(t, e), function(i) {
     var n = t.getApproximateExtent(i);
     n[0] < r[0] && (r[0] = n[0]), n[1] > r[1] && (r[1] = n[1]);
   });
 }
-var N2 = (
+var X2 = (
   /** @class */
   function() {
     function r() {
@@ -16087,67 +16102,67 @@ var N2 = (
     }, r.prototype.getCoordSysModel = function() {
     }, r;
   }()
-), $g = [], B2 = {
-  registerPreprocessor: M1,
-  registerProcessor: T1,
-  registerPostInit: DL,
-  registerPostUpdate: LL,
-  registerUpdateLifecycle: mv,
-  registerAction: Hi,
-  registerCoordinateSystem: IL,
-  registerLayout: PL,
-  registerVisual: Gi,
-  registerTransform: kL,
-  registerLoading: C1,
-  registerMap: RL,
-  registerImpl: lL,
-  PRIORITY: SL,
+), Zg = [], Z2 = {
+  registerPreprocessor: k1,
+  registerProcessor: E1,
+  registerPostInit: FL,
+  registerPostUpdate: VL,
+  registerUpdateLifecycle: bv,
+  registerAction: Gi,
+  registerCoordinateSystem: $L,
+  registerLayout: HL,
+  registerVisual: Wi,
+  registerTransform: WL,
+  registerLoading: O1,
+  registerMap: GL,
+  registerImpl: _L,
+  PRIORITY: RL,
   ComponentModel: ct,
-  ComponentView: ve,
+  ComponentView: de,
   SeriesModel: ir,
-  ChartView: $e,
+  ChartView: He,
   // TODO Use ComponentModel and SeriesModel instead of Constructor
   registerComponentModel: function(r) {
     ct.registerClass(r);
   },
   registerComponentView: function(r) {
-    ve.registerClass(r);
+    de.registerClass(r);
   },
   registerSeriesModel: function(r) {
     ir.registerClass(r);
   },
   registerChartView: function(r) {
-    $e.registerClass(r);
+    He.registerClass(r);
   },
   registerSubTypeDefaulter: function(r, t) {
     ct.registerSubTypeDefaulter(r, t);
   },
   registerPainter: function(r, t) {
-    Uw(r, t);
+    rM(r, t);
   }
 };
-function Le(r) {
+function Pe(r) {
   if (B(r)) {
     A(r, function(t) {
-      Le(t);
+      Pe(t);
     });
     return;
   }
-  st($g, r) >= 0 || ($g.push(r), X(r) && (r = {
+  lt(Zg, r) >= 0 || (Zg.push(r), X(r) && (r = {
     install: r
-  }), r.install(B2));
+  }), r.install(Z2));
 }
-var lo = _t();
-function Y1(r, t) {
+var uo = _t();
+function eb(r, t) {
   var e = W(t, function(i) {
     return r.scale.parse(i);
   });
   return r.type === "time" && e.length > 0 && (e.sort(), e.unshift(e[0]), e.push(e[e.length - 1])), e;
 }
-function z2(r) {
+function q2(r) {
   var t = r.getLabelModel().get("customValues");
   if (t) {
-    var e = Gn(r), i = r.scale.getExtent(), n = Y1(r, t), a = Mt(n, function(o) {
+    var e = Wn(r), i = r.scale.getExtent(), n = eb(r, t), a = Mt(n, function(o) {
       return o >= i[0] && o <= i[1];
     });
     return {
@@ -16163,62 +16178,62 @@ function z2(r) {
       })
     };
   }
-  return r.type === "category" ? V2(r) : H2(r);
+  return r.type === "category" ? Q2(r) : J2(r);
 }
-function F2(r, t) {
+function K2(r, t) {
   var e = r.getTickModel().get("customValues");
   if (e) {
-    var i = r.scale.getExtent(), n = Y1(r, e);
+    var i = r.scale.getExtent(), n = eb(r, e);
     return {
       ticks: Mt(n, function(a) {
         return a >= i[0] && a <= i[1];
       })
     };
   }
-  return r.type === "category" ? $2(r, t) : {
+  return r.type === "category" ? j2(r, t) : {
     ticks: W(r.scale.getTicks(), function(a) {
       return a.value;
     })
   };
 }
-function V2(r) {
-  var t = r.getLabelModel(), e = X1(r, t);
+function Q2(r) {
+  var t = r.getLabelModel(), e = rb(r, t);
   return !t.get("show") || r.scale.isBlank() ? {
     labels: [],
     labelCategoryInterval: e.labelCategoryInterval
   } : e;
 }
-function X1(r, t) {
-  var e = Z1(r, "labels"), i = Mv(t), n = q1(e, i);
+function rb(r, t) {
+  var e = ib(r, "labels"), i = Av(t), n = nb(e, i);
   if (n)
     return n;
   var a, o;
-  return X(i) ? a = j1(r, i) : (o = i === "auto" ? G2(r) : i, a = Q1(r, o)), K1(e, i, {
+  return X(i) ? a = sb(r, i) : (o = i === "auto" ? tI(r) : i, a = ob(r, o)), ab(e, i, {
     labels: a,
     labelCategoryInterval: o
   });
 }
-function $2(r, t) {
-  var e = Z1(r, "ticks"), i = Mv(t), n = q1(e, i);
+function j2(r, t) {
+  var e = ib(r, "ticks"), i = Av(t), n = nb(e, i);
   if (n)
     return n;
   var a, o;
   if ((!t.get("show") || r.scale.isBlank()) && (a = []), X(i))
-    a = j1(r, i, !0);
+    a = sb(r, i, !0);
   else if (i === "auto") {
-    var s = X1(r, r.getLabelModel());
+    var s = rb(r, r.getLabelModel());
     o = s.labelCategoryInterval, a = W(s.labels, function(l) {
       return l.tickValue;
     });
   } else
-    o = i, a = Q1(r, o, !0);
-  return K1(e, i, {
+    o = i, a = ob(r, o, !0);
+  return ab(e, i, {
     ticks: a,
     tickCategoryInterval: o
   });
 }
-function H2(r) {
-  var t = r.scale.getTicks(), e = Gn(r);
+function J2(r) {
+  var t = r.scale.getTicks(), e = Wn(r);
   return {
     labels: W(t, function(i, n) {
       return {
@@ -16230,42 +16245,42 @@ function H2(r) {
     })
   };
 }
-function Z1(r, t) {
-  return lo(r)[t] || (lo(r)[t] = []);
+function ib(r, t) {
+  return uo(r)[t] || (uo(r)[t] = []);
 }
-function q1(r, t) {
+function nb(r, t) {
   for (var e = 0; e < r.length; e++)
     if (r[e].key === t)
       return r[e].value;
 }
-function K1(r, t, e) {
+function ab(r, t, e) {
   return r.push({
     key: t,
     value: e
   }), e;
 }
-function G2(r) {
-  var t = lo(r).autoInterval;
-  return t ?? (lo(r).autoInterval = r.calculateCategoryInterval());
+function tI(r) {
+  var t = uo(r).autoInterval;
+  return t ?? (uo(r).autoInterval = r.calculateCategoryInterval());
 }
-function W2(r) {
-  var t = U2(r), e = Gn(r), i = (t.axisRotate - t.labelRotate) / 180 * Math.PI, n = r.scale, a = n.getExtent(), o = n.count();
+function eI(r) {
+  var t = rI(r), e = Wn(r), i = (t.axisRotate - t.labelRotate) / 180 * Math.PI, n = r.scale, a = n.getExtent(), o = n.count();
   if (a[1] - a[0] < 1)
     return 0;
   var s = 1;
   o > 40 && (s = Math.max(1, Math.floor(o / 40)));
   for (var l = a[0], u = r.dataToCoord(l + 1) - r.dataToCoord(l), h = Math.abs(u * Math.cos(i)), f = Math.abs(u * Math.sin(i)), v = 0, c = 0; l <= a[1]; l += s) {
-    var d = 0, p = 0, g = kc(e({
+    var d = 0, p = 0, g = Nc(e({
       value: l
     }), t.font, "center", "top");
     d = g.width * 1.3, p = g.height * 1.3, v = Math.max(v, d, 7), c = Math.max(c, p, 7);
   }
   var m = v / h, y = c / f;
   isNaN(m) && (m = 1 / 0), isNaN(y) && (y = 1 / 0);
-  var _ = Math.max(0, Math.floor(Math.min(m, y))), b = lo(r.model), x = r.getExtent(), S = b.lastAutoInterval, w = b.lastTickCount;
+  var _ = Math.max(0, Math.floor(Math.min(m, y))), b = uo(r.model), x = r.getExtent(), S = b.lastAutoInterval, w = b.lastTickCount;
   return S != null && w != null && Math.abs(S - _) <= 1 && Math.abs(w - o) <= 1 && S > _ && b.axisExtent0 === x[0] && b.axisExtent1 === x[1] ? _ = S : (b.lastTickCount = o, b.lastAutoInterval = _, b.axisExtent0 = x[0], b.axisExtent1 = x[1]), _;
 }
-function U2(r) {
+function rI(r) {
   var t = r.getLabelModel();
   return {
     axisRotate: r.getRotate ? r.getRotate() : r.isHorizontal && !r.isHorizontal() ? 90 : 0,
@@ -16273,10 +16288,10 @@ function U2(r) {
     font: t.getFont()
   };
 }
-function Q1(r, t, e) {
-  var i = Gn(r), n = r.scale, a = n.getExtent(), o = r.getLabelModel(), s = [], l = Math.max((t || 0) + 1, 1), u = a[0], h = n.count();
+function ob(r, t, e) {
+  var i = Wn(r), n = r.scale, a = n.getExtent(), o = r.getLabelModel(), s = [], l = Math.max((t || 0) + 1, 1), u = a[0], h = n.count();
   u !== 0 && l > 1 && h / l > 2 && (u = Math.round(Math.ceil(u / l) * l));
-  var f = W1(r), v = o.get("showMinLabel") || f, c = o.get("showMaxLabel") || f;
+  var f = J1(r), v = o.get("showMinLabel") || f, c = o.get("showMaxLabel") || f;
   v && u !== a[0] && p(a[0]);
   for (var d = u; d <= a[1]; d += l)
     p(d);
@@ -16293,8 +16308,8 @@ function Q1(r, t, e) {
   }
   return s;
 }
-function j1(r, t, e) {
-  var i = r.scale, n = Gn(r), a = [];
+function sb(r, t, e) {
+  var i = r.scale, n = Wn(r), a = [];
   return A(i.getTicks(), function(o) {
     var s = i.getLabel(o), l = o.value;
     t(o.value, s) && a.push(e ? l : {
@@ -16304,7 +16319,7 @@ function j1(r, t, e) {
     });
   }), a;
 }
-var Hg = [0, 1], Y2 = (
+var qg = [0, 1], iI = (
   /** @class */
   function() {
     function r(t, e, i) {
@@ -16318,28 +16333,28 @@ var Hg = [0, 1], Y2 = (
     }, r.prototype.getExtent = function() {
       return this._extent.slice();
     }, r.prototype.getPixelPrecision = function(t) {
-      return x0(t || this.scale.getExtent(), this._extent);
+      return P0(t || this.scale.getExtent(), this._extent);
     }, r.prototype.setExtent = function(t, e) {
       var i = this._extent;
       i[0] = t, i[1] = e;
     }, r.prototype.dataToCoord = function(t, e) {
       var i = this._extent, n = this.scale;
-      return t = n.normalize(t), this.onBand && n.type === "ordinal" && (i = i.slice(), Gg(i, n.count())), xt(t, Hg, i, e);
+      return t = n.normalize(t), this.onBand && n.type === "ordinal" && (i = i.slice(), Kg(i, n.count())), xt(t, qg, i, e);
     }, r.prototype.coordToData = function(t, e) {
       var i = this._extent, n = this.scale;
-      this.onBand && n.type === "ordinal" && (i = i.slice(), Gg(i, n.count()));
-      var a = xt(t, i, Hg, e);
+      this.onBand && n.type === "ordinal" && (i = i.slice(), Kg(i, n.count()));
+      var a = xt(t, i, qg, e);
       return this.scale.scale(a);
     }, r.prototype.pointToData = function(t, e) {
     }, r.prototype.getTicksCoords = function(t) {
       t = t || {};
-      var e = t.tickModel || this.getTickModel(), i = F2(this, e), n = i.ticks, a = W(n, function(s) {
+      var e = t.tickModel || this.getTickModel(), i = K2(this, e), n = i.ticks, a = W(n, function(s) {
         return {
           coord: this.dataToCoord(this.scale.type === "ordinal" ? this.scale.getRawOrdinalNumber(s) : s),
           tickValue: s
         };
       }, this), o = e.get("alignWithLabel");
-      return X2(this, a, o, t.clamp), a;
+      return nI(this, a, o, t.clamp), a;
     }, r.prototype.getMinorTicksCoords = function() {
       if (this.scale.type === "ordinal")
         return [];
@@ -16355,7 +16370,7 @@ var Hg = [0, 1], Y2 = (
       }, this);
       return n;
     }, r.prototype.getViewLabels = function() {
-      return z2(this).labels;
+      return q2(this).labels;
     }, r.prototype.getLabelModel = function() {
       return this.model.getModel("axisLabel");
     }, r.prototype.getTickModel = function() {
@@ -16366,15 +16381,15 @@ var Hg = [0, 1], Y2 = (
       var n = Math.abs(t[1] - t[0]);
       return Math.abs(n) / i;
     }, r.prototype.calculateCategoryInterval = function() {
-      return W2(this);
+      return eI(this);
     }, r;
   }()
 );
-function Gg(r, t) {
+function Kg(r, t) {
   var e = r[1] - r[0], i = t, n = e / i / 2;
   r[0] += n, r[1] -= n;
 }
-function X2(r, t, e, i) {
+function nI(r, t, e, i) {
   var n = t.length;
   if (!r.onBand || e || !n)
     return;
@@ -16402,11 +16417,11 @@ function X2(r, t, e, i) {
     coord: a[1]
   });
   function v(c, d) {
-    return c = Dt(c), d = Dt(d), f ? c > d : c < d;
+    return c = At(c), d = At(d), f ? c > d : c < d;
   }
 }
-var va = Math.PI * 2, vi = Wr.CMD, Z2 = ["top", "right", "bottom", "left"];
-function q2(r, t, e, i, n) {
+var da = Math.PI * 2, di = Ur.CMD, aI = ["top", "right", "bottom", "left"];
+function oI(r, t, e, i, n) {
   var a = e.width, o = e.height;
   switch (r) {
     case "top":
@@ -16423,26 +16438,26 @@ function q2(r, t, e, i, n) {
       break;
   }
 }
-function K2(r, t, e, i, n, a, o, s, l) {
+function sI(r, t, e, i, n, a, o, s, l) {
   o -= r, s -= t;
   var u = Math.sqrt(o * o + s * s);
   o /= u, s /= u;
   var h = o * e + r, f = s * e + t;
-  if (Math.abs(i - n) % va < 1e-4)
+  if (Math.abs(i - n) % da < 1e-4)
     return l[0] = h, l[1] = f, u - e;
   if (a) {
     var v = i;
     i = hr(n), n = hr(v);
   } else
     i = hr(i), n = hr(n);
-  i > n && (n += va);
+  i > n && (n += da);
   var c = Math.atan2(s, o);
-  if (c < 0 && (c += va), c >= i && c <= n || c + va >= i && c + va <= n)
+  if (c < 0 && (c += da), c >= i && c <= n || c + da >= i && c + da <= n)
     return l[0] = h, l[1] = f, u - e;
   var d = e * Math.cos(i) + r, p = e * Math.sin(i) + t, g = e * Math.cos(n) + r, m = e * Math.sin(n) + t, y = (d - o) * (d - o) + (p - s) * (p - s), _ = (g - o) * (g - o) + (m - s) * (m - s);
   return y < _ ? (l[0] = d, l[1] = p, Math.sqrt(y)) : (l[0] = g, l[1] = m, Math.sqrt(_));
 }
-function Xf(r, t, e, i, n, a, o, s) {
+function Kf(r, t, e, i, n, a, o, s) {
   var l = n - r, u = a - t, h = e - r, f = i - t, v = Math.sqrt(h * h + f * f);
   h /= v, f /= v;
   var c = l * h + u * f, d = c / v;
@@ -16450,96 +16465,96 @@ function Xf(r, t, e, i, n, a, o, s) {
   var p = o[0] = r + d * h, g = o[1] = t + d * f;
   return Math.sqrt((p - n) * (p - n) + (g - a) * (g - a));
 }
-function J1(r, t, e, i, n, a, o) {
+function lb(r, t, e, i, n, a, o) {
   e < 0 && (r = r + e, e = -e), i < 0 && (t = t + i, i = -i);
   var s = r + e, l = t + i, u = o[0] = Math.min(Math.max(n, r), s), h = o[1] = Math.min(Math.max(a, t), l);
   return Math.sqrt((u - n) * (u - n) + (h - a) * (h - a));
 }
-var Be = [];
-function Q2(r, t, e) {
-  var i = J1(t.x, t.y, t.width, t.height, r.x, r.y, Be);
-  return e.set(Be[0], Be[1]), i;
+var ze = [];
+function lI(r, t, e) {
+  var i = lb(t.x, t.y, t.width, t.height, r.x, r.y, ze);
+  return e.set(ze[0], ze[1]), i;
 }
-function j2(r, t, e) {
+function uI(r, t, e) {
   for (var i = 0, n = 0, a = 0, o = 0, s, l, u = 1 / 0, h = t.data, f = r.x, v = r.y, c = 0; c < h.length; ) {
     var d = h[c++];
     c === 1 && (i = h[c], n = h[c + 1], a = i, o = n);
     var p = u;
     switch (d) {
-      case vi.M:
+      case di.M:
         a = h[c++], o = h[c++], i = a, n = o;
         break;
-      case vi.L:
-        p = Xf(i, n, h[c], h[c + 1], f, v, Be, !0), i = h[c++], n = h[c++];
+      case di.L:
+        p = Kf(i, n, h[c], h[c + 1], f, v, ze, !0), i = h[c++], n = h[c++];
         break;
-      case vi.C:
-        p = h0(i, n, h[c++], h[c++], h[c++], h[c++], h[c], h[c + 1], f, v, Be), i = h[c++], n = h[c++];
+      case di.C:
+        p = _0(i, n, h[c++], h[c++], h[c++], h[c++], h[c], h[c + 1], f, v, ze), i = h[c++], n = h[c++];
         break;
-      case vi.Q:
-        p = c0(i, n, h[c++], h[c++], h[c], h[c + 1], f, v, Be), i = h[c++], n = h[c++];
+      case di.Q:
+        p = S0(i, n, h[c++], h[c++], h[c], h[c + 1], f, v, ze), i = h[c++], n = h[c++];
         break;
-      case vi.A:
+      case di.A:
         var g = h[c++], m = h[c++], y = h[c++], _ = h[c++], b = h[c++], x = h[c++];
         c += 1;
         var S = !!(1 - h[c++]);
         s = Math.cos(b) * y + g, l = Math.sin(b) * _ + m, c <= 1 && (a = s, o = l);
         var w = (f - g) * _ / y + g;
-        p = K2(g, m, _, b, b + x, S, w, v, Be), i = Math.cos(b + x) * y + g, n = Math.sin(b + x) * _ + m;
+        p = sI(g, m, _, b, b + x, S, w, v, ze), i = Math.cos(b + x) * y + g, n = Math.sin(b + x) * _ + m;
         break;
-      case vi.R:
+      case di.R:
         a = i = h[c++], o = n = h[c++];
         var T = h[c++], C = h[c++];
-        p = J1(a, o, T, C, f, v, Be);
+        p = lb(a, o, T, C, f, v, ze);
         break;
-      case vi.Z:
-        p = Xf(i, n, a, o, f, v, Be, !0), i = a, n = o;
+      case di.Z:
+        p = Kf(i, n, a, o, f, v, ze, !0), i = a, n = o;
         break;
     }
-    p < u && (u = p, e.set(Be[0], Be[1]));
+    p < u && (u = p, e.set(ze[0], ze[1]));
   }
   return u;
 }
-var Mi = new it(), Et = new it(), ue = new it(), mn = new it(), da = new it();
-function Wg(r, t) {
+var Ti = new nt(), kt = new nt(), he = new nt(), yn = new nt(), pa = new nt();
+function Qg(r, t) {
   if (r) {
     var e = r.getTextGuideLine(), i = r.getTextContent();
     if (i && e) {
-      var n = r.textGuideLineConfig || {}, a = [[0, 0], [0, 0], [0, 0]], o = n.candidates || Z2, s = i.getBoundingRect().clone();
+      var n = r.textGuideLineConfig || {}, a = [[0, 0], [0, 0], [0, 0]], o = n.candidates || aI, s = i.getBoundingRect().clone();
       s.applyTransform(i.getComputedTransform());
-      var l = 1 / 0, u = n.anchor, h = r.getComputedTransform(), f = h && Sl([], h), v = t.get("length2") || 0;
-      u && ue.copy(u);
+      var l = 1 / 0, u = n.anchor, h = r.getComputedTransform(), f = h && Ml([], h), v = t.get("length2") || 0;
+      u && he.copy(u);
       for (var c = 0; c < o.length; c++) {
         var d = o[c];
-        q2(d, 0, s, Mi, mn), it.scaleAndAdd(Et, Mi, mn, v), Et.transform(f);
-        var p = r.getBoundingRect(), g = u ? u.distance(Et) : r instanceof vt ? j2(Et, r.path, ue) : Q2(Et, p, ue);
-        g < l && (l = g, Et.transform(h), ue.transform(h), ue.toArray(a[0]), Et.toArray(a[1]), Mi.toArray(a[2]));
+        oI(d, 0, s, Ti, yn), nt.scaleAndAdd(kt, Ti, yn, v), kt.transform(f);
+        var p = r.getBoundingRect(), g = u ? u.distance(kt) : r instanceof vt ? uI(kt, r.path, he) : lI(kt, p, he);
+        g < l && (l = g, kt.transform(h), he.transform(h), he.toArray(a[0]), kt.toArray(a[1]), Ti.toArray(a[2]));
       }
-      J2(a, t.get("minTurnAngle")), e.setShape({
+      hI(a, t.get("minTurnAngle")), e.setShape({
         points: a
       });
     }
   }
 }
-var Ug = [], di = new it();
-function J2(r, t) {
+var jg = [], pi = new nt();
+function hI(r, t) {
   if (t <= 180 && t > 0) {
-    t = t / 180 * Math.PI, Mi.fromArray(r[0]), Et.fromArray(r[1]), ue.fromArray(r[2]), it.sub(mn, Mi, Et), it.sub(da, ue, Et);
-    var e = mn.len(), i = da.len();
+    t = t / 180 * Math.PI, Ti.fromArray(r[0]), kt.fromArray(r[1]), he.fromArray(r[2]), nt.sub(yn, Ti, kt), nt.sub(pa, he, kt);
+    var e = yn.len(), i = pa.len();
     if (!(e < 1e-3 || i < 1e-3)) {
-      mn.scale(1 / e), da.scale(1 / i);
-      var n = mn.dot(da), a = Math.cos(t);
+      yn.scale(1 / e), pa.scale(1 / i);
+      var n = yn.dot(pa), a = Math.cos(t);
       if (a < n) {
-        var o = Xf(Et.x, Et.y, ue.x, ue.y, Mi.x, Mi.y, Ug, !1);
-        di.fromArray(Ug), di.scaleAndAdd(da, o / Math.tan(Math.PI - t));
-        var s = ue.x !== Et.x ? (di.x - Et.x) / (ue.x - Et.x) : (di.y - Et.y) / (ue.y - Et.y);
+        var o = Kf(kt.x, kt.y, he.x, he.y, Ti.x, Ti.y, jg, !1);
+        pi.fromArray(jg), pi.scaleAndAdd(pa, o / Math.tan(Math.PI - t));
+        var s = he.x !== kt.x ? (pi.x - kt.x) / (he.x - kt.x) : (pi.y - kt.y) / (he.y - kt.y);
         if (isNaN(s))
           return;
-        s < 0 ? it.copy(di, Et) : s > 1 && it.copy(di, ue), di.toArray(r[1]);
+        s < 0 ? nt.copy(pi, kt) : s > 1 && nt.copy(pi, he), pi.toArray(r[1]);
       }
     }
   }
 }
-function ph(r, t, e, i) {
+function _h(r, t, e, i) {
   var n = e === "normal", a = n ? r : r.ensureState(e);
   a.ignore = t;
   var o = i.get("smooth");
@@ -16547,62 +16562,62 @@ function ph(r, t, e, i) {
   var s = i.getModel("lineStyle").getLineStyle();
   n ? r.useStyle(s) : a.style = s;
 }
-function tI(r, t) {
+function fI(r, t) {
   var e = t.smooth, i = t.points;
   if (i)
     if (r.moveTo(i[0][0], i[0][1]), e > 0 && i.length >= 3) {
-      var n = nf(i[0], i[1]), a = nf(i[1], i[2]);
+      var n = sf(i[0], i[1]), a = sf(i[1], i[2]);
       if (!n || !a) {
         r.lineTo(i[1][0], i[1][1]), r.lineTo(i[2][0], i[2][1]);
         return;
       }
-      var o = Math.min(n, a) * e, s = su([], i[1], i[0], o / n), l = su([], i[1], i[2], o / a), u = su([], s, l, 0.5);
+      var o = Math.min(n, a) * e, s = fu([], i[1], i[0], o / n), l = fu([], i[1], i[2], o / a), u = fu([], s, l, 0.5);
       r.bezierCurveTo(s[0], s[1], s[0], s[1], u[0], u[1]), r.bezierCurveTo(l[0], l[1], l[0], l[1], i[2][0], i[2][1]);
     } else
       for (var h = 1; h < i.length; h++)
         r.lineTo(i[h][0], i[h][1]);
 }
-function eI(r, t, e) {
+function cI(r, t, e) {
   var i = r.getTextGuideLine(), n = r.getTextContent();
   if (!n) {
     i && r.removeTextGuideLine();
     return;
   }
-  for (var a = t.normal, o = a.get("show"), s = n.ignore, l = 0; l < qs.length; l++) {
-    var u = qs[l], h = t[u], f = u === "normal";
+  for (var a = t.normal, o = a.get("show"), s = n.ignore, l = 0; l < js.length; l++) {
+    var u = js[l], h = t[u], f = u === "normal";
     if (h) {
       var v = h.get("show"), c = f ? s : j(n.states[u] && n.states[u].ignore, s);
       if (c || !j(v, o)) {
         var d = f ? i : i && i.states[u];
-        d && (d.ignore = !0), i && ph(i, !0, u, h);
+        d && (d.ignore = !0), i && _h(i, !0, u, h);
         continue;
       }
-      i || (i = new yo(), r.setTextGuideLine(i), !f && (s || !o) && ph(i, !0, "normal", t.normal), r.stateProxy && (i.stateProxy = r.stateProxy)), ph(i, !1, u, h);
+      i || (i = new _o(), r.setTextGuideLine(i), !f && (s || !o) && _h(i, !0, "normal", t.normal), r.stateProxy && (i.stateProxy = r.stateProxy)), _h(i, !1, u, h);
     }
   }
   if (i) {
     ht(i.style, e), i.style.fill = null;
     var p = a.get("showAbove"), g = r.textGuideLineConfig = r.textGuideLineConfig || {};
-    g.showAbove = p || !1, i.buildPath = tI;
+    g.showAbove = p || !1, i.buildPath = fI;
   }
 }
-function rI(r, t) {
+function vI(r, t) {
   t = t || "labelLine";
   for (var e = {
     normal: r.getModel(t)
-  }, i = 0; i < ae.length; i++) {
-    var n = ae[i];
+  }, i = 0; i < se.length; i++) {
+    var n = se[i];
     e[n] = r.getModel([n, t]);
   }
   return e;
 }
-function tb(r) {
+function ub(r) {
   for (var t = [], e = 0; e < r.length; e++) {
     var i = r[e];
     if (!i.defaultAttr.ignore) {
       var n = i.label, a = n.getComputedTransform(), o = n.getBoundingRect(), s = !a || a[1] < 1e-5 && a[2] < 1e-5, l = n.style.margin || 0, u = o.clone();
       u.applyTransform(a), u.x -= l / 2, u.y -= l / 2, u.width += l, u.height += l;
-      var h = s ? new Qs(o, a) : null;
+      var h = s ? new tl(o, a) : null;
       t.push({
         label: n,
         labelLine: i.labelLine,
@@ -16619,7 +16634,7 @@ function tb(r) {
   }
   return t;
 }
-function eb(r, t, e, i, n, a) {
+function hb(r, t, e, i, n, a) {
   var o = r.length;
   if (o < 2)
     return;
@@ -16681,13 +16696,13 @@ function eb(r, t, e, i, n, a) {
   }
   return u;
 }
-function iI(r, t, e, i) {
-  return eb(r, "x", "width", t, e);
+function dI(r, t, e, i) {
+  return hb(r, "x", "width", t, e);
 }
-function nI(r, t, e, i) {
-  return eb(r, "y", "height", t, e);
+function pI(r, t, e, i) {
+  return hb(r, "y", "height", t, e);
 }
-function rb(r) {
+function fb(r) {
   var t = [];
   r.sort(function(p, g) {
     return g.priority - p.priority;
@@ -16710,7 +16725,7 @@ function rb(r) {
           v = !0;
           break;
         }
-        if (d.obb || (d.obb = new Qs(d.localRect, d.transform)), f || (f = new Qs(s, l)), f.intersect(d.obb)) {
+        if (d.obb || (d.obb = new tl(d.localRect, d.transform)), f || (f = new tl(s, l)), f.intersect(d.obb)) {
           v = !0;
           break;
         }
@@ -16719,14 +16734,14 @@ function rb(r) {
     v ? (i(u), h && i(h)) : (u.attr("ignore", a.defaultAttr.ignore), h && h.attr("ignore", a.defaultAttr.labelGuideIgnore), t.push(a));
   }
 }
-function aI(r) {
+function gI(r) {
   if (r) {
     for (var t = [], e = 0; e < r.length; e++)
       t.push(r[e].slice());
     return t;
   }
 }
-function oI(r, t) {
+function mI(r, t) {
   var e = r.label, i = t && t.getTextGuideLine();
   return {
     dataIndex: r.dataIndex,
@@ -16739,17 +16754,17 @@ function oI(r, t) {
     // y: labelAttr.y,
     align: e.style.align,
     verticalAlign: e.style.verticalAlign,
-    labelLinePoints: aI(i && i.shape.points)
+    labelLinePoints: gI(i && i.shape.points)
   };
 }
-var Yg = ["align", "verticalAlign", "width", "height", "fontSize"], Xt = new xl(), gh = _t(), sI = _t();
-function os(r, t, e) {
+var Jg = ["align", "verticalAlign", "width", "height", "fontSize"], Zt = new Tl(), bh = _t(), yI = _t();
+function ls(r, t, e) {
   for (var i = 0; i < e.length; i++) {
     var n = e[i];
     t[n] != null && (r[n] = t[n]);
   }
 }
-var ss = ["x", "y", "rotation"], lI = (
+var us = ["x", "y", "rotation"], _I = (
   /** @class */
   function() {
     function r() {
@@ -16759,7 +16774,7 @@ var ss = ["x", "y", "rotation"], lI = (
       this._labelList = [], this._chartViewList = [];
     }, r.prototype._addLabel = function(t, e, i, n, a) {
       var o = n.style, s = n.__hostTarget, l = s.textConfig || {}, u = n.getComputedTransform(), h = n.getBoundingRect().plain();
-      ut.applyTransform(h, h, u), u ? Xt.setLocalTransform(u) : (Xt.x = Xt.y = Xt.rotation = Xt.originX = Xt.originY = 0, Xt.scaleX = Xt.scaleY = 1), Xt.rotation = hr(Xt.rotation);
+      ut.applyTransform(h, h, u), u ? Zt.setLocalTransform(u) : (Zt.x = Zt.y = Zt.rotation = Zt.originX = Zt.originY = 0, Zt.scaleX = Zt.scaleY = 1), Zt.rotation = hr(Zt.rotation);
       var f = n.__hostTarget, v;
       if (f) {
         v = f.getBoundingRect().plain();
@@ -16785,11 +16800,11 @@ var ss = ["x", "y", "rotation"], lI = (
         defaultAttr: {
           ignore: n.ignore,
           labelGuideIgnore: d && d.ignore,
-          x: Xt.x,
-          y: Xt.y,
-          scaleX: Xt.scaleX,
-          scaleY: Xt.scaleY,
-          rotation: Xt.rotation,
+          x: Zt.x,
+          y: Zt.y,
+          scaleX: Zt.scaleX,
+          scaleY: Zt.scaleY,
+          rotation: Zt.rotation,
           style: {
             x: o.x,
             y: o.y,
@@ -16818,12 +16833,12 @@ var ss = ["x", "y", "rotation"], lI = (
       var e = t.getWidth(), i = t.getHeight();
       function n(_, b) {
         return function() {
-          Wg(_, b);
+          Qg(_, b);
         };
       }
       for (var a = 0; a < this._labelList.length; a++) {
         var o = this._labelList[a], s = o.label, l = s.__hostTarget, u = o.defaultAttr, h = void 0;
-        X(o.layoutOption) ? h = o.layoutOption(oI(o, l)) : h = o.layoutOption, h = h || {}, o.computedLayoutOption = h;
+        X(o.layoutOption) ? h = o.layoutOption(mI(o, l)) : h = o.layoutOption, h = h || {}, o.computedLayoutOption = h;
         var f = Math.PI / 180;
         l && l.setTextConfig({
           // Force to set local false.
@@ -16841,10 +16856,10 @@ var ss = ["x", "y", "rotation"], lI = (
             points: h.labelLinePoints
           }), v = !1);
         }
-        var d = gh(s);
+        var d = bh(s);
         d.needsUpdateLabelLine = v, s.rotation = h.rotate != null ? h.rotate * f : u.rotation, s.scaleX = u.scaleX, s.scaleY = u.scaleY;
-        for (var p = 0; p < Yg.length; p++) {
-          var g = Yg[p];
+        for (var p = 0; p < Jg.length; p++) {
+          var g = Jg[p];
           s.setStyle(g, h[g] != null ? h[g] : u.style[g]);
         }
         if (h.draggable) {
@@ -16860,16 +16875,16 @@ var ss = ["x", "y", "rotation"], lI = (
           s.off("drag"), s.cursor = u.cursor;
       }
     }, r.prototype.layout = function(t) {
-      var e = t.getWidth(), i = t.getHeight(), n = tb(this._labelList), a = Mt(n, function(l) {
+      var e = t.getWidth(), i = t.getHeight(), n = ub(this._labelList), a = Mt(n, function(l) {
         return l.layoutOption.moveOverlap === "shiftX";
       }), o = Mt(n, function(l) {
         return l.layoutOption.moveOverlap === "shiftY";
       });
-      iI(a, 0, e), nI(o, 0, i);
+      dI(a, 0, e), pI(o, 0, i);
       var s = Mt(n, function(l) {
         return l.layoutOption.hideOverlap;
       });
-      rb(s);
+      fb(s);
     }, r.prototype.processLabelsOverall = function() {
       var t = this;
       A(this._chartViewList, function(e) {
@@ -16878,7 +16893,7 @@ var ss = ["x", "y", "rotation"], lI = (
           if (o.ignore && !o.forceLabelAnimation)
             return !0;
           var s = !n, l = o.getTextContent();
-          !s && l && (s = gh(l).needsUpdateLabelLine), s && t._updateLabelLine(o, i), a && t._animateLabels(o, i);
+          !s && l && (s = bh(l).needsUpdateLabelLine), s && t._updateLabelLine(o, i), a && t._animateLabels(o, i);
         });
       });
     }, r.prototype._updateLabelLine = function(t, e) {
@@ -16890,12 +16905,12 @@ var ss = ["x", "y", "rotation"], lI = (
           l.stroke = u[h];
         }
         var f = s.getModel("labelLine");
-        eI(t, rI(s), l), Wg(t, f);
+        cI(t, vI(s), l), Qg(t, f);
       }
     }, r.prototype._animateLabels = function(t, e) {
       var i = t.getTextContent(), n = t.getTextGuideLine();
-      if (i && (t.forceLabelAnimation || !i.ignore && !i.invisible && !t.disableLabelAnimation && !wn(t))) {
-        var a = gh(i), o = a.oldLayout, s = at(t), l = s.dataIndex, u = {
+      if (i && (t.forceLabelAnimation || !i.ignore && !i.invisible && !t.disableLabelAnimation && !Mn(t))) {
+        var a = bh(i), o = a.oldLayout, s = at(t), l = s.dataIndex, u = {
           x: i.x,
           y: i.y,
           rotation: i.rotation
@@ -16903,10 +16918,10 @@ var ss = ["x", "y", "rotation"], lI = (
         if (o) {
           i.attr(o);
           var v = t.prevStates;
-          v && (st(v, "select") >= 0 && i.attr(a.oldLayoutSelect), st(v, "emphasis") >= 0 && i.attr(a.oldLayoutEmphasis)), zt(i, u, e, l);
-        } else if (i.attr(u), !Fn(i).valueAnimation) {
+          v && (lt(v, "select") >= 0 && i.attr(a.oldLayoutSelect), lt(v, "emphasis") >= 0 && i.attr(a.oldLayoutEmphasis)), zt(i, u, e, l);
+        } else if (i.attr(u), !Vn(i).valueAnimation) {
           var f = j(i.style.opacity, 1);
-          i.style.opacity = 0, ce(i, {
+          i.style.opacity = 0, ve(i, {
             style: {
               opacity: f
             }
@@ -16914,23 +16929,23 @@ var ss = ["x", "y", "rotation"], lI = (
         }
         if (a.oldLayout = u, i.states.select) {
           var c = a.oldLayoutSelect = {};
-          os(c, u, ss), os(c, i.states.select, ss);
+          ls(c, u, us), ls(c, i.states.select, us);
         }
         if (i.states.emphasis) {
           var d = a.oldLayoutEmphasis = {};
-          os(d, u, ss), os(d, i.states.emphasis, ss);
+          ls(d, u, us), ls(d, i.states.emphasis, us);
         }
-        TC(i, l, h, e, e);
+        NC(i, l, h, e, e);
       }
       if (n && !n.ignore && !n.invisible) {
-        var a = sI(n), o = a.oldLayout, p = {
+        var a = yI(n), o = a.oldLayout, p = {
           points: n.shape.points
         };
         o ? (n.attr({
           shape: o
         }), zt(n, {
           shape: p
-        }, e)) : (n.setShape(p), n.style.strokePercent = 0, ce(n, {
+        }, e)) : (n.setShape(p), n.style.strokePercent = 0, ve(n, {
           style: {
             strokePercent: 1
           }
@@ -16938,19 +16953,19 @@ var ss = ["x", "y", "rotation"], lI = (
       }
     }, r;
   }()
-), mh = _t();
-function uI(r) {
+), Sh = _t();
+function bI(r) {
   r.registerUpdateLifecycle("series:beforeupdate", function(t, e, i) {
-    var n = mh(e).labelManager;
-    n || (n = mh(e).labelManager = new lI()), n.clearLabels();
+    var n = Sh(e).labelManager;
+    n || (n = Sh(e).labelManager = new _I()), n.clearLabels();
   }), r.registerUpdateLifecycle("series:layoutlabels", function(t, e, i) {
-    var n = mh(e).labelManager;
+    var n = Sh(e).labelManager;
     i.updatedSeries.forEach(function(a) {
       n.addLabelsOfSeries(e.getViewOfSeriesModel(a));
     }), n.updateLayoutConfig(e), n.layout(e), n.processLabelsOverall();
   });
 }
-var hI = (
+var SI = (
   /** @class */
   function(r) {
     O(t, r);
@@ -16959,13 +16974,13 @@ var hI = (
       return e.type = t.type, e.hasSymbolVisual = !0, e;
     }
     return t.prototype.getInitialData = function(e) {
-      return _v(null, this, {
+      return xv(null, this, {
         useEncodeDefaulter: !0
       });
     }, t.prototype.getLegendIcon = function(e) {
-      var i = new St(), n = De("line", 0, e.itemHeight / 2, e.itemWidth, 0, e.lineStyle.stroke, !1);
+      var i = new St(), n = Ie("line", 0, e.itemHeight / 2, e.itemWidth, 0, e.lineStyle.stroke, !1);
       i.add(n), n.setStyle(e.lineStyle);
-      var a = this.getData().getVisual("symbol"), o = this.getData().getVisual("symbolRotate"), s = a === "none" ? "circle" : a, l = e.itemHeight * 0.8, u = De(s, (e.itemWidth - l) / 2, (e.itemHeight - l) / 2, l, l, e.itemStyle.fill);
+      var a = this.getData().getVisual("symbol"), o = this.getData().getVisual("symbolRotate"), s = a === "none" ? "circle" : a, l = e.itemHeight * 0.8, u = Ie(s, (e.itemWidth - l) / 2, (e.itemHeight - l) / 2, l, l, e.itemStyle.fill);
       i.add(u), u.setStyle(e.itemStyle);
       var h = e.iconRotate === "inherit" ? o : e.iconRotate || 0;
       return u.rotation = h * Math.PI / 180, u.setOrigin([e.itemWidth / 2, e.itemHeight / 2]), s.indexOf("empty") > -1 && (u.style.stroke = u.style.fill, u.style.fill = "#fff", u.style.lineWidth = 2), i;
@@ -17028,18 +17043,18 @@ var hI = (
     }, t;
   }(ir)
 );
-function Tv(r, t) {
+function Dv(r, t) {
   var e = r.mapDimensionsAll("defaultedLabel"), i = e.length;
   if (i === 1) {
-    var n = Rn(r, t, e[0]);
+    var n = kn(r, t, e[0]);
     return n != null ? n + "" : null;
   } else if (i) {
     for (var a = [], o = 0; o < e.length; o++)
-      a.push(Rn(r, t, e[o]));
+      a.push(kn(r, t, e[o]));
     return a.join(" ");
   }
 }
-function ib(r, t) {
+function cb(r, t) {
   var e = r.mapDimensionsAll("defaultedLabel");
   if (!B(t))
     return t + "";
@@ -17049,7 +17064,7 @@ function ib(r, t) {
   }
   return i.join(" ");
 }
-var Cv = (
+var Lv = (
   /** @class */
   function(r) {
     O(t, r);
@@ -17059,13 +17074,13 @@ var Cv = (
     }
     return t.prototype._createSymbol = function(e, i, n, a, o) {
       this.removeAll();
-      var s = De(e, -1, -1, 2, 2, null, o);
+      var s = Ie(e, -1, -1, 2, 2, null, o);
       s.attr({
         z2: 100,
         culling: !0,
         scaleX: a[0] / 2,
         scaleY: a[1] / 2
-      }), s.drift = fI, this._symbolType = e, this.add(s);
+      }), s.drift = xI, this._symbolType = e, this.add(s);
     }, t.prototype.stopSymbolAnimation = function(e) {
       this.childAt(0).stopAnimation(null, e);
     }, t.prototype.getSymbolType = function() {
@@ -17073,9 +17088,9 @@ var Cv = (
     }, t.prototype.getSymbolPath = function() {
       return this.childAt(0);
     }, t.prototype.highlight = function() {
-      Ja(this.childAt(0));
-    }, t.prototype.downplay = function() {
       to(this.childAt(0));
+    }, t.prototype.downplay = function() {
+      eo(this.childAt(0));
     }, t.prototype.setZ = function(e, i) {
       var n = this.childAt(0);
       n.zlevel = e, n.z = i;
@@ -17095,7 +17110,7 @@ var Cv = (
           scaleX: l[0] / 2,
           scaleY: l[1] / 2
         };
-        h ? v.attr(c) : zt(v, c, s, i), r_(v);
+        h ? v.attr(c) : zt(v, c, s, i), f_(v);
       }
       if (this._updateCommon(e, i, l, n, a), u) {
         var v = this.childAt(0);
@@ -17108,7 +17123,7 @@ var Cv = (
               opacity: v.style.opacity
             }
           };
-          v.scaleX = v.scaleY = 0, v.style.opacity = 0, ce(v, c, s, i);
+          v.scaleX = v.scaleY = 0, v.style.opacity = 0, ve(v, c, s, i);
         }
       }
       h && this.childAt(0).stopAnimation("leave");
@@ -17116,11 +17131,11 @@ var Cv = (
       var s = this.childAt(0), l = e.hostModel, u, h, f, v, c, d, p, g, m;
       if (a && (u = a.emphasisItemStyle, h = a.blurItemStyle, f = a.selectItemStyle, v = a.focus, c = a.blurScope, p = a.labelStatesModels, g = a.hoverScale, m = a.cursorStyle, d = a.emphasisDisabled), !a || e.hasItemOption) {
         var y = a && a.itemModel ? a.itemModel : e.getItemModel(i), _ = y.getModel("emphasis");
-        u = _.getModel("itemStyle").getItemStyle(), f = y.getModel(["select", "itemStyle"]).getItemStyle(), h = y.getModel(["blur", "itemStyle"]).getItemStyle(), v = _.get("focus"), c = _.get("blurScope"), d = _.get("disabled"), p = zn(y), g = _.getShallow("scale"), m = y.getShallow("cursor");
+        u = _.getModel("itemStyle").getItemStyle(), f = y.getModel(["select", "itemStyle"]).getItemStyle(), h = y.getModel(["blur", "itemStyle"]).getItemStyle(), v = _.get("focus"), c = _.get("blurScope"), d = _.get("disabled"), p = Fn(y), g = _.getShallow("scale"), m = y.getShallow("cursor");
       }
       var b = e.getItemVisual(i, "symbolRotate");
       s.attr("rotation", (b || 0) * Math.PI / 180 || 0);
-      var x = Ul(e.getItemVisual(i, "symbolOffset"), n);
+      var x = Zl(e.getItemVisual(i, "symbolOffset"), n);
       x && (s.x = x[0], s.y = x[1]), m && s.attr("cursor", m);
       var S = e.getItemVisual(i, "style"), w = S.fill;
       if (s instanceof _r) {
@@ -17138,7 +17153,7 @@ var Cv = (
       var C = e.getItemVisual(i, "liftZ"), D = this._z2;
       C != null ? D == null && (this._z2 = s.z2, s.z2 += C) : D != null && (s.z2 = D, this._z2 = null);
       var M = o && o.useNameLabel;
-      bo(s, p, {
+      So(s, p, {
         labelFetcher: l,
         labelDataIndex: i,
         defaultText: I,
@@ -17146,20 +17161,20 @@ var Cv = (
         defaultOpacity: S.opacity
       });
       function I(L) {
-        return M ? e.getName(L) : Tv(e, L);
+        return M ? e.getName(L) : Dv(e, L);
       }
       this._sizeX = n[0] / 2, this._sizeY = n[1] / 2;
       var P = s.ensureState("emphasis");
       P.style = u, s.ensureState("select").style = f, s.ensureState("blur").style = h;
       var R = g == null || g === !0 ? Math.max(1.1, 3 / this._sizeY) : isFinite(g) && g > 0 ? +g : 1;
-      P.scaleX = this._sizeX * R, P.scaleY = this._sizeY * R, this.setSymbolScale(1), eo(this, v, c, d);
+      P.scaleX = this._sizeX * R, P.scaleY = this._sizeY * R, this.setSymbolScale(1), ro(this, v, c, d);
     }, t.prototype.setSymbolScale = function(e) {
       this.scaleX = this.scaleY = e;
     }, t.prototype.fadeOut = function(e, i, n) {
       var a = this.childAt(0), o = at(this).dataIndex, s = n && n.animation;
       if (this.silent = a.silent = !0, n && n.fadeLabel) {
         var l = a.getTextContent();
-        l && js(l, {
+        l && el(l, {
           style: {
             opacity: 0
           }
@@ -17172,7 +17187,7 @@ var Cv = (
         });
       } else
         a.removeTextContent();
-      js(a, {
+      el(a, {
         style: {
           opacity: 0
         },
@@ -17184,22 +17199,22 @@ var Cv = (
         removeOpt: s
       });
     }, t.getSymbolSize = function(e, i) {
-      return vv(e.getItemVisual(i, "symbolSize"));
+      return gv(e.getItemVisual(i, "symbolSize"));
     }, t;
   }(St)
 );
-function fI(r, t) {
+function xI(r, t) {
   this.parent.drift(r, t);
 }
-function yh(r, t, e, i) {
+function xh(r, t, e, i) {
   return t && !isNaN(t[0]) && !isNaN(t[1]) && !(i.isIgnore && i.isIgnore(e)) && !(i.clipShape && !i.clipShape.contain(t[0], t[1])) && r.getItemVisual(e, "symbol") !== "none";
 }
-function Xg(r) {
+function tm(r) {
   return r != null && !Y(r) && (r = {
     isIgnore: r
   }), r || {};
 }
-function Zg(r) {
+function em(r) {
   var t = r.hostModel, e = t.getModel("emphasis");
   return {
     emphasisItemStyle: e.getModel("itemStyle").getItemStyle(),
@@ -17209,32 +17224,32 @@ function Zg(r) {
     blurScope: e.get("blurScope"),
     emphasisDisabled: e.get("disabled"),
     hoverScale: e.get("scale"),
-    labelStatesModels: zn(t),
+    labelStatesModels: Fn(t),
     cursorStyle: t.get("cursor")
   };
 }
-var nb = (
+var vb = (
   /** @class */
   function() {
     function r(t) {
-      this.group = new St(), this._SymbolCtor = t || Cv;
+      this.group = new St(), this._SymbolCtor = t || Lv;
     }
     return r.prototype.updateData = function(t, e) {
-      this._progressiveEls = null, e = Xg(e);
-      var i = this.group, n = t.hostModel, a = this._data, o = this._SymbolCtor, s = e.disableAnimation, l = Zg(t), u = {
+      this._progressiveEls = null, e = tm(e);
+      var i = this.group, n = t.hostModel, a = this._data, o = this._SymbolCtor, s = e.disableAnimation, l = em(t), u = {
         disableAnimation: s
       }, h = e.getSymbolPoint || function(f) {
         return t.getItemLayout(f);
       };
       a || i.removeAll(), t.diff(a).add(function(f) {
         var v = h(f);
-        if (yh(t, v, f, e)) {
+        if (xh(t, v, f, e)) {
           var c = new o(t, f, l, u);
           c.setPosition(v), t.setItemGraphicEl(f, c), i.add(c);
         }
       }).update(function(f, v) {
         var c = a.getItemGraphicEl(v), d = h(f);
-        if (!yh(t, d, f, e)) {
+        if (!xh(t, d, f, e)) {
           i.remove(c);
           return;
         }
@@ -17263,21 +17278,21 @@ var nb = (
         i.setPosition(a), i.markRedraw();
       });
     }, r.prototype.incrementalPrepareUpdate = function(t) {
-      this._seriesScope = Zg(t), this._data = null, this.group.removeAll();
+      this._seriesScope = em(t), this._data = null, this.group.removeAll();
     }, r.prototype.incrementalUpdate = function(t, e, i) {
-      this._progressiveEls = [], i = Xg(i);
+      this._progressiveEls = [], i = tm(i);
       function n(l) {
         l.isGroup || (l.incremental = !0, l.ensureState("emphasis").hoverLayer = !0);
       }
       for (var a = t.start; a < t.end; a++) {
         var o = e.getItemLayout(a);
-        if (yh(e, o, a, i)) {
+        if (xh(e, o, a, i)) {
           var s = new this._SymbolCtor(e, a, this._seriesScope);
           s.traverse(n), s.setPosition(o), this.group.add(s), e.setItemGraphicEl(a, s), this._progressiveEls.push(s);
         }
       }
     }, r.prototype.eachRendered = function(t) {
-      _o(this._progressiveEls || this.group, t);
+      bo(this._progressiveEls || this.group, t);
     }, r.prototype.remove = function(t) {
       var e = this.group, i = this._data;
       i && t ? i.eachItemGraphicEl(function(n) {
@@ -17288,15 +17303,15 @@ var nb = (
     }, r;
   }()
 );
-function ab(r, t, e) {
-  var i = r.getBaseAxis(), n = r.getOtherAxis(i), a = cI(n, e), o = i.dim, s = n.dim, l = t.mapDimension(s), u = t.mapDimension(o), h = s === "x" || s === "radius" ? 1 : 0, f = W(r.dimensions, function(d) {
+function db(r, t, e) {
+  var i = r.getBaseAxis(), n = r.getOtherAxis(i), a = wI(n, e), o = i.dim, s = n.dim, l = t.mapDimension(s), u = t.mapDimension(o), h = s === "x" || s === "radius" ? 1 : 0, f = W(r.dimensions, function(d) {
     return t.mapDimension(d);
   }), v = !1, c = t.getCalculationInfo("stackResultDimension");
-  return Vi(
+  return $i(
     t,
     f[0]
     /* , dims[1] */
-  ) && (v = !0, f[0] = c), Vi(
+  ) && (v = !0, f[0] = c), $i(
     t,
     f[1]
     /* , dims[0] */
@@ -17312,17 +17327,17 @@ function ab(r, t, e) {
     stackedOverDimension: t.getCalculationInfo("stackedOverDimension")
   };
 }
-function cI(r, t) {
+function wI(r, t) {
   var e = 0, i = r.scale.getExtent();
   return t === "start" ? e = i[0] : t === "end" ? e = i[1] : yt(t) && !isNaN(t) ? e = t : i[0] > 0 ? e = i[0] : i[1] < 0 && (e = i[1]), e;
 }
-function ob(r, t, e, i) {
+function pb(r, t, e, i) {
   var n = NaN;
   r.stacked && (n = e.get(e.getCalculationInfo("stackedOverDimension"), i)), isNaN(n) && (n = r.valueStart);
   var a = r.baseDataOffset, o = [];
   return o[a] = e.get(r.baseDim, i), o[1 - a] = n, t.dataToPoint(o);
 }
-function vI(r, t) {
+function MI(r, t) {
   var e = [];
   return t.diff(r).add(function(i) {
     e.push({
@@ -17342,8 +17357,8 @@ function vI(r, t) {
     });
   }).execute(), e;
 }
-function dI(r, t, e, i, n, a, o, s) {
-  for (var l = vI(r, t), u = [], h = [], f = [], v = [], c = [], d = [], p = [], g = ab(n, t, o), m = r.getLayout("points") || [], y = t.getLayout("points") || [], _ = 0; _ < l.length; _++) {
+function TI(r, t, e, i, n, a, o, s) {
+  for (var l = MI(r, t), u = [], h = [], f = [], v = [], c = [], d = [], p = [], g = db(n, t, o), m = r.getLayout("points") || [], y = t.getLayout("points") || [], _ = 0; _ < l.length; _++) {
     var b = l[_], x = !0, S = void 0, w = void 0;
     switch (b.cmd) {
       case "=":
@@ -17354,7 +17369,7 @@ function dI(r, t, e, i, n, a, o, s) {
       case "+":
         var I = b.idx, P = g.dataDimsForPoint, R = n.dataToPoint([t.get(P[0], I), t.get(P[1], I)]);
         w = I * 2, u.push(R[0], R[1]), h.push(y[w], y[w + 1]);
-        var L = ob(g, n, t, I);
+        var L = pb(g, n, t, I);
         f.push(L[0], L[1]), v.push(i[w], i[w + 1]), p.push(t.getRawIndex(I));
         break;
       case "-":
@@ -17365,28 +17380,28 @@ function dI(r, t, e, i, n, a, o, s) {
   d.sort(function(gt, Ft) {
     return p[gt] - p[Ft];
   });
-  for (var k = u.length, z = fr(k), E = fr(k), F = fr(k), H = fr(k), $ = [], _ = 0; _ < d.length; _++) {
-    var V = d[_], lt = _ * 2, ft = V * 2;
-    z[lt] = u[ft], z[lt + 1] = u[ft + 1], E[lt] = h[ft], E[lt + 1] = h[ft + 1], F[lt] = f[ft], F[lt + 1] = f[ft + 1], H[lt] = v[ft], H[lt + 1] = v[ft + 1], $[_] = c[V];
+  for (var k = u.length, z = fr(k), E = fr(k), F = fr(k), $ = fr(k), H = [], _ = 0; _ < d.length; _++) {
+    var V = d[_], st = _ * 2, ft = V * 2;
+    z[st] = u[ft], z[st + 1] = u[ft + 1], E[st] = h[ft], E[st + 1] = h[ft + 1], F[st] = f[ft], F[st + 1] = f[ft + 1], $[st] = v[ft], $[st + 1] = v[ft + 1], H[_] = c[V];
   }
   return {
     current: z,
     next: E,
     stackedOnCurrent: F,
-    stackedOnNext: H,
-    status: $
+    stackedOnNext: $,
+    status: H
   };
 }
-var Lr = Math.min, Ir = Math.max;
-function Ii(r, t) {
+var Ir = Math.min, Pr = Math.max;
+function Pi(r, t) {
   return isNaN(r) || isNaN(t);
 }
-function Zf(r, t, e, i, n, a, o, s, l) {
+function Qf(r, t, e, i, n, a, o, s, l) {
   for (var u, h, f, v, c, d, p = e, g = 0; g < i; g++) {
     var m = t[p * 2], y = t[p * 2 + 1];
     if (p >= n || p < 0)
       break;
-    if (Ii(m, y)) {
+    if (Pi(m, y)) {
       if (l) {
         p += a;
         continue;
@@ -17406,24 +17421,24 @@ function Zf(r, t, e, i, n, a, o, s, l) {
           g++, x += a, p += a, S = t[x * 2], w = t[x * 2 + 1], m = t[p * 2], y = t[p * 2 + 1], _ = m - u, b = y - h;
         var T = g + 1;
         if (l)
-          for (; Ii(S, w) && T < i; )
+          for (; Pi(S, w) && T < i; )
             T++, x += a, S = t[x * 2], w = t[x * 2 + 1];
         var C = 0.5, D = 0, M = 0, I = void 0, P = void 0;
-        if (T >= i || Ii(S, w))
+        if (T >= i || Pi(S, w))
           c = m, d = y;
         else {
           D = S - u, M = w - h;
           var R = m - u, L = S - m, k = y - h, z = w - y, E = void 0, F = void 0;
           if (s === "x") {
             E = Math.abs(R), F = Math.abs(L);
-            var H = D > 0 ? 1 : -1;
-            c = m - H * E * o, d = y, I = m + H * F * o, P = y;
+            var $ = D > 0 ? 1 : -1;
+            c = m - $ * E * o, d = y, I = m + $ * F * o, P = y;
           } else if (s === "y") {
             E = Math.abs(k), F = Math.abs(z);
-            var $ = M > 0 ? 1 : -1;
-            c = m, d = y - $ * E * o, I = m, P = y + $ * F * o;
+            var H = M > 0 ? 1 : -1;
+            c = m, d = y - H * E * o, I = m, P = y + H * F * o;
           } else
-            E = Math.sqrt(R * R + k * k), F = Math.sqrt(L * L + z * z), C = F / (F + E), c = m - D * o * (1 - C), d = y - M * o * (1 - C), I = m + D * o * C, P = y + M * o * C, I = Lr(I, Ir(S, m)), P = Lr(P, Ir(w, y)), I = Ir(I, Lr(S, m)), P = Ir(P, Lr(w, y)), D = I - m, M = P - y, c = m - D * E / F, d = y - M * E / F, c = Lr(c, Ir(u, m)), d = Lr(d, Ir(h, y)), c = Ir(c, Lr(u, m)), d = Ir(d, Lr(h, y)), D = m - c, M = y - d, I = m + D * F / E, P = y + M * F / E;
+            E = Math.sqrt(R * R + k * k), F = Math.sqrt(L * L + z * z), C = F / (F + E), c = m - D * o * (1 - C), d = y - M * o * (1 - C), I = m + D * o * C, P = y + M * o * C, I = Ir(I, Pr(S, m)), P = Ir(P, Pr(w, y)), I = Pr(I, Ir(S, m)), P = Pr(P, Ir(w, y)), D = I - m, M = P - y, c = m - D * E / F, d = y - M * E / F, c = Ir(c, Pr(u, m)), d = Ir(d, Pr(h, y)), c = Pr(c, Ir(u, m)), d = Pr(d, Ir(h, y)), D = m - c, M = y - d, I = m + D * F / E, P = y + M * F / E;
         }
         r.bezierCurveTo(f, v, c, d, m, y), f = I, v = P;
       } else
@@ -17433,7 +17448,7 @@ function Zf(r, t, e, i, n, a, o, s, l) {
   }
   return g;
 }
-var sb = (
+var gb = (
   /** @class */
   /* @__PURE__ */ function() {
     function r() {
@@ -17441,7 +17456,7 @@ var sb = (
     }
     return r;
   }()
-), pI = (
+), CI = (
   /** @class */
   function(r) {
     O(t, r);
@@ -17455,20 +17470,20 @@ var sb = (
         fill: null
       };
     }, t.prototype.getDefaultShape = function() {
-      return new sb();
+      return new gb();
     }, t.prototype.buildPath = function(e, i) {
       var n = i.points, a = 0, o = n.length / 2;
       if (i.connectNulls) {
-        for (; o > 0 && Ii(n[o * 2 - 2], n[o * 2 - 1]); o--)
+        for (; o > 0 && Pi(n[o * 2 - 2], n[o * 2 - 1]); o--)
           ;
-        for (; a < o && Ii(n[a * 2], n[a * 2 + 1]); a++)
+        for (; a < o && Pi(n[a * 2], n[a * 2 + 1]); a++)
           ;
       }
       for (; a < o; )
-        a += Zf(e, n, a, o, o, 1, i.smooth, i.smoothMonotone, i.connectNulls) + 1;
+        a += Qf(e, n, a, o, o, 1, i.smooth, i.smoothMonotone, i.connectNulls) + 1;
     }, t.prototype.getPointOn = function(e, i) {
       this.path || (this.createPathProxy(), this.buildPath(this.path, this.shape));
-      for (var n = this.path, a = n.data, o = Wr.CMD, s, l, u = i === "x", h = [], f = 0; f < a.length; ) {
+      for (var n = this.path, a = n.data, o = Ur.CMD, s, l, u = i === "x", h = [], f = 0; f < a.length; ) {
         var v = a[f++], c = void 0, d = void 0, p = void 0, g = void 0, m = void 0, y = void 0, _ = void 0;
         switch (v) {
           case o.M:
@@ -17483,7 +17498,7 @@ var sb = (
             break;
           case o.C:
             c = a[f++], d = a[f++], p = a[f++], g = a[f++], m = a[f++], y = a[f++];
-            var x = u ? Vs(s, c, p, m, e, h) : Vs(l, d, g, y, e, h);
+            var x = u ? Gs(s, c, p, m, e, h) : Gs(l, d, g, y, e, h);
             if (x > 0)
               for (var S = 0; S < x; S++) {
                 var w = h[S];
@@ -17498,7 +17513,7 @@ var sb = (
       }
     }, t;
   }(vt)
-), gI = (
+), AI = (
   /** @class */
   function(r) {
     O(t, r);
@@ -17506,8 +17521,8 @@ var sb = (
       return r !== null && r.apply(this, arguments) || this;
     }
     return t;
-  }(sb)
-), mI = (
+  }(gb)
+), DI = (
   /** @class */
   function(r) {
     O(t, r);
@@ -17516,23 +17531,23 @@ var sb = (
       return i.type = "ec-polygon", i;
     }
     return t.prototype.getDefaultShape = function() {
-      return new gI();
+      return new AI();
     }, t.prototype.buildPath = function(e, i) {
       var n = i.points, a = i.stackedOnPoints, o = 0, s = n.length / 2, l = i.smoothMonotone;
       if (i.connectNulls) {
-        for (; s > 0 && Ii(n[s * 2 - 2], n[s * 2 - 1]); s--)
+        for (; s > 0 && Pi(n[s * 2 - 2], n[s * 2 - 1]); s--)
           ;
-        for (; o < s && Ii(n[o * 2], n[o * 2 + 1]); o++)
+        for (; o < s && Pi(n[o * 2], n[o * 2 + 1]); o++)
           ;
       }
       for (; o < s; ) {
-        var u = Zf(e, n, o, s, s, 1, i.smooth, l, i.connectNulls);
-        Zf(e, a, o + u - 1, u, s, -1, i.stackedOnSmooth, l, i.connectNulls), o += u + 1, e.closePath();
+        var u = Qf(e, n, o, s, s, 1, i.smooth, l, i.connectNulls);
+        Qf(e, a, o + u - 1, u, s, -1, i.stackedOnSmooth, l, i.connectNulls), o += u + 1, e.closePath();
       }
     }, t;
   }(vt)
 );
-function lb(r, t, e, i, n) {
+function mb(r, t, e, i, n) {
   var a = r.getArea(), o = a.x, s = a.y, l = a.width, u = a.height, h = e.get(["lineStyle", "width"]) || 0;
   o -= h / 2, s -= h / 2, l += h, u += h, l = Math.ceil(l), o !== Math.floor(o) && (o = Math.floor(o), l++);
   var f = new bt({
@@ -17549,7 +17564,7 @@ function lb(r, t, e, i, n) {
     var p = X(n) ? function(g) {
       n(g, f);
     } : null;
-    ce(f, {
+    ve(f, {
       shape: {
         width: l,
         height: u,
@@ -17560,11 +17575,11 @@ function lb(r, t, e, i, n) {
   }
   return f;
 }
-function ub(r, t, e) {
-  var i = r.getArea(), n = Dt(i.r0, 1), a = Dt(i.r, 1), o = new Bn({
+function yb(r, t, e) {
+  var i = r.getArea(), n = At(i.r0, 1), a = At(i.r, 1), o = new zn({
     shape: {
-      cx: Dt(r.cx, 1),
-      cy: Dt(r.cy, 1),
+      cx: At(r.cx, 1),
+      cy: At(r.cy, 1),
       r0: n,
       r: a,
       startAngle: i.startAngle,
@@ -17574,7 +17589,7 @@ function ub(r, t, e) {
   });
   if (t) {
     var s = r.getBaseAxis().dim === "angle";
-    s ? o.shape.endAngle = i.startAngle : o.shape.r = n, ce(o, {
+    s ? o.shape.endAngle = i.startAngle : o.shape.r = n, ve(o, {
       shape: {
         endAngle: i.endAngle,
         r: a
@@ -17583,19 +17598,19 @@ function ub(r, t, e) {
   }
   return o;
 }
-function yI(r, t, e, i, n) {
+function LI(r, t, e, i, n) {
   if (r) {
     if (r.type === "polar")
-      return ub(r, t, e);
+      return yb(r, t, e);
     if (r.type === "cartesian2d")
-      return lb(r, t, e, i, n);
+      return mb(r, t, e, i, n);
   } else return null;
   return null;
 }
-function Kl(r, t) {
+function Jl(r, t) {
   return r.type === t;
 }
-function qg(r, t) {
+function rm(r, t) {
   if (r.length === t.length) {
     for (var e = 0; e < r.length; e++)
       if (r[e] !== t[e])
@@ -17603,30 +17618,30 @@ function qg(r, t) {
     return !0;
   }
 }
-function Kg(r) {
+function im(r) {
   for (var t = 1 / 0, e = 1 / 0, i = -1 / 0, n = -1 / 0, a = 0; a < r.length; ) {
     var o = r[a++], s = r[a++];
     isNaN(o) || (t = Math.min(o, t), i = Math.max(o, i)), isNaN(s) || (e = Math.min(s, e), n = Math.max(s, n));
   }
   return [[t, e], [i, n]];
 }
-function Qg(r, t) {
-  var e = Kg(r), i = e[0], n = e[1], a = Kg(t), o = a[0], s = a[1];
+function nm(r, t) {
+  var e = im(r), i = e[0], n = e[1], a = im(t), o = a[0], s = a[1];
   return Math.max(Math.abs(i[0] - o[0]), Math.abs(i[1] - o[1]), Math.abs(n[0] - s[0]), Math.abs(n[1] - s[1]));
 }
-function jg(r) {
+function am(r) {
   return yt(r) ? r : r ? 0.5 : 0;
 }
-function _I(r, t, e) {
+function II(r, t, e) {
   if (!e.valueDim)
     return [];
   for (var i = t.count(), n = fr(i * 2), a = 0; a < i; a++) {
-    var o = ob(e, r, t, a);
+    var o = pb(e, r, t, a);
     n[a * 2] = o[0], n[a * 2 + 1] = o[1];
   }
   return n;
 }
-function Pr(r, t, e, i, n) {
+function Rr(r, t, e, i, n) {
   var a = e.getBaseAxis(), o = a.dim === "x" || a.dim === "radius" ? 0 : 1, s = [], l = 0, u = [], h = [], f = [], v = [];
   if (n) {
     for (l = 0; l < r.length; l += 2) {
@@ -17649,10 +17664,10 @@ function Pr(r, t, e, i, n) {
     }
   return s.push(r[l++], r[l++]), s;
 }
-function bI(r, t) {
+function PI(r, t) {
   var e = [], i = r.length, n, a;
   function o(h, f, v) {
-    var c = h.coord, d = (v - c) / (f.coord - c), p = mw(d, [h.color, f.color]);
+    var c = h.coord, d = (v - c) / (f.coord - c), p = Dw(d, [h.color, f.color]);
     return {
       coord: v,
       color: p
@@ -17670,7 +17685,7 @@ function bI(r, t) {
   }
   return e;
 }
-function SI(r, t, e) {
+function RI(r, t, e) {
   var i = r.getVisual("visualMeta");
   if (!(!i || !i.length || !r.count()) && t.type === "cartesian2d") {
     for (var n, a, o = i.length - 1; o >= 0; o--) {
@@ -17688,7 +17703,7 @@ function SI(r, t, e) {
         };
       }), h = u.length, f = a.outerColors.slice();
       h && u[0].coord > u[h - 1].coord && (u.reverse(), f.reverse());
-      var v = bI(u, n === "x" ? e.getWidth() : e.getHeight()), c = v.length;
+      var v = PI(u, n === "x" ? e.getWidth() : e.getHeight()), c = v.length;
       if (!c && h)
         return u[0].coord < 0 ? f[1] ? f[1] : u[h - 1].color : f[0] ? f[0] : u[0].color;
       var d = 10, p = v[0].coord - d, g = v[c - 1].coord + d, m = g - p;
@@ -17704,16 +17719,16 @@ function SI(r, t, e) {
         offset: c ? v[0].offset : 0.5,
         color: f[0] || "transparent"
       });
-      var y = new Xc(0, 0, 0, 0, v, !0);
+      var y = new Kc(0, 0, 0, 0, v, !0);
       return y[n] = p, y[n + "2"] = g, y;
     }
   }
 }
-function xI(r, t, e) {
+function kI(r, t, e) {
   var i = r.get("showAllSymbol"), n = i === "auto";
   if (!(i && !n)) {
     var a = e.getAxesByScale("ordinal")[0];
-    if (a && !(n && wI(a, t))) {
+    if (a && !(n && EI(a, t))) {
       var o = t.mapDimension(a.dim), s = {};
       return A(a.getViewLabels(), function(l) {
         var u = a.scale.getRawOrdinalNumber(l.tickValue);
@@ -17724,11 +17739,11 @@ function xI(r, t, e) {
     }
   }
 }
-function wI(r, t) {
+function EI(r, t) {
   var e = r.getExtent(), i = Math.abs(e[1] - e[0]) / r.scale.count();
   isNaN(i) && (i = 0);
   for (var n = t.count(), a = Math.max(1, Math.round(n / 5)), o = 0; o < n; o += a)
-    if (Cv.getSymbolSize(
+    if (Lv.getSymbolSize(
       t,
       o
       // Only for cartesian, where `isHorizontal` exists.
@@ -17736,18 +17751,18 @@ function wI(r, t) {
       return !1;
   return !0;
 }
-function MI(r, t) {
+function OI(r, t) {
   return isNaN(r) || isNaN(t);
 }
-function TI(r) {
-  for (var t = r.length / 2; t > 0 && MI(r[t * 2 - 2], r[t * 2 - 1]); t--)
+function NI(r) {
+  for (var t = r.length / 2; t > 0 && OI(r[t * 2 - 2], r[t * 2 - 1]); t--)
     ;
   return t - 1;
 }
-function Jg(r, t) {
+function om(r, t) {
   return [r[t * 2], r[t * 2 + 1]];
 }
-function CI(r, t, e) {
+function BI(r, t, e) {
   for (var i = r.length / 2, n = e === "x" ? 0 : 1, a, o, s = 0, l = -1, u = 0; u < i; u++)
     if (o = r[u * 2 + n], !(isNaN(o) || isNaN(r[u * 2 + 1 - n]))) {
       if (u === 0) {
@@ -17765,21 +17780,21 @@ function CI(r, t, e) {
     t: (t - a) / (o - a)
   };
 }
-function hb(r) {
+function _b(r) {
   if (r.get(["endLabel", "show"]))
     return !0;
-  for (var t = 0; t < ae.length; t++)
-    if (r.get([ae[t], "endLabel", "show"]))
+  for (var t = 0; t < se.length; t++)
+    if (r.get([se[t], "endLabel", "show"]))
       return !0;
   return !1;
 }
-function _h(r, t, e, i) {
-  if (Kl(t, "cartesian2d")) {
+function wh(r, t, e, i) {
+  if (Jl(t, "cartesian2d")) {
     var n = i.getModel("endLabel"), a = n.get("valueAnimation"), o = i.getData(), s = {
       lastFrameIndex: 0
-    }, l = hb(i) ? function(c, d) {
+    }, l = _b(i) ? function(c, d) {
       r._endLabelOnDuring(c, d, o, s, a, n, t);
-    } : null, u = t.getBaseAxis().isHorizontal(), h = lb(t, e, i, function() {
+    } : null, u = t.getBaseAxis().isHorizontal(), h = mb(t, e, i, function() {
       var c = r._endLabel;
       c && e && s.originalX != null && c.attr({
         x: s.originalX,
@@ -17792,9 +17807,9 @@ function _h(r, t, e, i) {
     }
     return l && l(1, h), h;
   } else
-    return ub(t, e, i);
+    return yb(t, e, i);
 }
-function AI(r, t) {
+function zI(r, t) {
   var e = t.getBaseAxis(), i = e.isHorizontal(), n = e.inverse, a = i ? n ? "right" : "left" : "center", o = i ? "middle" : n ? "top" : "bottom";
   return {
     normal: {
@@ -17803,7 +17818,7 @@ function AI(r, t) {
     }
   };
 }
-var DI = (
+var FI = (
   /** @class */
   function(r) {
     O(t, r);
@@ -17811,16 +17826,16 @@ var DI = (
       return r !== null && r.apply(this, arguments) || this;
     }
     return t.prototype.init = function() {
-      var e = new St(), i = new nb();
+      var e = new St(), i = new vb();
       this.group.add(i.group), this._symbolDraw = i, this._lineGroup = e, this._changePolyState = U(this._changePolyState, this);
     }, t.prototype.render = function(e, i, n) {
-      var a = e.coordinateSystem, o = this.group, s = e.getData(), l = e.getModel("lineStyle"), u = e.getModel("areaStyle"), h = s.getLayout("points") || [], f = a.type === "polar", v = this._coordSys, c = this._symbolDraw, d = this._polyline, p = this._polygon, g = this._lineGroup, m = !i.ssr && e.get("animation"), y = !u.isEmpty(), _ = u.get("origin"), b = ab(a, s, _), x = y && _I(a, s, b), S = e.get("showSymbol"), w = e.get("connectNulls"), T = S && !f && xI(e, s, a), C = this._data;
+      var a = e.coordinateSystem, o = this.group, s = e.getData(), l = e.getModel("lineStyle"), u = e.getModel("areaStyle"), h = s.getLayout("points") || [], f = a.type === "polar", v = this._coordSys, c = this._symbolDraw, d = this._polyline, p = this._polygon, g = this._lineGroup, m = !i.ssr && e.get("animation"), y = !u.isEmpty(), _ = u.get("origin"), b = db(a, s, _), x = y && II(a, s, b), S = e.get("showSymbol"), w = e.get("connectNulls"), T = S && !f && kI(e, s, a), C = this._data;
       C && C.eachItemGraphicEl(function(gt, Ft) {
         gt.__temp && (o.remove(gt), C.setItemGraphicEl(Ft, null));
       }), S || c.remove(), o.add(g);
       var D = f ? !1 : e.get("step"), M;
       a && a.getArea && e.get("clip", !0) && (M = a.getArea(), M.width != null ? (M.x -= 0.1, M.y -= 0.1, M.width += 0.2, M.height += 0.2) : M.r0 && (M.r0 -= 0.5, M.r += 0.5)), this._clipShapeForSymbol = M;
-      var I = SI(s, a, n) || s.getVisual("style")[s.getVisual("drawType")];
+      var I = RI(s, a, n) || s.getVisual("style")[s.getVisual("drawType")];
       if (!(d && v.type === a.type && D === this._step))
         S && c.updateData(s, {
           isIgnore: T,
@@ -17829,17 +17844,17 @@ var DI = (
           getSymbolPoint: function(gt) {
             return [h[gt * 2], h[gt * 2 + 1]];
           }
-        }), m && this._initSymbolLabelAnimation(s, a, M), D && (x && (x = Pr(x, h, a, D, w)), h = Pr(h, null, a, D, w)), d = this._newPolyline(h), y ? p = this._newPolygon(h, x) : p && (g.remove(p), p = this._polygon = null), f || this._initOrUpdateEndLabel(e, a, Bi(I)), g.setClipPath(_h(this, a, !0, e));
+        }), m && this._initSymbolLabelAnimation(s, a, M), D && (x && (x = Rr(x, h, a, D, w)), h = Rr(h, null, a, D, w)), d = this._newPolyline(h), y ? p = this._newPolygon(h, x) : p && (g.remove(p), p = this._polygon = null), f || this._initOrUpdateEndLabel(e, a, zi(I)), g.setClipPath(wh(this, a, !0, e));
       else {
-        y && !p ? p = this._newPolygon(h, x) : p && !y && (g.remove(p), p = this._polygon = null), f || this._initOrUpdateEndLabel(e, a, Bi(I));
+        y && !p ? p = this._newPolygon(h, x) : p && !y && (g.remove(p), p = this._polygon = null), f || this._initOrUpdateEndLabel(e, a, zi(I));
         var P = g.getClipPath();
         if (P) {
-          var R = _h(this, a, !1, e);
-          ce(P, {
+          var R = wh(this, a, !1, e);
+          ve(P, {
             shape: R.shape
           }, e);
         } else
-          g.setClipPath(_h(this, a, !0, e));
+          g.setClipPath(wh(this, a, !0, e));
         S && c.updateData(s, {
           isIgnore: T,
           clipShape: M,
@@ -17847,7 +17862,7 @@ var DI = (
           getSymbolPoint: function(gt) {
             return [h[gt * 2], h[gt * 2 + 1]];
           }
-        }), (!qg(this._stackedOnPoints, x) || !qg(this._points, h)) && (m ? this._doUpdateAnimation(s, x, a, n, D, _, w) : (D && (x && (x = Pr(x, h, a, D, w)), h = Pr(h, null, a, D, w)), d.setShape({
+        }), (!rm(this._stackedOnPoints, x) || !rm(this._points, h)) && (m ? this._doUpdateAnimation(s, x, a, n, D, _, w) : (D && (x && (x = Rr(x, h, a, D, w)), h = Rr(h, null, a, D, w)), d.setShape({
           points: h
         }), p && p.setShape({
           points: h,
@@ -17863,29 +17878,29 @@ var DI = (
           stroke: I,
           lineJoin: "bevel"
         }
-      )), Tf(d, e, "lineStyle"), d.style.lineWidth > 0 && e.get(["emphasis", "lineStyle", "width"]) === "bolder") {
+      )), Df(d, e, "lineStyle"), d.style.lineWidth > 0 && e.get(["emphasis", "lineStyle", "width"]) === "bolder") {
         var F = d.getState("emphasis").style;
         F.lineWidth = +d.style.lineWidth + 1;
       }
-      at(d).seriesIndex = e.seriesIndex, eo(d, k, z, E);
-      var H = jg(e.get("smooth")), $ = e.get("smoothMonotone");
+      at(d).seriesIndex = e.seriesIndex, ro(d, k, z, E);
+      var $ = am(e.get("smooth")), H = e.get("smoothMonotone");
       if (d.setShape({
-        smooth: H,
-        smoothMonotone: $,
+        smooth: $,
+        smoothMonotone: H,
         connectNulls: w
       }), p) {
-        var V = s.getCalculationInfo("stackedOnSeries"), lt = 0;
+        var V = s.getCalculationInfo("stackedOnSeries"), st = 0;
         p.useStyle(ht(u.getAreaStyle(), {
           fill: I,
           opacity: 0.7,
           lineJoin: "bevel",
           decal: s.getVisual("style").decal
-        })), V && (lt = jg(V.get("smooth"))), p.setShape({
-          smooth: H,
-          stackedOnSmooth: lt,
-          smoothMonotone: $,
+        })), V && (st = am(V.get("smooth"))), p.setShape({
+          smooth: $,
+          stackedOnSmooth: st,
+          smoothMonotone: H,
           connectNulls: w
-        }), Tf(p, e, "areaStyle"), at(p).seriesIndex = e.seriesIndex, eo(p, k, z, E);
+        }), Df(p, e, "areaStyle"), at(p).seriesIndex = e.seriesIndex, ro(p, k, z, E);
       }
       var ft = this._changePolyState;
       s.eachItemGraphicEl(function(gt) {
@@ -17901,7 +17916,7 @@ var DI = (
         seriesType: "line"
       };
     }, t.prototype.highlight = function(e, i, n, a) {
-      var o = e.getData(), s = Ni(o, a);
+      var o = e.getData(), s = Bi(o, a);
       if (this._changePolyState("emphasis"), !(s instanceof Array) && s != null && s >= 0) {
         var l = o.getLayout("points"), u = o.getItemGraphicEl(s);
         if (!u) {
@@ -17909,26 +17924,26 @@ var DI = (
           if (isNaN(h) || isNaN(f) || this._clipShapeForSymbol && !this._clipShapeForSymbol.contain(h, f))
             return;
           var v = e.get("zlevel") || 0, c = e.get("z") || 0;
-          u = new Cv(o, s), u.x = h, u.y = f, u.setZ(v, c);
+          u = new Lv(o, s), u.x = h, u.y = f, u.setZ(v, c);
           var d = u.getSymbolPath().getTextContent();
           d && (d.zlevel = v, d.z = c, d.z2 = this._polyline.z2 + 1), u.__temp = !0, o.setItemGraphicEl(s, u), u.stopSymbolAnimation(!0), this.group.add(u);
         }
         u.highlight();
       } else
-        $e.prototype.highlight.call(this, e, i, n, a);
+        He.prototype.highlight.call(this, e, i, n, a);
     }, t.prototype.downplay = function(e, i, n, a) {
-      var o = e.getData(), s = Ni(o, a);
+      var o = e.getData(), s = Bi(o, a);
       if (this._changePolyState("normal"), s != null && s >= 0) {
         var l = o.getItemGraphicEl(s);
         l && (l.__temp ? (o.setItemGraphicEl(s, null), this.group.remove(l)) : l.downplay());
       } else
-        $e.prototype.downplay.call(this, e, i, n, a);
+        He.prototype.downplay.call(this, e, i, n, a);
     }, t.prototype._changePolyState = function(e) {
       var i = this._polygon;
-      lp(this._polyline, e), i && lp(i, e);
+      pp(this._polyline, e), i && pp(i, e);
     }, t.prototype._newPolyline = function(e) {
       var i = this._polyline;
-      return i && this._lineGroup.remove(i), i = new pI({
+      return i && this._lineGroup.remove(i), i = new CI({
         shape: {
           points: e
         },
@@ -17937,7 +17952,7 @@ var DI = (
       }), this._lineGroup.add(i), this._polyline = i, i;
     }, t.prototype._newPolygon = function(e, i) {
       var n = this._polygon;
-      return n && this._lineGroup.remove(n), n = new mI({
+      return n && this._lineGroup.remove(n), n = new DI({
         shape: {
           points: e,
           stackedOnPoints: i
@@ -17987,7 +18002,7 @@ var DI = (
       });
     }, t.prototype._initOrUpdateEndLabel = function(e, i, n) {
       var a = e.getModel("endLabel");
-      if (hb(e)) {
+      if (_b(e)) {
         var o = e.getData(), s = this._polyline, l = o.getLayout("points");
         if (!l) {
           s.removeTextContent(), this._endLabel = null;
@@ -17998,25 +18013,25 @@ var DI = (
           z2: 200
           // should be higher than item symbol
         }), u.ignoreClip = !0, s.setTextContent(this._endLabel), s.disableLabelAnimation = !0);
-        var h = TI(l);
-        h >= 0 && (bo(s, zn(e, "endLabel"), {
+        var h = NI(l);
+        h >= 0 && (So(s, Fn(e, "endLabel"), {
           inheritColor: n,
           labelFetcher: e,
           labelDataIndex: h,
           defaultText: function(f, v, c) {
-            return c != null ? ib(o, c) : Tv(o, f);
+            return c != null ? cb(o, c) : Dv(o, f);
           },
           enableTextSetter: !0
-        }, AI(a, i)), s.textConfig.position = null);
+        }, zI(a, i)), s.textConfig.position = null);
       } else this._endLabel && (this._polyline.removeTextContent(), this._endLabel = null);
     }, t.prototype._endLabelOnDuring = function(e, i, n, a, o, s, l) {
       var u = this._endLabel, h = this._polyline;
       if (u) {
         e < 1 && a.originalX == null && (a.originalX = u.x, a.originalY = u.y);
-        var f = n.getLayout("points"), v = n.hostModel, c = v.get("connectNulls"), d = s.get("precision"), p = s.get("distance") || 0, g = l.getBaseAxis(), m = g.isHorizontal(), y = g.inverse, _ = i.shape, b = y ? m ? _.x : _.y + _.height : m ? _.x + _.width : _.y, x = (m ? p : 0) * (y ? -1 : 1), S = (m ? 0 : -p) * (y ? -1 : 1), w = m ? "x" : "y", T = CI(f, b, w), C = T.range, D = C[1] - C[0], M = void 0;
+        var f = n.getLayout("points"), v = n.hostModel, c = v.get("connectNulls"), d = s.get("precision"), p = s.get("distance") || 0, g = l.getBaseAxis(), m = g.isHorizontal(), y = g.inverse, _ = i.shape, b = y ? m ? _.x : _.y + _.height : m ? _.x + _.width : _.y, x = (m ? p : 0) * (y ? -1 : 1), S = (m ? 0 : -p) * (y ? -1 : 1), w = m ? "x" : "y", T = BI(f, b, w), C = T.range, D = C[1] - C[0], M = void 0;
         if (D >= 1) {
           if (D > 1 && !c) {
-            var I = Jg(f, C[0]);
+            var I = om(f, C[0]);
             u.attr({
               x: I[0] + x,
               y: I[1] + S
@@ -18028,24 +18043,24 @@ var DI = (
               y: I[1] + S
             });
             var P = v.getRawValue(C[0]), R = v.getRawValue(C[1]);
-            o && (M = I0(n, d, P, R, T.t));
+            o && (M = F0(n, d, P, R, T.t));
           }
           a.lastFrameIndex = C[0];
         } else {
-          var L = e === 1 || a.lastFrameIndex > 0 ? C[0] : 0, I = Jg(f, L);
+          var L = e === 1 || a.lastFrameIndex > 0 ? C[0] : 0, I = om(f, L);
           o && (M = v.getRawValue(L)), u.attr({
             x: I[0] + x,
             y: I[1] + S
           });
         }
         if (o) {
-          var k = Fn(u);
+          var k = Vn(u);
           typeof k.setLabelText == "function" && k.setLabelText(M);
         }
       }
     }, t.prototype._doUpdateAnimation = function(e, i, n, a, o, s, l) {
-      var u = this._polyline, h = this._polygon, f = e.hostModel, v = dI(this._data, e, this._stackedOnPoints, i, this._coordSys, n, this._valueOrigin), c = v.current, d = v.stackedOnCurrent, p = v.next, g = v.stackedOnNext;
-      if (o && (d = Pr(v.stackedOnCurrent, v.current, n, o, l), c = Pr(v.current, null, n, o, l), g = Pr(v.stackedOnNext, v.next, n, o, l), p = Pr(v.next, null, n, o, l)), Qg(c, p) > 3e3 || h && Qg(d, g) > 3e3) {
+      var u = this._polyline, h = this._polygon, f = e.hostModel, v = TI(this._data, e, this._stackedOnPoints, i, this._coordSys, n, this._valueOrigin), c = v.current, d = v.stackedOnCurrent, p = v.next, g = v.stackedOnNext;
+      if (o && (d = Rr(v.stackedOnCurrent, v.current, n, o, l), c = Rr(v.current, null, n, o, l), g = Rr(v.stackedOnNext, v.next, n, o, l), p = Rr(v.next, null, n, o, l)), nm(c, p) > 3e3 || h && nm(d, g) > 3e3) {
         u.stopAnimation(), u.setShape({
           points: p
         }), h && (h.stopAnimation(), h.setShape({
@@ -18093,19 +18108,19 @@ var DI = (
         a.__temp && (i.remove(a), n.setItemGraphicEl(o, null));
       }), this._polyline = this._polygon = this._coordSys = this._points = this._stackedOnPoints = this._endLabel = this._data = null;
     }, t.type = "line", t;
-  }($e)
+  }(He)
 );
-function LI(r, t) {
+function VI(r, t) {
   return {
     seriesType: r,
-    plan: fv(),
+    plan: dv(),
     reset: function(e) {
       var i = e.getData(), n = e.coordinateSystem;
       if (e.pipelineContext, !!n) {
         var a = W(n.dimensions, function(f) {
           return i.mapDimension(f);
         }).slice(0, 2), o = a.length, s = i.getCalculationInfo("stackResultDimension");
-        Vi(i, a[0]) && (a[0] = s), Vi(i, a[1]) && (a[1] = s);
+        $i(i, a[0]) && (a[0] = s), $i(i, a[1]) && (a[1] = s);
         var l = i.getStore(), u = i.getDimensionIndex(a[0]), h = i.getDimensionIndex(a[1]);
         return o && {
           progress: function(f, v) {
@@ -18125,7 +18140,7 @@ function LI(r, t) {
     }
   };
 }
-var II = {
+var $I = {
   average: function(r) {
     for (var t = 0, e = 0, i = 0; i < r.length; i++)
       isNaN(r[i]) || (t += r[i], e++);
@@ -18151,10 +18166,10 @@ var II = {
   nearest: function(r) {
     return r[0];
   }
-}, PI = function(r) {
+}, HI = function(r) {
   return Math.round(r.length / 2);
 };
-function fb(r) {
+function bb(r) {
   return {
     seriesType: r,
     // FIXME:TS never used, so comment it
@@ -18166,22 +18181,22 @@ function fb(r) {
         if (isFinite(c) && c > 1) {
           a === "lttb" ? t.setData(n.lttbDownSample(n.mapDimension(u.dim), 1 / c)) : a === "minmax" && t.setData(n.minmaxDownSample(n.mapDimension(u.dim), 1 / c));
           var d = void 0;
-          G(a) ? d = II[a] : X(a) && (d = a), d && t.setData(n.downSample(n.mapDimension(u.dim), 1 / c, d, PI));
+          G(a) ? d = $I[a] : X(a) && (d = a), d && t.setData(n.downSample(n.mapDimension(u.dim), 1 / c, d, HI));
         }
       }
     }
   };
 }
-function RI(r) {
-  r.registerChartView(DI), r.registerSeriesModel(hI), r.registerLayout(LI("line")), r.registerVisual({
+function GI(r) {
+  r.registerChartView(FI), r.registerSeriesModel(SI), r.registerLayout(VI("line")), r.registerVisual({
     seriesType: "line",
     reset: function(t) {
       var e = t.getData(), i = t.getModel("lineStyle").getLineStyle();
       i && !i.stroke && (i.stroke = e.getVisual("style").fill), e.setVisual("legendLineStyle", i);
     }
-  }), r.registerProcessor(r.PRIORITY.PROCESSOR.STATISTIC, fb("line"));
+  }), r.registerProcessor(r.PRIORITY.PROCESSOR.STATISTIC, bb("line"));
 }
-var qf = (
+var jf = (
   /** @class */
   function(r) {
     O(t, r);
@@ -18190,7 +18205,7 @@ var qf = (
       return e.type = t.type, e;
     }
     return t.prototype.getInitialData = function(e, i) {
-      return _v(null, this, {
+      return xv(null, this, {
         useEncodeDefaulter: !0
       });
     }, t.prototype.getMarkerPosition = function(e, i, n) {
@@ -18249,8 +18264,8 @@ var qf = (
     }, t;
   }(ir)
 );
-ir.registerClass(qf);
-var kI = (
+ir.registerClass(jf);
+var WI = (
   /** @class */
   function(r) {
     O(t, r);
@@ -18259,7 +18274,7 @@ var kI = (
       return e.type = t.type, e;
     }
     return t.prototype.getInitialData = function() {
-      return _v(null, this, {
+      return xv(null, this, {
         useEncodeDefaulter: !0,
         createInvertedIndices: !!this.get("realtimeSort", !0) || null
       });
@@ -18270,7 +18285,7 @@ var kI = (
       return i > e && (e = i), e;
     }, t.prototype.brushSelector = function(e, i, n) {
       return n.rect(i.getItemLayout(e));
-    }, t.type = "series.bar", t.dependencies = ["grid", "polar"], t.defaultOption = Vn(qf.defaultOption, {
+    }, t.type = "series.bar", t.dependencies = ["grid", "polar"], t.defaultOption = $n(jf.defaultOption, {
       // If clipped
       // Only available on cartesian2d
       clip: !0,
@@ -18295,8 +18310,8 @@ var kI = (
       },
       realtimeSort: !1
     }), t;
-  }(qf)
-), EI = (
+  }(jf)
+), UI = (
   /** @class */
   /* @__PURE__ */ function() {
     function r() {
@@ -18304,7 +18319,7 @@ var kI = (
     }
     return r;
   }()
-), tm = (
+), sm = (
   /** @class */
   function(r) {
     O(t, r);
@@ -18313,7 +18328,7 @@ var kI = (
       return i.type = "sausage", i;
     }
     return t.prototype.getDefaultShape = function() {
-      return new EI();
+      return new UI();
     }, t.prototype.buildPath = function(e, i) {
       var n = i.cx, a = i.cy, o = Math.max(i.r0 || 0, 0), s = Math.max(i.r, 0), l = (s - o) * 0.5, u = o + l, h = i.startAngle, f = i.endAngle, v = i.clockwise, c = Math.PI * 2, d = v ? f - h < c : h - f < c;
       d || (h = f - (v ? c : -c));
@@ -18322,13 +18337,13 @@ var kI = (
     }, t;
   }(vt)
 );
-function OI(r, t) {
+function YI(r, t) {
   t = t || {};
   var e = t.isRoundCap;
   return function(i, n, a) {
     var o = n.position;
     if (!o || o instanceof Array)
-      return Us(i, n, a);
+      return Zs(i, n, a);
     var s = r(o), l = n.distance != null ? n.distance : 5, u = this.shape, h = u.cx, f = u.cy, v = u.r, c = u.r0, d = (v + c) / 2, p = u.startAngle, g = u.endAngle, m = (p + g) / 2, y = e ? Math.abs(v - c) / 2 : 0, _ = Math.cos, b = Math.sin, x = h + v * _(p), S = f + v * b(p), w = "left", T = "top";
     switch (s) {
       case "startArc":
@@ -18338,10 +18353,10 @@ function OI(r, t) {
         x = h + (c + l) * _(m), S = f + (c + l) * b(m), w = "center", T = "bottom";
         break;
       case "startAngle":
-        x = h + d * _(p) + ls(p, l + y, !1), S = f + d * b(p) + us(p, l + y, !1), w = "right", T = "middle";
+        x = h + d * _(p) + hs(p, l + y, !1), S = f + d * b(p) + fs(p, l + y, !1), w = "right", T = "middle";
         break;
       case "insideStartAngle":
-        x = h + d * _(p) + ls(p, -l + y, !1), S = f + d * b(p) + us(p, -l + y, !1), w = "left", T = "middle";
+        x = h + d * _(p) + hs(p, -l + y, !1), S = f + d * b(p) + fs(p, -l + y, !1), w = "left", T = "middle";
         break;
       case "middle":
         x = h + d * _(m), S = f + d * b(m), w = "center", T = "middle";
@@ -18353,18 +18368,18 @@ function OI(r, t) {
         x = h + (v - l) * _(m), S = f + (v - l) * b(m), w = "center", T = "top";
         break;
       case "endAngle":
-        x = h + d * _(g) + ls(g, l + y, !0), S = f + d * b(g) + us(g, l + y, !0), w = "left", T = "middle";
+        x = h + d * _(g) + hs(g, l + y, !0), S = f + d * b(g) + fs(g, l + y, !0), w = "left", T = "middle";
         break;
       case "insideEndAngle":
-        x = h + d * _(g) + ls(g, -l + y, !0), S = f + d * b(g) + us(g, -l + y, !0), w = "right", T = "middle";
+        x = h + d * _(g) + hs(g, -l + y, !0), S = f + d * b(g) + fs(g, -l + y, !0), w = "right", T = "middle";
         break;
       default:
-        return Us(i, n, a);
+        return Zs(i, n, a);
     }
     return i = i || {}, i.x = x, i.y = S, i.align = w, i.verticalAlign = T, i;
   };
 }
-function NI(r, t, e, i) {
+function XI(r, t, e, i) {
   if (yt(i)) {
     r.setTextConfig({
       rotation: i
@@ -18404,13 +18419,13 @@ function NI(r, t, e, i) {
     rotation: h
   });
 }
-function ls(r, t, e) {
+function hs(r, t, e) {
   return t * Math.sin(r) * (e ? -1 : 1);
 }
-function us(r, t, e) {
+function fs(r, t, e) {
   return t * Math.cos(r) * (e ? 1 : -1);
 }
-function BI(r, t, e) {
+function ZI(r, t, e) {
   var i = r.get("borderRadius");
   if (i == null)
     return {
@@ -18424,10 +18439,10 @@ function BI(r, t, e) {
     })
   };
 }
-var bh = Math.max, Sh = Math.min;
-function zI(r, t) {
+var Mh = Math.max, Th = Math.min;
+function qI(r, t) {
   var e = r.getArea && r.getArea();
-  if (Kl(r, "cartesian2d")) {
+  if (Jl(r, "cartesian2d")) {
     var i = r.getBaseAxis();
     if (i.type !== "category" || !i.onBand) {
       var n = t.getLayout("bandWidth");
@@ -18436,7 +18451,7 @@ function zI(r, t) {
   }
   return e;
 }
-var FI = (
+var KI = (
   /** @class */
   function(r) {
     O(t, r);
@@ -18453,66 +18468,66 @@ var FI = (
     }, t.prototype.incrementalRender = function(e, i) {
       this._progressiveEls = [], this._incrementalRenderLarge(e, i);
     }, t.prototype.eachRendered = function(e) {
-      _o(this._progressiveEls || this.group, e);
+      bo(this._progressiveEls || this.group, e);
     }, t.prototype._updateDrawMode = function(e) {
       var i = e.pipelineContext.large;
       (this._isLargeDraw == null || i !== this._isLargeDraw) && (this._isLargeDraw = i, this._clear());
     }, t.prototype._renderNormal = function(e, i, n, a) {
       var o = this.group, s = e.getData(), l = this._data, u = e.coordinateSystem, h = u.getBaseAxis(), f;
       u.type === "cartesian2d" ? f = h.isHorizontal() : u.type === "polar" && (f = h.dim === "angle");
-      var v = e.isAnimationEnabled() ? e : null, c = VI(e, u);
+      var v = e.isAnimationEnabled() ? e : null, c = QI(e, u);
       c && this._enableRealtimeSort(c, s, n);
-      var d = e.get("clip", !0) || c, p = zI(u, s);
+      var d = e.get("clip", !0) || c, p = qI(u, s);
       o.removeClipPath();
       var g = e.get("roundCap", !0), m = e.get("showBackground", !0), y = e.getModel("backgroundStyle"), _ = y.get("borderRadius") || 0, b = [], x = this._backgroundEls, S = a && a.isInitSort, w = a && a.type === "changeAxisOrder";
       function T(M) {
-        var I = hs[u.type](s, M), P = XI(u, f, I);
+        var I = cs[u.type](s, M), P = nP(u, f, I);
         return P.useStyle(y.getItemStyle()), u.type === "cartesian2d" ? P.setShape("r", _) : P.setShape("cornerRadius", _), b[M] = P, P;
       }
       s.diff(l).add(function(M) {
-        var I = s.getItemModel(M), P = hs[u.type](s, M, I);
-        if (m && T(M), !(!s.hasValue(M) || !am[u.type](P))) {
+        var I = s.getItemModel(M), P = cs[u.type](s, M, I);
+        if (m && T(M), !(!s.hasValue(M) || !cm[u.type](P))) {
           var R = !1;
-          d && (R = em[u.type](p, P));
-          var L = rm[u.type](e, s, M, P, f, v, h.model, !1, g);
-          c && (L.forceLabelAnimation = !0), om(L, s, M, I, P, e, f, u.type === "polar"), S ? L.attr({
+          d && (R = lm[u.type](p, P));
+          var L = um[u.type](e, s, M, P, f, v, h.model, !1, g);
+          c && (L.forceLabelAnimation = !0), vm(L, s, M, I, P, e, f, u.type === "polar"), S ? L.attr({
             shape: P
-          }) : c ? im(c, v, L, P, M, f, !1, !1) : ce(L, {
+          }) : c ? hm(c, v, L, P, M, f, !1, !1) : ve(L, {
             shape: P
           }, e, M), s.setItemGraphicEl(M, L), o.add(L), L.ignore = R;
         }
       }).update(function(M, I) {
-        var P = s.getItemModel(M), R = hs[u.type](s, M, P);
+        var P = s.getItemModel(M), R = cs[u.type](s, M, P);
         if (m) {
           var L = void 0;
           x.length === 0 ? L = T(I) : (L = x[I], L.useStyle(y.getItemStyle()), u.type === "cartesian2d" ? L.setShape("r", _) : L.setShape("cornerRadius", _), b[M] = L);
-          var k = hs[u.type](s, M), z = vb(f, k, u);
+          var k = cs[u.type](s, M), z = xb(f, k, u);
           zt(L, {
             shape: z
           }, v, M);
         }
         var E = l.getItemGraphicEl(I);
-        if (!s.hasValue(M) || !am[u.type](R)) {
+        if (!s.hasValue(M) || !cm[u.type](R)) {
           o.remove(E);
           return;
         }
         var F = !1;
-        if (d && (F = em[u.type](p, R), F && o.remove(E)), E ? r_(E) : E = rm[u.type](e, s, M, R, f, v, h.model, !!E, g), c && (E.forceLabelAnimation = !0), w) {
-          var H = E.getTextContent();
-          if (H) {
-            var $ = Fn(H);
-            $.prevValue != null && ($.prevValue = $.value);
+        if (d && (F = lm[u.type](p, R), F && o.remove(E)), E ? f_(E) : E = um[u.type](e, s, M, R, f, v, h.model, !!E, g), c && (E.forceLabelAnimation = !0), w) {
+          var $ = E.getTextContent();
+          if ($) {
+            var H = Vn($);
+            H.prevValue != null && (H.prevValue = H.value);
           }
         } else
-          om(E, s, M, P, R, e, f, u.type === "polar");
+          vm(E, s, M, P, R, e, f, u.type === "polar");
         S ? E.attr({
           shape: R
-        }) : c ? im(c, v, E, R, M, f, !0, w) : zt(E, {
+        }) : c ? hm(c, v, E, R, M, f, !0, w) : zt(E, {
           shape: R
         }, e, M, null), s.setItemGraphicEl(M, E), E.ignore = F, o.add(E);
       }).remove(function(M) {
         var I = l.getItemGraphicEl(M);
-        I && Lf(I, e, M);
+        I && Rf(I, e, M);
       }).execute();
       var C = this._backgroundGroup || (this._backgroundGroup = new St());
       C.removeAll();
@@ -18520,11 +18535,11 @@ var FI = (
         C.add(b[D]);
       o.add(C), this._backgroundEls = b, this._data = s;
     }, t.prototype._renderLarge = function(e, i, n) {
-      this._clear(), lm(e, this.group), this._updateLargeClip(e);
+      this._clear(), pm(e, this.group), this._updateLargeClip(e);
     }, t.prototype._incrementalRenderLarge = function(e, i) {
-      this._removeBackground(), lm(i, this.group, this._progressiveEls, !0);
+      this._removeBackground(), pm(i, this.group, this._progressiveEls, !0);
     }, t.prototype._updateLargeClip = function(e) {
-      var i = e.get("clip", !0) && yI(e.coordinateSystem, !1, e), n = this.group;
+      var i = e.get("clip", !0) && LI(e.coordinateSystem, !1, e), n = this.group;
       i ? n.setClipPath(i) : n.removeClipPath();
     }, t.prototype._enableRealtimeSort = function(e, i, n) {
       var a = this;
@@ -18602,17 +18617,17 @@ var FI = (
     }, t.prototype._clear = function(e) {
       var i = this.group, n = this._data;
       e && e.isAnimationEnabled() && n && !this._isLargeDraw ? (this._removeBackground(), this._backgroundEls = [], n.eachItemGraphicEl(function(a) {
-        Lf(a, e, at(a).dataIndex);
+        Rf(a, e, at(a).dataIndex);
       })) : i.removeAll(), this._data = null, this._isFirstFrame = !0;
     }, t.prototype._removeBackground = function() {
       this.group.remove(this._backgroundGroup), this._backgroundGroup = null;
     }, t.type = "bar", t;
-  }($e)
-), em = {
+  }(He)
+), lm = {
   cartesian2d: function(r, t) {
     var e = t.width < 0 ? -1 : 1, i = t.height < 0 ? -1 : 1;
     e < 0 && (t.x += t.width, t.width = -t.width), i < 0 && (t.y += t.height, t.height = -t.height);
-    var n = r.x + r.width, a = r.y + r.height, o = bh(t.x, r.x), s = Sh(t.x + t.width, n), l = bh(t.y, r.y), u = Sh(t.y + t.height, a), h = s < o, f = u < l;
+    var n = r.x + r.width, a = r.y + r.height, o = Mh(t.x, r.x), s = Th(t.x + t.width, n), l = Mh(t.y, r.y), u = Th(t.y + t.height, a), h = s < o, f = u < l;
     return t.x = h && o > n ? s : o, t.y = f && l > a ? u : l, t.width = h ? 0 : s - o, t.height = f ? 0 : u - l, e < 0 && (t.x += t.width, t.width = -t.width), i < 0 && (t.y += t.height, t.height = -t.height), h || f;
   },
   polar: function(r, t) {
@@ -18621,7 +18636,7 @@ var FI = (
       var i = t.r;
       t.r = t.r0, t.r0 = i;
     }
-    var n = Sh(t.r, r.r), a = bh(t.r0, r.r0);
+    var n = Th(t.r, r.r), a = Mh(t.r0, r.r0);
     t.r = n, t.r0 = a;
     var o = n - a < 0;
     if (e < 0) {
@@ -18630,7 +18645,7 @@ var FI = (
     }
     return o;
   }
-}, rm = {
+}, um = {
   cartesian2d: function(r, t, e, i, n, a, o, s, l) {
     var u = new bt({
       shape: N({}, i),
@@ -18643,17 +18658,17 @@ var FI = (
     return u;
   },
   polar: function(r, t, e, i, n, a, o, s, l) {
-    var u = !n && l ? tm : Bn, h = new u({
+    var u = !n && l ? sm : zn, h = new u({
       shape: i,
       z2: 1
     });
     h.name = "item";
-    var f = cb(n);
-    if (h.calculateTextPosition = OI(f, {
-      isRoundCap: u === tm
+    var f = Sb(n);
+    if (h.calculateTextPosition = YI(f, {
+      isRoundCap: u === sm
     }), a) {
       var v = h.shape, c = n ? "r" : "endAngle", d = {};
-      v[c] = n ? i.r0 : i.startAngle, d[c] = i[c], (s ? zt : ce)(h, {
+      v[c] = n ? i.r0 : i.startAngle, d[c] = i[c], (s ? zt : ve)(h, {
         shape: d
         // __value: typeof dataValue === 'string' ? parseInt(dataValue, 10) : dataValue
       }, a);
@@ -18661,7 +18676,7 @@ var FI = (
     return h;
   }
 };
-function VI(r, t) {
+function QI(r, t) {
   var e = r.get("realtimeSort", !0), i = t.getBaseAxis();
   if (e && i.type === "category" && t.type === "cartesian2d")
     return {
@@ -18669,7 +18684,7 @@ function VI(r, t) {
       otherAxis: t.getOtherAxis(i)
     };
 }
-function im(r, t, e, i, n, a, o, s) {
+function hm(r, t, e, i, n, a, o, s) {
   var l, u;
   a ? (u = {
     x: i.x,
@@ -18683,32 +18698,32 @@ function im(r, t, e, i, n, a, o, s) {
   }, l = {
     x: i.x,
     width: i.width
-  }), s || (o ? zt : ce)(e, {
+  }), s || (o ? zt : ve)(e, {
     shape: l
   }, t, n, null);
   var h = t ? r.baseAxis.model : null;
-  (o ? zt : ce)(e, {
+  (o ? zt : ve)(e, {
     shape: u
   }, h, n);
 }
-function nm(r, t) {
+function fm(r, t) {
   for (var e = 0; e < t.length; e++)
     if (!isFinite(r[t[e]]))
       return !0;
   return !1;
 }
-var $I = ["x", "y", "width", "height"], HI = ["cx", "cy", "r", "startAngle", "endAngle"], am = {
+var jI = ["x", "y", "width", "height"], JI = ["cx", "cy", "r", "startAngle", "endAngle"], cm = {
   cartesian2d: function(r) {
-    return !nm(r, $I);
+    return !fm(r, jI);
   },
   polar: function(r) {
-    return !nm(r, HI);
+    return !fm(r, JI);
   }
-}, hs = {
+}, cs = {
   // itemModel is only used to get borderWidth, which is not needed
   // when calculating bar background layout.
   cartesian2d: function(r, t, e) {
-    var i = r.getItemLayout(t), n = e ? WI(e, i) : 0, a = i.width > 0 ? 1 : -1, o = i.height > 0 ? 1 : -1;
+    var i = r.getItemLayout(t), n = e ? eP(e, i) : 0, a = i.width > 0 ? 1 : -1, o = i.height > 0 ? 1 : -1;
     return {
       x: i.x + a * n / 2,
       y: i.y + o * n / 2,
@@ -18729,10 +18744,10 @@ var $I = ["x", "y", "width", "height"], HI = ["cx", "cy", "r", "startAngle", "en
     };
   }
 };
-function GI(r) {
+function tP(r) {
   return r.startAngle != null && r.endAngle != null && r.startAngle === r.endAngle;
 }
-function cb(r) {
+function Sb(r) {
   return /* @__PURE__ */ function(t) {
     var e = t ? "Arc" : "Angle";
     return function(i) {
@@ -18748,11 +18763,11 @@ function cb(r) {
     };
   }(r);
 }
-function om(r, t, e, i, n, a, o, s) {
+function vm(r, t, e, i, n, a, o, s) {
   var l = t.getItemVisual(e, "style");
   if (s) {
     if (!a.get("roundCap")) {
-      var h = r.shape, f = BI(i.getModel("itemStyle"), h);
+      var h = r.shape, f = ZI(i.getModel("itemStyle"), h);
       N(h, f), r.setShape(h);
     }
   } else {
@@ -18762,11 +18777,11 @@ function om(r, t, e, i, n, a, o, s) {
   r.useStyle(l);
   var v = i.getShallow("cursor");
   v && r.attr("cursor", v);
-  var c = s ? o ? n.r >= n.r0 ? "endArc" : "startArc" : n.endAngle >= n.startAngle ? "endAngle" : "startAngle" : o ? n.height >= 0 ? "bottom" : "top" : n.width >= 0 ? "right" : "left", d = zn(i);
-  bo(r, d, {
+  var c = s ? o ? n.r >= n.r0 ? "endArc" : "startArc" : n.endAngle >= n.startAngle ? "endAngle" : "startAngle" : o ? n.height >= 0 ? "bottom" : "top" : n.width >= 0 ? "right" : "left", d = Fn(i);
+  So(r, d, {
     labelFetcher: a,
     labelDataIndex: e,
-    defaultText: Tv(a.getData(), e),
+    defaultText: Dv(a.getData(), e),
     inheritColor: l.fill,
     defaultOpacity: l.opacity,
     defaultOutsidePosition: c
@@ -18774,31 +18789,31 @@ function om(r, t, e, i, n, a, o, s) {
   var p = r.getTextContent();
   if (s && p) {
     var g = i.get(["label", "position"]);
-    r.textConfig.inside = g === "middle" ? !0 : null, NI(r, g === "outside" ? c : g, cb(o), i.get(["label", "rotate"]));
+    r.textConfig.inside = g === "middle" ? !0 : null, XI(r, g === "outside" ? c : g, Sb(o), i.get(["label", "rotate"]));
   }
-  MC(p, d, a.getRawValue(e), function(y) {
-    return ib(t, y);
+  OC(p, d, a.getRawValue(e), function(y) {
+    return cb(t, y);
   });
   var m = i.getModel(["emphasis"]);
-  eo(r, m.get("focus"), m.get("blurScope"), m.get("disabled")), Tf(r, i), GI(n) && (r.style.fill = "none", r.style.stroke = "none", A(r.states, function(y) {
+  ro(r, m.get("focus"), m.get("blurScope"), m.get("disabled")), Df(r, i), tP(n) && (r.style.fill = "none", r.style.stroke = "none", A(r.states, function(y) {
     y.style && (y.style.fill = y.style.stroke = "none");
   }));
 }
-function WI(r, t) {
+function eP(r, t) {
   var e = r.get(["itemStyle", "borderColor"]);
   if (!e || e === "none")
     return 0;
   var i = r.get(["itemStyle", "borderWidth"]) || 0, n = isNaN(t.width) ? Number.MAX_VALUE : Math.abs(t.width), a = isNaN(t.height) ? Number.MAX_VALUE : Math.abs(t.height);
   return Math.min(i, n, a);
 }
-var UI = (
+var rP = (
   /** @class */
   /* @__PURE__ */ function() {
     function r() {
     }
     return r;
   }()
-), sm = (
+), dm = (
   /** @class */
   function(r) {
     O(t, r);
@@ -18807,17 +18822,17 @@ var UI = (
       return i.type = "largeBar", i;
     }
     return t.prototype.getDefaultShape = function() {
-      return new UI();
+      return new rP();
     }, t.prototype.buildPath = function(e, i) {
       for (var n = i.points, a = this.baseDimIdx, o = 1 - this.baseDimIdx, s = [], l = [], u = this.barWidth, h = 0; h < n.length; h += 3)
         l[a] = u, l[o] = n[h + 2], s[a] = n[h + a], s[o] = n[h + o], e.rect(s[0], s[1], l[0], l[1]);
     }, t;
   }(vt)
 );
-function lm(r, t, e, i) {
+function pm(r, t, e, i) {
   var n = r.getData(), a = n.getLayout("valueAxisHorizontal") ? 1 : 0, o = n.getLayout("largeDataIndices"), s = n.getLayout("size"), l = r.getModel("backgroundStyle"), u = n.getLayout("largeBackgroundPoints");
   if (u) {
-    var h = new sm({
+    var h = new dm({
       shape: {
         points: u
       },
@@ -18827,7 +18842,7 @@ function lm(r, t, e, i) {
     });
     h.baseDimIdx = a, h.largeDataIndices = o, h.barWidth = s, h.useStyle(l.getItemStyle()), t.add(h), e && e.push(h);
   }
-  var f = new sm({
+  var f = new dm({
     shape: {
       points: n.getLayout("largePoints")
     },
@@ -18835,13 +18850,13 @@ function lm(r, t, e, i) {
     ignoreCoarsePointer: !0,
     z2: 1
   });
-  f.baseDimIdx = a, f.largeDataIndices = o, f.barWidth = s, t.add(f), f.useStyle(n.getVisual("style")), f.style.stroke = null, at(f).seriesIndex = r.seriesIndex, r.get("silent") || (f.on("mousedown", um), f.on("mousemove", um)), e && e.push(f);
+  f.baseDimIdx = a, f.largeDataIndices = o, f.barWidth = s, t.add(f), f.useStyle(n.getVisual("style")), f.style.stroke = null, at(f).seriesIndex = r.seriesIndex, r.get("silent") || (f.on("mousedown", gm), f.on("mousemove", gm)), e && e.push(f);
 }
-var um = cv(function(r) {
-  var t = this, e = YI(t, r.offsetX, r.offsetY);
+var gm = pv(function(r) {
+  var t = this, e = iP(t, r.offsetX, r.offsetY);
   at(t).dataIndex = e >= 0 ? e : null;
 }, 30, !1);
-function YI(r, t, e) {
+function iP(r, t, e) {
   for (var i = r.baseDimIdx, n = 1 - i, a = r.shape.points, o = r.largeDataIndices, s = [], l = [], u = r.barWidth, h = 0, f = a.length / 3; h < f; h++) {
     var v = h * 3;
     if (l[i] = u, l[n] = a[v + 2], s[i] = a[v + i], s[n] = a[v + n], l[n] < 0 && (s[n] += l[n], l[n] = -l[n]), t >= s[0] && t <= s[0] + l[0] && e >= s[1] && e <= s[1] + l[1])
@@ -18849,8 +18864,8 @@ function YI(r, t, e) {
   }
   return -1;
 }
-function vb(r, t, e) {
-  if (Kl(e, "cartesian2d")) {
+function xb(r, t, e) {
+  if (Jl(e, "cartesian2d")) {
     var i = t, n = e.getArea();
     return {
       x: r ? i.x : n.x,
@@ -18870,16 +18885,16 @@ function vb(r, t, e) {
     };
   }
 }
-function XI(r, t, e) {
-  var i = r.type === "polar" ? Bn : bt;
+function nP(r, t, e) {
+  var i = r.type === "polar" ? zn : bt;
   return new i({
-    shape: vb(t, e, r),
+    shape: xb(t, e, r),
     silent: !0,
     z2: 0
   });
 }
-function ZI(r) {
-  r.registerChartView(FI), r.registerSeriesModel(kI), r.registerLayout(r.PRIORITY.VISUAL.LAYOUT, pt(v2, "bar")), r.registerLayout(r.PRIORITY.VISUAL.PROGRESSIVE_LAYOUT, d2("bar")), r.registerProcessor(r.PRIORITY.PROCESSOR.STATISTIC, fb("bar")), r.registerAction({
+function aP(r) {
+  r.registerChartView(KI), r.registerSeriesModel(WI), r.registerLayout(r.PRIORITY.VISUAL.LAYOUT, pt(M2, "bar")), r.registerLayout(r.PRIORITY.VISUAL.PROGRESSIVE_LAYOUT, T2("bar")), r.registerProcessor(r.PRIORITY.PROCESSOR.STATISTIC, bb("bar")), r.registerAction({
     type: "changeAxisOrder",
     event: "changeAxisOrder",
     update: "update"
@@ -18893,7 +18908,7 @@ function ZI(r) {
     });
   });
 }
-var qI = (
+var oP = (
   /** @class */
   function(r) {
     O(t, r);
@@ -18917,7 +18932,7 @@ var qI = (
       borderColor: "#ccc"
     }, t;
   }(ct)
-), Kf = (
+), Jf = (
   /** @class */
   function(r) {
     O(t, r);
@@ -18925,12 +18940,12 @@ var qI = (
       return r !== null && r.apply(this, arguments) || this;
     }
     return t.prototype.getCoordSysModel = function() {
-      return this.getReferringComponents("grid", re).models[0];
+      return this.getReferringComponents("grid", ne).models[0];
     }, t.type = "cartesian2dAxis", t;
   }(ct)
 );
-He(Kf, N2);
-var db = {
+Ge(Jf, X2);
+var wb = {
   show: !0,
   // zlevel: 0,
   z: 0,
@@ -19011,7 +19026,7 @@ var db = {
       color: ["rgba(250,250,250,0.2)", "rgba(210,219,238,0.2)"]
     }
   }
-}, KI = ot({
+}, sP = ot({
   // The gap at both ends of the axis. For categoryAxis, boolean.
   boundaryGap: !0,
   // Set false to faster category collection.
@@ -19030,7 +19045,7 @@ var db = {
   axisLabel: {
     interval: "auto"
   }
-}, db), Av = ot({
+}, wb), Iv = ot({
   boundaryGap: [0, 0],
   axisLine: {
     // Not shown when other axis is categoryAxis in cartesian
@@ -19062,7 +19077,7 @@ var db = {
       width: 1
     }
   }
-}, db), QI = ot({
+}, wb), lP = ot({
   splitNumber: 6,
   axisLabel: {
     // To eliminate labels that are not nice
@@ -19077,24 +19092,24 @@ var db = {
   splitLine: {
     show: !1
   }
-}, Av), jI = ht({
+}, Iv), uP = ht({
   logBase: 10
-}, Av);
-const JI = {
-  category: KI,
-  value: Av,
-  time: QI,
-  log: jI
+}, Iv);
+const hP = {
+  category: sP,
+  value: Iv,
+  time: lP,
+  log: uP
 };
-var tP = {
+var fP = {
   value: 1,
   category: 1,
   time: 1,
   log: 1
 };
-function hm(r, t, e, i) {
-  A(tP, function(n, a) {
-    var o = ot(ot({}, JI[a], !0), i, !0), s = (
+function mm(r, t, e, i) {
+  A(fP, function(n, a) {
+    var o = ot(ot({}, hP[a], !0), i, !0), s = (
       /** @class */
       function(l) {
         O(u, l);
@@ -19103,11 +19118,11 @@ function hm(r, t, e, i) {
           return h.type = t + "Axis." + a, h;
         }
         return u.prototype.mergeDefaultAndTheme = function(h, f) {
-          var v = no(this), c = v ? xo(h) : {}, d = f.getTheme();
-          ot(h, d.get(a + "Axis")), ot(h, this.getDefaultOption()), h.type = fm(h), v && Pn(h, c, v);
+          var v = ao(this), c = v ? wo(h) : {}, d = f.getTheme();
+          ot(h, d.get(a + "Axis")), ot(h, this.getDefaultOption()), h.type = ym(h), v && Rn(h, c, v);
         }, u.prototype.optionUpdated = function() {
           var h = this.option;
-          h.type === "category" && (this.__ordinalMeta = Uf.createByAxisModel(this));
+          h.type === "category" && (this.__ordinalMeta = Zf.createByAxisModel(this));
         }, u.prototype.getCategories = function(h) {
           var f = this.option;
           if (f.type === "category")
@@ -19118,12 +19133,12 @@ function hm(r, t, e, i) {
       }(e)
     );
     r.registerComponentModel(s);
-  }), r.registerSubTypeDefaulter(t + "Axis", fm);
+  }), r.registerSubTypeDefaulter(t + "Axis", ym);
 }
-function fm(r) {
+function ym(r) {
   return r.type || (r.data ? "category" : "value");
 }
-var eP = (
+var cP = (
   /** @class */
   function() {
     function r(t) {
@@ -19144,26 +19159,26 @@ var eP = (
       this._axes[e] = t, this._dimList.push(e);
     }, r;
   }()
-), Qf = ["x", "y"];
-function cm(r) {
+), tc = ["x", "y"];
+function _m(r) {
   return r.type === "interval" || r.type === "time";
 }
-var rP = (
+var vP = (
   /** @class */
   function(r) {
     O(t, r);
     function t() {
       var e = r !== null && r.apply(this, arguments) || this;
-      return e.type = "cartesian2d", e.dimensions = Qf, e;
+      return e.type = "cartesian2d", e.dimensions = tc, e;
     }
     return t.prototype.calcAffineTransform = function() {
       this._transform = this._invTransform = null;
       var e = this.getAxis("x").scale, i = this.getAxis("y").scale;
-      if (!(!cm(e) || !cm(i))) {
+      if (!(!_m(e) || !_m(i))) {
         var n = e.getExtent(), a = i.getExtent(), o = this.dataToPoint([n[0], a[0]]), s = this.dataToPoint([n[1], a[1]]), l = n[1] - n[0], u = a[1] - a[0];
         if (!(!l || !u)) {
           var h = (s[0] - o[0]) / l, f = (s[1] - o[1]) / u, v = o[0] - n[0] * h, c = o[1] - a[0] * f, d = this._transform = [h, 0, 0, f, v, c];
-          this._invTransform = Sl([], d);
+          this._invTransform = Ml([], d);
         }
       }
     }, t.prototype.getBaseAxis = function() {
@@ -19180,7 +19195,7 @@ var rP = (
       n = n || [];
       var a = e[0], o = e[1];
       if (this._transform && a != null && isFinite(a) && o != null && isFinite(o))
-        return Ce(n, e, this._transform);
+        return De(n, e, this._transform);
       var s = this.getAxis("x"), l = this.getAxis("y");
       return n[0] = s.toGlobalCoord(s.dataToCoord(a, i)), n[1] = l.toGlobalCoord(l.dataToCoord(o, i)), n;
     }, t.prototype.clampData = function(e, i) {
@@ -19189,7 +19204,7 @@ var rP = (
     }, t.prototype.pointToData = function(e, i) {
       var n = [];
       if (this._invTransform)
-        return Ce(n, e, this._invTransform);
+        return De(n, e, this._invTransform);
       var a = this.getAxis("x"), o = this.getAxis("y");
       return n[0] = a.coordToData(a.toLocalCoord(e[0]), i), n[1] = o.coordToData(o.toLocalCoord(e[1]), i), n;
     }, t.prototype.getOtherAxis = function(e) {
@@ -19199,8 +19214,8 @@ var rP = (
       var i = this.getAxis("x").getGlobalExtent(), n = this.getAxis("y").getGlobalExtent(), a = Math.min(i[0], i[1]) - e, o = Math.min(n[0], n[1]) - e, s = Math.max(i[0], i[1]) - a + e, l = Math.max(n[0], n[1]) - o + e;
       return new ut(a, o, s, l);
     }, t;
-  }(eP)
-), iP = (
+  }(cP)
+), dP = (
   /** @class */
   function(r) {
     O(t, r);
@@ -19221,9 +19236,9 @@ var rP = (
         return !1;
       this.model.option.categorySortInfo = e, this.scale.setSortInfo(e);
     }, t;
-  }(Y2)
+  }(iI)
 );
-function jf(r, t, e) {
+function ec(r, t, e) {
   e = e || {};
   var i = r.coordinateSystem, n = t.axis, a = {}, o = n.getAxesOnZeroOf()[0], s = n.position, l = o ? "onZero" : s, u = n.dim, h = i.getRect(), f = [h.x, h.x + h.width, h.y, h.y + h.height], v = {
     left: 0,
@@ -19243,29 +19258,29 @@ function jf(r, t, e) {
     left: -1,
     right: 1
   };
-  a.labelDirection = a.tickDirection = a.nameDirection = g[s], a.labelOffset = o ? d[v[s]] - d[v.onZero] : 0, t.get(["axisTick", "inside"]) && (a.tickDirection = -a.tickDirection), Ei(e.labelInside, t.get(["axisLabel", "inside"])) && (a.labelDirection = -a.labelDirection);
+  a.labelDirection = a.tickDirection = a.nameDirection = g[s], a.labelOffset = o ? d[v[s]] - d[v.onZero] : 0, t.get(["axisTick", "inside"]) && (a.tickDirection = -a.tickDirection), Oi(e.labelInside, t.get(["axisLabel", "inside"])) && (a.labelDirection = -a.labelDirection);
   var m = t.get(["axisLabel", "rotate"]);
   return a.labelRotate = l === "top" ? -m : m, a.z2 = 1, a;
 }
-function vm(r) {
+function bm(r) {
   return r.get("coordinateSystem") === "cartesian2d";
 }
-function dm(r) {
+function Sm(r) {
   var t = {
     xAxisModel: null,
     yAxisModel: null
   };
   return A(t, function(e, i) {
-    var n = i.replace(/Model$/, ""), a = r.getReferringComponents(n, re).models[0];
+    var n = i.replace(/Model$/, ""), a = r.getReferringComponents(n, ne).models[0];
     t[i] = a;
   }), t;
 }
-var xh = Math.log;
-function nP(r, t, e) {
-  var i = Hn.prototype, n = i.getTicks.call(e), a = i.getTicks.call(e, !0), o = n.length - 1, s = i.getInterval.call(e), l = G1(r, t), u = l.extent, h = l.fixMin, f = l.fixMax;
+var Ch = Math.log;
+function pP(r, t, e) {
+  var i = Gn.prototype, n = i.getTicks.call(e), a = i.getTicks.call(e, !0), o = n.length - 1, s = i.getInterval.call(e), l = j1(r, t), u = l.extent, h = l.fixMin, f = l.fixMax;
   if (r.type === "log") {
-    var v = xh(r.base);
-    u = [xh(u[0]) / v, xh(u[1]) / v];
+    var v = Ch(r.base);
+    u = [Ch(u[0]) / v, Ch(u[1]) / v];
   }
   r.setExtent(u[0], u[1]), r.calcNiceExtent({
     splitNumber: o,
@@ -19279,24 +19294,24 @@ function nP(r, t, e) {
     d = (g - p) / o;
   else if (h)
     for (g = u[0] + d * o; g < u[1] && isFinite(g) && isFinite(u[1]); )
-      d = dh(d), g = u[0] + d * o;
+      d = yh(d), g = u[0] + d * o;
   else if (f)
     for (p = u[1] - d * o; p > u[0] && isFinite(p) && isFinite(u[0]); )
-      d = dh(d), p = u[1] - d * o;
+      d = yh(d), p = u[1] - d * o;
   else {
     var m = r.getTicks().length - 1;
-    m > o && (d = dh(d));
+    m > o && (d = yh(d));
     var y = d * o;
-    g = Math.ceil(u[1] / d) * d, p = Dt(g - y), p < 0 && u[0] >= 0 ? (p = 0, g = Dt(y)) : g > 0 && u[1] <= 0 && (g = 0, p = -Dt(y));
+    g = Math.ceil(u[1] / d) * d, p = At(g - y), p < 0 && u[0] >= 0 ? (p = 0, g = At(y)) : g > 0 && u[1] <= 0 && (g = 0, p = -At(y));
   }
   var _ = (n[0].value - a[0].value) / s, b = (n[o].value - a[o].value) / s;
   i.setExtent.call(r, p + d * _, g + d * b), i.setInterval.call(r, d), (_ || b) && i.setNiceExtent.call(r, p + d, g - d);
 }
-var aP = (
+var gP = (
   /** @class */
   function() {
     function r(t, e, i) {
-      this.type = "grid", this._coordsMap = {}, this._coordsList = [], this._axesMap = {}, this._axesList = [], this.axisPointerEnabled = !0, this.dimensions = Qf, this._initCartesian(t, e, i), this.model = t;
+      this.type = "grid", this._coordsMap = {}, this._coordsList = [], this._axesMap = {}, this._axesList = [], this.axisPointerEnabled = !0, this.dimensions = tc, this._initCartesian(t, e, i), this.model = t;
     }
     return r.prototype.getRect = function() {
       return this._rect;
@@ -19309,22 +19324,22 @@ var aP = (
           for (var h = [], f = u - 1; f >= 0; f--) {
             var v = +l[f], c = o[v], d = c.model, p = c.scale;
             // Only value and log axis without interval support alignTicks.
-            Yf(p) && d.get("alignTicks") && d.get("interval") == null ? h.push(c) : (Vg(p, d), Yf(p) && (s = c));
+            qf(p) && d.get("alignTicks") && d.get("interval") == null ? h.push(c) : (Xg(p, d), qf(p) && (s = c));
           }
-          h.length && (s || (s = h.pop(), Vg(s.scale, s.model)), A(h, function(g) {
-            nP(g.scale, g.model, s.scale);
+          h.length && (s || (s = h.pop(), Xg(s.scale, s.model)), A(h, function(g) {
+            pP(g.scale, g.model, s.scale);
           }));
         }
       }
       n(i.x), n(i.y);
       var a = {};
       A(i.x, function(o) {
-        pm(i, "y", o, a);
+        xm(i, "y", o, a);
       }), A(i.y, function(o) {
-        pm(i, "x", o, a);
+        xm(i, "x", o, a);
       }), this.resize(this.model, e);
     }, r.prototype.resize = function(t, e, i) {
-      var n = t.getBoxLayoutParams(), a = !i && t.get("containLabel"), o = zi(n, {
+      var n = t.getBoxLayoutParams(), a = !i && t.get("containLabel"), o = Fi(n, {
         width: e.getWidth(),
         height: e.getHeight()
       });
@@ -19332,7 +19347,7 @@ var aP = (
       var s = this._axesList;
       l(), a && (A(s, function(u) {
         if (!u.model.get(["axisLabel", "inside"])) {
-          var h = k2(u);
+          var h = W2(u);
           if (h) {
             var f = u.isHorizontal() ? "height" : "width", v = u.model.get(["axisLabel", "margin"]);
             o[f] -= h[f] + v, u.position === "top" ? o.y += h.height + v : u.position === "left" && (o.x += h.width + v);
@@ -19344,7 +19359,7 @@ var aP = (
       function l() {
         A(s, function(u) {
           var h = u.isHorizontal(), f = h ? [0, o.width] : [0, o.height], v = u.inverse ? 1 : 0;
-          u.setExtent(f[v], f[1 - v]), oP(u, h ? o.x : o.y);
+          u.setExtent(f[v], f[1 - v]), mP(u, h ? o.x : o.y);
         });
       }
     }, r.prototype.getAxis = function(t, e) {
@@ -19371,9 +19386,9 @@ var aP = (
       var n = this._findConvertTarget(e);
       return n.cartesian ? n.cartesian.pointToData(i) : n.axis ? n.axis.coordToData(n.axis.toLocalCoord(i)) : null;
     }, r.prototype._findConvertTarget = function(t) {
-      var e = t.seriesModel, i = t.xAxisModel || e && e.getReferringComponents("xAxis", re).models[0], n = t.yAxisModel || e && e.getReferringComponents("yAxis", re).models[0], a = t.gridModel, o = this._coordsList, s, l;
+      var e = t.seriesModel, i = t.xAxisModel || e && e.getReferringComponents("xAxis", ne).models[0], n = t.yAxisModel || e && e.getReferringComponents("yAxis", ne).models[0], a = t.gridModel, o = this._coordsList, s, l;
       if (e)
-        s = e.coordinateSystem, st(o, s) < 0 && (s = null);
+        s = e.coordinateSystem, lt(o, s) < 0 && (s = null);
       else if (i && n)
         s = this.getCartesian(i.componentIndex, n.componentIndex);
       else if (i)
@@ -19411,16 +19426,16 @@ var aP = (
       }
       this._axesMap = s, A(s.x, function(h, f) {
         A(s.y, function(v, c) {
-          var d = "x" + f + "y" + c, p = new rP(d);
+          var d = "x" + f + "y" + c, p = new vP(d);
           p.master = n, p.model = t, n._coordsMap[d] = p, n._coordsList.push(p), p.addAxis(h), p.addAxis(v);
         });
       });
       function u(h) {
         return function(f, v) {
-          if (wh(f, t)) {
+          if (Ah(f, t)) {
             var c = f.get("position");
             h === "x" ? c !== "top" && c !== "bottom" && (c = o.bottom ? "top" : "bottom") : c !== "left" && c !== "right" && (c = o.left ? "right" : "left"), o[c] = !0;
-            var d = new iP(h, P2(f), [0, 0], f.get("type"), c), p = d.type === "category";
+            var d = new dP(h, H2(f), [0, 0], f.get("type"), c), p = d.type === "category";
             d.onBand = p && f.get("boundaryGap"), d.inverse = f.get("inverse"), f.axis = d, d.model = f, d.grid = a, d.index = v, a._axesList.push(d), s[h][v] = d, l[h]++;
           }
         };
@@ -19432,16 +19447,16 @@ var aP = (
           n.scale.setSortInfo(a);
         }
       }), t.eachSeries(function(n) {
-        if (vm(n)) {
-          var a = dm(n), o = a.xAxisModel, s = a.yAxisModel;
-          if (!wh(o, e) || !wh(s, e))
+        if (bm(n)) {
+          var a = Sm(n), o = a.xAxisModel, s = a.yAxisModel;
+          if (!Ah(o, e) || !Ah(s, e))
             return;
           var l = this.getCartesian(o.componentIndex, s.componentIndex), u = n.getData(), h = l.getAxis("x"), f = l.getAxis("y");
           i(u, h), i(u, f);
         }
       }, this);
       function i(n, a) {
-        A(U1(n, a.dim), function(o) {
+        A(tb(n, a.dim), function(o) {
           a.scale.unionExtentFromData(n, o);
         });
       }
@@ -19449,7 +19464,7 @@ var aP = (
       var e = [], i = [];
       return A(this.getCartesians(), function(n) {
         var a = t != null && t !== "auto" ? n.getAxis(t) : n.getBaseAxis(), o = n.getOtherAxis(a);
-        st(e, a) < 0 && e.push(a), st(i, o) < 0 && i.push(o);
+        lt(e, a) < 0 && e.push(a), lt(i, o) < 0 && i.push(o);
       }), {
         baseAxes: e,
         otherAxes: i
@@ -19460,18 +19475,18 @@ var aP = (
         var o = new r(n, t, e);
         o.name = "grid_" + a, o.resize(n, e, !0), n.coordinateSystem = o, i.push(o);
       }), t.eachSeries(function(n) {
-        if (vm(n)) {
-          var a = dm(n), o = a.xAxisModel, s = a.yAxisModel, l = o.getCoordSysModel(), u = l.coordinateSystem;
+        if (bm(n)) {
+          var a = Sm(n), o = a.xAxisModel, s = a.yAxisModel, l = o.getCoordSysModel(), u = l.coordinateSystem;
           n.coordinateSystem = u.getCartesian(o.componentIndex, s.componentIndex);
         }
       }), i;
-    }, r.dimensions = Qf, r;
+    }, r.dimensions = tc, r;
   }()
 );
-function wh(r, t) {
+function Ah(r, t) {
   return r.getCoordSysModel() === t;
 }
-function pm(r, t, e, i) {
+function xm(r, t, e, i) {
   e.getAxesOnZeroOf = function() {
     return a ? [a] : [];
   };
@@ -19479,10 +19494,10 @@ function pm(r, t, e, i) {
   if (!s)
     return;
   if (l != null)
-    gm(n[l]) && (a = n[l]);
+    wm(n[l]) && (a = n[l]);
   else
     for (var u in n)
-      if (n.hasOwnProperty(u) && gm(n[u]) && !i[h(n[u])]) {
+      if (n.hasOwnProperty(u) && wm(n[u]) && !i[h(n[u])]) {
         a = n[u];
         break;
       }
@@ -19491,10 +19506,10 @@ function pm(r, t, e, i) {
     return f.dim + "_" + f.index;
   }
 }
-function gm(r) {
-  return r && r.type !== "category" && r.type !== "time" && R2(r);
+function wm(r) {
+  return r && r.type !== "category" && r.type !== "time" && G2(r);
 }
-function oP(r, t) {
+function mP(r, t) {
   var e = r.getExtent(), i = e[0] + e[1];
   r.toGlobalCoord = r.dim === "x" ? function(n) {
     return n + t;
@@ -19506,7 +19521,7 @@ function oP(r, t) {
     return i - n + t;
   };
 }
-var Br = Math.PI, Gr = (
+var zr = Math.PI, Wr = (
   /** @class */
   function() {
     function r(t, e) {
@@ -19528,14 +19543,14 @@ var Br = Math.PI, Gr = (
       i.updateTransform(), this._transformGroup = i;
     }
     return r.prototype.hasBuilder = function(t) {
-      return !!mm[t];
+      return !!Mm[t];
     }, r.prototype.add = function(t) {
-      mm[t](this.opt, this.axisModel, this.group, this._transformGroup);
+      Mm[t](this.opt, this.axisModel, this.group, this._transformGroup);
     }, r.prototype.getGroup = function() {
       return this.group;
     }, r.innerTextLayout = function(t, e, i) {
-      var n = w0(e - t), a, o;
-      return Ys(n) ? (o = i > 0 ? "top" : "bottom", a = "center") : Ys(n - Br) ? (o = i > 0 ? "bottom" : "top", a = "center") : (o = "middle", n > 0 && n < Br ? a = i > 0 ? "right" : "left" : a = i > 0 ? "left" : "right"), {
+      var n = R0(e - t), a, o;
+      return qs(n) ? (o = i > 0 ? "top" : "bottom", a = "center") : qs(n - zr) ? (o = i > 0 ? "bottom" : "top", a = "center") : (o = "middle", n > 0 && n < zr ? a = i > 0 ? "right" : "left" : a = i > 0 ? "left" : "right"), {
         rotation: n,
         textAlign: a,
         textVerticalAlign: o
@@ -19551,12 +19566,12 @@ var Br = Math.PI, Gr = (
       return t.get("silent") || !(t.get("triggerEvent") || e && e.show);
     }, r;
   }()
-), mm = {
+), Mm = {
   axisLine: function(r, t, e, i) {
     var n = t.get(["axisLine", "show"]);
     if (n === "auto" && r.handleAutoShown && (n = r.handleAutoShown("axisLine")), !!n) {
       var a = t.axis.getExtent(), o = i.transform, s = [a[0], 0], l = [a[1], 0], u = s[0] > l[0];
-      o && (Ce(s, s, o), Ce(l, l, o));
+      o && (De(s, s, o), De(l, l, o));
       var h = N({
         lineCap: "round"
       }, t.getModel(["axisLine", "lineStyle"]).getLineStyle()), f = new yr({
@@ -19571,12 +19586,12 @@ var Br = Math.PI, Gr = (
         silent: !0,
         z2: 1
       });
-      ro(f.shape, f.style.lineWidth), f.anid = "line", e.add(f);
+      io(f.shape, f.style.lineWidth), f.anid = "line", e.add(f);
       var v = t.get(["axisLine", "symbol"]);
       if (v != null) {
         var c = t.get(["axisLine", "symbolSize"]);
         G(v) && (v = [v, v]), (G(c) || yt(c)) && (c = [c, c]);
-        var d = Ul(t.get(["axisLine", "symbolOffset"]) || 0, c), p = c[0], g = c[1];
+        var d = Zl(t.get(["axisLine", "symbolOffset"]) || 0, c), p = c[0], g = c[1];
         A([{
           rotate: r.rotation + Math.PI / 2,
           offset: d[0],
@@ -19587,7 +19602,7 @@ var Br = Math.PI, Gr = (
           r: Math.sqrt((s[0] - l[0]) * (s[0] - l[0]) + (s[1] - l[1]) * (s[1] - l[1]))
         }], function(m, y) {
           if (v[y] !== "none" && v[y] != null) {
-            var _ = De(v[y], -p / 2, -g / 2, p, g, h.stroke, !0), b = m.r + m.offset, x = u ? l : s;
+            var _ = Ie(v[y], -p / 2, -g / 2, p, g, h.stroke, !0), b = m.r + m.offset, x = u ? l : s;
             _.attr({
               rotation: m.rotate,
               x: x[0] + b * Math.cos(r.rotation),
@@ -19601,9 +19616,9 @@ var Br = Math.PI, Gr = (
     }
   },
   axisTickLabel: function(r, t, e, i) {
-    var n = uP(e, i, t, r), a = fP(e, i, t, r);
-    if (lP(t, a, n), hP(e, i, t, r.tickDirection), t.get(["axisLabel", "hideOverlap"])) {
-      var o = tb(W(a, function(s) {
+    var n = bP(e, i, t, r), a = xP(e, i, t, r);
+    if (_P(t, a, n), SP(e, i, t, r.tickDirection), t.get(["axisLabel", "hideOverlap"])) {
+      var o = ub(W(a, function(s) {
         return {
           label: s,
           priority: s.z2,
@@ -19612,31 +19627,31 @@ var Br = Math.PI, Gr = (
           }
         };
       }));
-      rb(o);
+      fb(o);
     }
   },
   axisName: function(r, t, e, i) {
-    var n = Ei(r.axisName, t.get("name"));
+    var n = Oi(r.axisName, t.get("name"));
     if (n) {
       var a = t.get("nameLocation"), o = r.nameDirection, s = t.getModel("nameTextStyle"), l = t.get("nameGap") || 0, u = t.axis.getExtent(), h = u[0] > u[1] ? -1 : 1, f = [
         a === "start" ? u[0] - h * l : a === "end" ? u[1] + h * l : (u[0] + u[1]) / 2,
         // Reuse labelOffset.
-        _m(a) ? r.labelOffset + o * l : 0
+        Cm(a) ? r.labelOffset + o * l : 0
       ], v, c = t.get("nameRotate");
-      c != null && (c = c * Br / 180);
+      c != null && (c = c * zr / 180);
       var d;
-      _m(a) ? v = Gr.innerTextLayout(
+      Cm(a) ? v = Wr.innerTextLayout(
         r.rotation,
         c ?? r.rotation,
         // Adapt to axis.
         o
-      ) : (v = sP(r.rotation, a, c || 0, u), d = r.axisNameAvailableWidth, d != null && (d = Math.abs(d / Math.sin(v.rotation)), !isFinite(d) && (d = null)));
-      var p = s.getFont(), g = t.get("nameTruncate", !0) || {}, m = g.ellipsis, y = Ei(r.nameTruncateMaxWidth, g.maxWidth, d), _ = new It({
+      ) : (v = yP(r.rotation, a, c || 0, u), d = r.axisNameAvailableWidth, d != null && (d = Math.abs(d / Math.sin(v.rotation)), !isFinite(d) && (d = null)));
+      var p = s.getFont(), g = t.get("nameTruncate", !0) || {}, m = g.ellipsis, y = Oi(r.nameTruncateMaxWidth, g.maxWidth, d), _ = new It({
         x: f[0],
         y: f[1],
         rotation: v.rotation,
-        silent: Gr.isLabelSilent(t),
-        style: Ve(s, {
+        silent: Wr.isLabelSilent(t),
+        style: $e(s, {
           text: n,
           font: p,
           overflow: "truncate",
@@ -19648,51 +19663,51 @@ var Br = Math.PI, Gr = (
         }),
         z2: 1
       });
-      if (kl({
+      if (Nl({
         el: _,
         componentModel: t,
         itemName: n
       }), _.__fullText = n, _.anid = "name", t.get("triggerEvent")) {
-        var b = Gr.makeAxisEventDataBase(t);
+        var b = Wr.makeAxisEventDataBase(t);
         b.targetType = "axisName", b.name = n, at(_).eventData = b;
       }
       i.add(_), _.updateTransform(), e.add(_), _.decomposeTransform();
     }
   }
 };
-function sP(r, t, e, i) {
-  var n = w0(e - r), a, o, s = i[0] > i[1], l = t === "start" && !s || t !== "start" && s;
-  return Ys(n - Br / 2) ? (o = l ? "bottom" : "top", a = "center") : Ys(n - Br * 1.5) ? (o = l ? "top" : "bottom", a = "center") : (o = "middle", n < Br * 1.5 && n > Br / 2 ? a = l ? "left" : "right" : a = l ? "right" : "left"), {
+function yP(r, t, e, i) {
+  var n = R0(e - r), a, o, s = i[0] > i[1], l = t === "start" && !s || t !== "start" && s;
+  return qs(n - zr / 2) ? (o = l ? "bottom" : "top", a = "center") : qs(n - zr * 1.5) ? (o = l ? "top" : "bottom", a = "center") : (o = "middle", n < zr * 1.5 && n > zr / 2 ? a = l ? "left" : "right" : a = l ? "right" : "left"), {
     rotation: n,
     textAlign: a,
     textVerticalAlign: o
   };
 }
-function lP(r, t, e) {
-  if (!W1(r.axis)) {
+function _P(r, t, e) {
+  if (!J1(r.axis)) {
     var i = r.get(["axisLabel", "showMinLabel"]), n = r.get(["axisLabel", "showMaxLabel"]);
     t = t || [], e = e || [];
     var a = t[0], o = t[1], s = t[t.length - 1], l = t[t.length - 2], u = e[0], h = e[1], f = e[e.length - 1], v = e[e.length - 2];
-    i === !1 ? (ge(a), ge(u)) : ym(a, o) && (i ? (ge(o), ge(h)) : (ge(a), ge(u))), n === !1 ? (ge(s), ge(f)) : ym(l, s) && (n ? (ge(l), ge(v)) : (ge(s), ge(f)));
+    i === !1 ? (ye(a), ye(u)) : Tm(a, o) && (i ? (ye(o), ye(h)) : (ye(a), ye(u))), n === !1 ? (ye(s), ye(f)) : Tm(l, s) && (n ? (ye(l), ye(v)) : (ye(s), ye(f)));
   }
 }
-function ge(r) {
+function ye(r) {
   r && (r.ignore = !0);
 }
-function ym(r, t) {
+function Tm(r, t) {
   var e = r && r.getBoundingRect().clone(), i = t && t.getBoundingRect().clone();
   if (!(!e || !i)) {
-    var n = Ic([]);
-    return Pc(n, n, -r.rotation), e.applyTransform(Sn([], n, r.getLocalTransform())), i.applyTransform(Sn([], n, t.getLocalTransform())), e.intersect(i);
+    var n = kc([]);
+    return Ec(n, n, -r.rotation), e.applyTransform(xn([], n, r.getLocalTransform())), i.applyTransform(xn([], n, t.getLocalTransform())), e.intersect(i);
   }
 }
-function _m(r) {
+function Cm(r) {
   return r === "middle" || r === "center";
 }
-function pb(r, t, e, i, n) {
+function Mb(r, t, e, i, n) {
   for (var a = [], o = [], s = [], l = 0; l < r.length; l++) {
     var u = r[l].coord;
-    o[0] = u, o[1] = 0, s[0] = u, s[1] = e, t && (Ce(o, o, t), Ce(s, s, t));
+    o[0] = u, o[1] = 0, s[0] = u, s[1] = e, t && (De(o, o, t), De(s, s, t));
     var h = new yr({
       shape: {
         x1: o[0],
@@ -19705,21 +19720,21 @@ function pb(r, t, e, i, n) {
       autoBatch: !0,
       silent: !0
     });
-    ro(h.shape, h.style.lineWidth), h.anid = n + "_" + r[l].tickValue, a.push(h);
+    io(h.shape, h.style.lineWidth), h.anid = n + "_" + r[l].tickValue, a.push(h);
   }
   return a;
 }
-function uP(r, t, e, i) {
+function bP(r, t, e, i) {
   var n = e.axis, a = e.getModel("axisTick"), o = a.get("show");
   if (o === "auto" && i.handleAutoShown && (o = i.handleAutoShown("axisTick")), !(!o || n.scale.isBlank())) {
-    for (var s = a.getModel("lineStyle"), l = i.tickDirection * a.get("length"), u = n.getTicksCoords(), h = pb(u, t.transform, l, ht(s.getLineStyle(), {
+    for (var s = a.getModel("lineStyle"), l = i.tickDirection * a.get("length"), u = n.getTicksCoords(), h = Mb(u, t.transform, l, ht(s.getLineStyle(), {
       stroke: e.get(["axisLine", "lineStyle", "color"])
     }), "ticks"), f = 0; f < h.length; f++)
       r.add(h[f]);
     return h;
   }
 }
-function hP(r, t, e, i) {
+function SP(r, t, e, i) {
   var n = e.axis, a = e.getModel("minorTick");
   if (!(!a.get("show") || n.scale.isBlank())) {
     var o = n.getMinorTicksCoords();
@@ -19727,14 +19742,14 @@ function hP(r, t, e, i) {
       for (var s = a.getModel("lineStyle"), l = i * a.get("length"), u = ht(s.getLineStyle(), ht(e.getModel("axisTick").getLineStyle(), {
         stroke: e.get(["axisLine", "lineStyle", "color"])
       })), h = 0; h < o.length; h++)
-        for (var f = pb(o[h], t.transform, l, u, "minorticks_" + h), v = 0; v < f.length; v++)
+        for (var f = Mb(o[h], t.transform, l, u, "minorticks_" + h), v = 0; v < f.length; v++)
           r.add(f[v]);
   }
 }
-function fP(r, t, e, i) {
-  var n = e.axis, a = Ei(i.axisLabelShow, e.get(["axisLabel", "show"]));
+function xP(r, t, e, i) {
+  var n = e.axis, a = Oi(i.axisLabelShow, e.get(["axisLabel", "show"]));
   if (!(!a || n.scale.isBlank())) {
-    var o = e.getModel("axisLabel"), s = o.get("margin"), l = n.getViewLabels(), u = (Ei(i.labelRotate, o.get("rotate")) || 0) * Br / 180, h = Gr.innerTextLayout(i.rotation, u, i.labelDirection), f = e.getCategories && e.getCategories(!0), v = [], c = Gr.isLabelSilent(e), d = e.get("triggerEvent");
+    var o = e.getModel("axisLabel"), s = o.get("margin"), l = n.getViewLabels(), u = (Oi(i.labelRotate, o.get("rotate")) || 0) * zr / 180, h = Wr.innerTextLayout(i.rotation, u, i.labelDirection), f = e.getCategories && e.getCategories(!0), v = [], c = Wr.isLabelSilent(e), d = e.get("triggerEvent");
     return A(l, function(p, g) {
       var m = n.scale.type === "ordinal" ? n.scale.getRawOrdinalNumber(p.tickValue) : p.tickValue, y = p.formattedLabel, _ = p.rawLabel, b = o;
       if (f && f[m]) {
@@ -19747,7 +19762,7 @@ function fP(r, t, e, i) {
         rotation: h.rotation,
         silent: c,
         z2: 10 + (p.level || 0),
-        style: Ve(b, {
+        style: $e(b, {
           text: y,
           align: g === 0 ? C : g === l.length - 1 ? D : T,
           verticalAlign: g === 0 ? I : g === l.length - 1 ? P : M,
@@ -19764,7 +19779,7 @@ function fP(r, t, e, i) {
           ) : S
         })
       });
-      if (R.anid = "label_" + m, kl({
+      if (R.anid = "label_" + m, Nl({
         el: R,
         componentModel: e,
         itemName: y,
@@ -19776,14 +19791,14 @@ function fP(r, t, e, i) {
           tickIndex: g
         }
       }), d) {
-        var L = Gr.makeAxisEventDataBase(e);
+        var L = Wr.makeAxisEventDataBase(e);
         L.targetType = "axisLabel", L.value = _, L.tickIndex = g, n.type === "category" && (L.dataIndex = m), at(R).eventData = L;
       }
       t.add(R), R.updateTransform(), v.push(R), r.add(R), R.decomposeTransform();
     }), v;
   }
 }
-function cP(r, t) {
+function wP(r, t) {
   var e = {
     /**
      * key: makeKey(axis.model)
@@ -19808,14 +19823,14 @@ function cP(r, t) {
     coordSysAxesInfo: {},
     coordSysMap: {}
   };
-  return vP(e, r, t), e.seriesInvolved && pP(e, r), e;
+  return MP(e, r, t), e.seriesInvolved && CP(e, r), e;
 }
-function vP(r, t, e) {
+function MP(r, t, e) {
   var i = t.getComponent("tooltip"), n = t.getComponent("axisPointer"), a = n.get("link", !0) || [], o = [];
   A(e.getCoordinateSystems(), function(s) {
     if (!s.axisPointerEnabled)
       return;
-    var l = uo(s.model), u = r.coordSysAxesInfo[l] = {};
+    var l = ho(s.model), u = r.coordSysAxesInfo[l] = {};
     r.coordSysMap[l] = s;
     var h = s.model, f = h.getModel("tooltip", i);
     if (A(s.getAxes(), pt(p, !1, null)), s.getTooltipAxes && i && f.get("show")) {
@@ -19824,9 +19839,9 @@ function vP(r, t, e) {
     }
     function p(g, m, y) {
       var _ = y.model.getModel("axisPointer", n), b = _.get("show");
-      if (!(!b || b === "auto" && !g && !Jf(_))) {
-        m == null && (m = _.get("triggerTooltip")), _ = g ? dP(y, f, n, t, g, m) : _;
-        var x = _.get("snap"), S = _.get("triggerEmphasis"), w = uo(y.model), T = m || x || y.type === "category", C = r.axesInfo[w] = {
+      if (!(!b || b === "auto" && !g && !rc(_))) {
+        m == null && (m = _.get("triggerTooltip")), _ = g ? TP(y, f, n, t, g, m) : _;
+        var x = _.get("snap"), S = _.get("triggerEmphasis"), w = ho(y.model), T = m || x || y.type === "category", C = r.axesInfo[w] = {
           key: w,
           axis: y,
           coordSys: s,
@@ -19835,12 +19850,12 @@ function vP(r, t, e) {
           triggerEmphasis: S,
           involveSeries: T,
           snap: x,
-          useHandle: Jf(_),
+          useHandle: rc(_),
           seriesModels: [],
           linkGroup: null
         };
         u[w] = C, r.seriesInvolved = r.seriesInvolved || T;
-        var D = gP(a, y);
+        var D = AP(a, y);
         if (D != null) {
           var M = o[D] || (o[D] = {
             axesInfo: {}
@@ -19851,7 +19866,7 @@ function vP(r, t, e) {
     }
   });
 }
-function dP(r, t, e, i, n, a) {
+function TP(r, t, e, i, n, a) {
   var o = t.getModel("axisPointer"), s = ["type", "snap", "lineStyle", "shadowStyle", "label", "animation", "animationDurationUpdate", "animationEasingUpdate", "z"], l = {};
   A(s, function(v) {
     l[v] = q(o.get(v));
@@ -19866,52 +19881,52 @@ function dP(r, t, e, i, n, a) {
   }
   return r.model.getModel("axisPointer", new Tt(l, e, i));
 }
-function pP(r, t) {
+function CP(r, t) {
   t.eachSeries(function(e) {
     var i = e.coordinateSystem, n = e.get(["tooltip", "trigger"], !0), a = e.get(["tooltip", "show"], !0);
-    !i || n === "none" || n === !1 || n === "item" || a === !1 || e.get(["axisPointer", "show"], !0) === !1 || A(r.coordSysAxesInfo[uo(i.model)], function(o) {
+    !i || n === "none" || n === !1 || n === "item" || a === !1 || e.get(["axisPointer", "show"], !0) === !1 || A(r.coordSysAxesInfo[ho(i.model)], function(o) {
       var s = o.axis;
       i.getAxis(s.dim) === s && (o.seriesModels.push(e), o.seriesDataCount == null && (o.seriesDataCount = 0), o.seriesDataCount += e.getData().count());
     });
   });
 }
-function gP(r, t) {
+function AP(r, t) {
   for (var e = t.model, i = t.dim, n = 0; n < r.length; n++) {
     var a = r[n] || {};
-    if (Mh(a[i + "AxisId"], e.id) || Mh(a[i + "AxisIndex"], e.componentIndex) || Mh(a[i + "AxisName"], e.name))
+    if (Dh(a[i + "AxisId"], e.id) || Dh(a[i + "AxisIndex"], e.componentIndex) || Dh(a[i + "AxisName"], e.name))
       return n;
   }
 }
-function Mh(r, t) {
-  return r === "all" || B(r) && st(r, t) >= 0 || r === t;
+function Dh(r, t) {
+  return r === "all" || B(r) && lt(r, t) >= 0 || r === t;
 }
-function mP(r) {
-  var t = Dv(r);
+function DP(r) {
+  var t = Pv(r);
   if (t) {
     var e = t.axisPointerModel, i = t.axis.scale, n = e.option, a = e.get("status"), o = e.get("value");
     o != null && (o = i.parse(o));
-    var s = Jf(e);
+    var s = rc(e);
     a == null && (n.status = s ? "show" : "hide");
     var l = i.getExtent().slice();
     l[0] > l[1] && l.reverse(), // Pick a value on axis when initializing.
     (o == null || o > l[1]) && (o = l[1]), o < l[0] && (o = l[0]), n.value = o, s && (n.status = t.axis.scale.isBlank() ? "hide" : "show");
   }
 }
-function Dv(r) {
+function Pv(r) {
   var t = (r.ecModel.getComponent("axisPointer") || {}).coordSysAxesInfo;
-  return t && t.axesInfo[uo(r)];
+  return t && t.axesInfo[ho(r)];
 }
-function yP(r) {
-  var t = Dv(r);
+function LP(r) {
+  var t = Pv(r);
   return t && t.axisPointerModel;
 }
-function Jf(r) {
+function rc(r) {
   return !!r.get(["handle", "show"]);
 }
-function uo(r) {
+function ho(r) {
   return r.type + "||" + r.id;
 }
-var bm = {}, gb = (
+var Am = {}, Tb = (
   /** @class */
   function(r) {
     O(t, r);
@@ -19920,7 +19935,7 @@ var bm = {}, gb = (
       return e.type = t.type, e;
     }
     return t.prototype.render = function(e, i, n, a) {
-      this.axisPointerClass && mP(e), r.prototype.render.apply(this, arguments), this._doUpdateAxisPointerClass(e, n, !0);
+      this.axisPointerClass && DP(e), r.prototype.render.apply(this, arguments), this._doUpdateAxisPointerClass(e, n, !0);
     }, t.prototype.updateAxisPointer = function(e, i, n, a) {
       this._doUpdateAxisPointerClass(e, n, !1);
     }, t.prototype.remove = function(e, i) {
@@ -19931,19 +19946,19 @@ var bm = {}, gb = (
     }, t.prototype._doUpdateAxisPointerClass = function(e, i, n) {
       var a = t.getAxisPointerClass(this.axisPointerClass);
       if (a) {
-        var o = yP(e);
+        var o = LP(e);
         o ? (this._axisPointer || (this._axisPointer = new a())).render(e, o, i, n) : this._disposeAxisPointer(i);
       }
     }, t.prototype._disposeAxisPointer = function(e) {
       this._axisPointer && this._axisPointer.dispose(e), this._axisPointer = null;
     }, t.registerAxisPointerClass = function(e, i) {
-      bm[e] = i;
+      Am[e] = i;
     }, t.getAxisPointerClass = function(e) {
-      return e && bm[e];
+      return e && Am[e];
     }, t.type = "axis", t;
-  }(ve)
-), tc = _t();
-function _P(r, t, e, i) {
+  }(de)
+), ic = _t();
+function IP(r, t, e, i) {
   var n = e.axis;
   if (!n.scale.isBlank()) {
     var a = e.getModel("splitArea"), o = a.getModel("areaStyle"), s = o.get("color"), l = i.coordinateSystem.getRect(), u = n.getTicksCoords({
@@ -19951,7 +19966,7 @@ function _P(r, t, e, i) {
       clamp: !0
     });
     if (u.length) {
-      var h = s.length, f = tc(r).splitAreaColors, v = Q(), c = 0;
+      var h = s.length, f = ic(r).splitAreaColors, v = Q(), c = 0;
       if (f)
         for (var d = 0; d < u.length; d++) {
           var p = f.get(u[d].tickValue);
@@ -19981,14 +19996,14 @@ function _P(r, t, e, i) {
           silent: !0
         })), c = (c + 1) % h;
       }
-      tc(r).splitAreaColors = v;
+      ic(r).splitAreaColors = v;
     }
   }
 }
-function bP(r) {
-  tc(r).splitAreaColors = null;
+function PP(r) {
+  ic(r).splitAreaColors = null;
 }
-var SP = ["axisLine", "axisTickLabel", "axisName"], xP = ["splitArea", "splitLine", "minorSplitLine"], mb = (
+var RP = ["axisLine", "axisTickLabel", "axisName"], kP = ["splitArea", "splitLine", "minorSplitLine"], Cb = (
   /** @class */
   function(r) {
     O(t, r);
@@ -20000,25 +20015,25 @@ var SP = ["axisLine", "axisTickLabel", "axisName"], xP = ["splitArea", "splitLin
       this.group.removeAll();
       var o = this._axisGroup;
       if (this._axisGroup = new St(), this.group.add(this._axisGroup), !!e.get("show")) {
-        var s = e.getCoordSysModel(), l = jf(s, e), u = new Gr(e, N({
+        var s = e.getCoordSysModel(), l = ec(s, e), u = new Wr(e, N({
           handleAutoShown: function(f) {
             for (var v = s.coordinateSystem.getCartesians(), c = 0; c < v.length; c++)
-              if (Yf(v[c].getOtherAxis(e.axis).scale))
+              if (qf(v[c].getOtherAxis(e.axis).scale))
                 return !0;
             return !1;
           }
         }, l));
-        A(SP, u.add, u), this._axisGroup.add(u.getGroup()), A(xP, function(f) {
-          e.get([f, "show"]) && wP[f](this, this._axisGroup, e, s);
+        A(RP, u.add, u), this._axisGroup.add(u.getGroup()), A(kP, function(f) {
+          e.get([f, "show"]) && EP[f](this, this._axisGroup, e, s);
         }, this);
         var h = a && a.type === "changeAxisOrder" && a.isInitSort;
-        h || o_(o, this._axisGroup, e), r.prototype.render.call(this, e, i, n, a);
+        h || p_(o, this._axisGroup, e), r.prototype.render.call(this, e, i, n, a);
       }
     }, t.prototype.remove = function() {
-      bP(this);
+      PP(this);
     }, t.type = "cartesianAxis", t;
-  }(gb)
-), wP = {
+  }(Tb)
+), EP = {
   splitLine: function(r, t, e, i) {
     var n = e.axis;
     if (!n.scale.isBlank()) {
@@ -20045,7 +20060,7 @@ var SP = ["axisLine", "axisTickLabel", "axisName"], xP = ["splitArea", "splitLin
             }, g),
             silent: !0
           });
-          ro(x.shape, g.lineWidth), t.add(x);
+          io(x.shape, g.lineWidth), t.add(x);
         }
       }
     }
@@ -20069,13 +20084,13 @@ var SP = ["axisLine", "axisTickLabel", "axisName"], xP = ["splitArea", "splitLin
             style: v,
             silent: !0
           });
-          ro(g.shape, v.lineWidth), t.add(g);
+          io(g.shape, v.lineWidth), t.add(g);
         }
   },
   splitArea: function(r, t, e, i) {
-    _P(r, t, e, i);
+    IP(r, t, e, i);
   }
-}, yb = (
+}, Ab = (
   /** @class */
   function(r) {
     O(t, r);
@@ -20084,18 +20099,18 @@ var SP = ["axisLine", "axisTickLabel", "axisName"], xP = ["splitArea", "splitLin
       return e.type = t.type, e;
     }
     return t.type = "xAxis", t;
-  }(mb)
-), MP = (
+  }(Cb)
+), OP = (
   /** @class */
   function(r) {
     O(t, r);
     function t() {
       var e = r !== null && r.apply(this, arguments) || this;
-      return e.type = yb.type, e;
+      return e.type = Ab.type, e;
     }
     return t.type = "yAxis", t;
-  }(mb)
-), TP = (
+  }(Cb)
+), NP = (
   /** @class */
   function(r) {
     O(t, r);
@@ -20113,30 +20128,30 @@ var SP = ["axisLine", "axisTickLabel", "axisName"], xP = ["splitArea", "splitLin
         z2: -1
       }));
     }, t.type = "grid", t;
-  }(ve)
-), Sm = {
+  }(de)
+), Dm = {
   // gridIndex: 0,
   // gridId: '',
   offset: 0
 };
-function CP(r) {
-  r.registerComponentView(TP), r.registerComponentModel(qI), r.registerCoordinateSystem("cartesian2d", aP), hm(r, "x", Kf, Sm), hm(r, "y", Kf, Sm), r.registerComponentView(yb), r.registerComponentView(MP), r.registerPreprocessor(function(t) {
+function BP(r) {
+  r.registerComponentView(NP), r.registerComponentModel(oP), r.registerCoordinateSystem("cartesian2d", gP), mm(r, "x", Jf, Dm), mm(r, "y", Jf, Dm), r.registerComponentView(Ab), r.registerComponentView(OP), r.registerPreprocessor(function(t) {
     t.xAxis && t.yAxis && !t.grid && (t.grid = {});
   });
 }
-var xm = "\0_ec_interaction_mutex";
-function wm(r, t) {
-  return !!AP(r)[t];
+var Lm = "\0_ec_interaction_mutex";
+function Im(r, t) {
+  return !!zP(r)[t];
 }
-function AP(r) {
-  return r[xm] || (r[xm] = {});
+function zP(r) {
+  return r[Lm] || (r[Lm] = {});
 }
-Hi({
+Gi({
   type: "takeGlobalCursor",
   event: "globalCursorTaken",
   update: "update"
-}, Ut);
-var DP = (
+}, Yt);
+var FP = (
   /** @class */
   function(r) {
     O(t, r);
@@ -20165,7 +20180,7 @@ var DP = (
     }, t.prototype.dispose = function() {
       this.disable();
     }, t.prototype._mousedownHandler = function(e) {
-      if (!vd(e)) {
+      if (!bd(e)) {
         for (var i = e.target; i; ) {
           if (i.draggable)
             return;
@@ -20175,9 +20190,9 @@ var DP = (
         this.pointerChecker && this.pointerChecker(e, n, a) && (this._x = n, this._y = a, this._dragging = !0);
       }
     }, t.prototype._mousemoveHandler = function(e) {
-      if (!(!this._dragging || !Rs("moveOnMouseMove", e, this._opt) || e.gestureEvent === "pinch" || wm(this._zr, "globalPan"))) {
+      if (!(!this._dragging || !Os("moveOnMouseMove", e, this._opt) || e.gestureEvent === "pinch" || Im(this._zr, "globalPan"))) {
         var i = e.offsetX, n = e.offsetY, a = this._x, o = this._y, s = i - a, l = n - o;
-        this._x = i, this._y = n, this._opt.preventDefaultMouseMove && gr(e.event), _b(this, "pan", "moveOnMouseMove", e, {
+        this._x = i, this._y = n, this._opt.preventDefaultMouseMove && gr(e.event), Db(this, "pan", "moveOnMouseMove", e, {
           dx: s,
           dy: l,
           oldX: a,
@@ -20188,13 +20203,13 @@ var DP = (
         });
       }
     }, t.prototype._mouseupHandler = function(e) {
-      vd(e) || (this._dragging = !1);
+      bd(e) || (this._dragging = !1);
     }, t.prototype._mousewheelHandler = function(e) {
-      var i = Rs("zoomOnMouseWheel", e, this._opt), n = Rs("moveOnMouseWheel", e, this._opt), a = e.wheelDelta, o = Math.abs(a), s = e.offsetX, l = e.offsetY;
+      var i = Os("zoomOnMouseWheel", e, this._opt), n = Os("moveOnMouseWheel", e, this._opt), a = e.wheelDelta, o = Math.abs(a), s = e.offsetX, l = e.offsetY;
       if (!(a === 0 || !i && !n)) {
         if (i) {
           var u = o > 3 ? 1.4 : o > 1 ? 1.2 : 1.1, h = a > 0 ? u : 1 / u;
-          Th(this, "zoom", "zoomOnMouseWheel", e, {
+          Lh(this, "zoom", "zoomOnMouseWheel", e, {
             scale: h,
             originX: s,
             originY: l,
@@ -20203,7 +20218,7 @@ var DP = (
         }
         if (n) {
           var f = Math.abs(a), v = (a > 0 ? 1 : -1) * (f > 3 ? 0.4 : f > 1 ? 0.15 : 0.05);
-          Th(this, "scrollMove", "moveOnMouseWheel", e, {
+          Lh(this, "scrollMove", "moveOnMouseWheel", e, {
             scrollDelta: v,
             originX: s,
             originY: l,
@@ -20212,9 +20227,9 @@ var DP = (
         }
       }
     }, t.prototype._pinchHandler = function(e) {
-      if (!wm(this._zr, "globalPan")) {
+      if (!Im(this._zr, "globalPan")) {
         var i = e.pinchScale > 1 ? 1.1 : 1 / 1.1;
-        Th(this, "zoom", null, e, {
+        Lh(this, "zoom", null, e, {
           scale: i,
           originX: e.pinchX,
           originY: e.pinchY,
@@ -20222,26 +20237,26 @@ var DP = (
         });
       }
     }, t;
-  }(Ge)
+  }(We)
 );
-function Th(r, t, e, i, n) {
-  r.pointerChecker && r.pointerChecker(i, n.originX, n.originY) && (gr(i.event), _b(r, t, e, i, n));
+function Lh(r, t, e, i, n) {
+  r.pointerChecker && r.pointerChecker(i, n.originX, n.originY) && (gr(i.event), Db(r, t, e, i, n));
 }
-function _b(r, t, e, i, n) {
-  n.isAvailableBehavior = U(Rs, null, e, i), r.trigger(t, n);
+function Db(r, t, e, i, n) {
+  n.isAvailableBehavior = U(Os, null, e, i), r.trigger(t, n);
 }
-function Rs(r, t, e) {
+function Os(r, t, e) {
   var i = e[r];
   return !r || i && (!G(i) || t.event[i + "Key"]);
 }
-var ho = A, LP = Y, hl = -1, Yt = (
+var fo = A, VP = Y, vl = -1, Xt = (
   /** @class */
   function() {
     function r(t) {
       var e = t.mappingMethod, i = t.type, n = this.option = q(t);
-      this.type = i, this.mappingMethod = e, this._normalizeData = RP[e];
+      this.type = i, this.mappingMethod = e, this._normalizeData = GP[e];
       var a = r.visualHandlers[i];
-      this.applyVisual = a.applyVisual, this.getColorMapper = a.getColorMapper, this._normalizedToVisual = a._normalizedToVisual[e], e === "piecewise" ? (Ch(n), IP(n)) : e === "category" ? n.categories ? PP(n) : Ch(n, !0) : (er(e !== "linear" || n.dataExtent), Ch(n));
+      this.applyVisual = a.applyVisual, this.getColorMapper = a.getColorMapper, this._normalizedToVisual = a._normalizedToVisual[e], e === "piecewise" ? (Ih(n), $P(n)) : e === "category" ? n.categories ? HP(n) : Ih(n, !0) : (er(e !== "linear" || n.dataExtent), Ih(n));
     }
     return r.prototype.mapValueToVisual = function(t) {
       var e = this._normalizeData(t);
@@ -20262,15 +20277,15 @@ var ho = A, LP = Y, hl = -1, Yt = (
       }), a;
     }, r.retrieveVisuals = function(t) {
       var e = {}, i;
-      return t && ho(r.visualHandlers, function(n, a) {
+      return t && fo(r.visualHandlers, function(n, a) {
         t.hasOwnProperty(a) && (e[a] = t[a], i = !0);
       }), i ? e : null;
     }, r.prepareVisualTypes = function(t) {
       if (B(t))
         t = t.slice();
-      else if (LP(t)) {
+      else if (VP(t)) {
         var e = [];
-        ho(t, function(i, n) {
+        fo(t, function(i, n) {
           e.push(n);
         }), t = e;
       } else
@@ -20293,12 +20308,12 @@ var ho = A, LP = Y, hl = -1, Yt = (
         var u = e[o], h = u.interval, f = u.close;
         if (h) {
           if (h[0] === -1 / 0) {
-            if (cs(f[1], t, h[1]))
+            if (ds(f[1], t, h[1]))
               return o;
           } else if (h[1] === 1 / 0) {
-            if (cs(f[0], h[0], t))
+            if (ds(f[0], h[0], t))
               return o;
-          } else if (cs(f[0], h[0], t) && cs(f[1], t, h[1]))
+          } else if (ds(f[0], h[0], t) && ds(f[1], t, h[1]))
             return o;
           i && v(h[0], o), i && v(h[1], o);
         }
@@ -20311,60 +20326,60 @@ var ho = A, LP = Y, hl = -1, Yt = (
       }
     }, r.visualHandlers = {
       color: {
-        applyVisual: pa("color"),
+        applyVisual: ga("color"),
         getColorMapper: function() {
           var t = this.option;
           return U(t.mappingMethod === "category" ? function(e, i) {
-            return !i && (e = this._normalizeData(e)), La.call(this, e);
+            return !i && (e = this._normalizeData(e)), Ia.call(this, e);
           } : function(e, i, n) {
             var a = !!n;
-            return !i && (e = this._normalizeData(e)), n = mu(e, t.parsedVisual, n), a ? n : vr(n, "rgba");
+            return !i && (e = this._normalizeData(e)), n = Su(e, t.parsedVisual, n), a ? n : vr(n, "rgba");
           }, this);
         },
         _normalizedToVisual: {
           linear: function(t) {
-            return vr(mu(t, this.option.parsedVisual), "rgba");
+            return vr(Su(t, this.option.parsedVisual), "rgba");
           },
-          category: La,
+          category: Ia,
           piecewise: function(t, e) {
-            var i = rc.call(this, e);
-            return i == null && (i = vr(mu(t, this.option.parsedVisual), "rgba")), i;
+            var i = ac.call(this, e);
+            return i == null && (i = vr(Su(t, this.option.parsedVisual), "rgba")), i;
           },
-          fixed: mi
+          fixed: yi
         }
       },
-      colorHue: fs(function(t, e) {
-        return yu(t, e);
+      colorHue: vs(function(t, e) {
+        return xu(t, e);
       }),
-      colorSaturation: fs(function(t, e) {
-        return yu(t, null, e);
+      colorSaturation: vs(function(t, e) {
+        return xu(t, null, e);
       }),
-      colorLightness: fs(function(t, e) {
-        return yu(t, null, null, e);
+      colorLightness: vs(function(t, e) {
+        return xu(t, null, null, e);
       }),
-      colorAlpha: fs(function(t, e) {
-        return yw(t, e);
+      colorAlpha: vs(function(t, e) {
+        return Lw(t, e);
       }),
       decal: {
-        applyVisual: pa("decal"),
+        applyVisual: ga("decal"),
         _normalizedToVisual: {
           linear: null,
-          category: La,
+          category: Ia,
           piecewise: null,
           fixed: null
         }
       },
       opacity: {
-        applyVisual: pa("opacity"),
-        _normalizedToVisual: ec([0, 1])
+        applyVisual: ga("opacity"),
+        _normalizedToVisual: nc([0, 1])
       },
       liftZ: {
-        applyVisual: pa("liftZ"),
+        applyVisual: ga("liftZ"),
         _normalizedToVisual: {
-          linear: mi,
-          category: mi,
-          piecewise: mi,
-          fixed: mi
+          linear: yi,
+          category: yi,
+          piecewise: yi,
+          fixed: yi
         }
       },
       symbol: {
@@ -20373,124 +20388,124 @@ var ho = A, LP = Y, hl = -1, Yt = (
           i("symbol", n);
         },
         _normalizedToVisual: {
-          linear: Mm,
-          category: La,
+          linear: Pm,
+          category: Ia,
           piecewise: function(t, e) {
-            var i = rc.call(this, e);
-            return i == null && (i = Mm.call(this, t)), i;
+            var i = ac.call(this, e);
+            return i == null && (i = Pm.call(this, t)), i;
           },
-          fixed: mi
+          fixed: yi
         }
       },
       symbolSize: {
-        applyVisual: pa("symbolSize"),
-        _normalizedToVisual: ec([0, 1])
+        applyVisual: ga("symbolSize"),
+        _normalizedToVisual: nc([0, 1])
       }
     }, r;
   }()
 );
-function IP(r) {
+function $P(r) {
   var t = r.pieceList;
   r.hasSpecialVisual = !1, A(t, function(e, i) {
     e.originIndex = i, e.visual != null && (r.hasSpecialVisual = !0);
   });
 }
-function PP(r) {
+function HP(r) {
   var t = r.categories, e = r.categoryMap = {}, i = r.visual;
-  if (ho(t, function(o, s) {
+  if (fo(t, function(o, s) {
     e[o] = s;
   }), !B(i)) {
     var n = [];
-    Y(i) ? ho(i, function(o, s) {
+    Y(i) ? fo(i, function(o, s) {
       var l = e[s];
-      n[l ?? hl] = o;
-    }) : n[hl] = i, i = bb(r, n);
+      n[l ?? vl] = o;
+    }) : n[vl] = i, i = Lb(r, n);
   }
   for (var a = t.length - 1; a >= 0; a--)
     i[a] == null && (delete e[t[a]], t.pop());
 }
-function Ch(r, t) {
+function Ih(r, t) {
   var e = r.visual, i = [];
-  Y(e) ? ho(e, function(a) {
+  Y(e) ? fo(e, function(a) {
     i.push(a);
   }) : e != null && i.push(e);
   var n = {
     color: 1,
     symbol: 1
   };
-  !t && i.length === 1 && !n.hasOwnProperty(r.type) && (i[1] = i[0]), bb(r, i);
+  !t && i.length === 1 && !n.hasOwnProperty(r.type) && (i[1] = i[0]), Lb(r, i);
 }
-function fs(r) {
+function vs(r) {
   return {
     applyVisual: function(t, e, i) {
       var n = this.mapValueToVisual(t);
       i("color", r(e("color"), n));
     },
-    _normalizedToVisual: ec([0, 1])
+    _normalizedToVisual: nc([0, 1])
   };
 }
-function Mm(r) {
+function Pm(r) {
   var t = this.option.visual;
   return t[Math.round(xt(r, [0, 1], [0, t.length - 1], !0))] || {};
 }
-function pa(r) {
+function ga(r) {
   return function(t, e, i) {
     i(r, this.mapValueToVisual(t));
   };
 }
-function La(r) {
+function Ia(r) {
   var t = this.option.visual;
-  return t[this.option.loop && r !== hl ? r % t.length : r];
+  return t[this.option.loop && r !== vl ? r % t.length : r];
 }
-function mi() {
+function yi() {
   return this.option.visual[0];
 }
-function ec(r) {
+function nc(r) {
   return {
     linear: function(t) {
       return xt(t, r, this.option.visual, !0);
     },
-    category: La,
+    category: Ia,
     piecewise: function(t, e) {
-      var i = rc.call(this, e);
+      var i = ac.call(this, e);
       return i == null && (i = xt(t, r, this.option.visual, !0)), i;
     },
-    fixed: mi
+    fixed: yi
   };
 }
-function rc(r) {
+function ac(r) {
   var t = this.option, e = t.pieceList;
   if (t.hasSpecialVisual) {
-    var i = Yt.findPieceIndex(r, e), n = e[i];
+    var i = Xt.findPieceIndex(r, e), n = e[i];
     if (n && n.visual)
       return n.visual[this.type];
   }
 }
-function bb(r, t) {
+function Lb(r, t) {
   return r.visual = t, r.type === "color" && (r.parsedVisual = W(t, function(e) {
-    var i = Ae(e);
+    var i = Le(e);
     return i || [0, 0, 0, 1];
   })), t;
 }
-var RP = {
+var GP = {
   linear: function(r) {
     return xt(r, this.option.dataExtent, [0, 1], !0);
   },
   piecewise: function(r) {
-    var t = this.option.pieceList, e = Yt.findPieceIndex(r, t, !0);
+    var t = this.option.pieceList, e = Xt.findPieceIndex(r, t, !0);
     if (e != null)
       return xt(e, [0, t.length - 1], [0, 1], !0);
   },
   category: function(r) {
     var t = this.option.categories ? this.option.categoryMap[r] : r;
-    return t ?? hl;
+    return t ?? vl;
   },
-  fixed: Ut
+  fixed: Yt
 };
-function cs(r, t, e) {
+function ds(r, t, e) {
   return r ? t <= e : t < e;
 }
-var Tm = yr.prototype, Ah = Pl.prototype, Sb = (
+var Rm = yr.prototype, Ph = El.prototype, Ib = (
   /** @class */
   /* @__PURE__ */ function() {
     function r() {
@@ -20505,11 +20520,11 @@ var Tm = yr.prototype, Ah = Pl.prototype, Sb = (
     return r !== null && r.apply(this, arguments) || this;
   }
   return t;
-})(Sb);
-function Dh(r) {
+})(Ib);
+function Rh(r) {
   return isNaN(+r.cpx1) || isNaN(+r.cpy1);
 }
-var kP = (
+var WP = (
   /** @class */
   function(r) {
     O(t, r);
@@ -20523,47 +20538,47 @@ var kP = (
         fill: null
       };
     }, t.prototype.getDefaultShape = function() {
-      return new Sb();
+      return new Ib();
     }, t.prototype.buildPath = function(e, i) {
-      Dh(i) ? Tm.buildPath.call(this, e, i) : Ah.buildPath.call(this, e, i);
+      Rh(i) ? Rm.buildPath.call(this, e, i) : Ph.buildPath.call(this, e, i);
     }, t.prototype.pointAt = function(e) {
-      return Dh(this.shape) ? Tm.pointAt.call(this, e) : Ah.pointAt.call(this, e);
+      return Rh(this.shape) ? Rm.pointAt.call(this, e) : Ph.pointAt.call(this, e);
     }, t.prototype.tangentAt = function(e) {
-      var i = this.shape, n = Dh(i) ? [i.x2 - i.x1, i.y2 - i.y1] : Ah.tangentAt.call(this, e);
-      return Dc(n, n);
+      var i = this.shape, n = Rh(i) ? [i.x2 - i.x1, i.y2 - i.y1] : Ph.tangentAt.call(this, e);
+      return Pc(n, n);
     }, t;
   }(vt)
-), Lh = ["fromSymbol", "toSymbol"];
-function Cm(r) {
+), kh = ["fromSymbol", "toSymbol"];
+function km(r) {
   return "_" + r + "Type";
 }
-function Am(r, t, e) {
+function Em(r, t, e) {
   var i = t.getItemVisual(e, r);
   if (!i || i === "none")
     return i;
-  var n = t.getItemVisual(e, r + "Size"), a = t.getItemVisual(e, r + "Rotate"), o = t.getItemVisual(e, r + "Offset"), s = t.getItemVisual(e, r + "KeepAspect"), l = vv(n), u = Ul(o || 0, l);
+  var n = t.getItemVisual(e, r + "Size"), a = t.getItemVisual(e, r + "Rotate"), o = t.getItemVisual(e, r + "Offset"), s = t.getItemVisual(e, r + "KeepAspect"), l = gv(n), u = Zl(o || 0, l);
   return i + l + u + (a || "") + (s || "");
 }
-function Dm(r, t, e) {
+function Om(r, t, e) {
   var i = t.getItemVisual(e, r);
   if (!(!i || i === "none")) {
-    var n = t.getItemVisual(e, r + "Size"), a = t.getItemVisual(e, r + "Rotate"), o = t.getItemVisual(e, r + "Offset"), s = t.getItemVisual(e, r + "KeepAspect"), l = vv(n), u = Ul(o || 0, l), h = De(i, -l[0] / 2 + u[0], -l[1] / 2 + u[1], l[0], l[1], null, s);
+    var n = t.getItemVisual(e, r + "Size"), a = t.getItemVisual(e, r + "Rotate"), o = t.getItemVisual(e, r + "Offset"), s = t.getItemVisual(e, r + "KeepAspect"), l = gv(n), u = Zl(o || 0, l), h = Ie(i, -l[0] / 2 + u[0], -l[1] / 2 + u[1], l[0], l[1], null, s);
     return h.__specifiedRotation = a == null || isNaN(a) ? void 0 : +a * Math.PI / 180 || 0, h.name = r, h;
   }
 }
-function EP(r) {
-  var t = new kP({
+function UP(r) {
+  var t = new WP({
     name: "line",
     subPixelOptimize: !0
   });
-  return ic(t.shape, r), t;
+  return oc(t.shape, r), t;
 }
-function ic(r, t) {
+function oc(r, t) {
   r.x1 = t[0][0], r.y1 = t[0][1], r.x2 = t[1][0], r.y2 = t[1][1], r.percent = 1;
   var e = t[2];
   e ? (r.cpx1 = e[0], r.cpy1 = e[1]) : (r.cpx1 = NaN, r.cpy1 = NaN);
 }
-var OP = (
+var YP = (
   /** @class */
   function(r) {
     O(t, r);
@@ -20572,24 +20587,24 @@ var OP = (
       return a._createLine(e, i, n), a;
     }
     return t.prototype._createLine = function(e, i, n) {
-      var a = e.hostModel, o = e.getItemLayout(i), s = EP(o);
-      s.shape.percent = 0, ce(s, {
+      var a = e.hostModel, o = e.getItemLayout(i), s = UP(o);
+      s.shape.percent = 0, ve(s, {
         shape: {
           percent: 1
         }
-      }, a, i), this.add(s), A(Lh, function(l) {
-        var u = Dm(l, e, i);
-        this.add(u), this[Cm(l)] = Am(l, e, i);
+      }, a, i), this.add(s), A(kh, function(l) {
+        var u = Om(l, e, i);
+        this.add(u), this[km(l)] = Em(l, e, i);
       }, this), this._updateCommonStl(e, i, n);
     }, t.prototype.updateData = function(e, i, n) {
       var a = e.hostModel, o = this.childOfName("line"), s = e.getItemLayout(i), l = {
         shape: {}
       };
-      ic(l.shape, s), zt(o, l, a, i), A(Lh, function(u) {
-        var h = Am(u, e, i), f = Cm(u);
+      oc(l.shape, s), zt(o, l, a, i), A(kh, function(u) {
+        var h = Em(u, e, i), f = km(u);
         if (this[f] !== h) {
           this.remove(this.childOfName(u));
-          var v = Dm(u, e, i);
+          var v = Om(u, e, i);
           this.add(v);
         }
         this[f] = h;
@@ -20600,15 +20615,15 @@ var OP = (
       var a = e.hostModel, o = this.childOfName("line"), s = n && n.emphasisLineStyle, l = n && n.blurLineStyle, u = n && n.selectLineStyle, h = n && n.labelStatesModels, f = n && n.emphasisDisabled, v = n && n.focus, c = n && n.blurScope;
       if (!n || e.hasItemOption) {
         var d = e.getItemModel(i), p = d.getModel("emphasis");
-        s = p.getModel("lineStyle").getLineStyle(), l = d.getModel(["blur", "lineStyle"]).getLineStyle(), u = d.getModel(["select", "lineStyle"]).getLineStyle(), f = p.get("disabled"), v = p.get("focus"), c = p.get("blurScope"), h = zn(d);
+        s = p.getModel("lineStyle").getLineStyle(), l = d.getModel(["blur", "lineStyle"]).getLineStyle(), u = d.getModel(["select", "lineStyle"]).getLineStyle(), f = p.get("disabled"), v = p.get("focus"), c = p.get("blurScope"), h = Fn(d);
       }
       var g = e.getItemVisual(i, "style"), m = g.stroke;
-      o.useStyle(g), o.style.fill = null, o.style.strokeNoScale = !0, o.ensureState("emphasis").style = s, o.ensureState("blur").style = l, o.ensureState("select").style = u, A(Lh, function(S) {
+      o.useStyle(g), o.style.fill = null, o.style.strokeNoScale = !0, o.ensureState("emphasis").style = s, o.ensureState("blur").style = l, o.ensureState("select").style = u, A(kh, function(S) {
         var w = this.childOfName(S);
         if (w) {
           w.setColor(m), w.style.opacity = g.opacity;
-          for (var T = 0; T < ae.length; T++) {
-            var C = ae[T], D = o.getState(C);
+          for (var T = 0; T < se.length; T++) {
+            var C = se[T], D = o.getState(C);
             if (D) {
               var M = D.style || {}, I = w.ensureState(C), P = I.style || (I.style = {});
               M.stroke != null && (P[w.__isEmptyBrush ? "stroke" : "fill"] = M.stroke), M.opacity != null && (P.opacity = M.opacity);
@@ -20618,7 +20633,7 @@ var OP = (
         }
       }, this);
       var y = a.getRawValue(i);
-      bo(this, h, {
+      So(this, h, {
         labelDataIndex: i,
         labelFetcher: {
           getFormattedLabel: function(S, w) {
@@ -20627,7 +20642,7 @@ var OP = (
         },
         inheritColor: m || "#000",
         defaultOpacity: g.opacity,
-        defaultText: (y == null ? e.getName(i) : isFinite(y) ? Dt(y) : y) + ""
+        defaultText: (y == null ? e.getName(i) : isFinite(y) ? At(y) : y) + ""
       });
       var _ = this.getTextContent();
       if (_) {
@@ -20641,16 +20656,16 @@ var OP = (
         local: !0,
         inside: !1
         // Can't be inside for stroke element.
-      }), eo(this, v, c, f);
+      }), ro(this, v, c, f);
     }, t.prototype.highlight = function() {
-      Ja(this);
-    }, t.prototype.downplay = function() {
       to(this);
+    }, t.prototype.downplay = function() {
+      eo(this);
     }, t.prototype.updateLayout = function(e, i) {
       this.setLinePoints(e.getItemLayout(i));
     }, t.prototype.setLinePoints = function(e) {
       var i = this.childOfName("line");
-      ic(i.shape, e), i.dirty();
+      oc(i.shape, e), i.dirty();
     }, t.prototype.beforeUpdate = function() {
       var e = this, i = e.childOfName("fromSymbol"), n = e.childOfName("toSymbol"), a = e.getTextContent();
       if (!i && !n && (!a || a.ignore))
@@ -20660,8 +20675,8 @@ var OP = (
       var l = e.childOfName("line");
       if (!this.__dirty && !l.__dirty)
         return;
-      var u = l.shape.percent, h = l.pointAt(0), f = l.pointAt(u), v = e0([], f, h);
-      Dc(v, v);
+      var u = l.shape.percent, h = l.pointAt(0), f = l.pointAt(u), v = h0([], f, h);
+      Pc(v, v);
       function c(D, M) {
         var I = D.__specifiedRotation;
         if (I == null) {
@@ -20727,18 +20742,18 @@ var OP = (
       }
     }, t;
   }(St)
-), NP = (
+), XP = (
   /** @class */
   function() {
     function r(t) {
-      this.group = new St(), this._LineCtor = t || OP;
+      this.group = new St(), this._LineCtor = t || YP;
     }
     return r.prototype.updateData = function(t) {
       var e = this;
       this._progressiveEls = null;
       var i = this, n = i.group, a = i._lineData;
       i._lineData = t, a || n.removeAll();
-      var o = Lm(t);
+      var o = Nm(t);
       t.diff(a).add(function(s) {
         e._doAdd(t, s, o);
       }).update(function(s, l) {
@@ -20752,15 +20767,15 @@ var OP = (
         e.updateLayout(t, i);
       }, this);
     }, r.prototype.incrementalPrepareUpdate = function(t) {
-      this._seriesScope = Lm(t), this._lineData = null, this.group.removeAll();
+      this._seriesScope = Nm(t), this._lineData = null, this.group.removeAll();
     }, r.prototype.incrementalUpdate = function(t, e) {
       this._progressiveEls = [];
       function i(s) {
-        !s.isGroup && !BP(s) && (s.incremental = !0, s.ensureState("emphasis").hoverLayer = !0);
+        !s.isGroup && !ZP(s) && (s.incremental = !0, s.ensureState("emphasis").hoverLayer = !0);
       }
       for (var n = t.start; n < t.end; n++) {
         var a = e.getItemLayout(n);
-        if (Ih(a)) {
+        if (Eh(a)) {
           var o = new this._LineCtor(e, n, this._seriesScope);
           o.traverse(i), this.group.add(o), e.setItemGraphicEl(n, o), this._progressiveEls.push(o);
         }
@@ -20768,16 +20783,16 @@ var OP = (
     }, r.prototype.remove = function() {
       this.group.removeAll();
     }, r.prototype.eachRendered = function(t) {
-      _o(this._progressiveEls || this.group, t);
+      bo(this._progressiveEls || this.group, t);
     }, r.prototype._doAdd = function(t, e, i) {
       var n = t.getItemLayout(e);
-      if (Ih(n)) {
+      if (Eh(n)) {
         var a = new this._LineCtor(t, e, i);
         t.setItemGraphicEl(e, a), this.group.add(a);
       }
     }, r.prototype._doUpdate = function(t, e, i, n, a) {
       var o = t.getItemGraphicEl(i);
-      if (!Ih(e.getItemLayout(n))) {
+      if (!Eh(e.getItemLayout(n))) {
         this.group.remove(o);
         return;
       }
@@ -20785,10 +20800,10 @@ var OP = (
     }, r;
   }()
 );
-function BP(r) {
+function ZP(r) {
   return r.animators && r.animators.length > 0;
 }
-function Lm(r) {
+function Nm(r) {
   var t = r.hostModel, e = t.getModel("emphasis");
   return {
     lineStyle: t.getModel("lineStyle").getLineStyle(),
@@ -20798,41 +20813,41 @@ function Lm(r) {
     emphasisDisabled: e.get("disabled"),
     blurScope: e.get("blurScope"),
     focus: e.get("focus"),
-    labelStatesModels: zn(t)
+    labelStatesModels: Fn(t)
   };
 }
-function Im(r) {
+function Bm(r) {
   return isNaN(r[0]) || isNaN(r[1]);
 }
-function Ih(r) {
-  return r && !Im(r[0]) && !Im(r[1]);
+function Eh(r) {
+  return r && !Bm(r[0]) && !Bm(r[1]);
 }
-function wo(r, t, e, i, n, a) {
+function Mo(r, t, e, i, n, a) {
   r = r || 0;
   var o = e[1] - e[0];
-  if (n != null && (n = an(n, [0, o])), a != null && (a = Math.max(a, n ?? 0)), i === "all") {
+  if (n != null && (n = on(n, [0, o])), a != null && (a = Math.max(a, n ?? 0)), i === "all") {
     var s = Math.abs(t[1] - t[0]);
-    s = an(s, [0, o]), n = a = an(s, [n, a]), i = 0;
+    s = on(s, [0, o]), n = a = on(s, [n, a]), i = 0;
   }
-  t[0] = an(t[0], e), t[1] = an(t[1], e);
-  var l = Ph(t, i);
+  t[0] = on(t[0], e), t[1] = on(t[1], e);
+  var l = Oh(t, i);
   t[i] += r;
   var u = n || 0, h = e.slice();
-  l.sign < 0 ? h[0] += u : h[1] -= u, t[i] = an(t[i], h);
+  l.sign < 0 ? h[0] += u : h[1] -= u, t[i] = on(t[i], h);
   var f;
-  return f = Ph(t, i), n != null && (f.sign !== l.sign || f.span < n) && (t[1 - i] = t[i] + l.sign * n), f = Ph(t, i), a != null && f.span > a && (t[1 - i] = t[i] + f.sign * a), t;
+  return f = Oh(t, i), n != null && (f.sign !== l.sign || f.span < n) && (t[1 - i] = t[i] + l.sign * n), f = Oh(t, i), a != null && f.span > a && (t[1 - i] = t[i] + f.sign * a), t;
 }
-function Ph(r, t) {
+function Oh(r, t) {
   var e = r[t] - r[1 - t];
   return {
     span: Math.abs(e),
     sign: e > 0 ? -1 : e < 0 ? 1 : t ? -1 : 1
   };
 }
-function an(r, t) {
+function on(r, t) {
   return Math.min(t[1] != null ? t[1] : 1 / 0, Math.max(t[0] != null ? t[0] : -1 / 0, r));
 }
-var yi = _t(), Pm = q, Rh = U, zP = (
+var _i = _t(), zm = q, Nh = U, qP = (
   /** @class */
   function() {
     function r() {
@@ -20856,10 +20871,10 @@ var yi = _t(), Pm = q, Rh = U, zP = (
         if (!s)
           s = this._group = new St(), this.createPointerEl(s, u, t, e), this.createLabelEl(s, u, t, e), i.getZr().add(s);
         else {
-          var v = pt(Rm, e, f);
+          var v = pt(Fm, e, f);
           this.updatePointerEl(s, u, v), this.updateLabelEl(s, u, v, e);
         }
-        Em(s, e, !0), this._renderHandle(a);
+        $m(s, e, !0), this._renderHandle(a);
       }
     }, r.prototype.remove = function(t) {
       this.clear(t);
@@ -20874,7 +20889,7 @@ var yi = _t(), Pm = q, Rh = U, zP = (
         if (a && n.getBandWidth() > s)
           return !0;
         if (o) {
-          var l = Dv(t).seriesDataCount, u = n.getExtent();
+          var l = Pv(t).seriesDataCount, u = n.getExtent();
           return Math.abs(u[0] - u[1]) / l > s;
         }
         return !1;
@@ -20884,21 +20899,21 @@ var yi = _t(), Pm = q, Rh = U, zP = (
     }, r.prototype.createPointerEl = function(t, e, i, n) {
       var a = e.pointer;
       if (a) {
-        var o = yi(t).pointerEl = new bC[a.type](Pm(e.pointer));
+        var o = _i(t).pointerEl = new PC[a.type](zm(e.pointer));
         t.add(o);
       }
     }, r.prototype.createLabelEl = function(t, e, i, n) {
       if (e.label) {
-        var a = yi(t).labelEl = new It(Pm(e.label));
-        t.add(a), km(a, n);
+        var a = _i(t).labelEl = new It(zm(e.label));
+        t.add(a), Vm(a, n);
       }
     }, r.prototype.updatePointerEl = function(t, e, i) {
-      var n = yi(t).pointerEl;
+      var n = _i(t).pointerEl;
       n && e.pointer && (n.setStyle(e.pointer.style), i(n, {
         shape: e.pointer.shape
       }));
     }, r.prototype.updateLabelEl = function(t, e, i, n) {
-      var a = yi(t).labelEl;
+      var a = _i(t).labelEl;
       a && (a.setStyle(e.label.style), i(a, {
         // Consider text length change in vertical axis, animation should
         // be used on shape, otherwise the effect will be weird.
@@ -20906,7 +20921,7 @@ var yi = _t(), Pm = q, Rh = U, zP = (
         // shape: elOption.label.shape,
         x: e.label.x,
         y: e.label.y
-      }), km(a, n));
+      }), Vm(a, n));
     }, r.prototype._renderHandle = function(t) {
       if (!(this._dragging || !this.updateHandleTransform)) {
         var e = this._axisPointerModel, i = this._api.getZr(), n = this._handle, a = e.getModel("handle"), o = e.get("status");
@@ -20915,27 +20930,27 @@ var yi = _t(), Pm = q, Rh = U, zP = (
           return;
         }
         var s;
-        this._handle || (s = !0, n = this._handle = Qc(a.get("icon"), {
+        this._handle || (s = !0, n = this._handle = tv(a.get("icon"), {
           cursor: "move",
           draggable: !0,
           onmousemove: function(u) {
             gr(u.event);
           },
-          onmousedown: Rh(this._onHandleDragMove, this, 0, 0),
-          drift: Rh(this._onHandleDragMove, this),
-          ondragend: Rh(this._onHandleDragEnd, this)
-        }), i.add(n)), Em(n, e, !1), n.setStyle(a.getItemStyle(null, ["color", "borderColor", "borderWidth", "opacity", "shadowColor", "shadowBlur", "shadowOffsetX", "shadowOffsetY"]));
+          onmousedown: Nh(this._onHandleDragMove, this, 0, 0),
+          drift: Nh(this._onHandleDragMove, this),
+          ondragend: Nh(this._onHandleDragEnd, this)
+        }), i.add(n)), $m(n, e, !1), n.setStyle(a.getItemStyle(null, ["color", "borderColor", "borderWidth", "opacity", "shadowColor", "shadowBlur", "shadowOffsetX", "shadowOffsetY"]));
         var l = a.get("size");
-        B(l) || (l = [l, l]), n.scaleX = l[0] / 2, n.scaleY = l[1] / 2, Gl(this, "_doDispatchAxisPointer", a.get("throttle") || 0, "fixRate"), this._moveHandleToValue(t, s);
+        B(l) || (l = [l, l]), n.scaleX = l[0] / 2, n.scaleY = l[1] / 2, Yl(this, "_doDispatchAxisPointer", a.get("throttle") || 0, "fixRate"), this._moveHandleToValue(t, s);
       }
     }, r.prototype._moveHandleToValue = function(t, e) {
-      Rm(this._axisPointerModel, !e && this._moveAnimation, this._handle, kh(this.getHandleTransform(t, this._axisModel, this._axisPointerModel)));
+      Fm(this._axisPointerModel, !e && this._moveAnimation, this._handle, Bh(this.getHandleTransform(t, this._axisModel, this._axisPointerModel)));
     }, r.prototype._onHandleDragMove = function(t, e) {
       var i = this._handle;
       if (i) {
         this._dragging = !0;
-        var n = this.updateHandleTransform(kh(i), [t, e], this._axisModel, this._axisPointerModel);
-        this._payloadInfo = n, i.stopAnimation(), i.attr(kh(n)), yi(i).lastProp = null, this._doDispatchAxisPointer();
+        var n = this.updateHandleTransform(Bh(i), [t, e], this._axisModel, this._axisPointerModel);
+        this._payloadInfo = n, i.stopAnimation(), i.attr(Bh(n)), _i(i).lastProp = null, this._doDispatchAxisPointer();
       }
     }, r.prototype._doDispatchAxisPointer = function() {
       var t = this._handle;
@@ -20964,7 +20979,7 @@ var yi = _t(), Pm = q, Rh = U, zP = (
     }, r.prototype.clear = function(t) {
       this._lastValue = null, this._lastStatus = null;
       var e = t.getZr(), i = this._group, n = this._handle;
-      e && i && (this._lastGraphicKey = null, i && e.remove(i), n && e.remove(n), this._group = null, this._handle = null, this._payloadInfo = null), il(this, "_doDispatchAxisPointer");
+      e && i && (this._lastGraphicKey = null, i && e.remove(i), n && e.remove(n), this._group = null, this._handle = null, this._payloadInfo = null), ol(this, "_doDispatchAxisPointer");
     }, r.prototype.doClear = function() {
     }, r.prototype.buildLabel = function(t, e, i) {
       return i = i || 0, {
@@ -20976,52 +20991,52 @@ var yi = _t(), Pm = q, Rh = U, zP = (
     }, r;
   }()
 );
-function Rm(r, t, e, i) {
-  xb(yi(e).lastProp, i) || (yi(e).lastProp = i, t ? zt(e, i, r) : (e.stopAnimation(), e.attr(i)));
+function Fm(r, t, e, i) {
+  Pb(_i(e).lastProp, i) || (_i(e).lastProp = i, t ? zt(e, i, r) : (e.stopAnimation(), e.attr(i)));
 }
-function xb(r, t) {
+function Pb(r, t) {
   if (Y(r) && Y(t)) {
     var e = !0;
     return A(t, function(i, n) {
-      e = e && xb(r[n], i);
+      e = e && Pb(r[n], i);
     }), !!e;
   } else
     return r === t;
 }
-function km(r, t) {
+function Vm(r, t) {
   r[t.get(["label", "show"]) ? "show" : "hide"]();
 }
-function kh(r) {
+function Bh(r) {
   return {
     x: r.x || 0,
     y: r.y || 0,
     rotation: r.rotation || 0
   };
 }
-function Em(r, t, e) {
+function $m(r, t, e) {
   var i = t.get("z"), n = t.get("zlevel");
   r && r.traverse(function(a) {
     a.type !== "group" && (i != null && (a.z = i), n != null && (a.zlevel = n), a.silent = e);
   });
 }
-function FP(r) {
+function KP(r) {
   var t = r.get("type"), e = r.getModel(t + "Style"), i;
   return t === "line" ? (i = e.getLineStyle(), i.fill = null) : t === "shadow" && (i = e.getAreaStyle(), i.stroke = null), i;
 }
-function VP(r, t, e, i, n) {
-  var a = e.get("value"), o = wb(a, t.axis, t.ecModel, e.get("seriesDataIndices"), {
+function QP(r, t, e, i, n) {
+  var a = e.get("value"), o = Rb(a, t.axis, t.ecModel, e.get("seriesDataIndices"), {
     precision: e.get(["label", "precision"]),
     formatter: e.get(["label", "formatter"])
-  }), s = e.getModel("label"), l = So(s.get("padding") || 0), u = s.getFont(), h = kc(o, u), f = n.position, v = h.width + l[1] + l[3], c = h.height + l[0] + l[2], d = n.align;
+  }), s = e.getModel("label"), l = xo(s.get("padding") || 0), u = s.getFont(), h = Nc(o, u), f = n.position, v = h.width + l[1] + l[3], c = h.height + l[0] + l[2], d = n.align;
   d === "right" && (f[0] -= v), d === "center" && (f[0] -= v / 2);
   var p = n.verticalAlign;
-  p === "bottom" && (f[1] -= c), p === "middle" && (f[1] -= c / 2), $P(f, v, c, i);
+  p === "bottom" && (f[1] -= c), p === "middle" && (f[1] -= c / 2), jP(f, v, c, i);
   var g = s.get("backgroundColor");
   (!g || g === "auto") && (g = t.get(["axisLine", "lineStyle", "color"])), r.label = {
     // shape: {x: 0, y: 0, width: width, height: height, r: labelModel.get('borderRadius')},
     x: f[0],
     y: f[1],
-    style: Ve(s, {
+    style: $e(s, {
       text: o,
       font: u,
       fill: s.getTextColor(),
@@ -21032,11 +21047,11 @@ function VP(r, t, e, i, n) {
     z2: 10
   };
 }
-function $P(r, t, e, i) {
+function jP(r, t, e, i) {
   var n = i.getWidth(), a = i.getHeight();
   r[0] = Math.min(r[0] + t, n) - t, r[1] = Math.min(r[1] + e, a) - e, r[0] = Math.max(r[0], 0), r[1] = Math.max(r[1], 0);
 }
-function wb(r, t, e, i, n) {
+function Rb(r, t, e, i, n) {
   r = t.scale.parse(r);
   var a = t.scale.getLabel({
     value: r
@@ -21047,7 +21062,7 @@ function wb(r, t, e, i, n) {
   }), o = n.formatter;
   if (o) {
     var s = {
-      value: wv(t, {
+      value: Cv(t, {
         value: r
       }),
       axisDimension: t.dim,
@@ -21061,19 +21076,19 @@ function wb(r, t, e, i, n) {
   }
   return a;
 }
-function Mb(r, t, e) {
-  var i = bn();
-  return Pc(i, i, e.rotation), lf(i, i, e.position), $r([r.dataToCoord(t), (e.labelOffset || 0) + (e.labelDirection || 1) * (e.labelMargin || 0)], i);
+function kb(r, t, e) {
+  var i = Sn();
+  return Ec(i, i, e.rotation), ff(i, i, e.position), Hr([r.dataToCoord(t), (e.labelOffset || 0) + (e.labelDirection || 1) * (e.labelMargin || 0)], i);
 }
-function HP(r, t, e, i, n, a) {
-  var o = Gr.innerTextLayout(e.rotation, 0, e.labelDirection);
-  e.labelMargin = n.get(["label", "margin"]), VP(t, i, n, a, {
-    position: Mb(i.axis, r, e),
+function JP(r, t, e, i, n, a) {
+  var o = Wr.innerTextLayout(e.rotation, 0, e.labelDirection);
+  e.labelMargin = n.get(["label", "margin"]), QP(t, i, n, a, {
+    position: kb(i.axis, r, e),
     align: o.textAlign,
     verticalAlign: o.textVerticalAlign
   });
 }
-function GP(r, t, e) {
+function tR(r, t, e) {
   return e = e || 0, {
     x1: r[e],
     y1: r[1 - e],
@@ -21081,7 +21096,7 @@ function GP(r, t, e) {
     y2: t[1 - e]
   };
 }
-function WP(r, t, e) {
+function eR(r, t, e) {
   return e = e || 0, {
     x: r[e],
     y: r[1 - e],
@@ -21089,7 +21104,7 @@ function WP(r, t, e) {
     height: t[1 - e]
   };
 }
-var UP = (
+var rR = (
   /** @class */
   function(r) {
     O(t, r);
@@ -21097,13 +21112,13 @@ var UP = (
       return r !== null && r.apply(this, arguments) || this;
     }
     return t.prototype.makeElOption = function(e, i, n, a, o) {
-      var s = n.axis, l = s.grid, u = a.get("type"), h = Om(l, s).getOtherAxis(s).getGlobalExtent(), f = s.toGlobalCoord(s.dataToCoord(i, !0));
+      var s = n.axis, l = s.grid, u = a.get("type"), h = Hm(l, s).getOtherAxis(s).getGlobalExtent(), f = s.toGlobalCoord(s.dataToCoord(i, !0));
       if (u && u !== "none") {
-        var v = FP(a), c = YP[u](s, f, h);
+        var v = KP(a), c = iR[u](s, f, h);
         c.style = v, e.graphicKey = c.type, e.pointer = c;
       }
-      var d = jf(l.model, n);
-      HP(
+      var d = ec(l.model, n);
+      JP(
         // @ts-ignore
         i,
         e,
@@ -21113,18 +21128,18 @@ var UP = (
         o
       );
     }, t.prototype.getHandleTransform = function(e, i, n) {
-      var a = jf(i.axis.grid.model, i, {
+      var a = ec(i.axis.grid.model, i, {
         labelInside: !1
       });
       a.labelMargin = n.get(["handle", "margin"]);
-      var o = Mb(i.axis, e, a);
+      var o = kb(i.axis, e, a);
       return {
         x: o[0],
         y: o[1],
         rotation: a.rotation + (a.labelDirection < 0 ? Math.PI : 0)
       };
     }, t.prototype.updateHandleTransform = function(e, i, n, a) {
-      var o = n.axis, s = o.grid, l = o.getGlobalExtent(!0), u = Om(s, o).getOtherAxis(o).getGlobalExtent(), h = o.dim === "x" ? 0 : 1, f = [e.x, e.y];
+      var o = n.axis, s = o.grid, l = o.getGlobalExtent(!0), u = Hm(s, o).getOtherAxis(o).getGlobalExtent(), h = o.dim === "x" ? 0 : 1, f = [e.x, e.y];
       f[h] += i[h], f[h] = Math.min(l[1], f[h]), f[h] = Math.max(l[0], f[h]);
       var v = (u[1] + u[0]) / 2, c = [v, v];
       c[h] = f[h];
@@ -21141,15 +21156,15 @@ var UP = (
         tooltipOption: d[h]
       };
     }, t;
-  }(zP)
+  }(qP)
 );
-function Om(r, t) {
+function Hm(r, t) {
   var e = {};
   return e[t.dim + "AxisIndex"] = t.index, r.getCartesian(e);
 }
-var YP = {
+var iR = {
   line: function(r, t, e) {
-    var i = GP([t, e[0]], [t, e[1]], Nm(r));
+    var i = tR([t, e[0]], [t, e[1]], Gm(r));
     return {
       type: "Line",
       subPixelOptimize: !0,
@@ -21160,14 +21175,14 @@ var YP = {
     var i = Math.max(1, r.getBandWidth()), n = e[1] - e[0];
     return {
       type: "Rect",
-      shape: WP([t - i / 2, e[0]], [i, n], Nm(r))
+      shape: eR([t - i / 2, e[0]], [i, n], Gm(r))
     };
   }
 };
-function Nm(r) {
+function Gm(r) {
   return r.dim === "x" ? 0 : 1;
 }
-var XP = (
+var nR = (
   /** @class */
   function(r) {
     O(t, r);
@@ -21232,39 +21247,39 @@ var XP = (
       }
     }, t;
   }(ct)
-), cr = _t(), ZP = A;
-function Tb(r, t, e) {
+), cr = _t(), aR = A;
+function Eb(r, t, e) {
   if (!K.node) {
     var i = t.getZr();
-    cr(i).records || (cr(i).records = {}), qP(i, t);
+    cr(i).records || (cr(i).records = {}), oR(i, t);
     var n = cr(i).records[r] || (cr(i).records[r] = {});
     n.handler = e;
   }
 }
-function qP(r, t) {
+function oR(r, t) {
   if (cr(r).initialized)
     return;
-  cr(r).initialized = !0, e("click", pt(Bm, "click")), e("mousemove", pt(Bm, "mousemove")), e("globalout", QP);
+  cr(r).initialized = !0, e("click", pt(Wm, "click")), e("mousemove", pt(Wm, "mousemove")), e("globalout", lR);
   function e(i, n) {
     r.on(i, function(a) {
-      var o = jP(t);
-      ZP(cr(r).records, function(s) {
+      var o = uR(t);
+      aR(cr(r).records, function(s) {
         s && n(s, a, o.dispatchAction);
-      }), KP(o.pendings, t);
+      }), sR(o.pendings, t);
     });
   }
 }
-function KP(r, t) {
+function sR(r, t) {
   var e = r.showTip.length, i = r.hideTip.length, n;
   e ? n = r.showTip[e - 1] : i && (n = r.hideTip[i - 1]), n && (n.dispatchAction = null, t.dispatchAction(n));
 }
-function QP(r, t, e) {
+function lR(r, t, e) {
   r.handler("leave", null, e);
 }
-function Bm(r, t, e, i) {
+function Wm(r, t, e, i) {
   t.handler(r, e, i);
 }
-function jP(r) {
+function uR(r) {
   var t = {
     showTip: [],
     hideTip: []
@@ -21277,13 +21292,13 @@ function jP(r) {
     pendings: t
   };
 }
-function nc(r, t) {
+function sc(r, t) {
   if (!K.node) {
     var e = t.getZr(), i = (cr(e).records || {})[r];
     i && (cr(e).records[r] = null);
   }
 }
-var JP = (
+var hR = (
   /** @class */
   function(r) {
     O(t, r);
@@ -21293,7 +21308,7 @@ var JP = (
     }
     return t.prototype.render = function(e, i, n) {
       var a = i.getComponent("tooltip"), o = e.get("triggerOn") || a && a.get("triggerOn") || "mousemove|click";
-      Tb("axisPointer", n, function(s, l, u) {
+      Eb("axisPointer", n, function(s, l, u) {
         o !== "none" && (s === "leave" || o.indexOf(s) >= 0) && u({
           type: "updateAxisPointer",
           currTrigger: s,
@@ -21302,19 +21317,19 @@ var JP = (
         });
       });
     }, t.prototype.remove = function(e, i) {
-      nc("axisPointer", i);
+      sc("axisPointer", i);
     }, t.prototype.dispose = function(e, i) {
-      nc("axisPointer", i);
+      sc("axisPointer", i);
     }, t.type = "axisPointer", t;
-  }(ve)
+  }(de)
 );
-function Cb(r, t) {
+function Ob(r, t) {
   var e = [], i = r.seriesIndex, n;
   if (i == null || !(n = t.getSeriesByIndex(i)))
     return {
       point: []
     };
-  var a = n.getData(), o = Ni(a, r);
+  var a = n.getData(), o = Bi(a, r);
   if (o == null || o < 0 || B(o))
     return {
       point: []
@@ -21339,30 +21354,30 @@ function Cb(r, t) {
     el: s
   };
 }
-var zm = _t();
-function tR(r, t, e) {
+var Um = _t();
+function fR(r, t, e) {
   var i = r.currTrigger, n = [r.x, r.y], a = r, o = r.dispatchAction || U(e.dispatchAction, e), s = t.getComponent("axisPointer").coordSysAxesInfo;
   if (s) {
-    ks(n) && (n = Cb({
+    Ns(n) && (n = Ob({
       seriesIndex: a.seriesIndex,
       // Do not use dataIndexInside from other ec instance.
       // FIXME: auto detect it?
       dataIndex: a.dataIndex
     }, t).point);
-    var l = ks(n), u = a.axesInfo, h = s.axesInfo, f = i === "leave" || ks(n), v = {}, c = {}, d = {
+    var l = Ns(n), u = a.axesInfo, h = s.axesInfo, f = i === "leave" || Ns(n), v = {}, c = {}, d = {
       list: [],
       map: {}
     }, p = {
-      showPointer: pt(rR, c),
-      showTooltip: pt(iR, d)
+      showPointer: pt(vR, c),
+      showTooltip: pt(dR, d)
     };
     A(s.coordSysMap, function(m, y) {
       var _ = l || m.containPoint(n);
       A(s.coordSysAxesInfo[y], function(b, x) {
-        var S = b.axis, w = sR(u, b);
+        var S = b.axis, w = yR(u, b);
         if (!f && _ && (!u || w)) {
           var T = w && w.value;
-          T == null && !l && (T = S.pointToData(n)), T != null && Fm(b, T, p, !1, v);
+          T == null && !l && (T = S.pointToData(n)), T != null && Ym(b, T, p, !1, v);
         }
       });
     });
@@ -21373,26 +21388,26 @@ function tR(r, t, e) {
         var S = c[x];
         if (b !== m && S) {
           var w = S.value;
-          _.mapper && (w = m.axis.scale.parse(_.mapper(w, Vm(b), Vm(m)))), g[m.key] = w;
+          _.mapper && (w = m.axis.scale.parse(_.mapper(w, Xm(b), Xm(m)))), g[m.key] = w;
         }
       });
     }), A(g, function(m, y) {
-      Fm(h[y], m, p, !0, v);
-    }), nR(c, h, v), aR(d, n, r, o), oR(h, o, e), v;
+      Ym(h[y], m, p, !0, v);
+    }), pR(c, h, v), gR(d, n, r, o), mR(h, o, e), v;
   }
 }
-function Fm(r, t, e, i, n) {
+function Ym(r, t, e, i, n) {
   var a = r.axis;
   if (!(a.scale.isBlank() || !a.containData(t))) {
     if (!r.involveSeries) {
       e.showPointer(r, t);
       return;
     }
-    var o = eR(t, r), s = o.payloadBatch, l = o.snapToValue;
+    var o = cR(t, r), s = o.payloadBatch, l = o.snapToValue;
     s[0] && n.seriesIndex == null && N(n, s[0]), !i && r.snap && a.containData(l) && l != null && (t = l), e.showPointer(r, t, s), e.showTooltip(r, o, l);
   }
 }
-function eR(r, t) {
+function cR(r, t) {
   var e = t.axis, i = e.dim, n = r, a = [], o = Number.MAX_VALUE, s = -1;
   return A(t.seriesModels, function(l, u) {
     var h = l.getData().mapDimensionsAll(i), f, v;
@@ -21426,16 +21441,16 @@ function eR(r, t) {
     snapToValue: n
   };
 }
-function rR(r, t, e, i) {
+function vR(r, t, e, i) {
   r[t.key] = {
     value: e,
     payloadBatch: i
   };
 }
-function iR(r, t, e, i) {
+function dR(r, t, e, i) {
   var n = e.payloadBatch, a = t.axis, o = a.model, s = t.axisPointerModel;
   if (!(!t.triggerTooltip || !n.length)) {
-    var l = t.coordSys.model, u = uo(l), h = r.map[u];
+    var l = t.coordSys.model, u = ho(l), h = r.map[u];
     h || (h = r.map[u] = {
       coordSysId: l.id,
       coordSysIndex: l.componentIndex,
@@ -21460,7 +21475,7 @@ function iR(r, t, e, i) {
     });
   }
 }
-function nR(r, t, e) {
+function pR(r, t, e) {
   var i = e.axesInfo = [];
   A(t, function(n, a) {
     var o = n.axisPointerModel.option, s = r[a];
@@ -21471,8 +21486,8 @@ function nR(r, t, e) {
     });
   });
 }
-function aR(r, t, e, i) {
-  if (ks(t) || !r.list.length) {
+function gR(r, t, e, i) {
+  if (Ns(t) || !r.list.length) {
     i({
       type: "hideTip"
     });
@@ -21492,8 +21507,8 @@ function aR(r, t, e, i) {
     dataByCoordSys: r.list
   });
 }
-function oR(r, t, e) {
-  var i = e.getZr(), n = "axisPointerLastHighlights", a = zm(i)[n] || {}, o = zm(i)[n] = {};
+function mR(r, t, e) {
+  var i = e.getZr(), n = "axisPointerLastHighlights", a = Um(i)[n] || {}, o = Um(i)[n] = {};
   A(r, function(u, h) {
     var f = u.axisPointerModel.option;
     f.status === "show" && u.triggerEmphasis && A(f.seriesDataIndices, function(v) {
@@ -21520,47 +21535,47 @@ function oR(r, t, e) {
     batch: s
   });
 }
-function sR(r, t) {
+function yR(r, t) {
   for (var e = 0; e < (r || []).length; e++) {
     var i = r[e];
     if (t.axis.dim === i.axisDim && t.axis.model.componentIndex === i.axisIndex)
       return i;
   }
 }
-function Vm(r) {
+function Xm(r) {
   var t = r.axis.model, e = {}, i = e.axisDim = r.axis.dim;
   return e.axisIndex = e[i + "AxisIndex"] = t.componentIndex, e.axisName = e[i + "AxisName"] = t.name, e.axisId = e[i + "AxisId"] = t.id, e;
 }
-function ks(r) {
+function Ns(r) {
   return !r || r[0] == null || isNaN(r[0]) || r[1] == null || isNaN(r[1]);
 }
-function Ab(r) {
-  gb.registerAxisPointerClass("CartesianAxisPointer", UP), r.registerComponentModel(XP), r.registerComponentView(JP), r.registerPreprocessor(function(t) {
+function Nb(r) {
+  Tb.registerAxisPointerClass("CartesianAxisPointer", rR), r.registerComponentModel(nR), r.registerComponentView(hR), r.registerPreprocessor(function(t) {
     if (t) {
       (!t.axisPointer || t.axisPointer.length === 0) && (t.axisPointer = {});
       var e = t.axisPointer.link;
       e && !B(e) && (t.axisPointer.link = [e]);
     }
   }), r.registerProcessor(r.PRIORITY.PROCESSOR.STATISTIC, function(t, e) {
-    t.getComponent("axisPointer").coordSysAxesInfo = cP(t, e);
+    t.getComponent("axisPointer").coordSysAxesInfo = wP(t, e);
   }), r.registerAction({
     type: "updateAxisPointer",
     event: "updateAxisPointer",
     update: ":updateAxisPointer"
-  }, tR);
+  }, fR);
 }
-function lR(r) {
-  Le(CP), Le(Ab);
+function _R(r) {
+  Pe(BP), Pe(Nb);
 }
-var $m = ["x", "y", "radius", "angle", "single"], uR = ["cartesian2d", "polar", "singleAxis"];
-function hR(r) {
+var Zm = ["x", "y", "radius", "angle", "single"], bR = ["cartesian2d", "polar", "singleAxis"];
+function SR(r) {
   var t = r.get("coordinateSystem");
-  return st(uR, t) >= 0;
+  return lt(bR, t) >= 0;
 }
-function zr(r) {
+function Fr(r) {
   return r + "Axis";
 }
-function fR(r, t) {
+function xR(r, t) {
   var e = Q(), i = [], n = Q();
   r.eachComponent({
     mainType: "dataZoom",
@@ -21592,13 +21607,13 @@ function fR(r, t) {
   }
   return i;
 }
-function Db(r) {
+function Bb(r) {
   var t = r.ecModel, e = {
     infoList: [],
     infoMap: Q()
   };
   return r.eachTargetAxis(function(i, n) {
-    var a = t.getComponent(zr(i), n);
+    var a = t.getComponent(Fr(i), n);
     if (a) {
       var o = a.getCoordSysModel();
       if (o) {
@@ -21611,7 +21626,7 @@ function Db(r) {
     }
   }), e;
 }
-var Eh = (
+var zh = (
   /** @class */
   function() {
     function r() {
@@ -21621,7 +21636,7 @@ var Eh = (
       this.indexMap[t] || (this.indexList.push(t), this.indexMap[t] = !0);
     }, r;
   }()
-), fl = (
+), dl = (
   /** @class */
   function(r) {
     O(t, r);
@@ -21630,10 +21645,10 @@ var Eh = (
       return e.type = t.type, e._autoThrottle = !0, e._noTarget = !0, e._rangePropMode = ["percent", "percent"], e;
     }
     return t.prototype.init = function(e, i, n) {
-      var a = Hm(e);
+      var a = qm(e);
       this.settledOption = a, this.mergeDefaultAndTheme(e, n), this._doInit(a);
     }, t.prototype.mergeOption = function(e) {
-      var i = Hm(e);
+      var i = qm(e);
       ot(this.option, e, !0), ot(this.settledOption, i, !0), this._doInit(i);
     }, t.prototype._doInit = function(e) {
       var i = this.option;
@@ -21649,11 +21664,11 @@ var Eh = (
       }, this);
     }, t.prototype._fillSpecifiedTargetAxis = function(e) {
       var i = !1;
-      return A($m, function(n) {
-        var a = this.getReferringComponents(zr(n), fM);
+      return A(Zm, function(n) {
+        var a = this.getReferringComponents(Fr(n), xM);
         if (a.specified) {
           i = !0;
-          var o = new Eh();
+          var o = new zh();
           A(a.models, function(s) {
             o.add(s.componentIndex);
           }), e.set(n, o);
@@ -21679,25 +21694,25 @@ var Eh = (
       function l(u, h) {
         var f = u[0];
         if (f) {
-          var v = new Eh();
+          var v = new zh();
           if (v.add(f.componentIndex), e.set(h, v), a = !1, h === "x" || h === "y") {
-            var c = f.getReferringComponents("grid", re).models[0];
+            var c = f.getReferringComponents("grid", ne).models[0];
             c && A(u, function(d) {
-              f.componentIndex !== d.componentIndex && c === d.getReferringComponents("grid", re).models[0] && v.add(d.componentIndex);
+              f.componentIndex !== d.componentIndex && c === d.getReferringComponents("grid", ne).models[0] && v.add(d.componentIndex);
             });
           }
         }
       }
-      a && A($m, function(u) {
+      a && A(Zm, function(u) {
         if (a) {
           var h = n.findComponents({
-            mainType: zr(u),
+            mainType: Fr(u),
             filter: function(v) {
               return v.get("type", !0) === "category";
             }
           });
           if (h[0]) {
-            var f = new Eh();
+            var f = new zh();
             f.add(h[0].componentIndex), e.set(u, f), a = !1;
           }
         }
@@ -21723,7 +21738,7 @@ var Eh = (
     }, t.prototype.getFirstTargetAxisModel = function() {
       var e;
       return this.eachTargetAxis(function(i, n) {
-        e == null && (e = this.ecModel.getComponent(zr(i), n));
+        e == null && (e = this.ecModel.getComponent(Fr(i), n));
       }, this), e;
     }, t.prototype.eachTargetAxis = function(e, i) {
       this._targetAxisInfoMap.each(function(n, a) {
@@ -21738,7 +21753,7 @@ var Eh = (
     }, t.prototype.getAxisModel = function(e, i) {
       var n = this._targetAxisInfoMap.get(e);
       if (n && n.indexMap[i])
-        return this.ecModel.getComponent(zr(e), i);
+        return this.ecModel.getComponent(Fr(e), i);
     }, t.prototype.setRawRange = function(e) {
       var i = this.option, n = this.settledOption;
       A([["start", "startValue"], ["end", "endValue"]], function(a) {
@@ -21784,13 +21799,13 @@ var Eh = (
     }, t;
   }(ct)
 );
-function Hm(r) {
+function qm(r) {
   var t = {};
   return A(["start", "end", "startValue", "endValue", "throttle"], function(e) {
     r.hasOwnProperty(e) && (t[e] = r[e]);
   }), t;
 }
-var Lb = (
+var zb = (
   /** @class */
   function(r) {
     O(t, r);
@@ -21801,8 +21816,8 @@ var Lb = (
     return t.prototype.render = function(e, i, n, a) {
       this.dataZoomModel = e, this.ecModel = i, this.api = n;
     }, t.type = "dataZoom", t;
-  }(ve)
-), fn = A, Gm = bi, cR = (
+  }(de)
+), cn = A, Km = Si, wR = (
   /** @class */
   function() {
     function r(t, e, i, n) {
@@ -21817,8 +21832,8 @@ var Lb = (
     }, r.prototype.getTargetSeriesModels = function() {
       var t = [];
       return this.ecModel.eachSeries(function(e) {
-        if (hR(e)) {
-          var i = zr(this._dimName), n = e.getReferringComponents(i, re).models[0];
+        if (SR(e)) {
+          var i = Fr(this._dimName), n = e.getReferringComponents(i, ne).models[0];
           n && this._axisIndex === n.componentIndex && t.push(e);
         }
       }, this), t;
@@ -21828,15 +21843,15 @@ var Lb = (
       return q(this._minMaxSpan);
     }, r.prototype.calculateDataWindow = function(t) {
       var e = this._dataExtent, i = this.getAxisModel(), n = i.axis.scale, a = this._dataZoomModel.getRangePropMode(), o = [0, 100], s = [], l = [], u;
-      fn(["start", "end"], function(v, c) {
+      cn(["start", "end"], function(v, c) {
         var d = t[v], p = t[v + "Value"];
         a[c] === "percent" ? (d == null && (d = o[c]), p = n.parse(xt(d, o, e))) : (u = !0, p = p == null ? e[c] : n.parse(p), d = xt(p, e, o)), l[c] = p == null || isNaN(p) ? e[c] : p, s[c] = d == null || isNaN(d) ? o[c] : d;
-      }), Gm(l), Gm(s);
+      }), Km(l), Km(s);
       var h = this._minMaxSpan;
       u ? f(l, s, e, o, !1) : f(s, l, o, e, !0);
       function f(v, c, d, p, g) {
         var m = g ? "Span" : "ValueSpan";
-        wo(0, v, d, "all", h["min" + m], h["max" + m]);
+        Mo(0, v, d, "all", h["min" + m], h["max" + m]);
         for (var y = 0; y < 2; y++)
           c[y] = xt(v[y], d, p, !0), g && (c[y] = n.parse(c[y]));
       }
@@ -21847,7 +21862,7 @@ var Lb = (
     }, r.prototype.reset = function(t) {
       if (t === this._dataZoomModel) {
         var e = this.getTargetSeriesModels();
-        this._dataExtent = vR(this, this._dimName, e), this._updateMinMaxSpan();
+        this._dataExtent = MR(this, this._dimName, e), this._updateMinMaxSpan();
         var i = this.calculateDataWindow(t.settledOption);
         this._valueWindow = i.valueWindow, this._percentWindow = i.percentWindow, this._setAxisModel();
       }
@@ -21857,7 +21872,7 @@ var Lb = (
       var i = this._dimName, n = this.getTargetSeriesModels(), a = t.get("filterMode"), o = this._valueWindow;
       if (a === "none")
         return;
-      fn(n, function(l) {
+      cn(n, function(l) {
         var u = l.getData(), h = u.mapDimensionsAll(i);
         if (h.length) {
           if (a === "weakFilter") {
@@ -21874,7 +21889,7 @@ var Lb = (
               return g && d && p;
             });
           } else
-            fn(h, function(c) {
+            cn(h, function(c) {
               if (a === "empty")
                 l.setData(u = u.map(c, function(p) {
                   return s(p) ? p : NaN;
@@ -21884,7 +21899,7 @@ var Lb = (
                 d[c] = o, u.selectRange(d);
               }
             });
-          fn(h, function(c) {
+          cn(h, function(c) {
             u.setApproximateExtent(o, c);
           });
         }
@@ -21894,14 +21909,14 @@ var Lb = (
       }
     }, r.prototype._updateMinMaxSpan = function() {
       var t = this._minMaxSpan = {}, e = this._dataZoomModel, i = this._dataExtent;
-      fn(["min", "max"], function(n) {
+      cn(["min", "max"], function(n) {
         var a = e.get(n + "Span"), o = e.get(n + "ValueSpan");
         o != null && (o = this.getAxisModel().axis.scale.parse(o)), o != null ? a = xt(i[0] + o, i, [0, 100], !0) : a != null && (o = xt(a, [0, 100], i, !0) - i[0]), t[n + "Span"] = a, t[n + "ValueSpan"] = o;
       }, this);
     }, r.prototype._setAxisModel = function() {
       var t = this.getAxisModel(), e = this._percentWindow, i = this._valueWindow;
       if (e) {
-        var n = x0(i, [0, 500]);
+        var n = P0(i, [0, 500]);
         n = Math.min(n, 20);
         var a = t.axis.scale.rawExtentInfo;
         e[0] !== 0 && a.setDeterminedMinMax("min", +i[0].toFixed(n)), e[1] !== 100 && a.setDeterminedMinMax("max", +i[1].toFixed(n)), a.freeze();
@@ -21909,15 +21924,15 @@ var Lb = (
     }, r;
   }()
 );
-function vR(r, t, e) {
+function MR(r, t, e) {
   var i = [1 / 0, -1 / 0];
-  fn(e, function(o) {
-    O2(i, o.getData(), t);
+  cn(e, function(o) {
+    Y2(i, o.getData(), t);
   });
-  var n = r.getAxisModel(), a = H1(n.axis.scale, n, i).calculate();
+  var n = r.getAxisModel(), a = Q1(n.axis.scale, n, i).calculate();
   return [a.min, a.max];
 }
-var dR = {
+var TR = {
   // `dataZoomProcessor` will only be performed in needed series. Consider if
   // there is a line series and a pie series, it is better not to update the
   // line series if only pie series is needed to be updated.
@@ -21925,7 +21940,7 @@ var dR = {
     function t(n) {
       r.eachComponent("dataZoom", function(a) {
         a.eachTargetAxis(function(o, s) {
-          var l = r.getComponent(zr(o), s);
+          var l = r.getComponent(Fr(o), s);
           n(o, s, l, a);
         });
       });
@@ -21935,7 +21950,7 @@ var dR = {
     });
     var e = [];
     t(function(n, a, o, s) {
-      o.__dzAxisProxy || (o.__dzAxisProxy = new cR(n, a, s, r), e.push(o.__dzAxisProxy));
+      o.__dzAxisProxy || (o.__dzAxisProxy = new wR(n, a, s, r), e.push(o.__dzAxisProxy));
     });
     var i = Q();
     return A(e, function(n) {
@@ -21968,9 +21983,9 @@ var dR = {
     });
   }
 };
-function pR(r) {
+function CR(r) {
   r.registerAction("dataZoom", function(t, e) {
-    var i = fR(e, t);
+    var i = xR(e, t);
     A(i, function(n) {
       n.setRawRange({
         start: t.start,
@@ -21981,14 +21996,14 @@ function pR(r) {
     });
   });
 }
-var Wm = !1;
-function Ib(r) {
-  Wm || (Wm = !0, r.registerProcessor(r.PRIORITY.PROCESSOR.FILTER, dR), pR(r), r.registerSubTypeDefaulter("dataZoom", function() {
+var Qm = !1;
+function Fb(r) {
+  Qm || (Qm = !0, r.registerProcessor(r.PRIORITY.PROCESSOR.FILTER, TR), CR(r), r.registerSubTypeDefaulter("dataZoom", function() {
     return "slider";
   }));
 }
-function gR(r, t) {
-  var e = So(t.get("padding")), i = t.getItemStyle(["color", "opacity"]);
+function AR(r, t) {
+  var e = xo(t.get("padding")), i = t.getItemStyle(["color", "opacity"]);
   return i.fill = t.get("backgroundColor"), r = new bt({
     shape: {
       x: r.x - e[3],
@@ -22002,7 +22017,7 @@ function gR(r, t) {
     z2: -1
   }), r;
 }
-var mR = (
+var DR = (
   /** @class */
   function(r) {
     O(t, r);
@@ -22079,57 +22094,57 @@ var mR = (
     }, t;
   }(ct)
 );
-function Pb(r) {
+function Vb(r) {
   var t = r.get("confine");
   return t != null ? !!t : r.get("renderMode") === "richText";
 }
-function Rb(r) {
+function $b(r) {
   if (K.domSupported) {
     for (var t = document.documentElement.style, e = 0, i = r.length; e < i; e++)
       if (r[e] in t)
         return r[e];
   }
 }
-var kb = Rb(["transform", "webkitTransform", "OTransform", "MozTransform", "msTransform"]), yR = Rb(["webkitTransition", "transition", "OTransition", "MozTransition", "msTransition"]);
-function Eb(r, t) {
+var Hb = $b(["transform", "webkitTransform", "OTransform", "MozTransform", "msTransform"]), LR = $b(["webkitTransition", "transition", "OTransition", "MozTransition", "msTransition"]);
+function Gb(r, t) {
   if (!r)
     return t;
-  t = x_(t, !0);
+  t = P_(t, !0);
   var e = r.indexOf(t);
   return r = e === -1 ? t : "-" + r.slice(0, e) + "-" + t, r.toLowerCase();
 }
-function _R(r, t) {
+function IR(r, t) {
   var e = r.currentStyle || document.defaultView && document.defaultView.getComputedStyle(r);
   return e ? e[t] : null;
 }
-var bR = Eb(yR, "transition"), Lv = Eb(kb, "transform"), SR = "position:absolute;display:block;border-style:solid;white-space:nowrap;z-index:9999999;" + (K.transform3dSupported ? "will-change:transform;" : "");
-function xR(r) {
+var PR = Gb(LR, "transition"), Rv = Gb(Hb, "transform"), RR = "position:absolute;display:block;border-style:solid;white-space:nowrap;z-index:9999999;" + (K.transform3dSupported ? "will-change:transform;" : "");
+function kR(r) {
   return r = r === "left" ? "right" : r === "right" ? "left" : r === "top" ? "bottom" : "top", r;
 }
-function wR(r, t, e) {
+function ER(r, t, e) {
   if (!G(e) || e === "inside")
     return "";
   var i = r.get("backgroundColor"), n = r.get("borderWidth");
-  t = Bi(t);
-  var a = xR(e), o = Math.max(Math.round(n) * 1.5, 6), s = "", l = Lv + ":", u;
-  st(["left", "right"], a) > -1 ? (s += "top:50%", l += "translateY(-50%) rotate(" + (u = a === "left" ? -225 : -45) + "deg)") : (s += "left:50%", l += "translateX(-50%) rotate(" + (u = a === "top" ? 225 : 45) + "deg)");
+  t = zi(t);
+  var a = kR(e), o = Math.max(Math.round(n) * 1.5, 6), s = "", l = Rv + ":", u;
+  lt(["left", "right"], a) > -1 ? (s += "top:50%", l += "translateY(-50%) rotate(" + (u = a === "left" ? -225 : -45) + "deg)") : (s += "left:50%", l += "translateX(-50%) rotate(" + (u = a === "top" ? 225 : 45) + "deg)");
   var h = u * Math.PI / 180, f = o + n, v = f * Math.abs(Math.cos(h)) + f * Math.abs(Math.sin(h)), c = Math.round(((v - Math.SQRT2 * n) / 2 + Math.SQRT2 * n - (v - f) / 2) * 100) / 100;
   s += ";" + a + ":-" + c + "px";
   var d = t + " solid " + n + "px;", p = ["position:absolute;width:" + o + "px;height:" + o + "px;z-index:-1;", s + ";" + l + ";", "border-bottom:" + d, "border-right:" + d, "background-color:" + i + ";"];
   return '<div style="' + p.join("") + '"></div>';
 }
-function MR(r, t) {
+function OR(r, t) {
   var e = "cubic-bezier(0.23,1,0.32,1)", i = " " + r / 2 + "s " + e, n = "opacity" + i + ",visibility" + i;
-  return t || (i = " " + r + "s " + e, n += K.transformSupported ? "," + Lv + i : ",left" + i + ",top" + i), bR + ":" + n;
+  return t || (i = " " + r + "s " + e, n += K.transformSupported ? "," + Rv + i : ",left" + i + ",top" + i), PR + ":" + n;
 }
-function Um(r, t, e) {
+function jm(r, t, e) {
   var i = r.toFixed(0) + "px", n = t.toFixed(0) + "px";
   if (!K.transformSupported)
     return e ? "top:" + n + ";left:" + i + ";" : [["top", n], ["left", i]];
   var a = K.transform3dSupported, o = "translate" + (a ? "3d" : "") + "(" + i + "," + n + (a ? ",0" : "") + ")";
-  return e ? "top:0;left:0;" + Lv + ":" + o + ";" : [["top", 0], ["left", 0], [kb, o]];
+  return e ? "top:0;left:0;" + Rv + ":" + o + ";" : [["top", 0], ["left", 0], [Hb, o]];
 }
-function TR(r) {
+function NR(r) {
   var t = [], e = r.get("fontSize"), i = r.getTextColor();
   i && t.push("color:" + i), t.push("font:" + r.getFont());
   var n = j(r.get("lineHeight"), Math.round(e * 3 / 2));
@@ -22140,18 +22155,18 @@ function TR(r) {
     h && t.push("text-" + u + ":" + h);
   }), t.join(";");
 }
-function CR(r, t, e) {
-  var i = [], n = r.get("transitionDuration"), a = r.get("backgroundColor"), o = r.get("shadowBlur"), s = r.get("shadowColor"), l = r.get("shadowOffsetX"), u = r.get("shadowOffsetY"), h = r.getModel("textStyle"), f = Z_(r, "html"), v = l + "px " + u + "px " + o + "px " + s;
-  return i.push("box-shadow:" + v), t && n && i.push(MR(n, e)), a && i.push("background-color:" + a), A(["width", "color", "radius"], function(c) {
-    var d = "border-" + c, p = x_(d), g = r.get(p);
+function BR(r, t, e) {
+  var i = [], n = r.get("transitionDuration"), a = r.get("backgroundColor"), o = r.get("shadowBlur"), s = r.get("shadowColor"), l = r.get("shadowOffsetX"), u = r.get("shadowOffsetY"), h = r.getModel("textStyle"), f = i1(r, "html"), v = l + "px " + u + "px " + o + "px " + s;
+  return i.push("box-shadow:" + v), t && n && i.push(OR(n, e)), a && i.push("background-color:" + a), A(["width", "color", "radius"], function(c) {
+    var d = "border-" + c, p = P_(d), g = r.get(p);
     g != null && i.push(d + ":" + g + (c === "color" ? "" : "px"));
-  }), i.push(TR(h)), f != null && i.push("padding:" + So(f).join("px ") + "px"), i.join(";") + ";";
+  }), i.push(NR(h)), f != null && i.push("padding:" + xo(f).join("px ") + "px"), i.join(";") + ";";
 }
-function Ym(r, t, e, i, n) {
+function Jm(r, t, e, i, n) {
   var a = t && t.painter;
   if (e) {
     var o = a && a.getViewportRoot();
-    o && Vx(r, o, e, i, n);
+    o && Qx(r, o, e, i, n);
   } else {
     r[0] = i, r[1] = n;
     var s = a && a.getViewportRootOffset();
@@ -22159,7 +22174,7 @@ function Ym(r, t, e, i, n) {
   }
   r[2] = r[0] / t.getWidth(), r[3] = r[1] / t.getHeight();
 }
-var AR = (
+var zR = (
   /** @class */
   function() {
     function r(t, e) {
@@ -22167,15 +22182,15 @@ var AR = (
         return null;
       var i = document.createElement("div");
       i.domBelongToZr = !0, this.el = i;
-      var n = this._zr = t.getZr(), a = e.appendTo, o = a && (G(a) ? document.querySelector(a) : Za(a) ? a : X(a) && a(t.getDom()));
-      Ym(this._styleCoord, n, o, t.getWidth() / 2, t.getHeight() / 2), (o || t.getDom()).appendChild(i), this._api = t, this._container = o;
+      var n = this._zr = t.getZr(), a = e.appendTo, o = a && (G(a) ? document.querySelector(a) : qa(a) ? a : X(a) && a(t.getDom()));
+      Jm(this._styleCoord, n, o, t.getWidth() / 2, t.getHeight() / 2), (o || t.getDom()).appendChild(i), this._api = t, this._container = o;
       var s = this;
       i.onmouseenter = function() {
         s._enterable && (clearTimeout(s._hideTimeout), s._show = !0), s._inContent = !0;
       }, i.onmousemove = function(l) {
         if (l = l || window.event, !s._enterable) {
           var u = n.handler, h = n.painter.getViewportRoot();
-          _e(h, l, !0), u.dispatch("mousemove", l);
+          Se(h, l, !0), u.dispatch("mousemove", l);
         }
       }, i.onmouseleave = function() {
         s._inContent = !1, s._enterable && s._show && s.hideLater(s._hideDelay);
@@ -22183,7 +22198,7 @@ var AR = (
     }
     return r.prototype.update = function(t) {
       if (!this._container) {
-        var e = this._api.getDom(), i = _R(e, "position"), n = e.style;
+        var e = this._api.getDom(), i = IR(e, "position"), n = e.style;
         n.position !== "absolute" && i !== "absolute" && (n.position = "relative");
       }
       var a = t.get("alwaysShowContent");
@@ -22191,7 +22206,7 @@ var AR = (
     }, r.prototype.show = function(t, e) {
       clearTimeout(this._hideTimeout), clearTimeout(this._longHideTimeout);
       var i = this.el, n = i.style, a = this._styleCoord;
-      i.innerHTML ? n.cssText = SR + CR(t, !this._firstShow, this._longHide) + Um(a[0], a[1], !0) + ("border-color:" + Bi(e) + ";") + (t.get("extraCssText") || "") + (";pointer-events:" + (this._enterable ? "auto" : "none")) : n.display = "none", this._show = !0, this._firstShow = !1, this._longHide = !1;
+      i.innerHTML ? n.cssText = RR + BR(t, !this._firstShow, this._longHide) + jm(a[0], a[1], !0) + ("border-color:" + zi(e) + ";") + (t.get("extraCssText") || "") + (";pointer-events:" + (this._enterable ? "auto" : "none")) : n.display = "none", this._show = !0, this._firstShow = !1, this._longHide = !1;
     }, r.prototype.setContent = function(t, e, i, n, a) {
       var o = this.el;
       if (t == null) {
@@ -22199,12 +22214,12 @@ var AR = (
         return;
       }
       var s = "";
-      if (G(a) && i.get("trigger") === "item" && !Pb(i) && (s = wR(i, n, a)), G(t))
+      if (G(a) && i.get("trigger") === "item" && !Vb(i) && (s = ER(i, n, a)), G(t))
         o.innerHTML = t + s;
       else if (t) {
         o.innerHTML = "", B(t) || (t = [t]);
         for (var l = 0; l < t.length; l++)
-          Za(t[l]) && t[l].parentNode !== o && o.appendChild(t[l]);
+          qa(t[l]) && t[l].parentNode !== o && o.appendChild(t[l]);
         if (s && o.childNodes.length) {
           var u = document.createElement("div");
           u.innerHTML = s, o.appendChild(u);
@@ -22218,8 +22233,8 @@ var AR = (
     }, r.prototype.moveTo = function(t, e) {
       if (this.el) {
         var i = this._styleCoord;
-        if (Ym(i, this._zr, this._container, t, e), i[0] != null && i[1] != null) {
-          var n = this.el.style, a = Um(i[0], i[1]);
+        if (Jm(i, this._zr, this._container, t, e), i[0] != null && i[1] != null) {
+          var n = this.el.style, a = jm(i[0], i[1]);
           A(a, function(o) {
             n[o[0]] = o[1];
           });
@@ -22243,11 +22258,11 @@ var AR = (
       t && t.removeChild(this.el), this.el = this._container = null;
     }, r;
   }()
-), DR = (
+), FR = (
   /** @class */
   function() {
     function r(t) {
-      this._show = !1, this._styleCoord = [0, 0, 0, 0], this._alwaysShowContent = !1, this._enterable = !0, this._zr = t.getZr(), Zm(this._styleCoord, this._zr, t.getWidth() / 2, t.getHeight() / 2);
+      this._show = !1, this._styleCoord = [0, 0, 0, 0], this._alwaysShowContent = !1, this._enterable = !0, this._zr = t.getZr(), ey(this._styleCoord, this._zr, t.getWidth() / 2, t.getHeight() / 2);
     }
     return r.prototype.update = function(t) {
       var e = t.get("alwaysShowContent");
@@ -22256,7 +22271,7 @@ var AR = (
       this._hideTimeout && clearTimeout(this._hideTimeout), this.el.show(), this._show = !0;
     }, r.prototype.setContent = function(t, e, i, n, a) {
       var o = this;
-      Y(t) && Jt(""), this.el && this._zr.remove(this.el);
+      Y(t) && ee(""), this.el && this._zr.remove(this.el);
       var s = i.getModel("textStyle");
       this.el = new It({
         style: {
@@ -22267,7 +22282,7 @@ var AR = (
           borderColor: n,
           textShadowColor: s.get("textShadowColor"),
           fill: i.get(["textStyle", "color"]),
-          padding: Z_(i, "richText"),
+          padding: i1(i, "richText"),
           verticalAlign: "top",
           align: "left"
         },
@@ -22286,14 +22301,14 @@ var AR = (
     }, r.prototype.setEnterable = function(t) {
       this._enterable = t;
     }, r.prototype.getSize = function() {
-      var t = this.el, e = this.el.getBoundingRect(), i = Xm(t.style);
+      var t = this.el, e = this.el.getBoundingRect(), i = ty(t.style);
       return [e.width + i.left + i.right, e.height + i.top + i.bottom];
     }, r.prototype.moveTo = function(t, e) {
       var i = this.el;
       if (i) {
         var n = this._styleCoord;
-        Zm(n, this._zr, t, e), t = n[0], e = n[1];
-        var a = i.style, o = kr(a.borderWidth || 0), s = Xm(a);
+        ey(n, this._zr, t, e), t = n[0], e = n[1];
+        var a = i.style, o = Er(a.borderWidth || 0), s = ty(a);
         i.x = t + o + s.left, i.y = e + o + s.top, i.markRedraw();
       }
     }, r.prototype._moveIfResized = function() {
@@ -22310,29 +22325,29 @@ var AR = (
     }, r;
   }()
 );
-function kr(r) {
+function Er(r) {
   return Math.max(0, r);
 }
-function Xm(r) {
-  var t = kr(r.shadowBlur || 0), e = kr(r.shadowOffsetX || 0), i = kr(r.shadowOffsetY || 0);
+function ty(r) {
+  var t = Er(r.shadowBlur || 0), e = Er(r.shadowOffsetX || 0), i = Er(r.shadowOffsetY || 0);
   return {
-    left: kr(t - e),
-    right: kr(t + e),
-    top: kr(t - i),
-    bottom: kr(t + i)
+    left: Er(t - e),
+    right: Er(t + e),
+    top: Er(t - i),
+    bottom: Er(t + i)
   };
 }
-function Zm(r, t, e, i) {
+function ey(r, t, e, i) {
   r[0] = e, r[1] = i, r[2] = r[0] / t.getWidth(), r[3] = r[1] / t.getHeight();
 }
-var LR = new bt({
+var VR = new bt({
   shape: {
     x: -1,
     y: -1,
     width: 2,
     height: 2
   }
-}), IR = (
+}), $R = (
   /** @class */
   function(r) {
     O(t, r);
@@ -22342,8 +22357,8 @@ var LR = new bt({
     }
     return t.prototype.init = function(e, i) {
       if (!(K.node || !i.getDom())) {
-        var n = e.getComponent("tooltip"), a = this._renderMode = vM(n.get("renderMode"));
-        this._tooltipContent = a === "richText" ? new DR(i) : new AR(i, {
+        var n = e.getComponent("tooltip"), a = this._renderMode = MM(n.get("renderMode"));
+        this._tooltipContent = a === "richText" ? new FR(i) : new zR(i, {
           appendTo: n.get("appendToBody", !0) ? "body" : n.get("appendTo", !0)
         });
       }
@@ -22351,11 +22366,11 @@ var LR = new bt({
       if (!(K.node || !n.getDom())) {
         this.group.removeAll(), this._tooltipModel = e, this._ecModel = i, this._api = n;
         var a = this._tooltipContent;
-        a.update(e), a.setEnterable(e.get("enterable")), this._initGlobalListener(), this._keepShow(), this._renderMode !== "richText" && e.get("transitionDuration") ? Gl(this, "_updatePosition", 50, "fixRate") : il(this, "_updatePosition");
+        a.update(e), a.setEnterable(e.get("enterable")), this._initGlobalListener(), this._keepShow(), this._renderMode !== "richText" && e.get("transitionDuration") ? Yl(this, "_updatePosition", 50, "fixRate") : ol(this, "_updatePosition");
       }
     }, t.prototype._initGlobalListener = function() {
       var e = this._tooltipModel, i = e.get("triggerOn");
-      Tb("itemTooltip", this._api, U(function(n, a, o) {
+      Eb("itemTooltip", this._api, U(function(n, a, o) {
         i !== "none" && (i.indexOf(n) >= 0 ? this._tryShow(a, o) : n === "leave" && this._hide(o));
       }, this));
     }, t.prototype._keepShow = function() {
@@ -22372,9 +22387,9 @@ var LR = new bt({
       }
     }, t.prototype.manuallyShowTip = function(e, i, n, a) {
       if (!(a.from === this.uid || K.node || !n.getDom())) {
-        var o = qm(a, n);
+        var o = ry(a, n);
         this._ticket = "";
-        var s = a.dataByCoordSys, l = ER(a, i, n);
+        var s = a.dataByCoordSys, l = UR(a, i, n);
         if (l) {
           var u = l.el.getBoundingRect().clone();
           u.applyTransform(l.el.transform), this._tryShow({
@@ -22387,7 +22402,7 @@ var LR = new bt({
             positionDefault: "bottom"
           }, o);
         } else if (a.tooltip && a.x != null && a.y != null) {
-          var h = LR;
+          var h = VR;
           h.x = a.x, h.y = a.y, h.update(), at(h).tooltipConfig = {
             name: null,
             option: a.tooltip
@@ -22407,7 +22422,7 @@ var LR = new bt({
         else if (a.seriesIndex != null) {
           if (this._manuallyAxisShowTip(e, i, n, a))
             return;
-          var f = Cb(a, i), v = f.point[0], c = f.point[1];
+          var f = Ob(a, i), v = f.point[0], c = f.point[1];
           v != null && c != null && this._tryShow({
             offsetX: v,
             offsetY: c,
@@ -22430,13 +22445,13 @@ var LR = new bt({
       }
     }, t.prototype.manuallyHideTip = function(e, i, n, a) {
       var o = this._tooltipContent;
-      this._tooltipModel && o.hideLater(this._tooltipModel.get("hideDelay")), this._lastX = this._lastY = this._lastDataByCoordSys = null, a.from !== this.uid && this._hide(qm(a, n));
+      this._tooltipModel && o.hideLater(this._tooltipModel.get("hideDelay")), this._lastX = this._lastY = this._lastDataByCoordSys = null, a.from !== this.uid && this._hide(ry(a, n));
     }, t.prototype._manuallyAxisShowTip = function(e, i, n, a) {
       var o = a.seriesIndex, s = a.dataIndex, l = i.getComponent("axisPointer").coordSysAxesInfo;
       if (!(o == null || s == null || l == null)) {
         var u = i.getSeriesByIndex(o);
         if (u) {
-          var h = u.getData(), f = ga([h.getItemModel(s), u, (u.coordinateSystem || {}).model], this._tooltipModel);
+          var h = u.getData(), f = ma([h.getItemModel(s), u, (u.coordinateSystem || {}).model], this._tooltipModel);
           if (f.get("trigger") === "axis")
             return n.dispatchAction({
               type: "updateAxisPointer",
@@ -22459,7 +22474,7 @@ var LR = new bt({
             return;
           this._lastDataByCoordSys = null;
           var l, u;
-          gn(n, function(h) {
+          mn(n, function(h) {
             if (at(h).dataIndex != null)
               return l = h, !0;
             if (at(h).tooltipConfig != null)
@@ -22472,15 +22487,15 @@ var LR = new bt({
       var n = e.get("showDelay");
       i = U(i, this), clearTimeout(this._showTimout), n > 0 ? this._showTimout = setTimeout(i, n) : i();
     }, t.prototype._showAxisTooltip = function(e, i) {
-      var n = this._ecModel, a = this._tooltipModel, o = [i.offsetX, i.offsetY], s = ga([i.tooltipOption], a), l = this._renderMode, u = [], h = Fi("section", {
+      var n = this._ecModel, a = this._tooltipModel, o = [i.offsetX, i.offsetY], s = ma([i.tooltipOption], a), l = this._renderMode, u = [], h = Vi("section", {
         blocks: [],
         noHeader: !0
-      }), f = [], v = new rh();
+      }), f = [], v = new oh();
       A(e, function(y) {
         A(y.dataByAxis, function(_) {
           var b = n.getComponent(_.axisDim + "Axis", _.axisIndex), x = _.value;
           if (!(!b || x == null)) {
-            var S = wb(x, b.axis, n, _.seriesDataIndices, _.valueLabelOpt), w = Fi("section", {
+            var S = Rb(x, b.axis, n, _.seriesDataIndices, _.valueLabelOpt), w = Vi("section", {
               header: S,
               noHeader: !je(S),
               sortBlocks: !0,
@@ -22489,12 +22504,12 @@ var LR = new bt({
             h.blocks.push(w), A(_.seriesDataIndices, function(T) {
               var C = n.getSeriesByIndex(T.seriesIndex), D = T.dataIndexInside, M = C.getDataParams(D);
               if (!(M.dataIndex < 0)) {
-                M.axisDim = _.axisDim, M.axisIndex = _.axisIndex, M.axisType = _.axisType, M.axisId = _.axisId, M.axisValue = wv(b.axis, {
+                M.axisDim = _.axisDim, M.axisIndex = _.axisIndex, M.axisType = _.axisType, M.axisId = _.axisId, M.axisValue = Cv(b.axis, {
                   value: x
-                }), M.axisValueLabel = S, M.marker = v.makeTooltipMarker("item", Bi(M.color), l);
-                var I = qp(C.formatTooltip(D, !0, null)), P = I.frag;
+                }), M.axisValueLabel = S, M.marker = v.makeTooltipMarker("item", zi(M.color), l);
+                var I = rg(C.formatTooltip(D, !0, null)), P = I.frag;
                 if (P) {
-                  var R = ga([C], a).get("valueFormatter");
+                  var R = ma([C], a).get("valueFormatter");
                   w.blocks.push(R ? N({
                     valueFormatter: R
                   }, P) : P);
@@ -22505,7 +22520,7 @@ var LR = new bt({
           }
         });
       }), h.blocks.reverse(), f.reverse();
-      var c = i.position, d = s.get("order"), p = tg(h, v, l, d, n.get("useUTC"), s.get("textStyle"));
+      var c = i.position, d = s.get("order"), p = sg(h, v, l, d, n.get("useUTC"), s.get("textStyle"));
       p && f.unshift(p);
       var g = l === "richText" ? `
 
@@ -22514,13 +22529,13 @@ var LR = new bt({
         this._updateContentNotChangedOnAxis(e, u) ? this._updatePosition(s, c, o[0], o[1], this._tooltipContent, u) : this._showTooltipContent(s, m, u, Math.random() + "", o[0], o[1], c, null, v);
       });
     }, t.prototype._showSeriesItemTooltip = function(e, i, n) {
-      var a = this._ecModel, o = at(i), s = o.seriesIndex, l = a.getSeriesByIndex(s), u = o.dataModel || l, h = o.dataIndex, f = o.dataType, v = u.getData(f), c = this._renderMode, d = e.positionDefault, p = ga([v.getItemModel(h), u, l && (l.coordinateSystem || {}).model], this._tooltipModel, d ? {
+      var a = this._ecModel, o = at(i), s = o.seriesIndex, l = a.getSeriesByIndex(s), u = o.dataModel || l, h = o.dataIndex, f = o.dataType, v = u.getData(f), c = this._renderMode, d = e.positionDefault, p = ma([v.getItemModel(h), u, l && (l.coordinateSystem || {}).model], this._tooltipModel, d ? {
         position: d
       } : null), g = p.get("trigger");
       if (!(g != null && g !== "item")) {
-        var m = u.getDataParams(h, f), y = new rh();
-        m.marker = y.makeTooltipMarker("item", Bi(m.color), c);
-        var _ = qp(u.formatTooltip(h, !1, f)), b = p.get("order"), x = p.get("valueFormatter"), S = _.frag, w = S ? tg(x ? N({
+        var m = u.getDataParams(h, f), y = new oh();
+        m.marker = y.makeTooltipMarker("item", zi(m.color), c);
+        var _ = rg(u.formatTooltip(h, !1, f)), b = p.get("order"), x = p.get("valueFormatter"), S = _.frag, w = S ? sg(x ? N({
           valueFormatter: x
         }, S) : S, y, c, b, a.get("useUTC"), p.get("textStyle")) : _.text, T = "item_" + u.name + "_" + h;
         this._showOrMove(p, function() {
@@ -22543,14 +22558,14 @@ var LR = new bt({
           formatter: h
         }, u = !0;
       }
-      u && a && l.content && (l = q(l), l.content = jt(l.content));
+      u && a && l.content && (l = q(l), l.content = te(l.content));
       var f = [l], v = this._ecModel.getComponent(o.componentMainType, o.componentIndex);
       v && f.push(v), f.push({
         formatter: l.content
       });
-      var c = e.positionDefault, d = ga(f, this._tooltipModel, c ? {
+      var c = e.positionDefault, d = ma(f, this._tooltipModel, c ? {
         position: c
-      } : null), p = d.get("content"), g = Math.random() + "", m = new rh();
+      } : null), p = d.get("content"), g = Math.random() + "", m = new oh();
       this._showOrMove(d, function() {
         var y = q(d.get("formatterParams") || {});
         this._showTooltipContent(d, p, y, g, e.offsetX, e.offsetY, e.position, i, m);
@@ -22568,7 +22583,7 @@ var LR = new bt({
         if (v)
           if (G(v)) {
             var g = e.ecModel.get("useUTC"), m = B(n) ? n[0] : n, y = m && m.axisType && m.axisType.indexOf("time") >= 0;
-            c = v, y && (c = Nl(m.axisValue, c, g)), c = w_(c, n, !0);
+            c = v, y && (c = Fl(m.axisValue, c, g)), c = R_(c, n, !0);
           } else if (X(v)) {
             var _ = U(function(b, x) {
               b === this._ticket && (f.setContent(x, h, e, p, l), this._updatePosition(e, l, o, s, f, n, u));
@@ -22599,20 +22614,20 @@ var LR = new bt({
       else if (Y(i)) {
         var p = i;
         p.width = f[0], p.height = f[1];
-        var g = zi(p, {
+        var g = Fi(p, {
           width: u,
           height: h
         });
         n = g.x, a = g.y, v = null, c = null;
       } else if (G(i) && l) {
-        var m = kR(i, d, f, e.get("borderWidth"));
+        var m = WR(i, d, f, e.get("borderWidth"));
         n = m[0], a = m[1];
       } else {
-        var m = PR(n, a, o, u, h, v ? null : 20, c ? null : 20);
+        var m = HR(n, a, o, u, h, v ? null : 20, c ? null : 20);
         n = m[0], a = m[1];
       }
-      if (v && (n -= Km(v) ? f[0] / 2 : v === "right" ? f[0] : 0), c && (a -= Km(c) ? f[1] / 2 : c === "bottom" ? f[1] : 0), Pb(e)) {
-        var m = RR(n, a, o, u, h);
+      if (v && (n -= iy(v) ? f[0] / 2 : v === "right" ? f[0] : 0), c && (a -= iy(c) ? f[1] / 2 : c === "bottom" ? f[1] : 0), Vb(e)) {
+        var m = GR(n, a, o, u, h);
         n = m[0], a = m[1];
       }
       o.moveTo(n, a);
@@ -22637,11 +22652,11 @@ var LR = new bt({
         from: this.uid
       });
     }, t.prototype.dispose = function(e, i) {
-      K.node || !i.getDom() || (il(this, "_updatePosition"), this._tooltipContent.dispose(), nc("itemTooltip", i));
+      K.node || !i.getDom() || (ol(this, "_updatePosition"), this._tooltipContent.dispose(), sc("itemTooltip", i));
     }, t.type = "tooltip", t;
-  }(ve)
+  }(de)
 );
-function ga(r, t, e) {
+function ma(r, t, e) {
   var i = t.ecModel, n;
   e ? (n = new Tt(e, i, i), n = new Tt(t.option, n, i)) : n = t;
   for (var a = r.length - 1; a >= 0; a--) {
@@ -22652,18 +22667,18 @@ function ga(r, t, e) {
   }
   return n;
 }
-function qm(r, t) {
+function ry(r, t) {
   return r.dispatchAction || U(t.dispatchAction, t);
 }
-function PR(r, t, e, i, n, a, o) {
+function HR(r, t, e, i, n, a, o) {
   var s = e.getSize(), l = s[0], u = s[1];
   return a != null && (r + l + a + 2 > i ? r -= l + a : r += a), o != null && (t + u + o > n ? t -= u + o : t += o), [r, t];
 }
-function RR(r, t, e, i, n) {
+function GR(r, t, e, i, n) {
   var a = e.getSize(), o = a[0], s = a[1];
   return r = Math.min(r + o, i) - o, t = Math.min(t + s, n) - s, r = Math.max(r, 0), t = Math.max(t, 0), [r, t];
 }
-function kR(r, t, e, i) {
+function WR(r, t, e, i) {
   var n = e[0], a = e[1], o = Math.ceil(Math.SQRT2 * i) + 8, s = 0, l = 0, u = t.width, h = t.height;
   switch (r) {
     case "inside":
@@ -22683,13 +22698,13 @@ function kR(r, t, e, i) {
   }
   return [s, l];
 }
-function Km(r) {
+function iy(r) {
   return r === "center" || r === "middle";
 }
-function ER(r, t, e) {
-  var i = Bc(r).queryOptionMap, n = i.keys()[0];
+function UR(r, t, e) {
+  var i = Vc(r).queryOptionMap, n = i.keys()[0];
   if (!(!n || n === "series")) {
-    var a = po(t, n, i.get(n), {
+    var a = go(t, n, i.get(n), {
       useDefault: !1,
       enableAll: !1,
       enableNone: !1
@@ -22709,36 +22724,36 @@ function ER(r, t, e) {
     }
   }
 }
-function OR(r) {
-  Le(Ab), r.registerComponentModel(mR), r.registerComponentView(IR), r.registerAction({
+function YR(r) {
+  Pe(Nb), r.registerComponentModel(DR), r.registerComponentView($R), r.registerAction({
     type: "showTip",
     event: "showTip",
     update: "tooltip:manuallyShowTip"
-  }, Ut), r.registerAction({
+  }, Yt), r.registerAction({
     type: "hideTip",
     event: "hideTip",
     update: "tooltip:manuallyHideTip"
-  }, Ut);
+  }, Yt);
 }
-var Qm = A;
-function jm(r) {
+var ny = A;
+function ay(r) {
   if (r) {
     for (var t in r)
       if (r.hasOwnProperty(t))
         return !0;
   }
 }
-function Jm(r, t, e) {
+function oy(r, t, e) {
   var i = {};
-  return Qm(t, function(a) {
+  return ny(t, function(a) {
     var o = i[a] = n();
-    Qm(r[a], function(s, l) {
-      if (Yt.isValidType(l)) {
+    ny(r[a], function(s, l) {
+      if (Xt.isValidType(l)) {
         var u = {
           type: l,
           visual: s
         };
-        e && e(u, a), o[l] = new Yt(u), l === "opacity" && (u = q(u), u.type = "colorAlpha", o.__hidden.__alphaForOpacity = new Yt(u));
+        e && e(u, a), o[l] = new Xt(u), l === "opacity" && (u = q(u), u.type = "colorAlpha", o.__hidden.__alphaForOpacity = new Xt(u));
       }
     });
   }), i;
@@ -22750,28 +22765,28 @@ function Jm(r, t, e) {
     return o;
   }
 }
-function NR(r, t, e) {
+function XR(r, t, e) {
   var i;
   A(e, function(n) {
-    t.hasOwnProperty(n) && jm(t[n]) && (i = !0);
+    t.hasOwnProperty(n) && ay(t[n]) && (i = !0);
   }), i && A(e, function(n) {
-    t.hasOwnProperty(n) && jm(t[n]) ? r[n] = q(t[n]) : delete r[n];
+    t.hasOwnProperty(n) && ay(t[n]) ? r[n] = q(t[n]) : delete r[n];
   });
 }
-function BR(r, t, e, i) {
+function ZR(r, t, e, i) {
   var n = {};
   return A(r, function(a) {
-    var o = Yt.prepareVisualTypes(t[a]);
+    var o = Xt.prepareVisualTypes(t[a]);
     n[a] = o;
   }), {
     progress: function(o, s) {
       var l;
       i != null && (l = s.getDimensionIndex(i));
       function u(x) {
-        return i1(s, f, x);
+        return c1(s, f, x);
       }
       function h(x, S) {
-        kD(s, f, x, S);
+        WD(s, f, x, S);
       }
       for (var f, v = s.getStore(); (f = o.next()) != null; ) {
         var c = s.getRawDataItem(f);
@@ -22784,7 +22799,7 @@ function BR(r, t, e, i) {
     }
   };
 }
-function Ob(r, t) {
+function Wb(r, t) {
   if (!r)
     return !1;
   for (var e = B(r) ? r : [r], i = 0; i < e.length; i++)
@@ -22792,10 +22807,10 @@ function Ob(r, t) {
       return !0;
   return !1;
 }
-function vs(r) {
-  _f(r, "label", ["show"]);
+function ps(r) {
+  xf(r, "label", ["show"]);
 }
-var ds = _t(), $i = (
+var gs = _t(), Hi = (
   /** @class */
   function(r) {
     O(t, r);
@@ -22815,26 +22830,26 @@ var ds = _t(), $i = (
     }, t.prototype._mergeOption = function(e, i, n, a) {
       var o = this.mainType;
       n || i.eachSeries(function(s) {
-        var l = s.get(this.mainType, !0), u = ds(s)[o];
+        var l = s.get(this.mainType, !0), u = gs(s)[o];
         if (!l || !l.data) {
-          ds(s)[o] = null;
+          gs(s)[o] = null;
           return;
         }
-        u ? u._mergeOption(l, i, !0) : (a && vs(l), A(l.data, function(h) {
-          h instanceof Array ? (vs(h[0]), vs(h[1])) : vs(h);
+        u ? u._mergeOption(l, i, !0) : (a && ps(l), A(l.data, function(h) {
+          h instanceof Array ? (ps(h[0]), ps(h[1])) : ps(h);
         }), u = this.createMarkerModelFromSeries(l, this, i), N(u, {
           mainType: this.mainType,
           // Use the same series index and name
           seriesIndex: s.seriesIndex,
           name: s.name,
           createdBySelf: !0
-        }), u.__hostSeries = s), ds(s)[o] = u;
+        }), u.__hostSeries = s), gs(s)[o] = u;
       }, this);
     }, t.prototype.formatTooltip = function(e, i, n) {
       var a = this.getData(), o = this.getRawValue(e), s = a.getName(e);
-      return Fi("section", {
+      return Vi("section", {
         header: this.name,
-        blocks: [Fi("nameValue", {
+        blocks: [Vi("nameValue", {
           name: s,
           value: o,
           noName: !s,
@@ -22846,15 +22861,15 @@ var ds = _t(), $i = (
     }, t.prototype.setData = function(e) {
       this._data = e;
     }, t.prototype.getDataParams = function(e, i) {
-      var n = uv.prototype.getDataParams.call(this, e, i), a = this.__hostSeries;
+      var n = cv.prototype.getDataParams.call(this, e, i), a = this.__hostSeries;
       return a && (n.seriesId = a.id, n.seriesName = a.name, n.seriesType = a.subType), n;
     }, t.getMarkerModelFromSeries = function(e, i) {
-      return ds(e)[i];
+      return gs(e)[i];
     }, t.type = "marker", t.dependencies = ["series", "grid", "polar", "geo"], t;
   }(ct)
 );
-He($i, uv.prototype);
-var zR = (
+Ge(Hi, cv.prototype);
+var qR = (
   /** @class */
   function(r) {
     O(t, r);
@@ -22887,37 +22902,37 @@ var zR = (
         }
       }
     }, t;
-  }($i)
+  }(Hi)
 );
-function FR(r) {
+function KR(r) {
   return !(isNaN(parseFloat(r.x)) && isNaN(parseFloat(r.y)));
 }
-function VR(r) {
+function QR(r) {
   return !isNaN(parseFloat(r.x)) && !isNaN(parseFloat(r.y));
 }
-function ps(r, t, e, i, n, a) {
-  var o = [], s = Vi(
+function ms(r, t, e, i, n, a) {
+  var o = [], s = $i(
     t,
     i
     /* , otherDataDim */
-  ), l = s ? t.getCalculationInfo("stackResultDimension") : i, u = Iv(t, l, r), h = t.indicesOfNearest(l, u)[0];
+  ), l = s ? t.getCalculationInfo("stackResultDimension") : i, u = kv(t, l, r), h = t.indicesOfNearest(l, u)[0];
   o[n] = t.get(e, h), o[a] = t.get(l, h);
   var f = t.get(i, h), v = Je(t.get(i, h));
   return v = Math.min(v, 20), v >= 0 && (o[a] = +o[a].toFixed(v)), [o, f];
 }
-var Oh = {
-  min: pt(ps, "min"),
-  max: pt(ps, "max"),
-  average: pt(ps, "average"),
-  median: pt(ps, "median")
+var Fh = {
+  min: pt(ms, "min"),
+  max: pt(ms, "max"),
+  average: pt(ms, "average"),
+  median: pt(ms, "median")
 };
-function ac(r, t) {
+function lc(r, t) {
   if (t) {
     var e = r.getData(), i = r.coordinateSystem, n = i && i.dimensions;
-    if (!VR(t) && !B(t.coord) && B(n)) {
-      var a = Nb(t, e, i, r);
-      if (t = q(t), t.type && Oh[t.type] && a.baseAxis && a.valueAxis) {
-        var o = st(n, a.baseAxis.dim), s = st(n, a.valueAxis.dim), l = Oh[t.type](e, a.baseDataDim, a.valueDataDim, o, s);
+    if (!QR(t) && !B(t.coord) && B(n)) {
+      var a = Ub(t, e, i, r);
+      if (t = q(t), t.type && Fh[t.type] && a.baseAxis && a.valueAxis) {
+        var o = lt(n, a.baseAxis.dim), s = lt(n, a.valueAxis.dim), l = Fh[t.type](e, a.baseDataDim, a.valueDataDim, o, s);
         t.coord = l[0], t.value = l[1];
       } else
         t.coord = [t.xAxis != null ? t.xAxis : t.radiusAxis, t.yAxis != null ? t.yAxis : t.angleAxis];
@@ -22926,30 +22941,30 @@ function ac(r, t) {
       t.coord = [];
     else
       for (var u = t.coord, h = 0; h < 2; h++)
-        Oh[u[h]] && (u[h] = Iv(e, e.mapDimension(n[h]), u[h]));
+        Fh[u[h]] && (u[h] = kv(e, e.mapDimension(n[h]), u[h]));
     return t;
   }
 }
-function Nb(r, t, e, i) {
+function Ub(r, t, e, i) {
   var n = {};
-  return r.valueIndex != null || r.valueDim != null ? (n.valueDataDim = r.valueIndex != null ? t.getDimension(r.valueIndex) : r.valueDim, n.valueAxis = e.getAxis($R(i, n.valueDataDim)), n.baseAxis = e.getOtherAxis(n.valueAxis), n.baseDataDim = t.mapDimension(n.baseAxis.dim)) : (n.baseAxis = i.getBaseAxis(), n.valueAxis = e.getOtherAxis(n.baseAxis), n.baseDataDim = t.mapDimension(n.baseAxis.dim), n.valueDataDim = t.mapDimension(n.valueAxis.dim)), n;
+  return r.valueIndex != null || r.valueDim != null ? (n.valueDataDim = r.valueIndex != null ? t.getDimension(r.valueIndex) : r.valueDim, n.valueAxis = e.getAxis(jR(i, n.valueDataDim)), n.baseAxis = e.getOtherAxis(n.valueAxis), n.baseDataDim = t.mapDimension(n.baseAxis.dim)) : (n.baseAxis = i.getBaseAxis(), n.valueAxis = e.getOtherAxis(n.baseAxis), n.baseDataDim = t.mapDimension(n.baseAxis.dim), n.valueDataDim = t.mapDimension(n.valueAxis.dim)), n;
 }
-function $R(r, t) {
+function jR(r, t) {
   var e = r.getData().getDimensionInfo(t);
   return e && e.coordDim;
 }
-function oc(r, t) {
-  return r && r.containData && t.coord && !FR(t) ? r.containData(t.coord) : !0;
+function uc(r, t) {
+  return r && r.containData && t.coord && !KR(t) ? r.containData(t.coord) : !0;
 }
-function Bb(r, t) {
+function Yb(r, t) {
   return r ? function(e, i, n, a) {
     var o = a < 2 ? e.coord && e.coord[a] : e.value;
-    return Dn(o, t[a]);
+    return Ln(o, t[a]);
   } : function(e, i, n, a) {
-    return Dn(e.value, t[a]);
+    return Ln(e.value, t[a]);
   };
 }
-function Iv(r, t, e) {
+function kv(r, t, e) {
   if (e === "average") {
     var i = 0, n = 0;
     return r.each(t, function(a, o) {
@@ -22957,7 +22972,7 @@ function Iv(r, t, e) {
     }), i / n;
   } else return e === "median" ? r.getMedian(t) : r.getDataExtent(t)[e === "max" ? 1 : 0];
 }
-var Nh = _t(), zb = (
+var Vh = _t(), Xb = (
   /** @class */
   function(r) {
     O(t, r);
@@ -22970,30 +22985,30 @@ var Nh = _t(), zb = (
     }, t.prototype.render = function(e, i, n) {
       var a = this, o = this.markerGroupMap;
       o.each(function(s) {
-        Nh(s).keep = !1;
+        Vh(s).keep = !1;
       }), i.eachSeries(function(s) {
-        var l = $i.getMarkerModelFromSeries(s, a.type);
+        var l = Hi.getMarkerModelFromSeries(s, a.type);
         l && a.renderSeries(s, l, i, n);
       }), o.each(function(s) {
-        !Nh(s).keep && a.group.remove(s.group);
+        !Vh(s).keep && a.group.remove(s.group);
       });
     }, t.prototype.markKeep = function(e) {
-      Nh(e).keep = !0;
+      Vh(e).keep = !0;
     }, t.prototype.toggleBlurSeries = function(e, i) {
       var n = this;
       A(e, function(a) {
-        var o = $i.getMarkerModelFromSeries(a, n.type);
+        var o = Hi.getMarkerModelFromSeries(a, n.type);
         if (o) {
           var s = o.getData();
           s.eachItemGraphicEl(function(l) {
-            l && (i ? U0(l) : Hc(l));
+            l && (i ? t_(l) : Uc(l));
           });
         }
       });
     }, t.type = "marker", t;
-  }(ve)
+  }(de)
 );
-function ty(r, t, e) {
+function sy(r, t, e) {
   var i = t.coordinateSystem;
   r.each(function(n) {
     var a = r.getItemModel(n), o, s = wt(a.get("x"), e.getWidth()), l = wt(a.get("y"), e.getHeight());
@@ -23008,7 +23023,7 @@ function ty(r, t, e) {
     isNaN(s) || (o[0] = s), isNaN(l) || (o[1] = l), r.setItemLayout(n, o);
   });
 }
-var HR = (
+var JR = (
   /** @class */
   function(r) {
     O(t, r);
@@ -23018,18 +23033,18 @@ var HR = (
     }
     return t.prototype.updateTransform = function(e, i, n) {
       i.eachSeries(function(a) {
-        var o = $i.getMarkerModelFromSeries(a, "markPoint");
-        o && (ty(o.getData(), a, n), this.markerGroupMap.get(a.id).updateLayout());
+        var o = Hi.getMarkerModelFromSeries(a, "markPoint");
+        o && (sy(o.getData(), a, n), this.markerGroupMap.get(a.id).updateLayout());
       }, this);
     }, t.prototype.renderSeries = function(e, i, n, a) {
-      var o = e.coordinateSystem, s = e.id, l = e.getData(), u = this.markerGroupMap, h = u.get(s) || u.set(s, new nb()), f = GR(o, e, i);
-      i.setData(f), ty(i.getData(), e, a), f.each(function(v) {
+      var o = e.coordinateSystem, s = e.id, l = e.getData(), u = this.markerGroupMap, h = u.get(s) || u.set(s, new vb()), f = tk(o, e, i);
+      i.setData(f), sy(i.getData(), e, a), f.each(function(v) {
         var c = f.getItemModel(v), d = c.getShallow("symbol"), p = c.getShallow("symbolSize"), g = c.getShallow("symbolRotate"), m = c.getShallow("symbolOffset"), y = c.getShallow("symbolKeepAspect");
         if (X(d) || X(p) || X(g) || X(m)) {
           var _ = i.getRawValue(v), b = i.getDataParams(v);
           X(d) && (d = d(_, b)), X(p) && (p = p(_, b)), X(g) && (g = g(_, b)), X(m) && (m = m(_, b));
         }
-        var x = c.getModel("itemStyle").getItemStyle(), S = Wl(l, "color");
+        var x = c.getModel("itemStyle").getItemStyle(), S = Xl(l, "color");
         x.fill || (x.fill = S), f.setItemVisual(v, {
           symbol: d,
           symbolSize: p,
@@ -23044,9 +23059,9 @@ var HR = (
         });
       }), this.markKeep(h), h.group.silent = i.get("silent") || e.get("silent");
     }, t.type = "markPoint", t;
-  }(zb)
+  }(Xb)
 );
-function GR(r, t, e) {
+function tk(r, t, e) {
   var i;
   r ? i = W(r && r.dimensions, function(s) {
     var l = t.getData().getDimensionInfo(t.getData().mapDimension(s)) || {};
@@ -23059,17 +23074,17 @@ function GR(r, t, e) {
     name: "value",
     type: "float"
   }];
-  var n = new Ga(i, e), a = W(e.get("data"), pt(ac, t));
-  r && (a = Mt(a, pt(oc, r)));
-  var o = Bb(!!r, i);
+  var n = new Wa(i, e), a = W(e.get("data"), pt(lc, t));
+  r && (a = Mt(a, pt(uc, r)));
+  var o = Yb(!!r, i);
   return n.initData(a, null, o), n;
 }
-function WR(r) {
-  r.registerComponentModel(zR), r.registerComponentView(HR), r.registerPreprocessor(function(t) {
-    Ob(t.series, "markPoint") && (t.markPoint = t.markPoint || {});
+function ek(r) {
+  r.registerComponentModel(qR), r.registerComponentView(JR), r.registerPreprocessor(function(t) {
+    Wb(t.series, "markPoint") && (t.markPoint = t.markPoint || {});
   });
 }
-var UR = (
+var rk = (
   /** @class */
   function(r) {
     O(t, r);
@@ -23108,8 +23123,8 @@ var UR = (
       },
       animationEasing: "linear"
     }, t;
-  }($i)
-), gs = _t(), YR = function(r, t, e, i) {
+  }(Hi)
+), ys = _t(), ik = function(r, t, e, i) {
   var n = r.getData(), a;
   if (B(i))
     a = i;
@@ -23118,12 +23133,12 @@ var UR = (
     if (o === "min" || o === "max" || o === "average" || o === "median" || i.xAxis != null || i.yAxis != null) {
       var s = void 0, l = void 0;
       if (i.yAxis != null || i.xAxis != null)
-        s = t.getAxis(i.yAxis != null ? "y" : "x"), l = Ei(i.yAxis, i.xAxis);
+        s = t.getAxis(i.yAxis != null ? "y" : "x"), l = Oi(i.yAxis, i.xAxis);
       else {
-        var u = Nb(i, n, t, r);
+        var u = Ub(i, n, t, r);
         s = u.valueAxis;
-        var h = R1(n, u.valueDataDim);
-        l = Iv(n, h, o);
+        var h = $1(n, u.valueDataDim);
+        l = kv(n, h, o);
       }
       var f = s.dim === "x" ? 0 : 1, v = 1 - f, c = q(i), d = {
         coord: []
@@ -23139,25 +23154,25 @@ var UR = (
     } else
       a = [];
   }
-  var g = [ac(r, a[0]), ac(r, a[1]), N({}, a[2])];
+  var g = [lc(r, a[0]), lc(r, a[1]), N({}, a[2])];
   return g[2].type = g[2].type || null, ot(g[2], g[0]), ot(g[2], g[1]), g;
 };
-function cl(r) {
+function pl(r) {
   return !isNaN(r) && !isFinite(r);
 }
-function ey(r, t, e, i) {
+function ly(r, t, e, i) {
   var n = 1 - r, a = i.dimensions[r];
-  return cl(t[n]) && cl(e[n]) && t[r] === e[r] && i.getAxis(a).containData(t[r]);
+  return pl(t[n]) && pl(e[n]) && t[r] === e[r] && i.getAxis(a).containData(t[r]);
 }
-function XR(r, t) {
+function nk(r, t) {
   if (r.type === "cartesian2d") {
     var e = t[0].coord, i = t[1].coord;
-    if (e && i && (ey(1, e, i, r) || ey(0, e, i, r)))
+    if (e && i && (ly(1, e, i, r) || ly(0, e, i, r)))
       return !0;
   }
-  return oc(r, t[0]) && oc(r, t[1]);
+  return uc(r, t[0]) && uc(r, t[1]);
 }
-function Bh(r, t, e, i, n) {
+function $h(r, t, e, i, n) {
   var a = i.coordinateSystem, o = r.getItemModel(t), s, l = wt(o.get("x"), n.getWidth()), u = wt(o.get("y"), n.getHeight());
   if (!isNaN(l) && !isNaN(u))
     s = [l, u];
@@ -23168,15 +23183,15 @@ function Bh(r, t, e, i, n) {
       var h = a.dimensions, f = r.get(h[0], t), v = r.get(h[1], t);
       s = a.dataToPoint([f, v]);
     }
-    if (Kl(a, "cartesian2d")) {
+    if (Jl(a, "cartesian2d")) {
       var c = a.getAxis("x"), d = a.getAxis("y"), h = a.dimensions;
-      cl(r.get(h[0], t)) ? s[0] = c.toGlobalCoord(c.getExtent()[e ? 0 : 1]) : cl(r.get(h[1], t)) && (s[1] = d.toGlobalCoord(d.getExtent()[e ? 0 : 1]));
+      pl(r.get(h[0], t)) ? s[0] = c.toGlobalCoord(c.getExtent()[e ? 0 : 1]) : pl(r.get(h[1], t)) && (s[1] = d.toGlobalCoord(d.getExtent()[e ? 0 : 1]));
     }
     isNaN(l) || (s[0] = l), isNaN(u) || (s[1] = u);
   }
   r.setItemLayout(t, s);
 }
-var ZR = (
+var ak = (
   /** @class */
   function(r) {
     O(t, r);
@@ -23186,21 +23201,21 @@ var ZR = (
     }
     return t.prototype.updateTransform = function(e, i, n) {
       i.eachSeries(function(a) {
-        var o = $i.getMarkerModelFromSeries(a, "markLine");
+        var o = Hi.getMarkerModelFromSeries(a, "markLine");
         if (o) {
-          var s = o.getData(), l = gs(o).from, u = gs(o).to;
+          var s = o.getData(), l = ys(o).from, u = ys(o).to;
           l.each(function(h) {
-            Bh(l, h, !0, a, n), Bh(u, h, !1, a, n);
+            $h(l, h, !0, a, n), $h(u, h, !1, a, n);
           }), s.each(function(h) {
             s.setItemLayout(h, [l.getItemLayout(h), u.getItemLayout(h)]);
           }), this.markerGroupMap.get(a.id).updateLayout();
         }
       }, this);
     }, t.prototype.renderSeries = function(e, i, n, a) {
-      var o = e.coordinateSystem, s = e.id, l = e.getData(), u = this.markerGroupMap, h = u.get(s) || u.set(s, new NP());
+      var o = e.coordinateSystem, s = e.id, l = e.getData(), u = this.markerGroupMap, h = u.get(s) || u.set(s, new XP());
       this.group.add(h.group);
-      var f = qR(o, e, i), v = f.from, c = f.to, d = f.line;
-      gs(i).from = v, gs(i).to = c, i.setData(d);
+      var f = ok(o, e, i), v = f.from, c = f.to, d = f.line;
+      ys(i).from = v, ys(i).to = c, i.setData(d);
       var p = i.get("symbol"), g = i.get("symbolSize"), m = i.get("symbolRotate"), y = i.get("symbolOffset");
       B(p) || (p = [p, p]), B(g) || (g = [g, g]), B(m) || (m = [m, m]), B(y) || (y = [y, y]), f.from.each(function(b) {
         _(v, b, !0), _(c, b, !1);
@@ -23226,9 +23241,9 @@ var ZR = (
       });
       function _(b, x, S) {
         var w = b.getItemModel(x);
-        Bh(b, x, S, e, a);
+        $h(b, x, S, e, a);
         var T = w.getModel("itemStyle").getItemStyle();
-        T.fill == null && (T.fill = Wl(l, "color")), b.setItemVisual(x, {
+        T.fill == null && (T.fill = Xl(l, "color")), b.setItemVisual(x, {
           symbolKeepAspect: w.get("symbolKeepAspect"),
           // `0` should be considered as a valid value, so use `retrieve2` instead of `||`
           symbolOffset: j(w.get("symbolOffset", !0), y[S ? 0 : 1]),
@@ -23241,9 +23256,9 @@ var ZR = (
       }
       this.markKeep(h), h.group.silent = i.get("silent") || e.get("silent");
     }, t.type = "markLine", t;
-  }(zb)
+  }(Xb)
 );
-function qR(r, t, e) {
+function ok(r, t, e) {
   var i;
   r ? i = W(r && r.dimensions, function(u) {
     var h = t.getData().getDimensionInfo(t.getData().mapDimension(u)) || {};
@@ -23256,9 +23271,9 @@ function qR(r, t, e) {
     name: "value",
     type: "float"
   }];
-  var n = new Ga(i, e), a = new Ga(i, e), o = new Ga([], e), s = W(e.get("data"), pt(YR, t, r, e));
-  r && (s = Mt(s, pt(XR, r)));
-  var l = Bb(!!r, i);
+  var n = new Wa(i, e), a = new Wa(i, e), o = new Wa([], e), s = W(e.get("data"), pt(ik, t, r, e));
+  r && (s = Mt(s, pt(nk, r)));
+  var l = Yb(!!r, i);
   return n.initData(W(s, function(u) {
     return u[0];
   }), null, l), a.initData(W(s, function(u) {
@@ -23271,12 +23286,12 @@ function qR(r, t, e) {
     line: o
   };
 }
-function KR(r) {
-  r.registerComponentModel(UR), r.registerComponentView(ZR), r.registerPreprocessor(function(t) {
-    Ob(t.series, "markLine") && (t.markLine = t.markLine || {});
+function sk(r) {
+  r.registerComponentModel(rk), r.registerComponentView(ak), r.registerPreprocessor(function(t) {
+    Wb(t.series, "markLine") && (t.markLine = t.markLine || {});
   });
 }
-var QR = function(r, t) {
+var lk = function(r, t) {
   if (t === "all")
     return {
       type: "all",
@@ -23287,7 +23302,7 @@ var QR = function(r, t) {
       type: "inverse",
       title: r.getLocaleModel().get(["legend", "selector", "inverse"])
     };
-}, sc = (
+}, hc = (
   /** @class */
   function(r) {
     O(t, r);
@@ -23314,7 +23329,7 @@ var QR = function(r, t) {
       i === !0 && (i = e.selector = ["all", "inverse"]), B(i) && A(i, function(a, o) {
         G(a) && (a = {
           type: a
-        }), i[o] = ot(a, QR(n, a.type));
+        }), i[o] = ot(a, lk(n, a.type));
       });
     }, t.prototype.optionUpdated = function() {
       this._updateData(this.ecModel);
@@ -23340,7 +23355,7 @@ var QR = function(r, t) {
           e.isSeriesFiltered(l) || (n = n.concat(v)), v.length ? i = i.concat(v) : h = !0;
         } else
           h = !0;
-        h && Nc(l) && i.push(l.name);
+        h && Fc(l) && i.push(l.name);
       }), this._availableNames = n;
       var a = this.get("data") || i, o = Q(), s = W(a, function(l) {
         return (G(l) || yt(l)) && (l = {
@@ -23379,7 +23394,7 @@ var QR = function(r, t) {
       });
     }, t.prototype.isSelected = function(e) {
       var i = this.option.selected;
-      return !(i.hasOwnProperty(e) && !i[e]) && st(this._availableNames, e) >= 0;
+      return !(i.hasOwnProperty(e) && !i[e]) && lt(this._availableNames, e) >= 0;
     }, t.prototype.getOrient = function() {
       return this.get("orient") === "vertical" ? {
         index: 1,
@@ -23463,7 +23478,7 @@ var QR = function(r, t) {
       }
     }, t;
   }(ct)
-), on = pt, lc = A, ms = St, Fb = (
+), sn = pt, fc = A, _s = St, Zb = (
   /** @class */
   function(r) {
     O(t, r);
@@ -23472,7 +23487,7 @@ var QR = function(r, t) {
       return e.type = t.type, e.newlineDisabled = !1, e;
     }
     return t.prototype.init = function() {
-      this.group.add(this._contentGroup = new ms()), this.group.add(this._selectorGroup = new ms()), this._isFirstRender = !0;
+      this.group.add(this._contentGroup = new _s()), this.group.add(this._selectorGroup = new _s()), this._isFirstRender = !0;
     }, t.prototype.getContentGroup = function() {
       return this._contentGroup;
     }, t.prototype.getSelectorGroup = function() {
@@ -23487,11 +23502,11 @@ var QR = function(r, t) {
         var h = e.getBoxLayoutParams(), f = {
           width: n.getWidth(),
           height: n.getHeight()
-        }, v = e.get("padding"), c = zi(h, f, v), d = this.layoutInner(e, o, c, a, l, u), p = zi(ht({
+        }, v = e.get("padding"), c = Fi(h, f, v), d = this.layoutInner(e, o, c, a, l, u), p = Fi(ht({
           width: d.width,
           height: d.height
         }, h), f, v);
-        this.group.x = p.x - d.x, this.group.y = p.y - d.y, this.group.markRedraw(), this.group.add(this._backgroundEl = gR(d, e));
+        this.group.x = p.x - d.x, this.group.y = p.y - d.y, this.group.markRedraw(), this.group.add(this._backgroundEl = AR(d, e));
       }
     }, t.prototype.resetInner = function() {
       this.getContentGroup().removeAll(), this._backgroundEl && this.group.remove(this._backgroundEl), this.getSelectorGroup().removeAll();
@@ -23499,11 +23514,11 @@ var QR = function(r, t) {
       var u = this.getContentGroup(), h = Q(), f = i.get("selectedMode"), v = [];
       n.eachRawSeries(function(c) {
         !c.get("legendHoverLink") && v.push(c.id);
-      }), lc(i.getData(), function(c, d) {
+      }), fc(i.getData(), function(c, d) {
         var p = c.get("name");
         if (!this.newlineDisabled && (p === "" || p === `
 `)) {
-          var g = new ms();
+          var g = new _s();
           g.newline = !0, u.add(g);
           return;
         }
@@ -23511,7 +23526,7 @@ var QR = function(r, t) {
         if (!h.get(p))
           if (m) {
             var y = m.getData(), _ = y.getVisual("legendLineStyle") || {}, b = y.getVisual("legendIcon"), x = y.getVisual("style"), S = this._createItem(m, p, d, c, i, e, _, x, b, f, a);
-            S.on("click", on(ry, p, null, a, v)).on("mouseover", on(uc, m.name, null, a, v)).on("mouseout", on(hc, m.name, null, a, v)), n.ssr && S.eachChild(function(w) {
+            S.on("click", sn(uy, p, null, a, v)).on("mouseover", sn(cc, m.name, null, a, v)).on("mouseout", sn(vc, m.name, null, a, v)), n.ssr && S.eachChild(function(w) {
               var T = at(w);
               T.seriesIndex = m.seriesIndex, T.dataIndex = d, T.ssrType = "legend";
             }), h.set(p, !0);
@@ -23521,12 +23536,12 @@ var QR = function(r, t) {
                 var T = w.legendVisualProvider;
                 if (!T.containName(p))
                   return;
-                var C = T.indexOfName(p), D = T.getItemVisual(C, "style"), M = T.getItemVisual(C, "legendIcon"), I = Ae(D.fill);
+                var C = T.indexOfName(p), D = T.getItemVisual(C, "style"), M = T.getItemVisual(C, "legendIcon"), I = Le(D.fill);
                 I && I[3] === 0 && (I[3] = 0.2, D = N(N({}, D), {
                   fill: vr(I, "rgba")
                 }));
                 var P = this._createItem(w, p, d, c, i, e, {}, D, M, f, a);
-                P.on("click", on(ry, null, p, a, v)).on("mouseover", on(uc, null, p, a, v)).on("mouseout", on(hc, null, p, a, v)), n.ssr && P.eachChild(function(R) {
+                P.on("click", sn(uy, null, p, a, v)).on("mouseover", sn(cc, null, p, a, v)).on("mouseout", sn(vc, null, p, a, v)), n.ssr && P.eachChild(function(R) {
                   var L = at(R);
                   L.seriesIndex = w.seriesIndex, L.dataIndex = d, L.ssrType = "legend";
                 }), h.set(p, !0);
@@ -23535,7 +23550,7 @@ var QR = function(r, t) {
       }, this), o && this._createSelector(o, i, a, s, l);
     }, t.prototype._createSelector = function(e, i, n, a, o) {
       var s = this.getSelectorGroup();
-      lc(e, function(u) {
+      fc(e, function(u) {
         var h = u.type, f = new It({
           style: {
             x: 0,
@@ -23552,17 +23567,17 @@ var QR = function(r, t) {
         });
         s.add(f);
         var v = i.getModel("selectorLabel"), c = i.getModel(["emphasis", "selectorLabel"]);
-        bo(f, {
+        So(f, {
           normal: v,
           emphasis: c
         }, {
           defaultText: u.title
-        }), Ks(f);
+        }), Js(f);
       });
     }, t.prototype._createItem = function(e, i, n, a, o, s, l, u, h, f, v) {
       var c = e.visualDrawType, d = o.get("itemWidth"), p = o.get("itemHeight"), g = o.isSelected(i), m = a.get("symbolRotate"), y = a.get("symbolKeepAspect"), _ = a.get("icon");
       h = _ || h || "roundRect";
-      var b = jR(h, a, l, u, c, g, v), x = new ms(), S = a.getModel("textStyle");
+      var b = uk(h, a, l, u, c, g, v), x = new _s(), S = a.getModel("textStyle");
       if (X(e.getLegendIcon) && (!_ || _ === "inherit"))
         x.add(e.getLegendIcon({
           itemWidth: d,
@@ -23575,7 +23590,7 @@ var QR = function(r, t) {
         }));
       else {
         var w = _ === "inherit" && e.getData().getVisual("symbol") ? m === "inherit" ? e.getData().getVisual("symbolRotate") : m : 0;
-        x.add(JR({
+        x.add(hk({
           itemWidth: d,
           itemHeight: p,
           icon: h,
@@ -23588,7 +23603,7 @@ var QR = function(r, t) {
       G(D) && D ? M = D.replace("{name}", i ?? "") : X(D) && (M = D(i));
       var I = g ? S.getTextColor() : a.get("inactiveColor");
       x.add(new It({
-        style: Ve(S, {
+        style: $e(S, {
           text: M,
           x: T,
           y: p / 2,
@@ -23606,20 +23621,20 @@ var QR = function(r, t) {
           fill: "transparent"
         }
       }), R = a.getModel("tooltip");
-      return R.get("show") && kl({
+      return R.get("show") && Nl({
         el: P,
         componentModel: o,
         itemName: i,
         itemTooltipOption: R.option
       }), x.add(P), x.eachChild(function(L) {
         L.silent = !0;
-      }), P.silent = !f, this.getContentGroup().add(x), Ks(x), x.__legendDataIndex = n, x;
+      }), P.silent = !f, this.getContentGroup().add(x), Js(x), x.__legendDataIndex = n, x;
     }, t.prototype.layoutInner = function(e, i, n, a, o, s) {
       var l = this.getContentGroup(), u = this.getSelectorGroup();
-      An(e.get("orient"), l, e.get("itemGap"), n.width, n.height);
+      Dn(e.get("orient"), l, e.get("itemGap"), n.width, n.height);
       var h = l.getBoundingRect(), f = [-h.x, -h.y];
       if (u.markRedraw(), l.markRedraw(), o) {
-        An(
+        Dn(
           // Buttons in selectorGroup always layout horizontally
           "horizontal",
           u,
@@ -23637,16 +23652,16 @@ var QR = function(r, t) {
     }, t.prototype.remove = function() {
       this.getContentGroup().removeAll(), this._isFirstRender = !0;
     }, t.type = "legend.plain", t;
-  }(ve)
+  }(de)
 );
-function jR(r, t, e, i, n, a, o) {
+function uk(r, t, e, i, n, a, o) {
   function s(g, m) {
-    g.lineWidth === "auto" && (g.lineWidth = m.lineWidth > 0 ? 2 : 0), lc(g, function(y, _) {
+    g.lineWidth === "auto" && (g.lineWidth = m.lineWidth > 0 ? 2 : 0), fc(g, function(y, _) {
       g[_] === "inherit" && (g[_] = m[_]);
     });
   }
   var l = t.getModel("itemStyle"), u = l.getItemStyle(), h = r.lastIndexOf("empty", 0) === 0 ? "fill" : "stroke", f = l.getShallow("decal");
-  u.decal = !f || f === "inherit" ? i.decal : $f(f, o), u.fill === "inherit" && (u.fill = i[n]), u.stroke === "inherit" && (u.stroke = i[h]), u.opacity === "inherit" && (u.opacity = (n === "fill" ? i : e).opacity), s(u, i);
+  u.decal = !f || f === "inherit" ? i.decal : Wf(f, o), u.fill === "inherit" && (u.fill = i[n]), u.stroke === "inherit" && (u.stroke = i[h]), u.opacity === "inherit" && (u.opacity = (n === "fill" ? i : e).opacity), s(u, i);
   var v = t.getModel("lineStyle"), c = v.getLineStyle();
   if (s(c, e), u.fill === "auto" && (u.fill = i.fill), u.stroke === "auto" && (u.stroke = i.fill), c.stroke === "auto" && (c.stroke = i.fill), !a) {
     var d = t.get("inactiveBorderWidth"), p = u[h];
@@ -23657,38 +23672,38 @@ function jR(r, t, e, i, n, a, o) {
     lineStyle: c
   };
 }
-function JR(r) {
-  var t = r.icon || "roundRect", e = De(t, 0, 0, r.itemWidth, r.itemHeight, r.itemStyle.fill, r.symbolKeepAspect);
+function hk(r) {
+  var t = r.icon || "roundRect", e = Ie(t, 0, 0, r.itemWidth, r.itemHeight, r.itemStyle.fill, r.symbolKeepAspect);
   return e.setStyle(r.itemStyle), e.rotation = (r.iconRotate || 0) * Math.PI / 180, e.setOrigin([r.itemWidth / 2, r.itemHeight / 2]), t.indexOf("empty") > -1 && (e.style.stroke = e.style.fill, e.style.fill = "#fff", e.style.lineWidth = 2), e;
 }
-function ry(r, t, e, i) {
-  hc(r, t, e, i), e.dispatchAction({
+function uy(r, t, e, i) {
+  vc(r, t, e, i), e.dispatchAction({
     type: "legendToggleSelect",
     name: r ?? t
-  }), uc(r, t, e, i);
+  }), cc(r, t, e, i);
 }
-function Vb(r) {
+function qb(r) {
   for (var t = r.getZr().storage.getDisplayList(), e, i = 0, n = t.length; i < n && !(e = t[i].states.emphasis); )
     i++;
   return e && e.hoverLayer;
 }
-function uc(r, t, e, i) {
-  Vb(e) || e.dispatchAction({
+function cc(r, t, e, i) {
+  qb(e) || e.dispatchAction({
     type: "highlight",
     seriesName: r,
     name: t,
     excludeSeriesId: i
   });
 }
-function hc(r, t, e, i) {
-  Vb(e) || e.dispatchAction({
+function vc(r, t, e, i) {
+  qb(e) || e.dispatchAction({
     type: "downplay",
     seriesName: r,
     name: t,
     excludeSeriesId: i
   });
 }
-function tk(r) {
+function fk(r) {
   var t = r.findComponents({
     mainType: "legend"
   });
@@ -23699,19 +23714,19 @@ function tk(r) {
     return !0;
   });
 }
-function ma(r, t, e) {
+function ya(r, t, e) {
   var i = r === "allSelect" || r === "inverseSelect", n = {}, a = [];
   e.eachComponent({
     mainType: "legend",
     query: t
   }, function(s) {
-    i ? s[r]() : s[r](t.name), iy(s, n), a.push(s.componentIndex);
+    i ? s[r]() : s[r](t.name), hy(s, n), a.push(s.componentIndex);
   });
   var o = {};
   return e.eachComponent("legend", function(s) {
     A(n, function(l, u) {
       s[l ? "select" : "unSelect"](u);
-    }), iy(s, o);
+    }), hy(s, o);
   }), i ? {
     selected: o,
     // return legendIndex array to tell the developers which legends are allSelect / inverseSelect
@@ -23721,26 +23736,26 @@ function ma(r, t, e) {
     selected: o
   };
 }
-function iy(r, t) {
+function hy(r, t) {
   var e = t || {};
   return A(r.getData(), function(i) {
     var n = i.get("name");
     if (!(n === `
 ` || n === "")) {
       var a = r.isSelected(n);
-      Oi(e, n) ? e[n] = e[n] && a : e[n] = a;
+      Ni(e, n) ? e[n] = e[n] && a : e[n] = a;
     }
   }), e;
 }
-function ek(r) {
-  r.registerAction("legendToggleSelect", "legendselectchanged", pt(ma, "toggleSelected")), r.registerAction("legendAllSelect", "legendselectall", pt(ma, "allSelect")), r.registerAction("legendInverseSelect", "legendinverseselect", pt(ma, "inverseSelect")), r.registerAction("legendSelect", "legendselected", pt(ma, "select")), r.registerAction("legendUnSelect", "legendunselected", pt(ma, "unSelect"));
+function ck(r) {
+  r.registerAction("legendToggleSelect", "legendselectchanged", pt(ya, "toggleSelected")), r.registerAction("legendAllSelect", "legendselectall", pt(ya, "allSelect")), r.registerAction("legendInverseSelect", "legendinverseselect", pt(ya, "inverseSelect")), r.registerAction("legendSelect", "legendselected", pt(ya, "select")), r.registerAction("legendUnSelect", "legendunselected", pt(ya, "unSelect"));
 }
-function $b(r) {
-  r.registerComponentModel(sc), r.registerComponentView(Fb), r.registerProcessor(r.PRIORITY.PROCESSOR.SERIES_FILTER, tk), r.registerSubTypeDefaulter("legend", function() {
+function Kb(r) {
+  r.registerComponentModel(hc), r.registerComponentView(Zb), r.registerProcessor(r.PRIORITY.PROCESSOR.SERIES_FILTER, fk), r.registerSubTypeDefaulter("legend", function() {
     return "plain";
-  }), ek(r);
+  }), ck(r);
 }
-var rk = (
+var vk = (
   /** @class */
   function(r) {
     O(t, r);
@@ -23751,11 +23766,11 @@ var rk = (
     return t.prototype.setScrollDataIndex = function(e) {
       this.option.scrollDataIndex = e;
     }, t.prototype.init = function(e, i, n) {
-      var a = xo(e);
-      r.prototype.init.call(this, e, i, n), ny(this, e, a);
+      var a = wo(e);
+      r.prototype.init.call(this, e, i, n), fy(this, e, a);
     }, t.prototype.mergeOption = function(e, i) {
-      r.prototype.mergeOption.call(this, e, i), ny(this, this.option, e);
-    }, t.type = "legend.scroll", t.defaultOption = Vn(sc.defaultOption, {
+      r.prototype.mergeOption.call(this, e, i), fy(this, this.option, e);
+    }, t.type = "legend.scroll", t.defaultOption = $n(hc.defaultOption, {
       scrollDataIndex: 0,
       pageButtonItemGap: 5,
       pageButtonGap: null,
@@ -23773,16 +23788,16 @@ var rk = (
       },
       animationDurationUpdate: 800
     }), t;
-  }(sc)
+  }(hc)
 );
-function ny(r, t, e) {
+function fy(r, t, e) {
   var i = r.getOrient(), n = [1, 1];
-  n[i.index] = 0, Pn(t, e, {
+  n[i.index] = 0, Rn(t, e, {
     type: "box",
     ignoreSize: !!n
   });
 }
-var ay = St, zh = ["width", "height"], Fh = ["x", "y"], ik = (
+var cy = St, Hh = ["width", "height"], Gh = ["x", "y"], dk = (
   /** @class */
   function(r) {
     O(t, r);
@@ -23791,7 +23806,7 @@ var ay = St, zh = ["width", "height"], Fh = ["x", "y"], ik = (
       return e.type = t.type, e.newlineDisabled = !0, e._currentIndex = 0, e;
     }
     return t.prototype.init = function() {
-      r.prototype.init.call(this), this.group.add(this._containerGroup = new ay()), this._containerGroup.add(this.getContentGroup()), this.group.add(this._controllerGroup = new ay());
+      r.prototype.init.call(this), this.group.add(this._containerGroup = new cy()), this._containerGroup.add(this.getContentGroup()), this.group.add(this._controllerGroup = new cy());
     }, t.prototype.resetInner = function() {
       r.prototype.resetInner.call(this), this._controllerGroup.removeAll(), this._containerGroup.removeClipPath(), this._containerGroup.__rectSize = null;
     }, t.prototype.renderInner = function(e, i, n, a, o, s, l) {
@@ -23813,7 +23828,7 @@ var ay = St, zh = ["width", "height"], Fh = ["x", "y"], ik = (
         silent: !0
       })), d("pageNext", 1);
       function d(p, g) {
-        var m = p + "DataIndex", y = Qc(i.get("pageIcons", !0)[i.getOrient().name][g], {
+        var m = p + "DataIndex", y = tv(i.get("pageIcons", !0)[i.getOrient().name][g], {
           // Buttons will be created in each render, so we do not need
           // to worry about avoiding using legendModel kept in scope.
           onclick: U(u._pageGo, u, m, i, a)
@@ -23826,8 +23841,8 @@ var ay = St, zh = ["width", "height"], Fh = ["x", "y"], ik = (
         y.name = p, h.add(y);
       }
     }, t.prototype.layoutInner = function(e, i, n, a, o, s) {
-      var l = this.getSelectorGroup(), u = e.getOrient().index, h = zh[u], f = Fh[u], v = zh[1 - u], c = Fh[1 - u];
-      o && An(
+      var l = this.getSelectorGroup(), u = e.getOrient().index, h = Hh[u], f = Gh[u], v = Hh[1 - u], c = Gh[1 - u];
+      o && Dn(
         // Buttons in selectorGroup always layout horizontally
         "horizontal",
         l,
@@ -23848,7 +23863,7 @@ var ay = St, zh = ["width", "height"], Fh = ["x", "y"], ik = (
       return y;
     }, t.prototype._layoutContentAndController = function(e, i, n, a, o, s, l, u) {
       var h = this.getContentGroup(), f = this._containerGroup, v = this._controllerGroup;
-      An(e.get("orient"), h, e.get("itemGap"), a ? n.width : null, a ? null : n.height), An(
+      Dn(e.get("orient"), h, e.get("itemGap"), a ? n.width : null, a ? null : n.height), Dn(
         // Buttons in controller are layout always horizontally.
         "horizontal",
         v,
@@ -23911,7 +23926,7 @@ var ay = St, zh = ["width", "height"], Fh = ["x", "y"], ik = (
         total: u
       }));
     }, t.prototype._getPageInfo = function(e) {
-      var i = e.get("scrollDataIndex", !0), n = this.getContentGroup(), a = this._containerGroup.__rectSize, o = e.getOrient().index, s = zh[o], l = Fh[o], u = this._findTargetItemIndex(i), h = n.children(), f = h[u], v = h.length, c = v ? 1 : 0, d = {
+      var i = e.get("scrollDataIndex", !0), n = this.getContentGroup(), a = this._containerGroup.__rectSize, o = e.getOrient().index, s = Hh[o], l = Gh[o], u = this._findTargetItemIndex(i), h = n.children(), f = h[u], v = h.length, c = v ? 1 : 0, d = {
         contentPosition: [n.x, n.y],
         pageCount: c,
         pageIndex: c - 1,
@@ -23952,9 +23967,9 @@ var ay = St, zh = ["width", "height"], Fh = ["x", "y"], ik = (
         a == null && l != null && (a = s), l === e && (i = s);
       }), i ?? a;
     }, t.type = "legend.scroll", t;
-  }(Fb)
+  }(Zb)
 );
-function nk(r) {
+function pk(r) {
   r.registerAction("legendScroll", "legendscroll", function(t, e) {
     var i = t.scrollDataIndex;
     i != null && e.eachComponent({
@@ -23966,13 +23981,13 @@ function nk(r) {
     });
   });
 }
-function ak(r) {
-  Le($b), r.registerComponentModel(rk), r.registerComponentView(ik), nk(r);
+function gk(r) {
+  Pe(Kb), r.registerComponentModel(vk), r.registerComponentView(dk), pk(r);
 }
-function ok(r) {
-  Le($b), Le(ak);
+function mk(r) {
+  Pe(Kb), Pe(gk);
 }
-var sk = (
+var yk = (
   /** @class */
   function(r) {
     O(t, r);
@@ -23980,7 +23995,7 @@ var sk = (
       var e = r !== null && r.apply(this, arguments) || this;
       return e.type = t.type, e;
     }
-    return t.type = "dataZoom.inside", t.defaultOption = Vn(fl.defaultOption, {
+    return t.type = "dataZoom.inside", t.defaultOption = $n(dl.defaultOption, {
       disabled: !1,
       zoomLock: !1,
       zoomOnMouseWheel: !0,
@@ -23988,38 +24003,38 @@ var sk = (
       moveOnMouseWheel: !1,
       preventDefaultMouseMove: !0
     }), t;
-  }(fl)
-), Pv = _t();
-function lk(r, t, e) {
-  Pv(r).coordSysRecordMap.each(function(i) {
+  }(dl)
+), Ev = _t();
+function _k(r, t, e) {
+  Ev(r).coordSysRecordMap.each(function(i) {
     var n = i.dataZoomInfoMap.get(t.uid);
     n && (n.getRange = e);
   });
 }
-function uk(r, t) {
-  for (var e = Pv(r).coordSysRecordMap, i = e.keys(), n = 0; n < i.length; n++) {
+function bk(r, t) {
+  for (var e = Ev(r).coordSysRecordMap, i = e.keys(), n = 0; n < i.length; n++) {
     var a = i[n], o = e.get(a), s = o.dataZoomInfoMap;
     if (s) {
       var l = t.uid, u = s.get(l);
-      u && (s.removeKey(l), s.keys().length || Hb(e, o));
+      u && (s.removeKey(l), s.keys().length || Qb(e, o));
     }
   }
 }
-function Hb(r, t) {
+function Qb(r, t) {
   if (t) {
     r.removeKey(t.model.uid);
     var e = t.controller;
     e && e.dispose();
   }
 }
-function hk(r, t) {
+function Sk(r, t) {
   var e = {
     model: t,
-    containsPoint: pt(ck, t),
-    dispatchAction: pt(fk, r),
+    containsPoint: pt(wk, t),
+    dispatchAction: pt(xk, r),
     dataZoomInfoMap: null,
     controller: null
-  }, i = e.controller = new DP(r.getZr());
+  }, i = e.controller = new FP(r.getZr());
   return A(["pan", "zoom", "scrollMove"], function(n) {
     i.on(n, function(a) {
       var o = [];
@@ -24036,7 +24051,7 @@ function hk(r, t) {
     });
   }), e;
 }
-function fk(r, t) {
+function xk(r, t) {
   r.isDisposed() || r.dispatchAction({
     type: "dataZoom",
     animation: {
@@ -24046,10 +24061,10 @@ function fk(r, t) {
     batch: t
   });
 }
-function ck(r, t, e, i) {
+function wk(r, t, e, i) {
   return r.coordinateSystem.containPoint([e, i]);
 }
-function vk(r) {
+function Mk(r) {
   var t, e = "type_", i = {
     type_true: 2,
     type_move: 1,
@@ -24072,18 +24087,18 @@ function vk(r) {
     }
   };
 }
-function dk(r) {
+function Tk(r) {
   r.registerProcessor(r.PRIORITY.PROCESSOR.FILTER, function(t, e) {
-    var i = Pv(e), n = i.coordSysRecordMap || (i.coordSysRecordMap = Q());
+    var i = Ev(e), n = i.coordSysRecordMap || (i.coordSysRecordMap = Q());
     n.each(function(a) {
       a.dataZoomInfoMap = null;
     }), t.eachComponent({
       mainType: "dataZoom",
       subType: "inside"
     }, function(a) {
-      var o = Db(a);
+      var o = Bb(a);
       A(o.infoList, function(s) {
-        var l = s.model.uid, u = n.get(l) || n.set(l, hk(e, s.model)), h = u.dataZoomInfoMap || (u.dataZoomInfoMap = Q());
+        var l = s.model.uid, u = n.get(l) || n.set(l, Sk(e, s.model)), h = u.dataZoomInfoMap || (u.dataZoomInfoMap = Q());
         h.set(a.uid, {
           dzReferCoordSysInfo: s,
           model: a,
@@ -24097,15 +24112,15 @@ function dk(r) {
         u != null && (s = l.get(u));
       }
       if (!s) {
-        Hb(n, a);
+        Qb(n, a);
         return;
       }
-      var h = vk(l);
-      o.enable(h.controlType, h.opt), o.setPointerChecker(a.containsPoint), Gl(a, "dispatchAction", s.model.get("throttle", !0), "fixRate");
+      var h = Mk(l);
+      o.enable(h.controlType, h.opt), o.setPointerChecker(a.containsPoint), Yl(a, "dispatchAction", s.model.get("throttle", !0), "fixRate");
     });
   });
 }
-var pk = (
+var Ck = (
   /** @class */
   function(r) {
     O(t, r);
@@ -24118,48 +24133,48 @@ var pk = (
         this._clear();
         return;
       }
-      this.range = e.getPercentRange(), lk(n, e, {
-        pan: U(Vh.pan, this),
-        zoom: U(Vh.zoom, this),
-        scrollMove: U(Vh.scrollMove, this)
+      this.range = e.getPercentRange(), _k(n, e, {
+        pan: U(Wh.pan, this),
+        zoom: U(Wh.zoom, this),
+        scrollMove: U(Wh.scrollMove, this)
       });
     }, t.prototype.dispose = function() {
       this._clear(), r.prototype.dispose.apply(this, arguments);
     }, t.prototype._clear = function() {
-      uk(this.api, this.dataZoomModel), this.range = null;
+      bk(this.api, this.dataZoomModel), this.range = null;
     }, t.type = "dataZoom.inside", t;
-  }(Lb)
-), Vh = {
+  }(zb)
+), Wh = {
   zoom: function(r, t, e, i) {
     var n = this.range, a = n.slice(), o = r.axisModels[0];
     if (o) {
-      var s = $h[t](null, [i.originX, i.originY], o, e, r), l = (s.signal > 0 ? s.pixelStart + s.pixelLength - s.pixel : s.pixel - s.pixelStart) / s.pixelLength * (a[1] - a[0]) + a[0], u = Math.max(1 / i.scale, 0);
+      var s = Uh[t](null, [i.originX, i.originY], o, e, r), l = (s.signal > 0 ? s.pixelStart + s.pixelLength - s.pixel : s.pixel - s.pixelStart) / s.pixelLength * (a[1] - a[0]) + a[0], u = Math.max(1 / i.scale, 0);
       a[0] = (a[0] - l) * u + l, a[1] = (a[1] - l) * u + l;
       var h = this.dataZoomModel.findRepresentativeAxisProxy().getMinMaxSpan();
-      if (wo(0, a, [0, 100], 0, h.minSpan, h.maxSpan), this.range = a, n[0] !== a[0] || n[1] !== a[1])
+      if (Mo(0, a, [0, 100], 0, h.minSpan, h.maxSpan), this.range = a, n[0] !== a[0] || n[1] !== a[1])
         return a;
     }
   },
-  pan: oy(function(r, t, e, i, n, a) {
-    var o = $h[i]([a.oldX, a.oldY], [a.newX, a.newY], t, n, e);
+  pan: vy(function(r, t, e, i, n, a) {
+    var o = Uh[i]([a.oldX, a.oldY], [a.newX, a.newY], t, n, e);
     return o.signal * (r[1] - r[0]) * o.pixel / o.pixelLength;
   }),
-  scrollMove: oy(function(r, t, e, i, n, a) {
-    var o = $h[i]([0, 0], [a.scrollDelta, a.scrollDelta], t, n, e);
+  scrollMove: vy(function(r, t, e, i, n, a) {
+    var o = Uh[i]([0, 0], [a.scrollDelta, a.scrollDelta], t, n, e);
     return o.signal * (r[1] - r[0]) * a.scrollDelta;
   })
 };
-function oy(r) {
+function vy(r) {
   return function(t, e, i, n) {
     var a = this.range, o = a.slice(), s = t.axisModels[0];
     if (s) {
       var l = r(o, s, t, e, i, n);
-      if (wo(l, o, [0, 100], "all"), this.range = o, a[0] !== o[0] || a[1] !== o[1])
+      if (Mo(l, o, [0, 100], "all"), this.range = o, a[0] !== o[0] || a[1] !== o[1])
         return o;
     }
   };
 }
-var $h = {
+var Uh = {
   grid: function(r, t, e, i, n) {
     var a = e.axis, o = {}, s = n.model.coordinateSystem.getRect();
     return r = r || [0, 0], a.dim === "x" ? (o.pixel = t[0] - r[0], o.pixelLength = s.width, o.pixelStart = s.x, o.signal = a.inverse ? 1 : -1) : (o.pixel = t[1] - r[1], o.pixelLength = s.height, o.pixelStart = s.y, o.signal = a.inverse ? -1 : 1), o;
@@ -24173,10 +24188,10 @@ var $h = {
     return r = r || [0, 0], a.orient === "horizontal" ? (s.pixel = t[0] - r[0], s.pixelLength = o.width, s.pixelStart = o.x, s.signal = a.inverse ? 1 : -1) : (s.pixel = t[1] - r[1], s.pixelLength = o.height, s.pixelStart = o.y, s.signal = a.inverse ? -1 : 1), s;
   }
 };
-function gk(r) {
-  Ib(r), r.registerComponentModel(sk), r.registerComponentView(pk), dk(r);
+function Ak(r) {
+  Fb(r), r.registerComponentModel(yk), r.registerComponentView(Ck), Tk(r);
 }
-var mk = (
+var Dk = (
   /** @class */
   function(r) {
     O(t, r);
@@ -24184,7 +24199,7 @@ var mk = (
       var e = r !== null && r.apply(this, arguments) || this;
       return e.type = t.type, e;
     }
-    return t.type = "dataZoom.slider", t.layoutMode = "box", t.defaultOption = Vn(fl.defaultOption, {
+    return t.type = "dataZoom.slider", t.layoutMode = "box", t.defaultOption = $n(dl.defaultOption, {
       show: !0,
       // deault value can only be drived in view stage.
       right: "ph",
@@ -24255,12 +24270,12 @@ var mk = (
         }
       }
     }), t;
-  }(fl)
-), ya = bt, sy = 7, yk = 1, Hh = 30, _k = 7, _a = "horizontal", ly = "vertical", bk = 5, Sk = ["line", "bar", "candlestick", "scatter"], xk = {
+  }(dl)
+), _a = bt, dy = 7, Lk = 1, Yh = 30, Ik = 7, ba = "horizontal", py = "vertical", Pk = 5, Rk = ["line", "bar", "candlestick", "scatter"], kk = {
   easing: "cubicOut",
   duration: 100,
   delay: 0
-}, wk = (
+}, Ek = (
   /** @class */
   function(r) {
     O(t, r);
@@ -24271,7 +24286,7 @@ var mk = (
     return t.prototype.init = function(e, i) {
       this.api = i, this._onBrush = U(this._onBrush, this), this._onBrushEnd = U(this._onBrushEnd, this);
     }, t.prototype.render = function(e, i, n, a) {
-      if (r.prototype.render.apply(this, arguments), Gl(this, "_dispatchZoomAction", e.get("throttle"), "fixRate"), this._orient = e.getOrient(), e.get("show") === !1) {
+      if (r.prototype.render.apply(this, arguments), Yl(this, "_dispatchZoomAction", e.get("throttle"), "fixRate"), this._orient = e.getOrient(), e.get("show") === !1) {
         this.group.removeAll();
         return;
       }
@@ -24283,7 +24298,7 @@ var mk = (
     }, t.prototype.dispose = function() {
       this._clear(), r.prototype.dispose.apply(this, arguments);
     }, t.prototype._clear = function() {
-      il(this, "_dispatchZoomAction");
+      ol(this, "_dispatchZoomAction");
       var e = this.api.getZr();
       e.off("mousemove", this._onBrush), e.off("mouseup", this._onBrushEnd);
     }, t.prototype._buildView = function() {
@@ -24292,39 +24307,39 @@ var mk = (
       var i = this._displayables.sliderGroup = new St();
       this._renderBackground(), this._renderHandle(), this._renderDataShadow(), e.add(i), this._positionGroup();
     }, t.prototype._resetLocation = function() {
-      var e = this.dataZoomModel, i = this.api, n = e.get("brushSelect"), a = n ? _k : 0, o = this._findCoordRect(), s = {
+      var e = this.dataZoomModel, i = this.api, n = e.get("brushSelect"), a = n ? Ik : 0, o = this._findCoordRect(), s = {
         width: i.getWidth(),
         height: i.getHeight()
-      }, l = this._orient === _a ? {
+      }, l = this._orient === ba ? {
         // Why using 'right', because right should be used in vertical,
         // and it is better to be consistent for dealing with position param merge.
         right: s.width - o.x - o.width,
-        top: s.height - Hh - sy - a,
+        top: s.height - Yh - dy - a,
         width: o.width,
-        height: Hh
+        height: Yh
       } : {
-        right: sy,
+        right: dy,
         top: o.y,
-        width: Hh,
+        width: Yh,
         height: o.height
-      }, u = xo(e.option);
+      }, u = wo(e.option);
       A(["right", "top", "width", "height"], function(f) {
         u[f] === "ph" && (u[f] = l[f]);
       });
-      var h = zi(u, s);
+      var h = Fi(u, s);
       this._location = {
         x: h.x,
         y: h.y
-      }, this._size = [h.width, h.height], this._orient === ly && this._size.reverse();
+      }, this._size = [h.width, h.height], this._orient === py && this._size.reverse();
     }, t.prototype._positionGroup = function() {
       var e = this.group, i = this._location, n = this._orient, a = this.dataZoomModel.getFirstTargetAxisModel(), o = a && a.get("inverse"), s = this._displayables.sliderGroup, l = (this._dataShadowInfo || {}).otherAxisInverse;
-      s.attr(n === _a && !o ? {
+      s.attr(n === ba && !o ? {
         scaleY: l ? 1 : -1,
         scaleX: 1
-      } : n === _a && o ? {
+      } : n === ba && o ? {
         scaleY: l ? 1 : -1,
         scaleX: -1
-      } : n === ly && !o ? {
+      } : n === py && !o ? {
         scaleY: l ? -1 : 1,
         scaleX: 1,
         rotation: Math.PI / 2
@@ -24339,7 +24354,7 @@ var mk = (
       return [0, this._size[0]];
     }, t.prototype._renderBackground = function() {
       var e = this.dataZoomModel, i = this._size, n = this._displayables.sliderGroup, a = e.get("brushSelect");
-      n.add(new ya({
+      n.add(new _a({
         silent: !0,
         shape: {
           x: 0,
@@ -24352,7 +24367,7 @@ var mk = (
         },
         z2: -40
       }));
-      var o = new ya({
+      var o = new _a({
         shape: {
           x: 0,
           y: 0,
@@ -24390,7 +24405,7 @@ var mk = (
       this._shadowData = o, this._shadowDim = l, this._shadowSize = [i[0], i[1]];
       var x = this.dataZoomModel;
       function S(C) {
-        var D = x.getModel(C ? "selectedDataBackground" : "dataBackground"), M = new St(), I = new mo({
+        var D = x.getModel(C ? "selectedDataBackground" : "dataBackground"), M = new St(), I = new yo({
           shape: {
             points: u
           },
@@ -24398,7 +24413,7 @@ var mk = (
           style: D.getModel("areaStyle").getAreaStyle(),
           silent: !0,
           z2: -20
-        }), P = new yo({
+        }), P = new _o({
           shape: {
             points: h
           },
@@ -24420,8 +24435,8 @@ var mk = (
         return e.eachTargetAxis(function(o, s) {
           var l = e.getAxisProxy(o, s).getTargetSeriesModels();
           A(l, function(u) {
-            if (!n && !(i !== !0 && st(Sk, u.get("type")) < 0)) {
-              var h = a.getComponent(zr(o), s).axis, f = Mk(o), v, c = u.coordinateSystem;
+            if (!n && !(i !== !0 && lt(Rk, u.get("type")) < 0)) {
+              var h = a.getComponent(Fr(o), s).axis, f = Ok(o), v, c = u.coordinateSystem;
               f != null && c.getOtherAxis && (v = c.getOtherAxis(h).inverse), f = u.getData().mapDimension(f), n = {
                 thisAxis: h,
                 series: u,
@@ -24434,7 +24449,7 @@ var mk = (
         }, this), n;
       }
     }, t.prototype._renderHandle = function() {
-      var e = this.group, i = this._displayables, n = i.handles = [null, null], a = i.handleLabels = [null, null], o = this._displayables.sliderGroup, s = this._size, l = this.dataZoomModel, u = this.api, h = l.get("borderRadius") || 0, f = l.get("brushSelect"), v = i.filler = new ya({
+      var e = this.group, i = this._displayables, n = i.handles = [null, null], a = i.handleLabels = [null, null], o = this._displayables.sliderGroup, s = this._size, l = this.dataZoomModel, u = this.api, h = l.get("borderRadius") || 0, f = l.get("brushSelect"), v = i.filler = new _a({
         silent: f,
         style: {
           fill: l.get("fillerColor")
@@ -24443,7 +24458,7 @@ var mk = (
           position: "inside"
         }
       });
-      o.add(v), o.add(new ya({
+      o.add(v), o.add(new _a({
         silent: !0,
         subPixelOptimize: !0,
         shape: {
@@ -24456,15 +24471,15 @@ var mk = (
         style: {
           // deprecated option
           stroke: l.get("dataBackgroundColor") || l.get("borderColor"),
-          lineWidth: yk,
+          lineWidth: Lk,
           fill: "rgba(0,0,0,0)"
         }
       })), A([0, 1], function(_) {
         var b = l.get("handleIcon");
-        !al[b] && b.indexOf("path://") < 0 && b.indexOf("image://") < 0 && (b = "path://" + b);
-        var x = De(b, -1, 0, 2, 2, null, !0);
+        !ll[b] && b.indexOf("path://") < 0 && b.indexOf("image://") < 0 && (b = "path://" + b);
+        var x = Ie(b, -1, 0, 2, 2, null, !0);
         x.attr({
-          cursor: uy(this._orient),
+          cursor: gy(this._orient),
           draggable: !0,
           drift: U(this._onDragMove, this, _),
           ondragend: U(this._onDragEnd, this),
@@ -24473,14 +24488,14 @@ var mk = (
           z2: 5
         });
         var S = x.getBoundingRect(), w = l.get("handleSize");
-        this._handleHeight = wt(w, this._size[1]), this._handleWidth = S.width / S.height * this._handleHeight, x.setStyle(l.getModel("handleStyle").getItemStyle()), x.style.strokeNoScale = !0, x.rectHover = !0, x.ensureState("emphasis").style = l.getModel(["emphasis", "handleStyle"]).getItemStyle(), Ks(x);
+        this._handleHeight = wt(w, this._size[1]), this._handleWidth = S.width / S.height * this._handleHeight, x.setStyle(l.getModel("handleStyle").getItemStyle()), x.style.strokeNoScale = !0, x.rectHover = !0, x.ensureState("emphasis").style = l.getModel(["emphasis", "handleStyle"]).getItemStyle(), Js(x);
         var T = l.get("handleColor");
         T != null && (x.style.fill = T), o.add(n[_] = x);
         var C = l.getModel("textStyle"), D = l.get("handleLabel") || {}, M = D.show || !1;
         e.add(a[_] = new It({
           silent: !0,
           invisible: !M,
-          style: Ve(C, {
+          style: $e(C, {
             x: 0,
             y: 0,
             text: "",
@@ -24502,7 +24517,7 @@ var mk = (
             y: s[1] - 0.5,
             height: d
           }
-        }), g = d * 0.8, m = i.moveHandleIcon = De(l.get("moveHandleIcon"), -g / 2, -g / 2, g, g, "#fff", !0);
+        }), g = d * 0.8, m = i.moveHandleIcon = Ie(l.get("moveHandleIcon"), -g / 2, -g / 2, g, g, "#fff", !0);
         m.silent = !0, m.y = s[1] + d / 2 - 0.5, p.ensureState("emphasis").style = l.getModel(["emphasis", "moveHandleStyle"]).getItemStyle();
         var y = Math.min(s[1] / 2, Math.max(d, 10));
         c = i.moveZone = new bt({
@@ -24519,7 +24534,7 @@ var mk = (
       }
       c.attr({
         draggable: !0,
-        cursor: uy(this._orient),
+        cursor: gy(this._orient),
         drift: U(this._onDragMove, this, "all"),
         ondragstart: U(this._showDataInfo, this, !0),
         ondragend: U(this._onDragEnd, this),
@@ -24531,11 +24546,11 @@ var mk = (
       this._handleEnds = [xt(e[0], [0, 100], i, !0), xt(e[1], [0, 100], i, !0)];
     }, t.prototype._updateInterval = function(e, i) {
       var n = this.dataZoomModel, a = this._handleEnds, o = this._getViewExtent(), s = n.findRepresentativeAxisProxy().getMinMaxSpan(), l = [0, 100];
-      wo(i, a, o, n.get("zoomLock") ? "all" : e, s.minSpan != null ? xt(s.minSpan, l, o, !0) : null, s.maxSpan != null ? xt(s.maxSpan, l, o, !0) : null);
-      var u = this._range, h = this._range = bi([xt(a[0], o, l, !0), xt(a[1], o, l, !0)]);
+      Mo(i, a, o, n.get("zoomLock") ? "all" : e, s.minSpan != null ? xt(s.minSpan, l, o, !0) : null, s.maxSpan != null ? xt(s.maxSpan, l, o, !0) : null);
+      var u = this._range, h = this._range = Si([xt(a[0], o, l, !0), xt(a[1], o, l, !0)]);
       return !u || u[0] !== h[0] || u[1] !== h[1];
     }, t.prototype._updateView = function(e) {
-      var i = this._displayables, n = this._handleEnds, a = bi(n.slice()), o = this._size;
+      var i = this._displayables, n = this._handleEnds, a = Si(n.slice()), o = this._size;
       A([0, 1], function(c) {
         var d = i.handles[c], p = this._handleHeight;
         d.attr({
@@ -24579,15 +24594,15 @@ var mk = (
           s = [this._formatLabel(f[0], u), this._formatLabel(f[1], u)];
         }
       }
-      var v = bi(this._handleEnds.slice());
+      var v = Si(this._handleEnds.slice());
       c.call(this, 0), c.call(this, 1);
       function c(d) {
-        var p = za(n.handles[d].parent, this.group), g = Kc(d === 0 ? "right" : "left", p), m = this._handleWidth / 2 + bk, y = $r([v[d] + (d === 0 ? -m : m), this._size[1] / 2], p);
+        var p = Fa(n.handles[d].parent, this.group), g = Jc(d === 0 ? "right" : "left", p), m = this._handleWidth / 2 + Pk, y = Hr([v[d] + (d === 0 ? -m : m), this._size[1] / 2], p);
         a[d].setStyle({
           x: y[0],
           y: y[1],
-          verticalAlign: o === _a ? "middle" : g,
-          align: o === _a ? g : "center",
+          verticalAlign: o === ba ? "middle" : g,
+          align: o === ba ? g : "center",
           text: s[d]
         });
       }
@@ -24603,7 +24618,7 @@ var mk = (
       u[0].attr("invisible", !s), u[1].attr("invisible", !s), l.moveHandle && this.api[s ? "enterEmphasis" : "leaveEmphasis"](l.moveHandle, 1);
     }, t.prototype._onDragMove = function(e, i, n, a) {
       this._dragging = !0, gr(a.event);
-      var o = this._displayables.sliderGroup.getLocalTransform(), s = $r([i, n], o, !0), l = this._updateInterval(e, s[0]), u = this.dataZoomModel.get("realtime");
+      var o = this._displayables.sliderGroup.getLocalTransform(), s = Hr([i, n], o, !0), l = this._updateInterval(e, s[0]), u = this.dataZoomModel.get("realtime");
       this._updateView(!u), l && u && this._dispatchZoomAction(!0);
     }, t.prototype._onDragEnd = function() {
       this._dragging = !1, this._showDataInfo(!1);
@@ -24617,7 +24632,7 @@ var mk = (
       }
     }, t.prototype._onBrushStart = function(e) {
       var i = e.offsetX, n = e.offsetY;
-      this._brushStart = new it(i, n), this._brushing = !0, this._brushStartTime = +/* @__PURE__ */ new Date();
+      this._brushStart = new nt(i, n), this._brushing = !0, this._brushStartTime = +/* @__PURE__ */ new Date();
     }, t.prototype._onBrushEnd = function(e) {
       if (this._brushing) {
         var i = this._displayables.brushRect;
@@ -24626,7 +24641,7 @@ var mk = (
           var n = i.shape, a = +/* @__PURE__ */ new Date();
           if (!(a - this._brushStartTime < 200 && Math.abs(n.width) < 5)) {
             var o = this._getViewExtent(), s = [0, 100];
-            this._range = bi([xt(n.x, o, s, !0), xt(n.x + n.width, o, s, !0)]), this._handleEnds = [n.x, n.x + n.width], this._updateView(), this._dispatchZoomAction(!1);
+            this._range = Si([xt(n.x, o, s, !0), xt(n.x + n.width, o, s, !0)]), this._handleEnds = [n.x, n.x + n.width], this._updateView(), this._dispatchZoomAction(!1);
           }
         }
       }
@@ -24634,7 +24649,7 @@ var mk = (
       this._brushing && (gr(e.event), this._updateBrushRect(e.offsetX, e.offsetY));
     }, t.prototype._updateBrushRect = function(e, i) {
       var n = this._displayables, a = this.dataZoomModel, o = n.brushRect;
-      o || (o = n.brushRect = new ya({
+      o || (o = n.brushRect = new _a({
         silent: !0,
         style: a.getModel("brushStyle").getItemStyle()
       }), n.sliderGroup.add(o)), o.attr("ignore", !1);
@@ -24651,12 +24666,12 @@ var mk = (
         type: "dataZoom",
         from: this.uid,
         dataZoomId: this.dataZoomModel.id,
-        animation: e ? xk : null,
+        animation: e ? kk : null,
         start: i[0],
         end: i[1]
       });
     }, t.prototype._findCoordRect = function() {
-      var e, i = Db(this.dataZoomModel).infoList;
+      var e, i = Bb(this.dataZoomModel).infoList;
       if (!e && i.length) {
         var n = i[0].model.coordinateSystem;
         e = n.getRect && n.getRect();
@@ -24672,9 +24687,9 @@ var mk = (
       }
       return e;
     }, t.type = "dataZoom.slider", t;
-  }(Lb)
+  }(zb)
 );
-function Mk(r) {
+function Ok(r) {
   var t = {
     x: "y",
     y: "x",
@@ -24683,24 +24698,24 @@ function Mk(r) {
   };
   return t[r];
 }
-function uy(r) {
+function gy(r) {
   return r === "vertical" ? "ns-resize" : "ew-resize";
 }
-function Tk(r) {
-  r.registerComponentModel(mk), r.registerComponentView(wk), Ib(r);
+function Nk(r) {
+  r.registerComponentModel(Dk), r.registerComponentView(Ek), Fb(r);
 }
-function Ck(r) {
-  Le(gk), Le(Tk);
+function Bk(r) {
+  Pe(Ak), Pe(Nk);
 }
-var Gb = {
+var jb = {
   /**
    * @public
    */
   get: function(r, t, e) {
-    var i = q((Ak[r] || {})[t]);
+    var i = q((zk[r] || {})[t]);
     return e && B(i) ? i[i.length - 1] : i;
   }
-}, Ak = {
+}, zk = {
   color: {
     active: ["#006edd", "#e0ffff"],
     inactive: ["rgba(0,0,0,0)"]
@@ -24733,7 +24748,7 @@ var Gb = {
     active: [10, 50],
     inactive: [0, 0]
   }
-}, hy = Yt.mapVisual, Dk = Yt.eachVisual, Lk = B, fy = A, Ik = bi, Pk = xt, vl = (
+}, my = Xt.mapVisual, Fk = Xt.eachVisual, Vk = B, yy = A, $k = Si, Hk = xt, gl = (
   /** @class */
   function(r) {
     O(t, r);
@@ -24748,10 +24763,10 @@ var Gb = {
       this.mergeDefaultAndTheme(e, n);
     }, t.prototype.optionUpdated = function(e, i) {
       var n = this.option;
-      !i && NR(n, e, this.replacableOptionKeys), this.textStyleModel = this.getModel("textStyle"), this.resetItemSize(), this.completeVisualOption();
+      !i && XR(n, e, this.replacableOptionKeys), this.textStyleModel = this.getModel("textStyle"), this.resetItemSize(), this.completeVisualOption();
     }, t.prototype.resetVisual = function(e) {
       var i = this.stateList;
-      e = U(e, this), this.controllerVisuals = Jm(this.option.controller, i, e), this.targetVisuals = Jm(this.option.target, i, e);
+      e = U(e, this), this.controllerVisuals = oy(this.option.controller, i, e), this.targetVisuals = oy(this.option.target, i, e);
     }, t.prototype.getItemSymbol = function() {
       return null;
     }, t.prototype.getTargetSeriesIndices = function() {
@@ -24784,7 +24799,7 @@ var Gb = {
         return v === s[0] ? "min" : v === s[1] ? "max" : (+v).toFixed(Math.min(o, 20));
       }
     }, t.prototype.resetExtent = function() {
-      var e = this.option, i = Ik([e.min, e.max]);
+      var e = this.option, i = $k([e.min, e.max]);
       this._dataExtent = i;
     }, t.prototype.getDataDimensionIndex = function(e) {
       var i = this.option.dimension;
@@ -24806,7 +24821,7 @@ var Gb = {
       var s = this.isCategory();
       l.call(this, a), l.call(this, o), u.call(this, a, "inRange", "outOfRange"), h.call(this, o);
       function l(f) {
-        Lk(i.color) && !f.inRange && (f.inRange = {
+        Vk(i.color) && !f.inRange && (f.inRange = {
           color: i.color.slice().reverse()
         }), f.inRange = f.inRange || {
           color: e.get("gradientColor")
@@ -24814,29 +24829,29 @@ var Gb = {
       }
       function u(f, v, c) {
         var d = f[v], p = f[c];
-        d && !p && (p = f[c] = {}, fy(d, function(g, m) {
-          if (Yt.isValidType(m)) {
-            var y = Gb.get(m, "inactive", s);
+        d && !p && (p = f[c] = {}, yy(d, function(g, m) {
+          if (Xt.isValidType(m)) {
+            var y = jb.get(m, "inactive", s);
             y != null && (p[m] = y, m === "color" && !p.hasOwnProperty("opacity") && !p.hasOwnProperty("colorAlpha") && (p.opacity = [0, 0]));
           }
         }));
       }
       function h(f) {
         var v = (f.inRange || {}).symbol || (f.outOfRange || {}).symbol, c = (f.inRange || {}).symbolSize || (f.outOfRange || {}).symbolSize, d = this.get("inactiveColor"), p = this.getItemSymbol(), g = p || "roundRect";
-        fy(this.stateList, function(m) {
+        yy(this.stateList, function(m) {
           var y = this.itemSize, _ = f[m];
           _ || (_ = f[m] = {
             color: s ? d : [d]
-          }), _.symbol == null && (_.symbol = v && q(v) || (s ? g : [g])), _.symbolSize == null && (_.symbolSize = c && q(c) || (s ? y[0] : [y[0], y[0]])), _.symbol = hy(_.symbol, function(S) {
+          }), _.symbol == null && (_.symbol = v && q(v) || (s ? g : [g])), _.symbolSize == null && (_.symbolSize = c && q(c) || (s ? y[0] : [y[0], y[0]])), _.symbol = my(_.symbol, function(S) {
             return S === "none" ? g : S;
           });
           var b = _.symbolSize;
           if (b != null) {
             var x = -1 / 0;
-            Dk(b, function(S) {
+            Fk(b, function(S) {
               S > x && (x = S);
-            }), _.symbolSize = hy(b, function(S) {
-              return Pk(S, [0, x], [0, y[0]], !0);
+            }), _.symbolSize = my(b, function(S) {
+              return Hk(S, [0, x], [0, y[0]], !0);
             });
           }
         }, this);
@@ -24882,7 +24897,7 @@ var Gb = {
       }
     }, t;
   }(ct)
-), cy = [20, 140], Rk = (
+), _y = [20, 140], Gk = (
   /** @class */
   function(r) {
     O(t, r);
@@ -24897,7 +24912,7 @@ var Gb = {
     }, t.prototype.resetItemSize = function() {
       r.prototype.resetItemSize.apply(this, arguments);
       var e = this.itemSize;
-      (e[0] == null || isNaN(e[0])) && (e[0] = cy[0]), (e[1] == null || isNaN(e[1])) && (e[1] = cy[1]);
+      (e[0] == null || isNaN(e[0])) && (e[0] = _y[0]), (e[1] == null || isNaN(e[1])) && (e[1] = _y[1]);
     }, t.prototype._resetRange = function() {
       var e = this.getExtent(), i = this.option.range;
       !i || i.auto ? (e.auto = 1, this.option.range = e) : B(i) && (i[0] > i[1] && i.reverse(), i[0] = Math.max(i[0], e[0]), i[1] = Math.min(i[1], e[1]));
@@ -24909,7 +24924,7 @@ var Gb = {
     }, t.prototype.setSelected = function(e) {
       this.option.range = e.slice(), this._resetRange();
     }, t.prototype.getSelected = function() {
-      var e = this.getExtent(), i = bi((this.get("range") || []).slice());
+      var e = this.getExtent(), i = Si((this.get("range") || []).slice());
       return i[0] > e[1] && (i[0] = e[1]), i[1] > e[1] && (i[1] = e[1]), i[0] < e[0] && (i[0] = e[0]), i[1] < e[0] && (i[1] = e[0]), i;
     }, t.prototype.getValueState = function(e) {
       var i = this.option.range, n = this.getExtent();
@@ -24926,7 +24941,7 @@ var Gb = {
         });
       }, this), i;
     }, t.prototype.getVisualMeta = function(e) {
-      var i = vy(this, "outOfRange", this.getExtent()), n = vy(this, "inRange", this.option.range.slice()), a = [];
+      var i = by(this, "outOfRange", this.getExtent()), n = by(this, "inRange", this.option.range.slice()), a = [];
       function o(c, d) {
         a.push({
           value: c,
@@ -24944,7 +24959,7 @@ var Gb = {
         stops: a,
         outerColors: [v ? a[0].color : "transparent", v ? a[v - 1].color : "transparent"]
       };
-    }, t.type = "visualMap.continuous", t.defaultOption = Vn(vl.defaultOption, {
+    }, t.type = "visualMap.continuous", t.defaultOption = $n(gl.defaultOption, {
       align: "auto",
       calculable: !1,
       hoverLink: !0,
@@ -24974,16 +24989,16 @@ var Gb = {
       //     }
       // }
     }), t;
-  }(vl)
+  }(gl)
 );
-function vy(r, t, e) {
+function by(r, t, e) {
   if (e[0] === e[1])
     return e.slice();
   for (var i = 200, n = (e[1] - e[0]) / i, a = e[0], o = [], s = 0; s <= i && a < e[1]; s++)
     o.push(a), a += n;
   return o.push(e[1]), o;
 }
-var Wb = (
+var Jb = (
   /** @class */
   function(r) {
     O(t, r);
@@ -25005,7 +25020,7 @@ var Wb = (
       }
       this.doRender(e, i, n, a);
     }, t.prototype.renderBackground = function(e) {
-      var i = this.visualMapModel, n = So(i.get("padding") || 0), a = e.getBoundingRect();
+      var i = this.visualMapModel, n = xo(i.get("padding") || 0), a = e.getBoundingRect();
       e.add(new bt({
         z2: -1,
         silent: !0,
@@ -25034,39 +25049,39 @@ var Wb = (
       function h(c, d) {
         s[c] = d;
       }
-      var f = o.controllerVisuals[a || o.getValueState(e)], v = Yt.prepareVisualTypes(f);
+      var f = o.controllerVisuals[a || o.getValueState(e)], v = Xt.prepareVisualTypes(f);
       return A(v, function(c) {
         var d = f[c];
-        n.convertOpacityToAlpha && c === "opacity" && (c = "colorAlpha", d = f.__alphaForOpacity), Yt.dependsOn(c, i) && d && d.applyVisual(e, u, h);
+        n.convertOpacityToAlpha && c === "opacity" && (c = "colorAlpha", d = f.__alphaForOpacity), Xt.dependsOn(c, i) && d && d.applyVisual(e, u, h);
       }), s[i];
     }, t.prototype.positionGroup = function(e) {
       var i = this.visualMapModel, n = this.api;
-      YC(e, i.getBoxLayoutParams(), {
+      iA(e, i.getBoxLayoutParams(), {
         width: n.getWidth(),
         height: n.getHeight()
       });
     }, t.prototype.doRender = function(e, i, n, a) {
     }, t.type = "visualMap", t;
-  }(ve)
-), dy = [["left", "right", "width"], ["top", "bottom", "height"]];
-function Ub(r, t, e) {
+  }(de)
+), Sy = [["left", "right", "width"], ["top", "bottom", "height"]];
+function tS(r, t, e) {
   var i = r.option, n = i.align;
   if (n != null && n !== "auto")
     return n;
   for (var a = {
     width: t.getWidth(),
     height: t.getHeight()
-  }, o = i.orient === "horizontal" ? 1 : 0, s = dy[o], l = [0, null, 10], u = {}, h = 0; h < 3; h++)
-    u[dy[1 - o][h]] = l[h], u[s[h]] = h === 2 ? e[0] : i[s[h]];
-  var f = [["x", "width", 3], ["y", "height", 0]][o], v = zi(u, a, i.padding);
+  }, o = i.orient === "horizontal" ? 1 : 0, s = Sy[o], l = [0, null, 10], u = {}, h = 0; h < 3; h++)
+    u[Sy[1 - o][h]] = l[h], u[s[h]] = h === 2 ? e[0] : i[s[h]];
+  var f = [["x", "width", 3], ["y", "height", 0]][o], v = Fi(u, a, i.padding);
   return s[(v.margin[f[2]] || 0) + v[f[0]] + v[f[1]] * 0.5 < a[f[1]] * 0.5 ? 0 : 1];
 }
-function Es(r, t) {
+function Bs(r, t) {
   return A(r || [], function(e) {
     e.dataIndex != null && (e.dataIndexInside = e.dataIndex, e.dataIndex = null), e.highlightKey = "visualMap" + (t ? t.componentIndex : "");
   }), r;
 }
-var Ke = xt, kk = A, py = Math.min, Gh = Math.max, Ek = 12, Ok = 6, Nk = (
+var Ke = xt, Wk = A, xy = Math.min, Xh = Math.max, Uk = 12, Yk = 6, Xk = (
   /** @class */
   function(r) {
     O(t, r);
@@ -25090,7 +25105,7 @@ var Ke = xt, kk = A, py = Math.min, Gh = Math.max, Ek = 12, Ok = 6, Nk = (
         a = a != null ? a + "" : "";
         var o = this.visualMapModel, s = o.get("textGap"), l = o.itemSize, u = this._shapes.mainGroup, h = this._applyTransform([l[0] / 2, n === 0 ? -s : l[1] + s], u), f = this._applyTransform(n === 0 ? "bottom" : "top", u), v = this._orient, c = this.visualMapModel.textStyleModel;
         this.group.add(new It({
-          style: Ve(c, {
+          style: $e(c, {
             x: h[0],
             y: h[1],
             verticalAlign: v === "horizontal" ? "middle" : f,
@@ -25100,8 +25115,8 @@ var Ke = xt, kk = A, py = Math.min, Gh = Math.max, Ek = 12, Ok = 6, Nk = (
         }));
       }
     }, t.prototype._renderBar = function(e) {
-      var i = this.visualMapModel, n = this._shapes, a = i.itemSize, o = this._orient, s = this._useHandle, l = Ub(i, this.api, a), u = n.mainGroup = this._createBarGroup(l), h = new St();
-      u.add(h), h.add(n.outOfRange = gy()), h.add(n.inRange = gy(null, s ? yy(this._orient) : null, U(this._dragHandle, this, "all", !1), U(this._dragHandle, this, "all", !0))), h.setClipPath(new bt({
+      var i = this.visualMapModel, n = this._shapes, a = i.itemSize, o = this._orient, s = this._useHandle, l = tS(i, this.api, a), u = n.mainGroup = this._createBarGroup(l), h = new St();
+      u.add(h), h.add(n.outOfRange = wy()), h.add(n.inRange = wy(null, s ? Ty(this._orient) : null, U(this._dragHandle, this, "all", !1), U(this._dragHandle, this, "all", !0))), h.setClipPath(new bt({
         shape: {
           x: 0,
           y: 0,
@@ -25110,10 +25125,10 @@ var Ke = xt, kk = A, py = Math.min, Gh = Math.max, Ek = 12, Ok = 6, Nk = (
           r: 3
         }
       }));
-      var f = i.textStyleModel.getTextRect("国"), v = Gh(f.width, f.height);
+      var f = i.textStyleModel.getTextRect("国"), v = Xh(f.width, f.height);
       s && (n.handleThumbs = [], n.handleLabels = [], n.handleLabelPoints = [], this._createHandle(i, u, 0, a, v, o), this._createHandle(i, u, 1, a, v, o)), this._createIndicator(i, u, a, v, o), e.add(u);
     }, t.prototype._createHandle = function(e, i, n, a, o, s) {
-      var l = U(this._dragHandle, this, n, !1), u = U(this._dragHandle, this, n, !0), h = rr(e.get("handleSize"), a[0]), f = De(e.get("handleIcon"), -h / 2, -h / 2, h, h, null, !0), v = yy(this._orient);
+      var l = U(this._dragHandle, this, n, !1), u = U(this._dragHandle, this, n, !0), h = rr(e.get("handleSize"), a[0]), f = Ie(e.get("handleIcon"), -h / 2, -h / 2, h, h, null, !0), v = Ty(this._orient);
       f.attr({
         cursor: v,
         draggable: !0,
@@ -25125,7 +25140,7 @@ var Ke = xt, kk = A, py = Math.min, Gh = Math.max, Ek = 12, Ok = 6, Nk = (
       }), f.x = a[0] / 2, f.useStyle(e.getModel("handleStyle").getItemStyle()), f.setStyle({
         strokeNoScale: !0,
         strokeFirst: !0
-      }), f.style.lineWidth *= 2, f.ensureState("emphasis").style = e.getModel(["emphasis", "handleStyle"]).getItemStyle(), Wc(f, !0), i.add(f);
+      }), f.style.lineWidth *= 2, f.ensureState("emphasis").style = e.getModel(["emphasis", "handleStyle"]).getItemStyle(), Xc(f, !0), i.add(f);
       var c = this.visualMapModel.textStyleModel, d = new It({
         cursor: v,
         draggable: !0,
@@ -25134,7 +25149,7 @@ var Ke = xt, kk = A, py = Math.min, Gh = Math.max, Ek = 12, Ok = 6, Nk = (
           gr(m.event);
         },
         ondragend: u,
-        style: Ve(c, {
+        style: $e(c, {
           x: 0,
           y: 0,
           text: ""
@@ -25148,7 +25163,7 @@ var Ke = xt, kk = A, py = Math.min, Gh = Math.max, Ek = 12, Ok = 6, Nk = (
       var p = [h, 0], g = this._shapes;
       g.handleThumbs[n] = f, g.handleLabelPoints[n] = p, g.handleLabels[n] = d;
     }, t.prototype._createIndicator = function(e, i, n, a, o) {
-      var s = rr(e.get("indicatorSize"), n[0]), l = De(e.get("indicatorIcon"), -s / 2, -s / 2, s, s, null, !0);
+      var s = rr(e.get("indicatorSize"), n[0]), l = Ie(e.get("indicatorIcon"), -s / 2, -s / 2, s, s, null, !0);
       l.attr({
         cursor: "move",
         invisible: !0,
@@ -25172,14 +25187,14 @@ var Ke = xt, kk = A, py = Math.min, Gh = Math.max, Ek = 12, Ok = 6, Nk = (
       var f = this.visualMapModel.textStyleModel, v = new It({
         silent: !0,
         invisible: !0,
-        style: Ve(f, {
+        style: $e(f, {
           x: 0,
           y: 0,
           text: ""
         })
       });
       this.group.add(v);
-      var c = [(o === "horizontal" ? a / 2 : Ok) + n[0] / 2, 0], d = this._shapes;
+      var c = [(o === "horizontal" ? a / 2 : Yk) + n[0] / 2, 0], d = this._shapes;
       d.indicator = l, d.indicatorLabel = v, d.indicatorLabelPoint = c, this._firstShowIndicator = !0;
     }, t.prototype._dragHandle = function(e, i, n, a) {
       if (this._useHandle) {
@@ -25192,7 +25207,7 @@ var Ke = xt, kk = A, py = Math.min, Gh = Math.max, Ek = 12, Ok = 6, Nk = (
           from: this.uid,
           visualMapId: this.visualMapModel.id,
           selected: this._dataInterval.slice()
-        }), i ? !this._hovering && this._clearHoverLinkToSeries() : my(this.visualMapModel) && this._doHoverLinkToSeries(this._handleEnds[e], !1);
+        }), i ? !this._hovering && this._clearHoverLinkToSeries() : My(this.visualMapModel) && this._doHoverLinkToSeries(this._handleEnds[e], !1);
       }
     }, t.prototype._resetInterval = function() {
       var e = this.visualMapModel, i = this._dataInterval = e.getSelected(), n = e.getExtent(), a = [0, e.itemSize[1]];
@@ -25200,7 +25215,7 @@ var Ke = xt, kk = A, py = Math.min, Gh = Math.max, Ek = 12, Ok = 6, Nk = (
     }, t.prototype._updateInterval = function(e, i) {
       i = i || 0;
       var n = this.visualMapModel, a = this._handleEnds, o = [0, n.itemSize[1]];
-      wo(
+      Mo(
         i,
         a,
         o,
@@ -25225,7 +25240,7 @@ var Ke = xt, kk = A, py = Math.min, Gh = Math.max, Ek = 12, Ok = 6, Nk = (
         convertOpacityToAlpha: !0
       }, s = this._makeColorGradient(e, o), l = [this.getControllerVisual(e[0], "symbolSize", o), this.getControllerVisual(e[1], "symbolSize", o)], u = this._createBarPoints(n, l);
       return {
-        barColor: new Xc(0, 0, 0, 1, s),
+        barColor: new Kc(0, 0, 0, 1, s),
         barPoints: u,
         handlesColor: [s[0].color, s[s.length - 1].color]
       };
@@ -25268,12 +25283,12 @@ var Ke = xt, kk = A, py = Math.min, Gh = Math.max, Ek = 12, Ok = 6, Nk = (
     }, t.prototype._updateHandle = function(e, i) {
       if (this._useHandle) {
         var n = this._shapes, a = this.visualMapModel, o = n.handleThumbs, s = n.handleLabels, l = a.itemSize, u = a.getExtent(), h = this._applyTransform("left", n.mainGroup);
-        kk([0, 1], function(f) {
+        Wk([0, 1], function(f) {
           var v = o[f];
           v.setStyle("fill", i.handlesColor[f]), v.y = e[f];
           var c = Ke(e[f], [0, l[1]], u, !0), d = this.getControllerVisual(c, "symbolSize");
           v.scaleX = v.scaleY = d / l[0], v.x = l[0] - d / 2;
-          var p = $r(n.handleLabelPoints[f], za(v, this.group));
+          var p = Hr(n.handleLabelPoints[f], Fa(v, this.group));
           if (this._orient === "horizontal") {
             var g = h === "left" || h === "top" ? (l[0] - d) / 2 : (l[0] - d) / -2;
             p[1] += g;
@@ -25298,7 +25313,7 @@ var Ke = xt, kk = A, py = Math.min, Gh = Math.max, Ek = 12, Ok = 6, Nk = (
           y: f.y
         };
         f.y = p, f.x = g;
-        var y = $r(h.indicatorLabelPoint, za(f, this.group)), _ = h.indicatorLabel;
+        var y = Hr(h.indicatorLabelPoint, Fa(f, this.group)), _ = h.indicatorLabel;
         _.attr("invisible", !1);
         var b = this._applyTransform("left", h.mainGroup), x = this._orient, S = x === "horizontal";
         _.setStyle({
@@ -25338,7 +25353,7 @@ var Ke = xt, kk = A, py = Math.min, Gh = Math.max, Ek = 12, Ok = 6, Nk = (
       this._shapes.mainGroup.on("mousemove", function(i) {
         if (e._hovering = !0, !e._dragging) {
           var n = e.visualMapModel.itemSize, a = e._applyTransform([i.offsetX, i.offsetY], e._shapes.mainGroup, !0, !0);
-          a[1] = py(Gh(0, a[1]), n[1]), e._doHoverLinkToSeries(a[1], 0 <= a[0] && a[0] <= n[0]);
+          a[1] = xy(Xh(0, a[1]), n[1]), e._doHoverLinkToSeries(a[1], 0 <= a[0] && a[0] <= n[0]);
         }
       }).on("mouseout", function() {
         e._hovering = !1, !e._dragging && e._clearHoverLinkToSeries();
@@ -25350,17 +25365,17 @@ var Ke = xt, kk = A, py = Math.min, Gh = Math.max, Ek = 12, Ok = 6, Nk = (
       var n = this.visualMapModel, a = n.itemSize;
       if (n.option.hoverLink) {
         var o = [0, a[1]], s = n.getExtent();
-        e = py(Gh(o[0], e), o[1]);
-        var l = Bk(n, s, o), u = [e - l, e + l], h = Ke(e, o, s, !0), f = [Ke(u[0], o, s, !0), Ke(u[1], o, s, !0)];
+        e = xy(Xh(o[0], e), o[1]);
+        var l = Zk(n, s, o), u = [e - l, e + l], h = Ke(e, o, s, !0), f = [Ke(u[0], o, s, !0), Ke(u[1], o, s, !0)];
         u[0] < o[0] && (f[0] = -1 / 0), u[1] > o[1] && (f[1] = 1 / 0), i && (f[0] === -1 / 0 ? this._showIndicator(h, f[1], "< ", l) : f[1] === 1 / 0 ? this._showIndicator(h, f[0], "> ", l) : this._showIndicator(h, h, "≈ ", l));
         var v = this._hoverLinkDataIndices, c = [];
-        (i || my(n)) && (c = this._hoverLinkDataIndices = n.findTargetDataIndices(f));
-        var d = uM(v, c);
-        this._dispatchHighDown("downplay", Es(d[0], n)), this._dispatchHighDown("highlight", Es(d[1], n));
+        (i || My(n)) && (c = this._hoverLinkDataIndices = n.findTargetDataIndices(f));
+        var d = bM(v, c);
+        this._dispatchHighDown("downplay", Bs(d[0], n)), this._dispatchHighDown("highlight", Bs(d[1], n));
       }
     }, t.prototype._hoverLinkFromSeriesMouseOver = function(e) {
       var i;
-      if (gn(e.target, function(l) {
+      if (mn(e.target, function(l) {
         var u = at(l);
         if (u.dataIndex != null)
           return i = u, !0;
@@ -25381,14 +25396,14 @@ var Ke = xt, kk = A, py = Math.min, Gh = Math.max, Ek = 12, Ok = 6, Nk = (
     }, t.prototype._clearHoverLinkToSeries = function() {
       this._hideIndicator();
       var e = this._hoverLinkDataIndices;
-      this._dispatchHighDown("downplay", Es(e, this.visualMapModel)), e.length = 0;
+      this._dispatchHighDown("downplay", Bs(e, this.visualMapModel)), e.length = 0;
     }, t.prototype._clearHoverLinkFromSeries = function() {
       this._hideIndicator();
       var e = this.api.getZr();
       e.off("mouseover", this._hoverLinkFromSeriesMouseOver), e.off("mouseout", this._hideIndicator);
     }, t.prototype._applyTransform = function(e, i, n, a) {
-      var o = za(i, a ? null : this.group);
-      return B(e) ? $r(e, o, n) : Kc(e, o, n);
+      var o = Fa(i, a ? null : this.group);
+      return B(e) ? Hr(e, o, n) : Jc(e, o, n);
     }, t.prototype._dispatchHighDown = function(e, i) {
       i && i.length && this.api.dispatchAction({
         type: e,
@@ -25397,10 +25412,10 @@ var Ke = xt, kk = A, py = Math.min, Gh = Math.max, Ek = 12, Ok = 6, Nk = (
     }, t.prototype.dispose = function() {
       this._clearHoverLinkFromSeries(), this._clearHoverLinkToSeries();
     }, t.type = "visualMap.continuous", t;
-  }(Wb)
+  }(Jb)
 );
-function gy(r, t, e, i) {
-  return new mo({
+function wy(r, t, e, i) {
+  return new yo({
     shape: {
       points: r
     },
@@ -25413,37 +25428,37 @@ function gy(r, t, e, i) {
     ondragend: i
   });
 }
-function Bk(r, t, e) {
-  var i = Ek / 2, n = r.get("hoverLinkDataSize");
+function Zk(r, t, e) {
+  var i = Uk / 2, n = r.get("hoverLinkDataSize");
   return n && (i = Ke(n, t, e, !0) / 2), i;
 }
-function my(r) {
+function My(r) {
   var t = r.get("hoverLinkOnHandle");
   return !!(t ?? r.get("realtime"));
 }
-function yy(r) {
+function Ty(r) {
   return r === "vertical" ? "ns-resize" : "ew-resize";
 }
-var zk = {
+var qk = {
   type: "selectDataRange",
   event: "dataRangeSelected",
   // FIXME use updateView appears wrong
   update: "update"
-}, Fk = function(r, t) {
+}, Kk = function(r, t) {
   t.eachComponent({
     mainType: "visualMap",
     query: r
   }, function(e) {
     e.setSelected(r.selected);
   });
-}, Vk = [
+}, Qk = [
   {
     createOnAllSeries: !0,
     reset: function(r, t) {
       var e = [];
       return t.eachComponent("visualMap", function(i) {
         var n = r.pipelineContext;
-        !i.isTargetSeries(r) || n && n.large || e.push(BR(i.stateList, i.targetVisuals, U(i.getValueState, i), i.getDataDimensionIndex(r.getData())));
+        !i.isTargetSeries(r) || n && n.large || e.push(ZR(i.stateList, i.targetVisuals, U(i.getValueState, i), i.getDataDimensionIndex(r.getData())));
       }), e;
     }
   },
@@ -25454,7 +25469,7 @@ var zk = {
       var e = r.getData(), i = [];
       t.eachComponent("visualMap", function(n) {
         if (n.isTargetSeries(r)) {
-          var a = n.getVisualMeta(U($k, null, r, n)) || {
+          var a = n.getVisualMeta(U(jk, null, r, n)) || {
             stops: [],
             outerColors: []
           }, o = n.getDataDimensionIndex(e);
@@ -25464,9 +25479,9 @@ var zk = {
     }
   }
 ];
-function $k(r, t, e, i) {
-  for (var n = t.targetVisuals[i], a = Yt.prepareVisualTypes(n), o = {
-    color: Wl(r.getData(), "color")
+function jk(r, t, e, i) {
+  for (var n = t.targetVisuals[i], a = Xt.prepareVisualTypes(n), o = {
+    color: Xl(r.getData(), "color")
     // default color.
   }, s = 0, l = a.length; s < l; s++) {
     var u = a[s], h = n[u === "opacity" ? "__alphaForOpacity" : u];
@@ -25480,34 +25495,34 @@ function $k(r, t, e, i) {
     o[c] = d;
   }
 }
-var _y = A;
-function Hk(r) {
+var Cy = A;
+function Jk(r) {
   var t = r && r.visualMap;
-  B(t) || (t = t ? [t] : []), _y(t, function(e) {
+  B(t) || (t = t ? [t] : []), Cy(t, function(e) {
     if (e) {
-      sn(e, "splitList") && !sn(e, "pieces") && (e.pieces = e.splitList, delete e.splitList);
+      ln(e, "splitList") && !ln(e, "pieces") && (e.pieces = e.splitList, delete e.splitList);
       var i = e.pieces;
-      i && B(i) && _y(i, function(n) {
-        Y(n) && (sn(n, "start") && !sn(n, "min") && (n.min = n.start), sn(n, "end") && !sn(n, "max") && (n.max = n.end));
+      i && B(i) && Cy(i, function(n) {
+        Y(n) && (ln(n, "start") && !ln(n, "min") && (n.min = n.start), ln(n, "end") && !ln(n, "max") && (n.max = n.end));
       });
     }
   });
 }
-function sn(r, t) {
+function ln(r, t) {
   return r && r.hasOwnProperty && r.hasOwnProperty(t);
 }
-var by = !1;
-function Yb(r) {
-  by || (by = !0, r.registerSubTypeDefaulter("visualMap", function(t) {
+var Ay = !1;
+function eS(r) {
+  Ay || (Ay = !0, r.registerSubTypeDefaulter("visualMap", function(t) {
     return !t.categories && (!(t.pieces ? t.pieces.length > 0 : t.splitNumber > 0) || t.calculable) ? "continuous" : "piecewise";
-  }), r.registerAction(zk, Fk), A(Vk, function(t) {
+  }), r.registerAction(qk, Kk), A(Qk, function(t) {
     r.registerVisual(r.PRIORITY.VISUAL.COMPONENT, t);
-  }), r.registerPreprocessor(Hk));
+  }), r.registerPreprocessor(Jk));
 }
-function Gk(r) {
-  r.registerComponentModel(Rk), r.registerComponentView(Nk), Yb(r);
+function tE(r) {
+  r.registerComponentModel(Gk), r.registerComponentView(Xk), eS(r);
 }
-var Wk = (
+var eE = (
   /** @class */
   function(r) {
     O(t, r);
@@ -25518,7 +25533,7 @@ var Wk = (
     return t.prototype.optionUpdated = function(e, i) {
       r.prototype.optionUpdated.apply(this, arguments), this.resetExtent();
       var n = this._mode = this._determineMode();
-      this._pieceList = [], Uk[this._mode].call(this, this._pieceList), this._resetSelected(e, i);
+      this._pieceList = [], rE[this._mode].call(this, this._pieceList), this._resetSelected(e, i);
       var a = this.option.categories;
       this.resetVisual(function(o, s) {
         n === "categories" ? (o.mappingMethod = "category", o.categories = q(a)) : (o.dataExtent = this.getExtent(), o.mappingMethod = "piecewise", o.pieceList = W(this._pieceList, function(l) {
@@ -25526,7 +25541,7 @@ var Wk = (
         }));
       });
     }, t.prototype.completeVisualOption = function() {
-      var e = this.option, i = {}, n = Yt.listVisualTypes(), a = this.isCategory();
+      var e = this.option, i = {}, n = Xt.listVisualTypes(), a = this.isCategory();
       A(e.pieces, function(s) {
         A(n, function(l) {
           s.hasOwnProperty(l) && (i[l] = 1);
@@ -25536,7 +25551,7 @@ var Wk = (
         A(this.stateList, function(h) {
           u = u || o(e, h, l) || o(e.target, h, l);
         }, this), !u && A(this.stateList, function(h) {
-          (e[h] || (e[h] = {}))[l] = Gb.get(l, h === "inRange" ? "active" : "inactive", a);
+          (e[h] || (e[h] = {}))[l] = jb.get(l, h === "inRange" ? "active" : "inactive", a);
         });
       }, this);
       function o(s, l, u) {
@@ -25567,14 +25582,14 @@ var Wk = (
     }, t.prototype.setSelected = function(e) {
       this.option.selected = q(e);
     }, t.prototype.getValueState = function(e) {
-      var i = Yt.findPieceIndex(e, this._pieceList);
+      var i = Xt.findPieceIndex(e, this._pieceList);
       return i != null && this.option.selected[this.getSelectedMapKey(this._pieceList[i])] ? "inRange" : "outOfRange";
     }, t.prototype.findTargetDataIndices = function(e) {
       var i = [], n = this._pieceList;
       return this.eachTargetSeries(function(a) {
         var o = [], s = a.getData();
         s.each(this.getDataDimensionIndex(s), function(l, u) {
-          var h = Yt.findPieceIndex(l, n);
+          var h = Xt.findPieceIndex(l, n);
           h === e && o.push(u);
         }, this), i.push({
           seriesId: a.id,
@@ -25631,7 +25646,7 @@ var Wk = (
         stops: i,
         outerColors: n
       };
-    }, t.type = "visualMap.piecewise", t.defaultOption = Vn(vl.defaultOption, {
+    }, t.type = "visualMap.piecewise", t.defaultOption = $n(gl.defaultOption, {
       selected: null,
       minOpen: !1,
       maxOpen: !1,
@@ -25647,8 +25662,8 @@ var Wk = (
       hoverLink: !0
       // Enable hover highlight.
     }), t;
-  }(vl)
-), Uk = {
+  }(gl)
+), rE = {
   splitNumber: function(r) {
     var t = this.option, e = Math.min(t.precision, 20), i = this.getExtent(), n = t.splitNumber;
     n = Math.max(parseInt(n, 10), 1), t.splitNumber = n;
@@ -25668,7 +25683,7 @@ var Wk = (
     t.maxOpen && r.push({
       interval: [i[1], 1 / 0],
       close: [0, 0]
-    }), Fd(r), A(r, function(u, h) {
+    }), Yd(r), A(r, function(u, h) {
       u.index = h, u.text = this.formatValueText(u.interval);
     }, this);
   },
@@ -25679,7 +25694,7 @@ var Wk = (
         text: this.formatValueText(e, !0),
         value: e
       });
-    }, this), Sy(t, r);
+    }, this), Dy(t, r);
   },
   pieces: function(r) {
     var t = this.option;
@@ -25702,18 +25717,18 @@ var Wk = (
         }
         h[0] && o[1] === 1 / 0 && (s[0] = 0), h[1] && o[0] === -1 / 0 && (s[1] = 0), o[0] === o[1] && s[0] && s[1] && (n.value = o[0]);
       }
-      n.visual = Yt.retrieveVisuals(e), r.push(n);
-    }, this), Sy(t, r), Fd(r), A(r, function(e) {
+      n.visual = Xt.retrieveVisuals(e), r.push(n);
+    }, this), Dy(t, r), Yd(r), A(r, function(e) {
       var i = e.close, n = [["<", "≤"][i[1]], [">", "≥"][i[0]]];
       e.text = e.text || this.formatValueText(e.value != null ? e.value : e.interval, !1, n);
     }, this);
   }
 };
-function Sy(r, t) {
+function Dy(r, t) {
   var e = r.inverse;
   (r.orient === "vertical" ? !e : e) && t.reverse();
 }
-var Yk = (
+var iE = (
   /** @class */
   function(r) {
     O(t, r);
@@ -25724,7 +25739,7 @@ var Yk = (
     return t.prototype.doRender = function() {
       var e = this.group;
       e.removeAll();
-      var i = this.visualMapModel, n = i.get("textGap"), a = i.textStyleModel, o = a.getFont(), s = a.getTextColor(), l = this._getItemAlign(), u = i.itemSize, h = this._getViewData(), f = h.endsText, v = Ei(i.get("showLabel", !0), !f), c = !i.get("selectedMode");
+      var i = this.visualMapModel, n = i.get("textGap"), a = i.textStyleModel, o = a.getFont(), s = a.getTextColor(), l = this._getItemAlign(), u = i.itemSize, h = this._getViewData(), f = h.endsText, v = Oi(i.get("showLabel", !0), !f), c = !i.get("selectedMode");
       f && this._renderEndsText(e, f[0], u, v, l), A(h.viewPieceList, function(d) {
         var p = d.piece, g = new St();
         g.onclick = U(this._onItemClick, this, p), this._enableHoverLink(g, d.indexInModelPieceList);
@@ -25746,7 +25761,7 @@ var Yk = (
           }));
         }
         e.add(g);
-      }, this), f && this._renderEndsText(e, f[1], u, v, l), An(i.get("orient"), e, i.get("itemGap")), this.renderBackground(e), this.positionGroup(e);
+      }, this), f && this._renderEndsText(e, f[1], u, v, l), Dn(i.get("orient"), e, i.get("itemGap")), this.renderBackground(e), this.positionGroup(e);
     }, t.prototype._enableHoverLink = function(e, i) {
       var n = this;
       e.on("mouseover", function() {
@@ -25758,20 +25773,20 @@ var Yk = (
         var s = n.visualMapModel;
         s.option.hoverLink && n.api.dispatchAction({
           type: o,
-          batch: Es(s.findTargetDataIndices(i), s)
+          batch: Bs(s.findTargetDataIndices(i), s)
         });
       };
     }, t.prototype._getItemAlign = function() {
       var e = this.visualMapModel, i = e.option;
       if (i.orient === "vertical")
-        return Ub(e, this.api, e.itemSize);
+        return tS(e, this.api, e.itemSize);
       var n = i.align;
       return (!n || n === "auto") && (n = "left"), n;
     }, t.prototype._renderEndsText = function(e, i, n, a, o) {
       if (i) {
         var s = new St(), l = this.visualMapModel.textStyleModel;
         s.add(new It({
-          style: Ve(l, {
+          style: $e(l, {
             x: a ? o === "right" ? n[0] : 0 : n[0] / 2,
             y: n[1] / 2,
             verticalAlign: "middle",
@@ -25792,7 +25807,7 @@ var Yk = (
         endsText: n
       };
     }, t.prototype._createItemSymbol = function(e, i, n, a) {
-      var o = De(
+      var o = Ie(
         // symbol will be string
         this.getControllerVisual(i, "symbol"),
         n[0],
@@ -25817,27 +25832,27 @@ var Yk = (
         });
       }
     }, t.type = "visualMap.piecewise", t;
-  }(Wb)
+  }(Jb)
 );
-function Xk(r) {
-  r.registerComponentModel(Wk), r.registerComponentView(Yk), Yb(r);
+function nE(r) {
+  r.registerComponentModel(eE), r.registerComponentView(iE), eS(r);
 }
-function Zk(r) {
-  Le(Gk), Le(Xk);
+function aE(r) {
+  Pe(tE), Pe(nE);
 }
-function xy(r, t, e) {
-  var i = En.createCanvas(), n = t.getWidth(), a = t.getHeight(), o = i.style;
+function Ly(r, t, e) {
+  var i = On.createCanvas(), n = t.getWidth(), a = t.getHeight(), o = i.style;
   return o && (o.position = "absolute", o.left = "0", o.top = "0", o.width = n + "px", o.height = a + "px", i.setAttribute("data-zr-dom-id", r)), i.width = n * e, i.height = a * e, i;
 }
-var Wh = function(r) {
+var Zh = function(r) {
   O(t, r);
   function t(e, i, n) {
     var a = r.call(this) || this;
     a.motionBlur = !1, a.lastFrameAlpha = 0.7, a.dpr = 1, a.virtual = !1, a.config = {}, a.incremental = !1, a.zlevel = 0, a.maxRepaintRectCount = 5, a.__dirty = !0, a.__firstTimePaint = !0, a.__used = !1, a.__drawIndex = 0, a.__startIndex = 0, a.__endIndex = 0, a.__prevStartIndex = null, a.__prevEndIndex = null;
     var o;
-    n = n || Ws, typeof e == "string" ? o = xy(e, i, n) : Y(e) && (o = e, e = o.id), a.id = e, a.dom = o;
+    n = n || Xs, typeof e == "string" ? o = Ly(e, i, n) : Y(e) && (o = e, e = o.id), a.id = e, a.dom = o;
     var s = o.style;
-    return s && (t0(o), o.onselectstart = function() {
+    return s && (u0(o), o.onselectstart = function() {
       return !1;
     }, s.padding = "0", s.margin = "0", s.borderWidth = "0"), a.painter = i, a.dpr = n, a;
   }
@@ -25851,7 +25866,7 @@ var Wh = function(r) {
     this.__firstTimePaint = !0;
   }, t.prototype.createBackBuffer = function() {
     var e = this.dpr;
-    this.domBack = xy("back-" + this.id, this.painter, e), this.ctxBack = this.domBack.getContext("2d"), e !== 1 && this.ctxBack.scale(e, e);
+    this.domBack = Ly("back-" + this.id, this.painter, e), this.ctxBack = this.domBack.getContext("2d"), e !== 1 && this.ctxBack.scale(e, e);
   }, t.prototype.createRepaintRects = function(e, i, n, a) {
     if (this.__firstTimePaint)
       return this.__firstTimePaint = !1, null;
@@ -25884,9 +25899,9 @@ var Wh = function(r) {
     for (var f = this.__startIndex; f < this.__endIndex; ++f) {
       var v = e[f];
       if (v) {
-        var c = v.shouldBePainted(n, a, !0, !0), d = v.__isRendered && (v.__dirty & he || !c) ? v.getPrevPaintRect() : null;
+        var c = v.shouldBePainted(n, a, !0, !0), d = v.__isRendered && (v.__dirty & fe || !c) ? v.getPrevPaintRect() : null;
         d && h(d);
-        var p = c && (v.__dirty & he || !v.__isRendered) ? v.getPaintRect() : null;
+        var p = c && (v.__dirty & fe || !v.__isRendered) ? v.getPaintRect() : null;
         p && h(p);
       }
     }
@@ -25925,15 +25940,15 @@ var Wh = function(r) {
     function d(p, g, m, y) {
       if (o.clearRect(p, g, m, y), i && i !== "transparent") {
         var _ = void 0;
-        if (_l(i)) {
+        if (xl(i)) {
           var b = i.global || i.__width === m && i.__height === y;
-          _ = b && i.__canvasGradient || Ff(o, i, {
+          _ = b && i.__canvasGradient || Hf(o, i, {
             x: 0,
             y: 0,
             width: m,
             height: y
           }), i.__canvasGradient = _, i.__width = m, i.__height = y;
-        } else Dx(i) && (i.scaleX = i.scaleX || f, i.scaleY = i.scaleY || f, _ = Vf(o, i, {
+        } else Fx(i) && (i.scaleX = i.scaleX || f, i.scaleY = i.scaleY || f, _ = Gf(o, i, {
           dirty: function() {
             v.setUnpainted(), v.painter.refresh();
           }
@@ -25946,11 +25961,11 @@ var Wh = function(r) {
       d(p.x * f, p.y * f, p.width * f, p.height * f);
     });
   }, t;
-}(Ge), wy = 1e5, pi = 314159, ys = 0.01, qk = 1e-3;
-function Kk(r) {
+}(We), Iy = 1e5, gi = 314159, bs = 0.01, oE = 1e-3;
+function sE(r) {
   return r ? r.__builtin__ ? !0 : !(typeof r.resize != "function" || typeof r.refresh != "function") : !1;
 }
-function Qk(r, t) {
+function lE(r, t) {
   var e = document.createElement("div");
   return e.style.cssText = [
     "position:relative",
@@ -25961,24 +25976,24 @@ function Qk(r, t) {
     "border-width:0"
   ].join(";") + ";", e;
 }
-var jk = function() {
+var uE = function() {
   function r(t, e, i, n) {
     this.type = "canvas", this._zlevelList = [], this._prevDisplayList = [], this._layers = {}, this._layerConfig = {}, this._needsManuallyCompositing = !1, this.type = "canvas";
     var a = !t.nodeName || t.nodeName.toUpperCase() === "CANVAS";
-    this._opts = i = N({}, i || {}), this.dpr = i.devicePixelRatio || Ws, this._singleCanvas = a, this.root = t;
+    this._opts = i = N({}, i || {}), this.dpr = i.devicePixelRatio || Xs, this._singleCanvas = a, this.root = t;
     var o = t.style;
-    o && (t0(t), t.innerHTML = ""), this.storage = e;
+    o && (u0(t), t.innerHTML = ""), this.storage = e;
     var s = this._zlevelList;
     this._prevDisplayList = [];
     var l = this._layers;
     if (a) {
       var h = t, f = h.width, v = h.height;
       i.width != null && (f = i.width), i.height != null && (v = i.height), this.dpr = i.devicePixelRatio || 1, h.width = f * this.dpr, h.height = v * this.dpr, this._width = f, this._height = v;
-      var c = new Wh(h, this, this.dpr);
-      c.__builtin__ = !0, c.initContext(), l[pi] = c, c.zlevel = pi, s.push(pi), this._domRoot = t;
+      var c = new Zh(h, this, this.dpr);
+      c.__builtin__ = !0, c.initContext(), l[gi] = c, c.zlevel = gi, s.push(gi), this._domRoot = t;
     } else {
-      this._width = jo(t, 0, i), this._height = jo(t, 1, i);
-      var u = this._domRoot = Qk(this._width, this._height);
+      this._width = ts(t, 0, i), this._height = ts(t, 1, i);
+      var u = this._domRoot = lE(this._width, this._height);
       t.appendChild(u);
     }
   }
@@ -26017,14 +26032,14 @@ var jk = function() {
         viewHeight: this._height
       }, a, o = 0; o < e; o++) {
         var s = t[o];
-        s.__inHover && (i || (i = this._hoverlayer = this.getLayer(wy)), a || (a = i.ctx, a.save()), wi(a, s, n, o === e - 1));
+        s.__inHover && (i || (i = this._hoverlayer = this.getLayer(Iy)), a || (a = i.ctx, a.save()), Mi(a, s, n, o === e - 1));
       }
       a && a.restore();
     }
   }, r.prototype.getHoverLayer = function() {
-    return this.getLayer(wy);
+    return this.getLayer(Iy);
   }, r.prototype.paintOne = function(t, e) {
-    s1(t, e);
+    g1(t, e);
   }, r.prototype._paintList = function(t, e, i, n) {
     if (this._redrawId === n) {
       i = i || !1, this._updateLayerStatus(t);
@@ -26035,13 +26050,13 @@ var jk = function() {
         });
       else {
         var l = this;
-        zs(function() {
+        $s(function() {
           l._paintList(t, e, i, n);
         });
       }
     }
   }, r.prototype._compositeManually = function() {
-    var t = this.getLayer(pi).ctx, e = this._domRoot.width, i = this._domRoot.height;
+    var t = this.getLayer(gi).ctx, e = this._domRoot.width, i = this._domRoot.height;
     t.clearRect(0, 0, e, i), this.eachBuiltinLayer(function(n) {
       n.virtual && t.drawImage(n.dom, 0, 0, e, i);
     });
@@ -26100,16 +26115,16 @@ var jk = function() {
     var s = e.ctx;
     if (i) {
       var l = t.getPaintRect();
-      (!n || l && l.intersect(n)) && (wi(s, t, a, o), t.setPrevPaintRect(l));
+      (!n || l && l.intersect(n)) && (Mi(s, t, a, o), t.setPrevPaintRect(l));
     } else
-      wi(s, t, a, o);
+      Mi(s, t, a, o);
   }, r.prototype.getLayer = function(t, e) {
-    this._singleCanvas && !this._needsManuallyCompositing && (t = pi);
+    this._singleCanvas && !this._needsManuallyCompositing && (t = gi);
     var i = this._layers[t];
-    return i || (i = new Wh("zr_" + t, this, this.dpr), i.zlevel = t, i.__builtin__ = !0, this._layerConfig[t] ? ot(i, this._layerConfig[t], !0) : this._layerConfig[t - ys] && ot(i, this._layerConfig[t - ys], !0), e && (i.virtual = e), this.insertLayer(t, i), i.initContext()), i;
+    return i || (i = new Zh("zr_" + t, this, this.dpr), i.zlevel = t, i.__builtin__ = !0, this._layerConfig[t] ? ot(i, this._layerConfig[t], !0) : this._layerConfig[t - bs] && ot(i, this._layerConfig[t - bs], !0), e && (i.virtual = e), this.insertLayer(t, i), i.initContext()), i;
   }, r.prototype.insertLayer = function(t, e) {
     var i = this._layers, n = this._zlevelList, a = n.length, o = this._domRoot, s = null, l = -1;
-    if (!i[t] && Kk(e)) {
+    if (!i[t] && sE(e)) {
       if (a > 0 && t > n[0]) {
         for (l = 0; l < a - 1 && !(n[l] < t && n[l + 1] > t); l++)
           ;
@@ -26158,7 +26173,7 @@ var jk = function() {
     var a = null, o = 0, s, l;
     for (l = 0; l < t.length; l++) {
       var n = t[l], u = n.zlevel, h = void 0;
-      s !== u && (s = u, o = 0), n.incremental ? (h = this.getLayer(u + qk, this._needsManuallyCompositing), h.incremental = !0, o = 1) : h = this.getLayer(u + (o > 0 ? ys : 0), this._needsManuallyCompositing), h.__builtin__ || Cc("ZLevel " + u + " has been used by unkown layer " + h.id), h !== a && (h.__used = !0, h.__startIndex !== l && (h.__dirty = !0), h.__startIndex = l, h.incremental ? h.__drawIndex = -1 : h.__drawIndex = l, e(l), a = h), n.__dirty & he && !n.__inHover && (h.__dirty = !0, h.incremental && h.__drawIndex < 0 && (h.__drawIndex = l));
+      s !== u && (s = u, o = 0), n.incremental ? (h = this.getLayer(u + oE, this._needsManuallyCompositing), h.incremental = !0, o = 1) : h = this.getLayer(u + (o > 0 ? bs : 0), this._needsManuallyCompositing), h.__builtin__ || Lc("ZLevel " + u + " has been used by unkown layer " + h.id), h !== a && (h.__used = !0, h.__startIndex !== l && (h.__dirty = !0), h.__startIndex = l, h.incremental ? h.__drawIndex = -1 : h.__drawIndex = l, e(l), a = h), n.__dirty & fe && !n.__inHover && (h.__dirty = !0, h.incremental && h.__drawIndex < 0 && (h.__drawIndex = l));
     }
     e(l), this.eachBuiltinLayer(function(f, v) {
       !f.__used && f.getElementCount() > 0 && (f.__dirty = !0, f.__startIndex = f.__endIndex = f.__drawIndex = 0), f.__dirty && f.__drawIndex < 0 && (f.__drawIndex = f.__startIndex);
@@ -26177,7 +26192,7 @@ var jk = function() {
       i[t] ? ot(i[t], e, !0) : i[t] = e;
       for (var n = 0; n < this._zlevelList.length; n++) {
         var a = this._zlevelList[n];
-        if (a === t || a === t + ys) {
+        if (a === t || a === t + bs) {
           var o = this._layers[a];
           ot(o, i[t], !0);
         }
@@ -26185,13 +26200,13 @@ var jk = function() {
     }
   }, r.prototype.delLayer = function(t) {
     var e = this._layers, i = this._zlevelList, n = e[t];
-    n && (n.dom.parentNode.removeChild(n.dom), delete e[t], i.splice(st(i, t), 1));
+    n && (n.dom.parentNode.removeChild(n.dom), delete e[t], i.splice(lt(i, t), 1));
   }, r.prototype.resize = function(t, e) {
     if (this._domRoot.style) {
       var i = this._domRoot;
       i.style.display = "none";
       var n = this._opts, a = this.root;
-      if (t != null && (n.width = t), e != null && (n.height = e), t = jo(a, 0, n), e = jo(a, 1, n), i.style.display = "", this._width !== t || e !== this._height) {
+      if (t != null && (n.width = t), e != null && (n.height = e), t = ts(a, 0, n), e = ts(a, 1, n), i.style.display = "", this._width !== t || e !== this._height) {
         i.style.width = t + "px", i.style.height = e + "px";
         for (var o in this._layers)
           this._layers.hasOwnProperty(o) && this._layers[o].resize(t, e);
@@ -26201,7 +26216,7 @@ var jk = function() {
     } else {
       if (t == null || e == null)
         return;
-      this._width = t, this._height = e, this.getLayer(pi).resize(t, e);
+      this._width = t, this._height = e, this.getLayer(gi).resize(t, e);
     }
     return this;
   }, r.prototype.clearLayer = function(t) {
@@ -26211,8 +26226,8 @@ var jk = function() {
     this.root.innerHTML = "", this.root = this.storage = this._domRoot = this._layers = null;
   }, r.prototype.getRenderedCanvas = function(t) {
     if (t = t || {}, this._singleCanvas && !this._compositeManually)
-      return this._layers[pi].dom;
-    var e = new Wh("image", this, t.pixelRatio || this.dpr);
+      return this._layers[gi].dom;
+    var e = new Zh("image", this, t.pixelRatio || this.dpr);
     e.initContext(), e.clear(!1, t.backgroundColor || this._backgroundColor);
     var i = e.ctx;
     if (t.pixelRatio <= this.dpr) {
@@ -26228,7 +26243,7 @@ var jk = function() {
         viewHeight: this._height
       }, s = this.storage.getDisplayList(!0), l = 0, u = s.length; l < u; l++) {
         var h = s[l];
-        wi(i, h, o, l === u - 1);
+        Mi(i, h, o, l === u - 1);
       }
     return e.dom;
   }, r.prototype.getWidth = function() {
@@ -26237,25 +26252,25 @@ var jk = function() {
     return this._height;
   }, r;
 }();
-function Jk(r) {
-  r.registerPainter("canvas", jk);
+function hE(r) {
+  r.registerPainter("canvas", uE);
 }
-Le([
-  RI,
-  ZI,
-  lR,
-  OR,
-  ok,
-  Zk,
-  KR,
-  WR,
-  Ck,
-  Jk,
-  uI
+Pe([
+  GI,
+  aP,
+  _R,
+  YR,
+  mk,
+  aE,
+  sk,
+  ek,
+  Bk,
+  hE,
+  bI
   // needed for labelLayout.hideOverlap
 ]);
-const tE = 10, eE = 350, rE = 500, iE = 1e3, My = ["mousemove", "mousedown", "mouseup", "click", "mouseover", "mouseout", "dblclick"];
-function nE(r, t, e = () => !1) {
+const fE = 10, cE = 350, vE = 500, dE = 1e3, Py = ["mousemove", "mousedown", "mouseup", "click", "mouseover", "mouseout", "dblclick"];
+function pE(r, t, e = () => !1) {
   let i = "idle", n = 0, a = 0, o = 0, s = -1 / 0, l, u = !1;
   const h = (T) => {
     const C = r.getBoundingClientRect();
@@ -26290,7 +26305,7 @@ function nE(r, t, e = () => !1) {
     const C = h(T.touches[0]);
     n = C.x, a = C.y, o = Date.now(), i = "pending", l = setTimeout(() => {
       l = void 0, i === "pending" && (i = "scrub", v(n, a));
-    }, eE);
+    }, cE);
   }, g = (T) => {
     if (T.stopPropagation(), s = Date.now(), i === "scrub") {
       T.cancelable && T.preventDefault();
@@ -26298,37 +26313,37 @@ function nE(r, t, e = () => !1) {
       e() ? v(n, C.y) : v(C.x, a);
     } else if (i === "pending") {
       const C = h(T.touches[0]);
-      Math.hypot(C.x - n, C.y - a) > tE && (i = "scroll", d(), c());
+      Math.hypot(C.x - n, C.y - a) > fE && (i = "scroll", d(), c());
     }
   }, m = (T) => {
-    T.stopPropagation(), s = Date.now(), d(), i === "pending" && Date.now() - o <= rE && (v(n, a), f("mousedown", n, a), f("mouseup", n, a), f("click", n, a)), T.touches.length === 0 && (i = "idle");
+    T.stopPropagation(), s = Date.now(), d(), i === "pending" && Date.now() - o <= vE && (v(n, a), f("mousedown", n, a), f("mouseup", n, a), f("click", n, a)), T.touches.length === 0 && (i = "idle");
   }, y = (T) => {
     T.stopPropagation(), s = Date.now(), d(), i === "scrub" && c(), i = "idle";
   }, _ = (T) => {
-    Date.now() - s < iE && T.stopPropagation();
+    Date.now() - s < dE && T.stopPropagation();
   }, b = (T) => {
     T.composedPath().includes(r) || c();
   }, x = { capture: !0 }, S = { capture: !0, passive: !1 }, w = { capture: !0, passive: !0 };
   r.addEventListener("touchstart", p, w), r.addEventListener("touchmove", g, S), r.addEventListener("touchend", m, w), r.addEventListener("touchcancel", y, w);
-  for (const T of My) r.addEventListener(T, _, x);
+  for (const T of Py) r.addEventListener(T, _, x);
   return document.addEventListener("touchstart", b, w), () => {
     d(), r.removeEventListener("touchstart", p, x), r.removeEventListener("touchmove", g, x), r.removeEventListener("touchend", m, x), r.removeEventListener("touchcancel", y, x);
-    for (const T of My) r.removeEventListener(T, _, x);
+    for (const T of Py) r.removeEventListener(T, _, x);
     document.removeEventListener("touchstart", b, x);
   };
 }
-const aE = 56, Ty = 8;
-function Xb(r) {
+const gE = 56, Ry = 8;
+function rS(r) {
   var a, o;
   const t = (r == null ? void 0 : r.height) ?? 220;
   if (r != null && r.compact) return t;
   const e = (a = r == null ? void 0 : r.tabs) != null && a.length ? 36 : r != null && r.title ? 30 : 0, i = r != null && r.series.some((s) => s.in_header || s.header_stats) ? 50 : 0, n = (o = r == null ? void 0 : r.cheapest) != null && o.footer ? 24 : 0;
   return 20 + e + i + t + n;
 }
-function oE(r) {
-  return Math.max(1, Math.ceil((Xb(r) + Ty) / (aE + Ty)));
+function mE(r) {
+  return Math.max(1, Math.ceil((rS(r) + Ry) / (gE + Ry)));
 }
-function sE(r, t, e, i = "lowest", n) {
+function yE(r, t, e, i = "lowest", n) {
   const a = r.filter((f) => f[1] !== null && (!n || f[0] >= n.start && f[0] < n.end)).sort((f, v) => f[0] - v[0]);
   if (a.length < 2 || !(t > 0)) return null;
   const o = a.slice(1).map((f, v) => f[0] - a[v][0]).sort((f, v) => f - v), s = o[Math.floor(o.length / 2)], l = Math.max(1, Math.round(t * 36e5 / s)), u = a.findIndex(([f]) => f + s > e);
@@ -26343,25 +26358,25 @@ function sE(r, t, e, i = "lowest", n) {
   }
   return h;
 }
-const Cy = {
+const ky = {
   da: { lowest: "Billigste", highest: "Dyreste", hours: (r) => `${r} ${r === 1 ? "time" : "timer"}`, today: "i dag", tomorrow: "i morgen", at: "kl. ", avg: "gns." },
   en: { lowest: "Cheapest", highest: "Most expensive", hours: (r) => `${r} ${r === 1 ? "hour" : "hours"}`, today: "today", tomorrow: "tomorrow", at: "", avg: "avg" }
-}, Ay = (r) => String(r).padStart(2, "0"), Dy = (r) => {
+}, Ey = (r) => String(r).padStart(2, "0"), Oy = (r) => {
   const t = new Date(r);
   return new Date(t.getFullYear(), t.getMonth(), t.getDate()).getTime();
 };
-function lE(r, t, e, i, n, a, o) {
-  const s = (i ?? "en").split("-")[0], l = Cy[s] ?? Cy.en, u = Math.round((Dy(r.start) - Dy(n)) / 864e5), h = u === 0 ? l.today : u === 1 ? l.tomorrow : new Date(r.start).toLocaleDateString(s === "da" ? "da-DK" : "en-GB", { weekday: "long" }), f = new Date(r.start), v = new Date(r.end);
-  return `${l[e]} ${l.hours(t)}: ${h} ${l.at}${Ay(f.getHours())}–${Ay(v.getHours())} · ${l.avg} ${a(r.avg)}${o ? ` ${o}` : ""}`;
+function _E(r, t, e, i, n, a, o) {
+  const s = (i ?? "en").split("-")[0], l = ky[s] ?? ky.en, u = Math.round((Oy(r.start) - Oy(n)) / 864e5), h = u === 0 ? l.today : u === 1 ? l.tomorrow : new Date(r.start).toLocaleDateString(s === "da" ? "da-DK" : "en-GB", { weekday: "long" }), f = new Date(r.start), v = new Date(r.end);
+  return `${l[e]} ${l.hours(t)}: ${h} ${l.at}${Ey(f.getHours())}–${Ey(v.getHours())} · ${l.avg} ${a(r.avg)}${o ? ` ${o}` : ""}`;
 }
-const uE = {
+const bE = {
   "5minute": 3e5,
   hour: 36e5,
   day: 864e5,
   week: 6048e5,
   month: 2592e6
-}, hE = 12e4, fE = 36e5;
-function Ly(r) {
+}, SE = 12e4, xE = 36e5;
+function Ny(r) {
   const t = typeof r == "number" ? r : typeof r == "string" && r.trim() !== "" ? Number(r) : NaN;
   return Number.isFinite(t) ? t : null;
 }
@@ -26373,12 +26388,12 @@ function lr(r, t) {
     group_by: t.group_by && t.group_by.minutes > 0 ? t.group_by : r.group_by && r.group_by.minutes > 0 ? r.group_by : void 0
   };
 }
-const fc = (r, t) => `${r}|${t}`;
-function cE(r, t) {
+const dc = (r, t) => `${r}|${t}`;
+function wE(r, t) {
   const e = lr(r, t);
-  return e.source === "statistics" ? `stat|${fc(e.stat_type, e.stat_period)}|${t.entity}` : t.entity;
+  return e.source === "statistics" ? `stat|${dc(e.stat_type, e.stat_period)}|${t.entity}` : t.entity;
 }
-const vE = (r) => String(new Date(r).getHours()).padStart(2, "0"), Iy = {
+const ME = (r) => String(new Date(r).getHours()).padStart(2, "0"), By = {
   get(r) {
     try {
       return window.localStorage.getItem(r);
@@ -26392,14 +26407,14 @@ const vE = (r) => String(new Date(r).getHours()).padStart(2, "0"), Iy = {
     } catch {
     }
   }
-}, pl = class pl extends yn {
+}, yl = class yl extends _n {
   constructor() {
     super(), this._themeKey = "", this._visible = !1, this._builtWidth = 0, this._dataKey = "", this._points = {}, this._raf = 0, this._seen = [], this._warnings = [], this._empty = !1, this._header = [], this._tab = 0;
   }
   // ---- Lovelace API ----
   setConfig(t) {
-    this._config = Kh(t);
-    const e = Number(Iy.get(this._tabKey()));
+    this._config = tf(t);
+    const e = Number(By.get(this._tabKey()));
     this._tab = Number.isInteger(e) && e >= 0 && e < this._config.tabs.length ? e : 0, this._restartData();
   }
   // ---- range tabs ----
@@ -26414,33 +26429,33 @@ const vE = (r) => String(new Date(r).getHours()).padStart(2, "0"), Iy = {
     return ((e = t.tabs[this._tab]) == null ? void 0 : e.span) ?? t.span;
   }
   _selectTab(t) {
-    t !== this._tab && (this._tab = t, Iy.set(this._tabKey(), String(t)), this._restartDataIfNeeded(), this._scheduleRender());
+    t !== this._tab && (this._tab = t, By.set(this._tabKey(), String(t)), this._restartDataIfNeeded(), this._scheduleRender());
   }
   _fmt() {
     var i, n, a;
     const t = ((i = this._hass) == null ? void 0 : i.locale) ?? { language: ((n = this._hass) == null ? void 0 : n.language) ?? "en" }, e = JSON.stringify(t);
-    return ((a = this._fmtCache) == null ? void 0 : a.key) !== e && (this._fmtCache = { key: e, fmt: Xy(t) }), this._fmtCache.fmt;
+    return ((a = this._fmtCache) == null ? void 0 : a.key) !== e && (this._fmtCache = { key: e, fmt: t0(t) }), this._fmtCache.fmt;
   }
   set hass(t) {
     var a;
     const e = !this._hass;
     this._hass = t, e && this._restartDataIfNeeded();
-    const i = ((a = this._config) == null ? void 0 : a.series.map((o) => t.states[o.entity])) ?? [], n = fx(t);
+    const i = ((a = this._config) == null ? void 0 : a.series.map((o) => t.states[o.entity])) ?? [], n = xx(t);
     (e || n !== this._themeKey || i.length !== this._seen.length || i.some((o, s) => o !== this._seen[s])) && (this._seen = i, this._themeKey = n, this._scheduleRender());
   }
   get hass() {
     return this._hass;
   }
   getCardSize() {
-    return Math.ceil(Xb(this._config) / 50);
+    return Math.ceil(rS(this._config) / 50);
   }
   getGridOptions() {
     const t = this._config;
-    return { rows: oE(t), columns: 12, min_rows: 1 };
+    return { rows: mE(t), columns: 12, min_rows: 1 };
   }
   static getStubConfig(t) {
-    const e = Object.values((t == null ? void 0 : t.states) ?? {}).filter((i) => i.entity_id.startsWith("sensor.") && Ly(i.state) !== null).map((i) => i.entity_id);
-    return wS(e);
+    const e = Object.values((t == null ? void 0 : t.states) ?? {}).filter((i) => i.entity_id.startsWith("sensor.") && Ny(i.state) !== null).map((i) => i.entity_id);
+    return OS(e);
   }
   static getConfigElement() {
     return document.createElement("charmex-card-editor");
@@ -26471,7 +26486,7 @@ const vE = (r) => String(new Date(r).getHours()).padStart(2, "0"), Iy = {
       this._span(),
       t.series.map((e) => {
         const i = lr(t, e);
-        return [e.entity, e.attribute ?? "", i.source, i.source === "statistics" ? fc(i.stat_type, i.stat_period) : ""];
+        return [e.entity, e.attribute ?? "", i.source, i.source === "statistics" ? dc(i.stat_type, i.stat_period) : ""];
       })
     ]) : "";
   }
@@ -26496,10 +26511,10 @@ const vE = (r) => String(new Date(r).getHours()).padStart(2, "0"), Iy = {
     return [...new Set(e.series.filter((i) => lr(e, i).source === t).map((i) => i.entity).filter(Boolean))];
   }
   async _subscribeHistory() {
-    const t = this._config, e = this._dataKey, { start: i, end: n } = eu(this._span(), /* @__PURE__ */ new Date()), a = n.getTime() < Date.now() ? n : void 0, o = {};
+    const t = this._config, e = this._dataKey, { start: i, end: n } = au(this._span(), /* @__PURE__ */ new Date()), a = n.getTime() < Date.now() ? n : void 0, o = {};
     for (const s of t.series) s.attribute && lr(t, s).source === "history" && (o[s.entity] = s.attribute);
     try {
-      const s = await IS(
+      const s = await HS(
         this._hass.connection,
         this._entityIds("history"),
         i,
@@ -26516,16 +26531,16 @@ const vE = (r) => String(new Date(r).getHours()).padStart(2, "0"), Iy = {
     }
   }
   async _loadStatistics() {
-    const t = this._config, e = this._dataKey, { start: i, end: n } = eu(this._span(), /* @__PURE__ */ new Date()), a = /* @__PURE__ */ new Map();
+    const t = this._config, e = this._dataKey, { start: i, end: n } = au(this._span(), /* @__PURE__ */ new Date()), a = /* @__PURE__ */ new Map();
     for (const u of t.series) {
       const h = lr(t, u);
       if (h.source !== "statistics" || !u.entity) continue;
-      const f = fc(h.stat_type, h.stat_period);
+      const f = dc(h.stat_type, h.stat_period);
       a.has(f) || a.set(f, { type: h.stat_type, period: h.stat_period, ids: /* @__PURE__ */ new Set() }), a.get(f).ids.add(u.entity);
     }
     try {
       const u = await Promise.all([...a.entries()].map(async ([h, f]) => {
-        const v = await PS(this._hass.connection, [...f.ids], i, n, f.period, f.type);
+        const v = await GS(this._hass.connection, [...f.ids], i, n, f.period, f.type);
         return Object.entries(v).map(([c, d]) => [`stat|${h}|${c}`, d]);
       }));
       if (e !== this._dataKey) return;
@@ -26533,7 +26548,7 @@ const vE = (r) => String(new Date(r).getHours()).padStart(2, "0"), Iy = {
     } catch (u) {
       this._dataError = `Statistics: ${u.message ?? u}`, this._warnings = [this._dataError];
     }
-    const o = Math.min(...[...a.values()].map((u) => uE[u.period])), s = Date.now(), l = Math.min(o - s % o + hE, fE);
+    const o = Math.min(...[...a.values()].map((u) => bE[u.period])), s = Date.now(), l = Math.min(o - s % o + SE, xE);
     clearTimeout(this._statsTimer), this._statsTimer = setTimeout(() => {
       e === this._dataKey && this._loadStatistics();
     }, l);
@@ -26542,13 +26557,13 @@ const vE = (r) => String(new Date(r).getHours()).padStart(2, "0"), Iy = {
   _stateValue(t) {
     var i;
     const e = (i = this._hass) == null ? void 0 : i.states[t.entity];
-    return e ? Ly(t.attribute ? e.attributes[t.attribute] : e.state) : null;
+    return e ? Ny(t.attribute ? e.attributes[t.attribute] : e.state) : null;
   }
   /** Points for sources read straight from the current state (live, attribute list). */
   _statePoints(t, e) {
     var n;
     const i = (n = this._hass) == null ? void 0 : n.states[t.entity];
-    return i ? e === "attribute_list" ? NS(i.attributes, t.list_attributes || t.attribute || "", t.time_key, t.value_key) : [[Date.now(), this._stateValue(t)]] : [];
+    return i ? e === "attribute_list" ? ZS(i.attributes, t.list_attributes || t.attribute || "", t.time_key, t.value_key) : [[Date.now(), this._stateValue(t)]] : [];
   }
   _isBar(t) {
     return this._config.horizontal || t.type === "bar";
@@ -26564,17 +26579,17 @@ const vE = (r) => String(new Date(r).getHours()).padStart(2, "0"), Iy = {
    * drawn with thresholds, else the scale of the first thresholded series in the chart). `header_color` overrides.
    */
   _buildHeader(t, e, i, n, a) {
-    const o = (h) => (h ?? []).map((f) => f[1]).filter((f) => f !== null), s = t.series.findIndex((h) => h.in_chart && !this._isMissing(h.entity) && (h.thresholds ?? t.thresholds)), l = s < 0 ? void 0 : xc(t.series[s].thresholds ?? t.thresholds, o(i[s])), u = [];
+    const o = (h) => (h ?? []).map((f) => f[1]).filter((f) => f !== null), s = t.series.findIndex((h) => h.in_chart && !this._isMissing(h.entity) && (h.thresholds ?? t.thresholds)), l = s < 0 ? void 0 : Tc(t.series[s].thresholds ?? t.thresholds, o(i[s])), u = [];
     for (const { s: h, pts: f, sName: v, sColor: c, fmtH: d } of e) {
-      const p = XS(h, o(f), t.thresholds, l), g = (m) => YS(m, h.header_color, p, c);
+      const p = ax(h, o(f), t.thresholds, l), g = (m) => nx(m, h.header_color, p, c);
       if (h.in_header) {
-        const m = h.header_value === "state" ? this._stateValue(h) : null, y = h.header_value === "state" && m !== null ? m * h.multiply + h.offset : FS(f, h.header_value);
+        const m = h.header_value === "state" ? this._stateValue(h) : null, y = h.header_value === "state" && m !== null ? m * h.multiply + h.offset : QS(f, h.header_value);
         u.push({ name: v, value: y === null ? "–" : d(y), unit: h.unit || a(h.entity), color: g(y) });
       }
       if (h.header_stats) {
-        const m = $S(f), y = (_, b, x) => ({
+        const m = JS(f), y = (_, b, x) => ({
           value: b === void 0 ? "–" : d(b),
-          time: x && _ && h.header_stat_times ? vE(_[0]) : void 0,
+          time: x && _ && h.header_stat_times ? ME(_[0]) : void 0,
           color: g(b)
         });
         u.push({
@@ -26597,43 +26612,43 @@ const vE = (r) => String(new Date(r).getHours()).padStart(2, "0"), Iy = {
     if (!this._config || !this._hass || !this._visible || this._config.series.length === 0) return;
     const t = this.renderRoot.querySelector("#chart");
     if (!t || t.clientWidth === 0 || t.clientHeight === 0) return;
-    const e = hx(this.renderRoot);
+    const e = Sx(this.renderRoot);
     let i, n;
     try {
-      i = jh(this._config, e), n = GS(this), n = { ...n, palette: n.palette.map(e) };
+      i = ef(this._config, e), n = ex(this), n = { ...n, palette: n.palette.map(e) };
     } finally {
       e.dispose();
     }
-    this._chart || (this._chart = CL(t, void 0, { renderer: "canvas" }), this._untouch = nE(t, () => this._chart, () => {
+    this._chart || (this._chart = BL(t, void 0, { renderer: "canvas" }), this._untouch = pE(t, () => this._chart, () => {
       var M;
       return !!((M = this._config) != null && M.horizontal);
     }));
-    const a = Date.now(), { start: o, end: s } = eu(this._span(), new Date(a)), l = this._fmt(), u = i.series.map((M, I) => [M, I]).filter(([M]) => M.in_chart && !this._isMissing(M.entity)), h = i.cheapest ? (T = u[Math.min(i.cheapest.series, u.length - 1)]) == null ? void 0 : T[1] : void 0;
+    const a = Date.now(), { start: o, end: s } = au(this._span(), new Date(a)), l = this._fmt(), u = i.series.map((M, I) => [M, I]).filter(([M]) => M.in_chart && !this._isMissing(M.entity)), h = i.cheapest ? (T = u[Math.min(i.cheapest.series, u.length - 1)]) == null ? void 0 : T[1] : void 0;
     let f = null;
     const v = (M) => M.unit || i.y_axes[M.y_axis].unit || m(M.entity), d = i.series.every((M) => lr(i, M).source === "live") ? void 0 : { start: o.getTime(), end: s.getTime() }, p = [], g = [], m = (M) => {
       var I;
       return (I = this._hass.states[M]) == null ? void 0 : I.attributes.unit_of_measurement;
     }, y = i.series.map((M, I) => {
-      var H;
+      var $;
       if (this._isMissing(M.entity)) return { entity: M.entity, points: [], missing: !0 };
       const P = lr(i, M);
-      let R = P.source === "live" || P.source === "attribute_list" ? this._statePoints(M, P.source) : this._points[cE(i, M)] ?? [];
+      let R = P.source === "live" || P.source === "attribute_list" ? this._statePoints(M, P.source) : this._points[wE(i, M)] ?? [];
       if (I === h && i.cheapest) {
-        const $ = jv(P.group_by ? Qv(R, P.group_by.minutes, P.group_by.func, d == null ? void 0 : d.start) : R, M.multiply, M.offset);
-        f = sE($, i.cheapest.hours, a, i.cheapest.find, d);
+        const H = nd(P.group_by ? id(R, P.group_by.minutes, P.group_by.func, d == null ? void 0 : d.start) : R, M.multiply, M.offset);
+        f = yE(H, i.cheapest.hours, a, i.cheapest.find, d);
       }
-      P.source === "history" ? R = AS(R, d.start, d.end) : d && P.source !== "live" && (R = R.filter(([$]) => $ >= d.start && $ < d.end)), P.group_by && (R = Qv(R, P.group_by.minutes, P.group_by.func, d == null ? void 0 : d.start)), R = jv(R, M.multiply, M.offset);
-      const L = P.group_by ? { minutes: P.group_by.minutes } : P.source === "statistics" ? { period: P.stat_period } : P.source === "attribute_list" ? BS(R) : void 0;
+      P.source === "history" ? R = FS(R, d.start, d.end) : d && P.source !== "live" && (R = R.filter(([H]) => H >= d.start && H < d.end)), P.group_by && (R = id(R, P.group_by.minutes, P.group_by.func, d == null ? void 0 : d.start)), R = nd(R, M.multiply, M.offset);
+      const L = P.group_by ? { minutes: P.group_by.minutes } : P.source === "statistics" ? { period: P.stat_period } : P.source === "attribute_list" ? qS(R) : void 0;
       if (M.average_line) {
-        const $ = VS(R, a, L);
-        R = $ === null || !d ? [] : [[d.start, $], [d.end, $]];
+        const H = jS(R, a, L);
+        R = H === null || !d ? [] : [[d.start, H], [d.end, H]];
       }
-      const k = M.name || ((H = this._hass.states[M.entity]) == null ? void 0 : H.attributes.friendly_name) || M.entity, z = M.color ?? n.palette[I % 8], E = ($) => l($, M.decimals ?? qS($));
+      const k = M.name || (($ = this._hass.states[M.entity]) == null ? void 0 : $.attributes.friendly_name) || M.entity, z = M.color ?? n.palette[I % 8], E = (H) => l(H, M.decimals ?? sx(H));
       g[I] = R, (M.in_header || M.header_stats) && p.push({ s: M, i: I, pts: R, sName: k, sColor: z, fmtH: E });
-      const F = i.series.some(($) => $.type === "bar");
-      if (L && !M.average_line && HS(i.chart, M.type, F)) {
-        const $ = R.map((V) => V[0]);
-        return { entity: M.entity, points: zS(R, L), starts: $ };
+      const F = i.series.some((H) => H.type === "bar");
+      if (L && !M.average_line && tx(i.chart, M.type, F)) {
+        const H = R.map((V) => V[0]);
+        return { entity: M.entity, points: KS(R, L), starts: H };
       }
       return { entity: M.entity, points: R };
     }), _ = this._buildHeader(i, p, g, v, m);
@@ -26642,7 +26657,7 @@ const vE = (r) => String(new Date(r).getHours()).padStart(2, "0"), Iy = {
     if ((C = i.cheapest) != null && C.footer && f && h !== void 0) {
       const M = i.series[h], I = M.thresholds ?? i.thresholds, P = I != null && I.stops.length ? [...I.stops].sort((L, k) => L.value - k.value)[0].color : M.color ?? n.palette[h % 8];
       b = {
-        text: lE(
+        text: _E(
           f,
           i.cheapest.hours,
           i.cheapest.find,
@@ -26664,48 +26679,48 @@ const vE = (r) => String(new Date(r).getHours()).padStart(2, "0"), Iy = {
           name: M.name || ((I = this._hass.states[M.entity]) == null ? void 0 : I.attributes.friendly_name) || M.entity
         };
       })
-    }, S = ux(x, y, n, m, d, a, { fmt: l, window: f, width: t.clientWidth });
+    }, S = bx(x, y, n, m, d, a, { fmt: l, window: f, width: t.clientWidth });
     this._builtWidth = t.clientWidth, this._chart.setOption(S.option, { notMerge: !0 });
     const w = Object.keys(this._points).length > 0 || i.series.every((M) => ["live", "attribute_list"].includes(lr(i, M).source));
     this._empty = S.empty && w && i.series.some((M) => M.in_chart), this._warnings = this._dataError ? [this._dataError, ...S.warnings] : S.warnings;
   }
   render() {
     const t = this._config;
-    if (!t) return rt;
+    if (!t) return it;
     const e = t.series.length === 0;
     return J`
       <ha-card class=${t.compact ? "compact" : ""}>
         ${t.title || t.tabs.length ? J`<div class="top">
-          ${t.title ? J`<div class="title">${t.title}</div>` : rt}
+          ${t.title ? J`<div class="title">${t.title}</div>` : it}
           ${t.tabs.length ? J`<div class="tabs" role="tablist">${t.tabs.map((i, n) => J`<button role="tab"
-            class=${n === this._tab ? "on" : ""} aria-selected=${n === this._tab} @click=${() => this._selectTab(n)}>${i.label}</button>`)}</div>` : rt}
-        </div>` : rt}
+            class=${n === this._tab ? "on" : ""} aria-selected=${n === this._tab} @click=${() => this._selectTab(n)}>${i.label}</button>`)}</div>` : it}
+        </div>` : it}
         ${this._header.length ? J`<div class="header">${this._header.map((i) => J`<div class="hv">
           ${i.stats ? J`<div class="num stats">
-              <span style="color:${i.stats.min.color}">▼ ${i.stats.min.value}${i.stats.min.time ? J`<small>${i.stats.min.time}</small>` : rt}</span>
+              <span style="color:${i.stats.min.color}">▼ ${i.stats.min.value}${i.stats.min.time ? J`<small>${i.stats.min.time}</small>` : it}</span>
               <span style="color:${i.stats.avg.color}">Ø ${i.stats.avg.value}</span>
-              <span style="color:${i.stats.max.color}">▲ ${i.stats.max.value}${i.stats.max.time ? J`<small>${i.stats.max.time}</small>` : rt}</span>
-              ${i.unit ? J`<span class="unit">${i.unit}</span>` : rt}</div>` : J`<div class="num" style="color:${i.color}">${i.value}${i.unit ? J`<span class="unit">${i.unit}</span>` : rt}</div>`}
-          <div class="hname">${i.name}</div></div>`)}</div>` : rt}
+              <span style="color:${i.stats.max.color}">▲ ${i.stats.max.value}${i.stats.max.time ? J`<small>${i.stats.max.time}</small>` : it}</span>
+              ${i.unit ? J`<span class="unit">${i.unit}</span>` : it}</div>` : J`<div class="num" style="color:${i.color}">${i.value}${i.unit ? J`<span class="unit">${i.unit}</span>` : it}</div>`}
+          <div class="hname">${i.name}</div></div>`)}</div>` : it}
         <div class="wrap" style="flex-basis:${t.height}px">
           <div id="chart"></div>
-          ${e ? J`<div class="overlay">Add a series in the editor</div>` : rt}
-          ${!e && this._empty ? J`<div class="overlay">No data</div>` : rt}
+          ${e ? J`<div class="overlay">Add a series in the editor</div>` : it}
+          ${!e && this._empty ? J`<div class="overlay">No data</div>` : it}
         </div>
-        ${this._footer ? J`<div class="footer"><span class="fdot" style="background:${this._footer.color}"></span>${this._footer.text}</div>` : rt}
-        ${this._warnings.length ? J`<div class="warnings">${this._warnings.map((i) => J`<span class="chip">⚠ ${i}</span>`)}</div>` : rt}
+        ${this._footer ? J`<div class="footer"><span class="fdot" style="background:${this._footer.color}"></span>${this._footer.text}</div>` : it}
+        ${this._warnings.length ? J`<div class="warnings">${this._warnings.map((i) => J`<span class="chip">⚠ ${i}</span>`)}</div>` : it}
       </ha-card>
     `;
   }
 };
-pl.properties = {
+yl.properties = {
   _config: { state: !0 },
   _warnings: { state: !0 },
   _empty: { state: !0 },
   _header: { state: !0 },
   _tab: { state: !0 },
   _footer: { state: !0 }
-}, pl.styles = zy`
+}, yl.styles = Uy`
     :host { display: block; height: 100%; }
     ha-card { overflow: hidden; padding: 12px 12px 8px; box-sizing: border-box; height: 100%; display: flex; flex-direction: column; }
     .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 0 4px 8px; }
@@ -26749,14 +26764,14 @@ pl.properties = {
       border-radius: 10px; padding: 2px 8px;
     }
   `;
-let cc = pl;
+let pc = yl;
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const dE = { CHILD: 2 }, pE = (r) => (...t) => ({ _$litDirective$: r, values: t });
-let gE = class {
+const TE = { CHILD: 2 }, CE = (r) => (...t) => ({ _$litDirective$: r, values: t });
+let AE = class {
   constructor(t) {
   }
   get _$AU() {
@@ -26777,12 +26792,12 @@ let gE = class {
  * Copyright 2020 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const { I: mE } = gS, Py = (r) => r, Ry = () => document.createComment(""), ba = (r, t, e) => {
+const { I: DE } = DS, zy = (r) => r, Fy = () => document.createComment(""), Sa = (r, t, e) => {
   var a;
   const i = r._$AA.parentNode, n = t === void 0 ? r._$AB : t._$AA;
   if (e === void 0) {
-    const o = i.insertBefore(Ry(), n), s = i.insertBefore(Ry(), n);
-    e = new mE(o, s, r, r.options);
+    const o = i.insertBefore(Fy(), n), s = i.insertBefore(Fy(), n);
+    e = new DE(o, s, r, r.options);
   } else {
     const o = e._$AB.nextSibling, s = e._$AM, l = s !== r;
     if (l) {
@@ -26792,13 +26807,13 @@ const { I: mE } = gS, Py = (r) => r, Ry = () => document.createComment(""), ba =
     if (o !== n || l) {
       let u = e._$AA;
       for (; u !== o; ) {
-        const h = Py(u).nextSibling;
-        Py(i).insertBefore(u, n), u = h;
+        const h = zy(u).nextSibling;
+        zy(i).insertBefore(u, n), u = h;
       }
     }
   }
   return e;
-}, gi = (r, t, e = r) => (r._$AI(t, e), r), yE = {}, _E = (r, t = yE) => r._$AH = t, bE = (r) => r._$AH, Uh = (r) => {
+}, mi = (r, t, e = r) => (r._$AI(t, e), r), LE = {}, IE = (r, t = LE) => r._$AH = t, PE = (r) => r._$AH, qh = (r) => {
   r._$AR(), r._$AA.remove();
 };
 /**
@@ -26806,13 +26821,13 @@ const { I: mE } = gS, Py = (r) => r, Ry = () => document.createComment(""), ba =
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const ky = (r, t, e) => {
+const Vy = (r, t, e) => {
   const i = /* @__PURE__ */ new Map();
   for (let n = t; n <= e; n++) i.set(r[n], n);
   return i;
-}, SE = pE(class extends gE {
+}, RE = CE(class extends AE {
   constructor(r) {
-    if (super(r), r.type !== dE.CHILD) throw Error("repeat() can only be used in text expressions");
+    if (super(r), r.type !== TE.CHILD) throw Error("repeat() can only be used in text expressions");
   }
   dt(r, t, e) {
     let i;
@@ -26826,45 +26841,45 @@ const ky = (r, t, e) => {
     return this.dt(r, t, e).values;
   }
   update(r, [t, e, i]) {
-    const n = bE(r), { values: a, keys: o } = this.dt(t, e, i);
+    const n = PE(r), { values: a, keys: o } = this.dt(t, e, i);
     if (!Array.isArray(n)) return this.ut = o, a;
     const s = this.ut ?? (this.ut = []), l = [];
     let u, h, f = 0, v = n.length - 1, c = 0, d = a.length - 1;
     for (; f <= v && c <= d; ) if (n[f] === null) f++;
     else if (n[v] === null) v--;
-    else if (s[f] === o[c]) l[c] = gi(n[f], a[c]), f++, c++;
-    else if (s[v] === o[d]) l[d] = gi(n[v], a[d]), v--, d--;
-    else if (s[f] === o[d]) l[d] = gi(n[f], a[d]), ba(r, l[d + 1], n[f]), f++, d--;
-    else if (s[v] === o[c]) l[c] = gi(n[v], a[c]), ba(r, n[f], n[v]), v--, c++;
-    else if (u === void 0 && (u = ky(o, c, d), h = ky(s, f, v)), u.has(s[f])) if (u.has(s[v])) {
+    else if (s[f] === o[c]) l[c] = mi(n[f], a[c]), f++, c++;
+    else if (s[v] === o[d]) l[d] = mi(n[v], a[d]), v--, d--;
+    else if (s[f] === o[d]) l[d] = mi(n[f], a[d]), Sa(r, l[d + 1], n[f]), f++, d--;
+    else if (s[v] === o[c]) l[c] = mi(n[v], a[c]), Sa(r, n[f], n[v]), v--, c++;
+    else if (u === void 0 && (u = Vy(o, c, d), h = Vy(s, f, v)), u.has(s[f])) if (u.has(s[v])) {
       const p = h.get(o[c]), g = p !== void 0 ? n[p] : null;
       if (g === null) {
-        const m = ba(r, n[f]);
-        gi(m, a[c]), l[c] = m;
-      } else l[c] = gi(g, a[c]), ba(r, n[f], g), n[p] = null;
+        const m = Sa(r, n[f]);
+        mi(m, a[c]), l[c] = m;
+      } else l[c] = mi(g, a[c]), Sa(r, n[f], g), n[p] = null;
       c++;
-    } else Uh(n[v]), v--;
-    else Uh(n[f]), f++;
+    } else qh(n[v]), v--;
+    else qh(n[f]), f++;
     for (; c <= d; ) {
-      const p = ba(r, l[d + 1]);
-      gi(p, a[c]), l[c++] = p;
+      const p = Sa(r, l[d + 1]);
+      mi(p, a[c]), l[c++] = p;
     }
     for (; f <= v; ) {
       const p = n[f++];
-      p !== null && Uh(p);
+      p !== null && qh(p);
     }
-    return this.ut = o, _E(r, l), Ri;
+    return this.ut = o, IE(r, l), ki;
   }
-}), qt = (r, t = "dropdown") => ({
+}), Kt = (r, t = "dropdown") => ({
   select: { mode: t, options: r.map(([e, i]) => ({ value: e, label: i })) }
-}), Ti = (r, t, e, i = "slider", n) => ({
+}), Ci = (r, t, e, i = "slider", n) => ({
   number: { min: r, max: t, step: e, mode: i, ...n ? { unit_of_measurement: n } : {} }
-}), te = (r = "any") => ({ number: { mode: "box", step: r } }), Os = { text: { type: "color" } }, Pt = { boolean: {} }, pr = { text: {} }, xE = [
+}), re = (r = "any") => ({ number: { mode: "box", step: r } }), zs = { text: { type: "color" } }, Pt = { boolean: {} }, pr = { text: {} }, kE = [
   ["history", "History"],
   ["statistics", "Long-term statistics"],
   ["live", "Live state"],
   ["attribute_list", "Attribute list (forecast/price lists)"]
-], wE = [["mean", "Mean"], ["min", "Min"], ["max", "Max"], ["sum", "Sum"], ["state", "State"], ["change", "Change"]], ME = [["5minute", "5 minutes"], ["hour", "Hour"], ["day", "Day"], ["week", "Week"], ["month", "Month"]], TE = [["avg", "Average"], ["min", "Min"], ["max", "Max"], ["sum", "Sum"], ["first", "First"], ["last", "Last"], ["delta", "Change (delta)"]], CE = [["minute", "Minutes"], ["hour", "Hours"], ["day", "Days"]], vc = { minute: 1, hour: 60, day: 1440 }, AE = () => ({
+], EE = [["mean", "Mean"], ["min", "Min"], ["max", "Max"], ["sum", "Sum"], ["state", "State"], ["change", "Change"]], OE = [["5minute", "5 minutes"], ["hour", "Hour"], ["day", "Day"], ["week", "Week"], ["month", "Month"]], NE = [["avg", "Average"], ["min", "Min"], ["max", "Max"], ["sum", "Sum"], ["first", "First"], ["last", "Last"], ["delta", "Change (delta)"]], BE = [["minute", "Minutes"], ["hour", "Hours"], ["day", "Days"]], gc = { minute: 1, hour: 60, day: 1440 }, zE = () => ({
   name: "group_by",
   type: "expandable",
   title: "Group by",
@@ -26873,71 +26888,71 @@ const ky = (r, t, e) => {
       name: "",
       type: "grid",
       schema: [
-        { name: "every", selector: te(1) },
-        { name: "unit", selector: qt(CE) }
+        { name: "every", selector: re(1) },
+        { name: "unit", selector: Kt(BE) }
       ]
     },
-    { name: "func", selector: qt(TE) }
+    { name: "func", selector: Kt(NE) }
   ]
 });
-function DE(r) {
-  const t = (r == null ? void 0 : r.minutes) ?? 0, e = r != null && r.unit && t % vc[r.unit] === 0 ? r.unit : t > 0 && t % 1440 === 0 ? "day" : t > 0 && t % 60 === 0 ? "hour" : (r == null ? void 0 : r.unit) ?? "minute", i = t > 0 ? t / vc[e] : void 0;
+function FE(r) {
+  const t = (r == null ? void 0 : r.minutes) ?? 0, e = r != null && r.unit && t % gc[r.unit] === 0 ? r.unit : t > 0 && t % 1440 === 0 ? "day" : t > 0 && t % 60 === 0 ? "hour" : (r == null ? void 0 : r.unit) ?? "minute", i = t > 0 ? t / gc[e] : void 0;
   return { ...i ? { every: i } : {}, unit: e, ...r != null && r.func ? { func: r.func } : {} };
 }
-function LE(r) {
+function VE(r) {
   if (!r) return;
   if (r.every === void 0 && r.unit === void 0 && r.minutes !== void 0) return r;
   if (r.every === void 0 && r.unit === void 0 && r.func === void 0) return;
   const t = r.unit ?? "minute";
-  return { minutes: (r.every && r.every > 0 ? r.every : 0) * vc[t], unit: t, func: r.func ?? "avg" };
+  return { minutes: (r.every && r.every > 0 ? r.every : 0) * gc[t], unit: t, func: r.func ?? "avg" };
 }
-function Zb() {
+function iS() {
   return [
     {
       name: "",
       type: "grid",
       schema: [
-        { name: "hours", selector: te(1) },
-        { name: "days", selector: te(1) },
-        { name: "months", selector: te(1) }
+        { name: "hours", selector: re(1) },
+        { name: "days", selector: re(1) },
+        { name: "months", selector: re(1) }
       ]
     },
     {
       name: "",
       type: "grid",
       schema: [
-        { name: "start", selector: qt([["", "Rolling window"], ["hour", "Start of this hour"], ["day", "Start of day"], ["week", "Start of week"], ["month", "Start of month"], ["year", "Start of year"]]) },
-        { name: "end", selector: qt([["", "Now"], ["hour", "End of this hour"], ["day", "End of today"], ["month", "End of this month"]]) }
+        { name: "start", selector: Kt([["", "Rolling window"], ["hour", "Start of this hour"], ["day", "Start of day"], ["week", "Start of week"], ["month", "Start of month"], ["year", "Start of year"]]) },
+        { name: "end", selector: Kt([["", "Now"], ["hour", "End of this hour"], ["day", "End of today"], ["month", "End of this month"]]) }
       ]
     },
     {
       name: "",
       type: "grid",
       schema: [
-        { name: "offset_hours", selector: te(1) },
-        { name: "offset_days", selector: te(1) },
-        { name: "offset_months", selector: te(1) }
+        { name: "offset_hours", selector: re(1) },
+        { name: "offset_days", selector: re(1) },
+        { name: "offset_months", selector: re(1) }
       ]
     }
   ];
 }
-function IE() {
+function $E() {
   const r = (i, n) => ({ name: "", type: "expandable", title: i, schema: n }), t = (...i) => ({ name: "", type: "grid", schema: i }), e = [
     { name: "title", selector: pr },
     // How each series is drawn lives on the series (Draw as); only the axis orientation is chart-wide.
     { name: "horizontal", selector: Pt },
     r("Size and layout", [
       t(
-        { name: "height", selector: Ti(100, 600, 10, "slider", "px") },
-        { name: "bar_gap", selector: Ti(0, 80, 5, "slider", "%") }
+        { name: "height", selector: Ci(100, 600, 10, "slider", "px") },
+        { name: "bar_gap", selector: Ci(0, 80, 5, "slider", "%") }
       ),
       t(
-        { name: "legend", selector: qt([["bottom", "Bottom"], ["top", "Top"], ["none", "Hidden"]]) },
+        { name: "legend", selector: Kt([["bottom", "Bottom"], ["top", "Top"], ["none", "Hidden"]]) },
         { name: "tooltip", selector: Pt }
       ),
       { name: "compact", selector: Pt }
     ]),
-    { name: "span", type: "expandable", title: "Time span", schema: Zb() }
+    { name: "span", type: "expandable", title: "Time span", schema: iS() }
   ];
   return e.push(
     r("Now and midnight", [
@@ -26953,7 +26968,7 @@ function IE() {
         { name: "min", title: "Min bubble (pin)", selector: Pt },
         { name: "values", title: "Min/max values (text)", selector: Pt },
         { name: "avg", title: "Average line", selector: Pt }
-      ), { name: "avg_color", title: "Average line colour", selector: Os }]
+      ), { name: "avg_color", title: "Average line colour", selector: zs }]
     },
     {
       name: "cheapest",
@@ -26961,16 +26976,16 @@ function IE() {
       title: "Cheapest window",
       schema: [
         t(
-          { name: "hours", selector: te(1) },
-          { name: "series", selector: te(1) },
-          { name: "find", selector: qt([["lowest", "Lowest average"], ["highest", "Highest average"]]) }
+          { name: "hours", selector: re(1) },
+          { name: "series", selector: re(1) },
+          { name: "find", selector: Kt([["lowest", "Lowest average"], ["highest", "Highest average"]]) }
         ),
         t({ name: "marker", selector: Pt }, { name: "footer", selector: Pt })
       ]
     }
   ), e;
 }
-const PE = {
+const HE = {
   curve: ["line", "area"],
   width: ["line", "area"],
   dash: ["line", "area"],
@@ -26983,21 +26998,21 @@ const PE = {
   labels: ["line", "area", "bar"],
   average_line: ["line", "area", "bar"]
 };
-function qb(r, t) {
+function nS(r, t) {
   return r.flatMap((e) => {
     if (e.schema) {
-      const n = qb(e.schema, t);
+      const n = nS(e.schema, t);
       return n.length ? [{ ...e, schema: n }] : [];
     }
-    const i = PE[e.name];
+    const i = HE[e.name];
     return !i || i.includes(t) ? [e] : [];
   });
 }
-function RE(r = !1, t = "history", e) {
-  const i = kE(r, t);
-  return e ? qb(i, r && e !== "none" ? "bar" : e) : i;
+function GE(r = !1, t = "history", e) {
+  const i = WE(r, t);
+  return e ? nS(i, r && e !== "none" ? "bar" : e) : i;
 }
-function kE(r, t) {
+function WE(r, t) {
   const e = (n, a) => ({ name: "", type: "expandable", title: n, schema: a }), i = (...n) => ({ name: "", type: "grid", schema: n });
   return [
     { name: "entity", selector: { entity: {} }, required: !0 },
@@ -27006,23 +27021,23 @@ function kE(r, t) {
     // 'draw' is an editor-only field over in_chart + type (seriesFormData / seriesFromForm).
     {
       name: "draw",
-      selector: qt(r ? [["bar", "Bar"], ["none", "Header only"]] : [["line", "Line"], ["area", "Area"], ["bar", "Bar"], ["none", "Header only"]])
+      selector: Kt(r ? [["bar", "Bar"], ["none", "Header only"]] : [["line", "Line"], ["area", "Area"], ["bar", "Bar"], ["none", "Header only"]])
     },
-    EE(t),
+    UE(t),
     e("Style", [
-      i({ name: "color", selector: Os }, { name: "gradient", selector: Os }),
-      { name: "curve", selector: qt([["smooth", "Smooth"], ["straight", "Straight"], ["step", "Step"]]) },
-      { name: "width", selector: Ti(0, 8, 0.5) },
-      { name: "glow", selector: Ti(0, 20, 1) },
-      { name: "fill", selector: Ti(0, 1, 0.05) },
-      { name: "dash", selector: te(1) }
+      i({ name: "color", selector: zs }, { name: "gradient", selector: zs }),
+      { name: "curve", selector: Kt([["smooth", "Smooth"], ["straight", "Straight"], ["step", "Step"]]) },
+      { name: "width", selector: Ci(0, 8, 0.5) },
+      { name: "glow", selector: Ci(0, 20, 1) },
+      { name: "fill", selector: Ci(0, 1, 0.05) },
+      { name: "dash", selector: re(1) }
     ]),
     e("Labels and tooltip", [
       i(
-        { name: "labels", selector: qt([["none", "None"], ["all", "All points"], ["minmax", "Min and max only"]]) },
-        { name: "label_direction", selector: qt([["auto", "Auto (vertical when narrow)"], ["horizontal", "Horizontal"], ["vertical", "Vertical"]]) }
+        { name: "labels", selector: Kt([["none", "None"], ["all", "All points"], ["minmax", "Min and max only"]]) },
+        { name: "label_direction", selector: Kt([["auto", "Auto (vertical when narrow)"], ["horizontal", "Horizontal"], ["vertical", "Vertical"]]) }
       ),
-      i({ name: "decimals", selector: Ti(0, 4, 1, "box") }, { name: "unit", selector: pr }),
+      i({ name: "decimals", selector: Ci(0, 4, 1, "box") }, { name: "unit", selector: pr }),
       i({ name: "show_legend", selector: Pt }, { name: "show_tooltip", selector: Pt }),
       { name: "average_line", selector: Pt }
     ]),
@@ -27030,7 +27045,7 @@ function kE(r, t) {
       { name: "in_header", selector: Pt },
       {
         name: "header_value",
-        selector: qt([
+        selector: Kt([
           ["state", "Current state"],
           ["last", "Last point"],
           ["sum", "Sum"],
@@ -27041,18 +27056,18 @@ function kE(r, t) {
         ])
       },
       i({ name: "header_stats", selector: Pt }, { name: "header_stat_times", selector: Pt }),
-      { name: "header_color", selector: Os }
+      { name: "header_color", selector: zs }
     ])
   ];
 }
-function EE(r) {
-  const t = [{ name: "source", selector: qt(xE) }];
+function UE(r) {
+  const t = [{ name: "source", selector: Kt(kE) }];
   return r === "statistics" && t.push({
     name: "",
     type: "grid",
     schema: [
-      { name: "stat_type", selector: qt(wE) },
-      { name: "stat_period", selector: qt(ME) }
+      { name: "stat_type", selector: Kt(EE) },
+      { name: "stat_period", selector: Kt(OE) }
     ]
   }), r === "attribute_list" && t.push(
     { name: "list_attributes", selector: pr },
@@ -27064,9 +27079,9 @@ function EE(r) {
         { name: "value_key", selector: pr }
       ]
     }
-  ), t.push(AE()), { name: "", type: "expandable", title: "Data source", schema: t };
+  ), t.push(zE()), { name: "", type: "expandable", title: "Data source", schema: t };
 }
-function Yh(r) {
+function Kh(r) {
   return {
     // Open by default: the Axes tab holds nothing else, so a closed fold only hides min/max/unit/decimals.
     name: r,
@@ -27078,99 +27093,99 @@ function Yh(r) {
         name: "",
         type: "grid",
         schema: [
-          { name: "min", selector: te() },
-          { name: "max", selector: te() },
+          { name: "min", selector: re() },
+          { name: "max", selector: re() },
           { name: "unit", selector: pr },
-          { name: "decimals", selector: Ti(0, 4, 1, "box") }
+          { name: "decimals", selector: Ci(0, 4, 1, "box") }
         ]
       },
       { name: "show", selector: Pt }
     ]
   };
 }
-function OE(r) {
+function YE(r) {
   const t = {
     name: "",
     type: "grid",
     schema: [
-      { name: "multiply", selector: te() },
-      { name: "offset", selector: te() }
+      { name: "multiply", selector: re() },
+      { name: "offset", selector: re() }
     ]
   };
   return r ? [{
     name: "",
     type: "grid",
     schema: [
-      { name: "y_axis", selector: qt([["left", "Left"], ["right", "Right"]]) },
+      { name: "y_axis", selector: Kt([["left", "Left"], ["right", "Right"]]) },
       { name: "stack", selector: pr }
     ]
   }, t] : [t];
 }
-function NE(r) {
-  return r ? [Yh("left"), Yh("right")] : [Yh("left")];
+function XE(r) {
+  return r ? [Kh("left"), Kh("right")] : [Kh("left")];
 }
-function BE(r, t) {
+function ZE(r, t) {
   return { ...r, tabs: t };
 }
-const zE = (r) => !!r && r.minutes > 0;
-function Rv(r, t) {
+const qE = (r) => !!r && r.minutes > 0;
+function Ov(r, t) {
   const e = {
     source: r.source || t.source,
     stat_type: r.stat_type || t.stat_type,
     stat_period: r.stat_period || t.stat_period
-  }, i = r.group_by ? r.group_by : zE(t.group_by) ? t.group_by : void 0;
+  }, i = r.group_by ? r.group_by : qE(t.group_by) ? t.group_by : void 0;
   return i && (e.group_by = i), e;
 }
-function Ey(r, t = {}) {
-  const e = r.in_chart ? r.type ?? "area" : "none", i = Rv(r, t), n = { ...r, ...i, draw: e };
-  return i.group_by ? n.group_by = DE(i.group_by) : delete n.group_by, n;
+function $y(r, t = {}) {
+  const e = r.in_chart ? r.type ?? "area" : "none", i = Ov(r, t), n = { ...r, ...i, draw: e };
+  return i.group_by ? n.group_by = FE(i.group_by) : delete n.group_by, n;
 }
-function Xh(r) {
+function Qh(r) {
   const t = r.series.map((i) => {
-    const n = Rv(i, r), a = { ...i, source: n.source, stat_type: n.stat_type, stat_period: n.stat_period };
+    const n = Ov(i, r), a = { ...i, source: n.source, stat_type: n.stat_type, stat_period: n.stat_period };
     return n.group_by ? a.group_by = n.group_by : delete a.group_by, a;
   }), e = { ...r, series: t };
   return delete e.group_by, e;
 }
-const FE = ["color", "gradient", "header_color"];
-function VE(r) {
-  const { draw: t, group_by: e, ...i } = r, n = { ...i, in_chart: t !== "none", group_by: LE(e) };
-  for (const a of FE) n[a] || (n[a] = void 0);
+const KE = ["color", "gradient", "header_color"];
+function QE(r) {
+  const { draw: t, group_by: e, ...i } = r, n = { ...i, in_chart: t !== "none", group_by: VE(e) };
+  for (const a of KE) n[a] || (n[a] = void 0);
   return (t === "line" || t === "area" || t === "bar") && (n.type = t), n;
 }
-function Sa(r, t, e) {
+function xa(r, t, e) {
   const i = r.series.map((a, o) => o === t ? { ...a, ...e } : a), n = e.y_axis;
   return !n || r.series.some((a) => (a.y_axis ?? "left") === n) ? { ...r, series: i } : { ...r, series: i, y_axes: { ...r.y_axes, [n]: { ...r.y_axes[n], show: !0 } } };
 }
-function $E(r, t) {
+function jE(r, t) {
   var n;
-  const e = Rv(r.series[0] ?? {}, r), i = ((n = r.series[0]) == null ? void 0 : n.type) ?? "area";
-  return { ...r, series: [...r.series, qh({ entity: t, type: i, source: e.source, stat_type: e.stat_type, stat_period: e.stat_period })] };
+  const e = Ov(r.series[0] ?? {}, r), i = ((n = r.series[0]) == null ? void 0 : n.type) ?? "area";
+  return { ...r, series: [...r.series, Jh({ entity: t, type: i, source: e.source, stat_type: e.stat_type, stat_period: e.stat_period })] };
 }
-function HE(r, t) {
+function JE(r, t) {
   return { ...r, series: r.series.filter((e, i) => i !== t) };
 }
-function GE(r, t, e) {
+function tO(r, t, e) {
   if (e < 0 || e >= r.series.length || t === e) return r;
   const i = [...r.series], [n] = i.splice(t, 1);
   return i.splice(e, 0, n), { ...r, series: i };
 }
-function WE(r, t) {
+function eO(r, t) {
   if (t.length !== 0)
     return { mode: (r == null ? void 0 : r.mode) ?? "step", stops: t, ...r != null && r.relative ? { relative: !0 } : {} };
 }
-function dc(r) {
-  if (Array.isArray(r)) return r.map((e) => dc(e));
+function mc(r) {
+  if (Array.isArray(r)) return r.map((e) => mc(e));
   if (r === null || typeof r != "object") return r;
   const t = {};
   for (const [e, i] of Object.entries(r)) {
     if (i === "" || i === void 0 || i === null) continue;
-    const n = dc(i);
+    const n = mc(i);
     n && typeof n == "object" && !Array.isArray(n) && Object.keys(n).length === 0 || (t[e] = n);
   }
   return t;
 }
-const UE = [["chart", "Chart"], ["series", "Series"], ["axes", "Axes"], ["colours", "Colours"]], YE = { color: "colour", gradient: "gradient", header_color: "header colour" }, XE = {
+const rO = [["chart", "Chart"], ["series", "Series"], ["axes", "Axes"], ["colours", "Colours"]], iO = { color: "colour", gradient: "gradient", header_color: "header colour" }, nO = {
   title: "Title",
   horizontal: "Horizontal bars",
   source: "Source",
@@ -27237,31 +27252,31 @@ const UE = [["chart", "Chart"], ["series", "Series"], ["axes", "Axes"], ["colour
   marker: "Dashes under the bars",
   footer: "Footer sentence"
 };
-let Oy;
-function ZE() {
-  return customElements.get("ha-form") && customElements.get("ha-entity-picker") ? Promise.resolve() : (Oy ?? (Oy = (async () => {
+let Hy;
+function aO() {
+  return customElements.get("ha-form") && customElements.get("ha-entity-picker") ? Promise.resolve() : (Hy ?? (Hy = (async () => {
     var i, n;
     const r = window;
     if (!r.loadCardHelpers) return;
     const e = await (await r.loadCardHelpers()).createCardElement({ type: "entities", entities: [] });
     await ((n = (i = e == null ? void 0 : e.constructor) == null ? void 0 : i.getConfigElement) == null ? void 0 : n.call(i)), await customElements.whenDefined("ha-form");
   })().catch(() => {
-  })), Oy);
+  })), Hy);
 }
-const gl = class gl extends yn {
+const _l = class _l extends _n {
   constructor() {
-    super(), this._label = (t) => t.title ?? XE[t.name] ?? t.name, this._tab = "chart", this._open = -1, this._ready = !!customElements.get("ha-form");
+    super(), this._label = (t) => t.title ?? nO[t.name] ?? t.name, this._tab = "chart", this._open = -1, this._ready = !!customElements.get("ha-form");
   }
   setConfig(t) {
-    this._config = Kh(t);
+    this._config = tf(t);
   }
   connectedCallback() {
-    super.connectedCallback(), this._ready || ZE().then(() => {
+    super.connectedCallback(), this._ready || aO().then(() => {
       this._ready = !!customElements.get("ha-form");
     });
   }
   _emit(t) {
-    const e = Kh(dc(t));
+    const e = tf(mc(t));
     this._config = e;
     const { chart: i, ...n } = e;
     this.dispatchEvent(new CustomEvent("config-changed", { detail: { config: n }, bubbles: !0, composed: !0 }));
@@ -27281,19 +27296,19 @@ const gl = class gl extends yn {
     const t = this._config;
     return t ? J`
       <div class="tabs" role="tablist">
-        ${UE.map(([e, i]) => J`<button
+        ${rO.map(([e, i]) => J`<button
           role="tab" class=${this._tab === e ? "active" : ""} aria-selected=${this._tab === e}
           @click=${() => this._tab = e}>${i}</button>`)}
       </div>
       <div class="body">
         ${this._ready ? this._renderTab(t) : J`<div class="hint">Loading editor…</div>`}
       </div>
-    ` : rt;
+    ` : it;
   }
   _renderTab(t) {
     switch (this._tab) {
       case "chart":
-        return J`${this._foldedForm(t, IE(), (e) => this._emit({ ...t, ...e }), {
+        return J`${this._foldedForm(t, $E(), (e) => this._emit({ ...t, ...e }), {
           "Min / max / average": this._resetButtons([[
             "average line colour",
             t.markers.avg_color,
@@ -27311,16 +27326,16 @@ const gl = class gl extends yn {
       case "axes":
         return J`${this._form(
           t.y_axes,
-          NE(t.series.some((e) => e.y_axis === "right")),
+          XE(t.series.some((e) => e.y_axis === "right")),
           (e) => this._emit({ ...t, y_axes: { ...t.y_axes, ...e } })
         )}
-          ${t.series.length ? J`<p class="hint">Per series: which axis it uses, stacking, and value scaling.</p>` : rt}
+          ${t.series.length ? J`<p class="hint">Per series: which axis it uses, stacking, and value scaling.</p>` : it}
           ${t.series.map((e, i) => {
           var n, a;
           return J`
             <ha-expansion-panel outlined .header=${e.name || ((a = (n = this.hass) == null ? void 0 : n.states[e.entity]) == null ? void 0 : a.attributes.friendly_name) || e.entity || "(no entity)"}>
               <div class="fold">
-                ${this._form(e, OE(e.in_chart), (o) => this._emit(Sa(Xh(t), i, o)))}
+                ${this._form(e, YE(e.in_chart), (o) => this._emit(xa(Qh(t), i, o)))}
               </div>
             </ha-expansion-panel>`;
         })}`;
@@ -27330,10 +27345,10 @@ const gl = class gl extends yn {
   }
   _renderSeries(t) {
     return J`
-      ${t.series.length === 0 ? J`<div class="hint">No series yet. Pick an entity below.</div>` : rt}
+      ${t.series.length === 0 ? J`<div class="hint">No series yet. Pick an entity below.</div>` : it}
       ${t.series.map((e, i) => {
       var o, s;
-      const n = e.color ?? xa[i % xa.length], a = this._open === i;
+      const n = e.color ?? wa[i % wa.length], a = this._open === i;
       return J`
           <div class="row ${a ? "open" : ""}">
             <button class="row-head" @click=${() => this._open = a ? -1 : i} aria-expanded=${a}>
@@ -27344,27 +27359,27 @@ const gl = class gl extends yn {
             <button class="icon" title="Move up" ?disabled=${i === 0} @click=${() => this._move(i, i - 1)}>↑</button>
             <button class="icon" title="Move down" ?disabled=${i === t.series.length - 1} @click=${() => this._move(i, i + 1)}>↓</button>
             <button class="icon" title="Remove" @click=${() => {
-        this._open = -1, this._emit(HE(t, i));
+        this._open = -1, this._emit(JE(t, i));
       }}>✕</button>
           </div>
           ${a ? J`<div class="panel">
             ${this._foldedForm(
-        Ey(e, t),
-        RE(t.horizontal, e.source || t.source, Ey(e, t).draw),
-        (l) => this._emit(Sa(Xh(t), i, VE(l))),
+        $y(e, t),
+        GE(t.horizontal, e.source || t.source, $y(e, t).draw),
+        (l) => this._emit(xa(Qh(t), i, QE(l))),
         {
-          Style: this._colourResets(e, ["color", "gradient"], (l) => this._emit(Sa(t, i, { [l]: void 0 }))),
-          Header: this._colourResets(e, ["header_color"], (l) => this._emit(Sa(t, i, { [l]: void 0 })))
+          Style: this._colourResets(e, ["color", "gradient"], (l) => this._emit(xa(t, i, { [l]: void 0 }))),
+          Header: this._colourResets(e, ["header_color"], (l) => this._emit(xa(t, i, { [l]: void 0 })))
         }
       )}
             <h4>Series thresholds</h4>
-            ${this._stopsEditor(e.thresholds, (l) => this._emit(Sa(t, i, { thresholds: l })))}
-          </div>` : rt}
+            ${this._stopsEditor(e.thresholds, (l) => this._emit(xa(t, i, { thresholds: l })))}
+          </div>` : it}
         `;
     })}
       <div class="add">
         ${this._form({ add: "" }, [{ name: "add", selector: { entity: {} } }], (e) => {
-      e.add && (this._open = t.series.length, this._emit($E(Xh(t), e.add)));
+      e.add && (this._open = t.series.length, this._emit(jE(Qh(t), e.add)));
     })}
       </div>
     `;
@@ -27377,7 +27392,7 @@ const gl = class gl extends yn {
     const a = [];
     for (const o of e)
       o.type === "expandable" ? a.push(o) : Array.isArray(a[a.length - 1]) ? a[a.length - 1].push(o) : a.push([o]);
-    return J`${SE(a, (o, s) => Array.isArray(o) ? `form-${s}` : `fold-${o.title ?? o.name}`, (o) => {
+    return J`${RE(a, (o, s) => Array.isArray(o) ? `form-${s}` : `fold-${o.title ?? o.name}`, (o) => {
       if (Array.isArray(o)) return this._form(t, o, i);
       const s = !!o.name;
       return J`<ha-expansion-panel outlined .header=${o.title ?? o.name} .expanded=${!!o.expanded}>
@@ -27387,25 +27402,25 @@ const gl = class gl extends yn {
         o.schema ?? [],
         (l) => i(s ? { ...t, [o.name]: l } : l)
       )}
-          ${n[o.title ?? ""] ?? rt}
+          ${n[o.title ?? ""] ?? it}
         </div>
       </ha-expansion-panel>`;
     })}`;
   }
   /** The colour picker cannot be emptied, so each colour that is set gets a button to go back to the default. */
   _colourResets(t, e, i) {
-    return this._resetButtons(e.map((n) => [YE[n], t[n], () => i(n)]));
+    return this._resetButtons(e.map((n) => [iO[n], t[n], () => i(n)]));
   }
   _resetButtons(t) {
     const e = t.filter(([, i]) => i);
     return e.length ? J`<div class="resets">
       ${e.map(([i, n, a]) => J`<button class="add-btn reset" title="Back to the default" @click=${a}>
         <span class="swatch" style="background:${n}"></span>↺ Reset ${i}</button>`)}
-    </div>` : rt;
+    </div>` : it;
   }
   _move(t, e) {
     const i = this._config;
-    this._open === t && (this._open = e), this._emit(GE(i, t, e));
+    this._open === t && (this._open = e), this._emit(tO(i, t, e));
   }
   _renderColours(t) {
     return J`
@@ -27417,7 +27432,7 @@ const gl = class gl extends yn {
     `;
   }
   _stopsEditor(t, e) {
-    const i = (t == null ? void 0 : t.stops) ?? [], n = (a) => e(WE(t, a));
+    const i = (t == null ? void 0 : t.stops) ?? [], n = (a) => e(eO(t, a));
     return J`
       <div class="list">
         ${i.length ? J`<label class="inline">Mode
@@ -27426,7 +27441,7 @@ const gl = class gl extends yn {
             <option value="gradient">Gradient (blend between stops)</option>
           </select></label>
           <label class="inline"><input type="checkbox" .checked=${!!(t != null && t.relative)} @change=${(a) => e({ mode: (t == null ? void 0 : t.mode) ?? "step", stops: i, ...a.target.checked ? { relative: !0 } : {} })}>
-            Relative to the data's range (values are %, 0 = lowest, 100 = highest)</label>` : rt}
+            Relative to the data's range (values are %, 0 = lowest, 100 = highest)</label>` : it}
         ${i.map((a, o) => J`<div class="line">
           <label>${t != null && t.relative ? "From %" : "From value"} <input type="number" step="any" .value=${String(a.value)}
             @change=${(s) => n(i.map((l, u) => u === o ? { ...l, value: Number(s.target.value) } : l))}></label>
@@ -27436,13 +27451,13 @@ const gl = class gl extends yn {
         </div>`)}
         <button class="add-btn" @click=${() => {
       const a = i[i.length - 1];
-      n([...i, { value: a ? a.value + 10 : 0, color: xa[i.length % xa.length] }]);
+      n([...i, { value: a ? a.value + 10 : 0, color: wa[i.length % wa.length] }]);
     }}>+ Add colour stop</button>
       </div>
     `;
   }
   _tabsEditor(t) {
-    const e = t.tabs, i = (o) => this._emit(BE(t, o)), n = (o, s) => i(e.map((l, u) => u === o ? { ...l, ...s } : l)), a = (o, s) => {
+    const e = t.tabs, i = (o) => this._emit(ZE(t, o)), n = (o, s) => i(e.map((l, u) => u === o ? { ...l, ...s } : l)), a = (o, s) => {
       if (s < 0 || s >= e.length) return;
       const l = [...e], [u] = l.splice(o, 1);
       l.splice(s, 0, u), i(l);
@@ -27456,7 +27471,7 @@ const gl = class gl extends yn {
           <button class="icon" title="Move down" ?disabled=${s === e.length - 1} @click=${() => a(s, s + 1)}>↓</button>
           <button class="icon" title="Remove tab" @click=${() => i(e.filter((l, u) => u !== s))}>✕</button>
         </div>
-        ${this._form(o.span, Zb(), (l) => n(s, { span: l }))}
+        ${this._form(o.span, iS(), (l) => n(s, { span: l }))}
       </div>`)}
       <button class="add-btn" @click=${() => i([...e, { label: `Tab ${e.length + 1}`, span: { ...t.span } }])}>+ Add tab</button>
     </div>`;
@@ -27471,7 +27486,7 @@ const gl = class gl extends yn {
           @change=${(s) => n(o, { label: s.target.value || void 0 })}></label>
         <label>Colour <input type="color" .value=${a.color ?? "#a6a6a6"}
           @change=${(s) => n(o, { color: s.target.value })}></label>
-        ${a.color ? J`<button class="icon" title="Reset colour to the default" @click=${() => n(o, { color: void 0 })}>↺</button>` : rt}
+        ${a.color ? J`<button class="icon" title="Reset colour to the default" @click=${() => n(o, { color: void 0 })}>↺</button>` : it}
         <label>Axis <select .value=${a.axis ?? "left"}
           @change=${(s) => n(o, { axis: s.target.value })}>
           <option value="left">Left</option><option value="right">Right</option></select></label>
@@ -27481,13 +27496,13 @@ const gl = class gl extends yn {
     </div>`;
   }
 };
-gl.properties = {
+_l.properties = {
   hass: { attribute: !1 },
   _config: { state: !0 },
   _tab: { state: !0 },
   _open: { state: !0 },
   _ready: { state: !0 }
-}, gl.styles = zy`
+}, _l.styles = Uy`
     :host { display: block; }
     ha-expansion-panel { display: block; margin-top: 24px; }
     .fold { padding: 0 16px 16px; }
@@ -27532,25 +27547,25 @@ gl.properties = {
     input[type='text'] { width: 120px; }
     input[type='color'] { width: 48px; padding: 2px; }
   `;
-let pc = gl;
-const qE = "0.9.1", KE = {
-  version: qE
-}, QE = KE.version;
-customElements.get("charmex-card") || customElements.define("charmex-card", cc);
-customElements.get("charmex-card-editor") || customElements.define("charmex-card-editor", pc);
-const dl = window;
-dl.customCards = dl.customCards ?? [];
-dl.customCards.some((r) => r.type === "charmex-card") || dl.customCards.push({
+let yc = _l;
+const oO = "0.9.2", sO = {
+  version: oO
+}, lO = sO.version;
+customElements.get("charmex-card") || customElements.define("charmex-card", pc);
+customElements.get("charmex-card-editor") || customElements.define("charmex-card-editor", yc);
+const ml = window;
+ml.customCards = ml.customCards ?? [];
+ml.customCards.some((r) => r.type === "charmex-card") || ml.customCards.push({
   type: "charmex-card",
   name: "CharMeX",
   description: "Charts with a UI editor",
   preview: !0
 });
 console.info(
-  `%c CharMeX %c ${QE} `,
+  `%c CharMeX %c ${lO} `,
   "color:#171717;background:#ff9800;font-weight:700",
   "color:#ff9800;background:#202124"
 );
 export {
-  QE as VERSION
+  lO as VERSION
 };
