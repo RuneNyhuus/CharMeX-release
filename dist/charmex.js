@@ -597,6 +597,7 @@ const be = {
     label_direction: "auto",
     header_stats: !1,
     header_stat_times: !0,
+    header_thresholds: !1,
     dash: 0,
     average_line: !1
   },
@@ -632,6 +633,7 @@ function Jh(r, t = "area") {
     label_direction: r.label_direction === "horizontal" || r.label_direction === "vertical" ? r.label_direction : e.label_direction,
     header_stats: r.header_stats ?? e.header_stats,
     header_stat_times: r.header_stat_times ?? e.header_stat_times,
+    header_thresholds: r.header_thresholds ?? e.header_thresholds,
     header_color: typeof r.header_color == "string" && r.header_color ? r.header_color : void 0,
     dash: r.dash ?? e.dash,
     average_line: r.average_line ?? e.average_line
@@ -1072,8 +1074,9 @@ function ax(r, t, e, i) {
   return t || (r == null || !Number.isFinite(r) ? i : Jy(e, r, i));
 }
 function ox(r, t, e, i) {
-  const n = r.thresholds ?? e;
-  return r.in_chart && n ? Tc(n, t) : i;
+  if (!r.header_thresholds) return;
+  const n = r.thresholds ?? (r.in_chart ? e : void 0);
+  return n ? Tc(n, t) : i;
 }
 function sx(r) {
   switch (r == null ? void 0 : r.number_format) {
@@ -6922,7 +6925,7 @@ var ip = {
     borderWidth: !0,
     borderRadius: !0
   }, Ll.style)
-}, It = function(r) {
+}, Pt = function(r) {
   O(t, r);
   function t(e) {
     var i = r.call(this) || this;
@@ -7075,7 +7078,7 @@ function wT(r) {
 }
 function sp(r) {
   if (r) {
-    r.font = It.makeFont(r);
+    r.font = Pt.makeFont(r);
     var t = r.align;
     t === "middle" && (t = "center"), r.align = t == null || _T[t] ? t : "left";
     var e = r.verticalAlign;
@@ -8416,7 +8419,7 @@ const RC = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   Rect: bt,
   Ring: qc,
   Sector: zn,
-  Text: It,
+  Text: Pt,
   applyTransform: Hr,
   clipPointsByRect: DC,
   clipRectByRect: LC,
@@ -8471,7 +8474,7 @@ function Ef(r, t, e) {
 }
 function xo(r, t, e, i) {
   e = e || Bl;
-  for (var n = r instanceof It, a = !1, o = 0; o < js.length; o++) {
+  for (var n = r instanceof Pt, a = !1, o = 0; o < js.length; o++) {
     var s = t[js[o]];
     if (s && s.getShallow("show")) {
       a = !0;
@@ -8480,7 +8483,7 @@ function xo(r, t, e, i) {
   }
   var l = n ? r : r.getTextContent();
   if (a) {
-    n || (l || (l = new It(), r.setTextContent(l)), r.stateProxy && (l.stateProxy = r.stateProxy));
+    n || (l || (l = new Pt(), r.setTextContent(l)), r.stateProxy && (l.stateProxy = r.stateProxy));
     var u = Ef(e, t), h = t.normal, f = !!h.getShallow("show"), v = $e(h, i && i.normal, e, !1, !n);
     v.text = u.normal, n || r.setTextConfig(Ip(h, e, !1));
     for (var o = 0; o < se.length; o++) {
@@ -8621,7 +8624,7 @@ function BC(r, t, e, i, n) {
     percent: 1
   }, i, t, null, u);
 }
-var zC = ["textStyle", "color"], Qu = ["fontStyle", "fontWeight", "fontSize", "fontFamily", "padding", "lineHeight", "rich", "width", "height", "overflow"], ju = new It(), FC = (
+var zC = ["textStyle", "color"], Qu = ["fontStyle", "fontWeight", "fontSize", "fontFamily", "padding", "lineHeight", "rich", "width", "height", "overflow"], ju = new Pt(), FC = (
   /** @class */
   function() {
     function r() {
@@ -12211,7 +12214,7 @@ function PD(r, t) {
     z: 1e4
   });
   e.add(i);
-  var n = new It({
+  var n = new Pt({
     style: {
       text: t.text,
       fill: t.textColor,
@@ -18039,7 +18042,7 @@ var VI = (
           return;
         }
         var u = this._endLabel;
-        u || (u = this._endLabel = new It({
+        u || (u = this._endLabel = new Pt({
           z2: 200
           // should be higher than item symbol
         }), u.ignoreClip = !0, s.setTextContent(this._endLabel), s.disableLabelAnimation = !0);
@@ -19676,7 +19679,7 @@ var zr = Math.PI, Wr = (
         // Adapt to axis.
         o
       ) : (v = _P(r.rotation, a, c || 0, u), d = r.axisNameAvailableWidth, d != null && (d = Math.abs(d / Math.sin(v.rotation)), !isFinite(d) && (d = null)));
-      var p = s.getFont(), g = t.get("nameTruncate", !0) || {}, m = g.ellipsis, y = Oi(r.nameTruncateMaxWidth, g.maxWidth, d), _ = new It({
+      var p = s.getFont(), g = t.get("nameTruncate", !0) || {}, m = g.ellipsis, y = Oi(r.nameTruncateMaxWidth, g.maxWidth, d), _ = new Pt({
         x: f[0],
         y: f[1],
         rotation: v.rotation,
@@ -19786,7 +19789,7 @@ function wP(r, t, e, i) {
         var x = f[m];
         Y(x) && x.textStyle && (b = new Tt(x.textStyle, o, e.ecModel));
       }
-      var S = b.getTextColor() || e.get(["axisLine", "lineStyle", "color"]), w = n.dataToCoord(m), T = b.getShallow("align", !0) || h.textAlign, C = j(b.getShallow("alignMinLabel", !0), T), D = j(b.getShallow("alignMaxLabel", !0), T), M = b.getShallow("verticalAlign", !0) || b.getShallow("baseline", !0) || h.textVerticalAlign, I = j(b.getShallow("verticalAlignMinLabel", !0), M), P = j(b.getShallow("verticalAlignMaxLabel", !0), M), R = new It({
+      var S = b.getTextColor() || e.get(["axisLine", "lineStyle", "color"]), w = n.dataToCoord(m), T = b.getShallow("align", !0) || h.textAlign, C = j(b.getShallow("alignMinLabel", !0), T), D = j(b.getShallow("alignMaxLabel", !0), T), M = b.getShallow("verticalAlign", !0) || b.getShallow("baseline", !0) || h.textVerticalAlign, I = j(b.getShallow("verticalAlignMinLabel", !0), M), P = j(b.getShallow("verticalAlignMaxLabel", !0), M), R = new Pt({
         x: w,
         y: i.labelOffset + i.labelDirection * s,
         rotation: h.rotation,
@@ -20934,7 +20937,7 @@ var _i = _t(), zm = q, Nh = U, KP = (
       }
     }, r.prototype.createLabelEl = function(t, e, i, n) {
       if (e.label) {
-        var a = _i(t).labelEl = new It(zm(e.label));
+        var a = _i(t).labelEl = new Pt(zm(e.label));
         t.add(a), Vm(a, n);
       }
     }, r.prototype.updatePointerEl = function(t, e, i) {
@@ -22303,7 +22306,7 @@ var FR = (
       var o = this;
       Y(t) && ee(""), this.el && this._zr.remove(this.el);
       var s = i.getModel("textStyle");
-      this.el = new It({
+      this.el = new Pt({
         style: {
           rich: e.richTextStyles,
           text: t,
@@ -23581,7 +23584,7 @@ var uk = function(r, t) {
     }, t.prototype._createSelector = function(e, i, n, a, o) {
       var s = this.getSelectorGroup();
       fc(e, function(u) {
-        var h = u.type, f = new It({
+        var h = u.type, f = new Pt({
           style: {
             x: 0,
             y: 0,
@@ -23632,7 +23635,7 @@ var uk = function(r, t) {
       var T = s === "left" ? d + 5 : -5, C = s, D = o.get("formatter"), M = i;
       G(D) && D ? M = D.replace("{name}", i ?? "") : X(D) && (M = D(i));
       var I = g ? S.getTextColor() : a.get("inactiveColor");
-      x.add(new It({
+      x.add(new Pt({
         style: $e(S, {
           text: M,
           x: T,
@@ -23845,7 +23848,7 @@ var cy = St, Hh = ["width", "height"], Gh = ["x", "y"], pk = (
       var h = this._controllerGroup, f = i.get("pageIconSize", !0), v = z(f) ? f : [f, f];
       d("pagePrev", 0);
       var c = i.getModel("pageTextStyle");
-      h.add(new It({
+      h.add(new Pt({
         name: "pageText",
         style: {
           // Placeholder to calculate a proper layout.
@@ -24522,7 +24525,7 @@ var Lk = (
         var T = l.get("handleColor");
         T != null && (x.style.fill = T), o.add(n[_] = x);
         var C = l.getModel("textStyle"), D = l.get("handleLabel") || {}, M = D.show || !1;
-        e.add(a[_] = new It({
+        e.add(a[_] = new Pt({
           silent: !0,
           invisible: !M,
           style: $e(C, {
@@ -25134,7 +25137,7 @@ var Ke = xt, Uk = A, xy = Math.min, Xh = Math.max, Yk = 12, Xk = 6, Zk = (
         var a = i[1 - n];
         a = a != null ? a + "" : "";
         var o = this.visualMapModel, s = o.get("textGap"), l = o.itemSize, u = this._shapes.mainGroup, h = this._applyTransform([l[0] / 2, n === 0 ? -s : l[1] + s], u), f = this._applyTransform(n === 0 ? "bottom" : "top", u), v = this._orient, c = this.visualMapModel.textStyleModel;
-        this.group.add(new It({
+        this.group.add(new Pt({
           style: $e(c, {
             x: h[0],
             y: h[1],
@@ -25171,7 +25174,7 @@ var Ke = xt, Uk = A, xy = Math.min, Xh = Math.max, Yk = 12, Xk = 6, Zk = (
         strokeNoScale: !0,
         strokeFirst: !0
       }), f.style.lineWidth *= 2, f.ensureState("emphasis").style = e.getModel(["emphasis", "handleStyle"]).getItemStyle(), Xc(f, !0), i.add(f);
-      var c = this.visualMapModel.textStyleModel, d = new It({
+      var c = this.visualMapModel.textStyleModel, d = new Pt({
         cursor: v,
         draggable: !0,
         drift: l,
@@ -25214,7 +25217,7 @@ var Ke = xt, Uk = A, xy = Math.min, Xh = Math.max, Yk = 12, Xk = 6, Zk = (
       } else
         l.useStyle(u);
       i.add(l);
-      var f = this.visualMapModel.textStyleModel, v = new It({
+      var f = this.visualMapModel.textStyleModel, v = new Pt({
         silent: !0,
         invisible: !0,
         style: $e(f, {
@@ -25776,7 +25779,7 @@ var nE = (
         var m = i.getRepresentValue(p);
         if (this._createItemSymbol(g, m, [0, 0, u[0], u[1]], c), v) {
           var y = this.visualMapModel.getValueState(m);
-          g.add(new It({
+          g.add(new Pt({
             style: {
               x: l === "right" ? -n : u[0] + n,
               y: u[1] / 2,
@@ -25815,7 +25818,7 @@ var nE = (
     }, t.prototype._renderEndsText = function(e, i, n, a, o) {
       if (i) {
         var s = new St(), l = this.visualMapModel.textStyleModel;
-        s.add(new It({
+        s.add(new Pt({
           style: $e(l, {
             x: a ? o === "right" ? n[0] : 0 : n[0] / 2,
             y: n[1] / 2,
@@ -26605,8 +26608,8 @@ const TE = (r) => String(new Date(r).getHours()).padStart(2, "0"), By = {
     }));
   }
   /**
-   * Header values follow the chart's colours: the threshold colour of each value (the series' own scale when it is
-   * drawn with thresholds, else the scale of the first thresholded series in the chart). `header_color` overrides.
+   * Header values use `header_color`, else the series colour. With `header_thresholds` each value takes its threshold
+   * colour instead (the series' own or the card's scale, else the first thresholded series in the chart).
    */
   _buildHeader(t, e, i, n, a) {
     const o = (h) => (h ?? []).map((f) => f[1]).filter((f) => f !== null), s = t.series.findIndex((h) => h.in_chart && !this._isMissing(h.entity) && (h.thresholds ?? t.thresholds)), l = s < 0 ? void 0 : Tc(t.series[s].thresholds ?? t.thresholds, o(i[s])), u = [];
@@ -26904,7 +26907,7 @@ const Vy = (r, t, e) => {
   select: { mode: t, options: r.map(([e, i]) => ({ value: e, label: i })) }
 }), Ci = (r, t, e, i = "slider", n) => ({
   number: { min: r, max: t, step: e, mode: i, ...n ? { unit_of_measurement: n } : {} }
-}), re = (r = "any") => ({ number: { mode: "box", step: r } }), zs = { text: { type: "color" } }, Pt = { boolean: {} }, pr = { text: {} }, EE = [
+}), re = (r = "any") => ({ number: { mode: "box", step: r } }), zs = { text: { type: "color" } }, It = { boolean: {} }, pr = { text: {} }, EE = [
   ["history", "History"],
   ["statistics", "Long-term statistics"],
   ["live", "Live state"],
@@ -26970,7 +26973,7 @@ function HE() {
   const r = (i, n) => ({ name: "", type: "expandable", title: i, schema: n }), t = (...i) => ({ name: "", type: "grid", schema: i }), e = [
     { name: "title", selector: pr },
     // How each series is drawn lives on the series (Draw as); only the axis orientation is chart-wide.
-    { name: "horizontal", selector: Pt },
+    { name: "horizontal", selector: It },
     r("Size and layout", [
       t(
         { name: "height", selector: Ci(100, 600, 10, "slider", "px") },
@@ -26978,26 +26981,26 @@ function HE() {
       ),
       t(
         { name: "legend", selector: Kt([["bottom", "Bottom"], ["top", "Top"], ["none", "Hidden"]]) },
-        { name: "tooltip", selector: Pt }
+        { name: "tooltip", selector: It }
       ),
-      { name: "compact", selector: Pt }
+      { name: "compact", selector: It }
     ]),
     { name: "span", type: "expandable", title: "Time span", schema: iS() }
   ];
   return e.push(
     r("Now and midnight", [
-      t({ name: "now_line", selector: Pt }, { name: "now_label", selector: pr }),
-      t({ name: "now_badge", selector: Pt }, { name: "day_lines", selector: Pt })
+      t({ name: "now_line", selector: It }, { name: "now_label", selector: pr }),
+      t({ name: "now_badge", selector: It }, { name: "day_lines", selector: It })
     ]),
     {
       name: "markers",
       type: "expandable",
       title: "Min / max / average",
       schema: [t(
-        { name: "max", title: "Max bubble (pin)", selector: Pt },
-        { name: "min", title: "Min bubble (pin)", selector: Pt },
-        { name: "values", title: "Min/max values (text)", selector: Pt },
-        { name: "avg", title: "Average line", selector: Pt }
+        { name: "max", title: "Max bubble (pin)", selector: It },
+        { name: "min", title: "Min bubble (pin)", selector: It },
+        { name: "values", title: "Min/max values (text)", selector: It },
+        { name: "avg", title: "Average line", selector: It }
       ), { name: "avg_color", title: "Average line colour", selector: zs }]
     },
     {
@@ -27010,7 +27013,7 @@ function HE() {
           { name: "series", selector: re(1) },
           { name: "find", selector: Kt([["lowest", "Lowest average"], ["highest", "Highest average"]]) }
         ),
-        t({ name: "marker", selector: Pt }, { name: "footer", selector: Pt })
+        t({ name: "marker", selector: It }, { name: "footer", selector: It })
       ]
     }
   ), e;
@@ -27068,11 +27071,11 @@ function UE(r, t) {
         { name: "label_direction", selector: Kt([["auto", "Auto (vertical when narrow)"], ["horizontal", "Horizontal"], ["vertical", "Vertical"]]) }
       ),
       i({ name: "decimals", selector: Ci(0, 4, 1, "box") }, { name: "unit", selector: pr }),
-      i({ name: "show_legend", selector: Pt }, { name: "show_tooltip", selector: Pt }),
-      { name: "average_line", selector: Pt }
+      i({ name: "show_legend", selector: It }, { name: "show_tooltip", selector: It }),
+      { name: "average_line", selector: It }
     ]),
     e("Header", [
-      { name: "in_header", selector: Pt },
+      { name: "in_header", selector: It },
       {
         name: "header_value",
         selector: Kt([
@@ -27085,8 +27088,9 @@ function UE(r, t) {
           ["delta", "Change (last - first)"]
         ])
       },
-      i({ name: "header_stats", selector: Pt }, { name: "header_stat_times", selector: Pt }),
-      { name: "header_color", selector: zs }
+      i({ name: "header_stats", selector: It }, { name: "header_stat_times", selector: It }),
+      { name: "header_color", selector: zs },
+      { name: "header_thresholds", selector: It }
     ])
   ];
 }
@@ -27129,7 +27133,7 @@ function Kh(r) {
           { name: "decimals", selector: Ci(0, 4, 1, "box") }
         ]
       },
-      { name: "show", selector: Pt }
+      { name: "show", selector: It }
     ]
   };
 }
@@ -27277,6 +27281,7 @@ const iO = [["chart", "Chart"], ["series", "Series"], ["axes", "Axes"], ["colour
   header_stats: "Header ▼ min · Ø avg · ▲ max",
   header_stat_times: "Show hour of min/max",
   header_color: "Header colour",
+  header_thresholds: "Header follows thresholds",
   series: "Series (0 = first in chart)",
   find: "Find",
   marker: "Dashes under the bars",
@@ -27377,7 +27382,7 @@ const _l = class _l extends _n {
     return J`
       ${t.series.length === 0 ? J`<div class="hint">No series yet. Pick an entity below.</div>` : it}
       ${t.series.map((e, i) => {
-      var o, s;
+      var o, s, l, u;
       const n = e.color ?? wa[i % wa.length], a = this._open === i;
       return J`
           <div class="row ${a ? "open" : ""}">
@@ -27396,14 +27401,18 @@ const _l = class _l extends _n {
             ${this._foldedForm(
         $y(e, t),
         WE(t.horizontal, e.source || t.source, $y(e, t).draw),
-        (l) => this._emit(xa(Qh(t), i, jE(l))),
+        (h) => this._emit(xa(Qh(t), i, jE(h))),
         {
-          Style: this._colourResets(e, ["color", "gradient"], (l) => this._emit(xa(t, i, { [l]: void 0 }))),
-          Header: this._colourResets(e, ["header_color"], (l) => this._emit(xa(t, i, { [l]: void 0 })))
+          Style: this._colourResets(e, ["color", "gradient"], (h) => this._emit(xa(t, i, { [h]: void 0 }))),
+          Header: this._colourResets(e, ["header_color"], (h) => this._emit(xa(t, i, { [h]: void 0 })))
         }
       )}
-            <h4>Series thresholds</h4>
-            ${this._stopsEditor(e.thresholds, (l) => this._emit(xa(t, i, { thresholds: l })))}
+            <ha-expansion-panel outlined .header=${(u = (l = e.thresholds) == null ? void 0 : l.stops) != null && u.length ? `Thresholds (${e.thresholds.stops.length})` : "Thresholds"}>
+              <div class="fold">
+                <p class="hint">Colour this series by value. Overrides the chart thresholds (Colours tab).</p>
+                ${this._stopsEditor(e.thresholds, (h) => this._emit(xa(t, i, { thresholds: h })))}
+              </div>
+            </ha-expansion-panel>
           </div>` : it}
         `;
     })}
@@ -27578,7 +27587,7 @@ _l.properties = {
     input[type='color'] { width: 48px; padding: 2px; }
   `;
 let yc = _l;
-const sO = "0.9.3", lO = {
+const sO = "0.9.4", lO = {
   version: sO
 }, uO = lO.version;
 customElements.get("charmex-card") || customElements.define("charmex-card", pc);
